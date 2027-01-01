@@ -1,2152 +1,2152 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-109-irrigation-water-usage",
-        "name": "FL-109 · Irrigation Equipment & Water Usage Log (SoftN + Reports)",
-        "description": "Growers link flow meters to irrigation zones, record readings before and after watering events, compare seasonal water use across blocks, flag unexpected usage spikes, and annotate meter replacements without negative usage spikes. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-109",
-            "FL-109",
-            "meter readings",
-            "farm water",
-            "irrigation",
-            "water usage",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "zones",
-            "title": "Zones",
-            "icon": "Droplets",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"zones\" in FL-109 · Irrigation Equipment & Water Usage Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Zones",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-109-irrigation-water-usage-app",
-                    "table": "zones",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "zone_code": "zone_code",
-                        "name": "name",
-                        "block_label": "block_label",
-                        "crop_type": "crop_type",
-                        "area_ha_x100": "area_ha_x100",
-                        "seasonal_allocation_l": "seasonal_allocation_l",
-                        "owner_user_id": "owner_user_id",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "allocation_cost_cents_per_ml": "allocation_cost_cents_per_ml",
-                        "bank_details": "bank_details"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-109 · Irrigation Equipment & Water Usage Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Zones",
-                    "description": "Read-only reporting view bound to SQLite table \"zones\" in FL-109 · Irrigation Equipment & Water Usage Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_code",
-                    "type": "short_text",
-                    "label": "Zone Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "block_label",
-                    "type": "short_text",
-                    "label": "Block Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "crop_type",
-                    "type": "short_text",
-                    "label": "Crop Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "area_ha_x100",
-                    "type": "number",
-                    "label": "Area Ha X100",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seasonal_allocation_l",
-                    "type": "number",
-                    "label": "Seasonal Allocation L",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "allocation_cost_cents_per_ml",
-                    "type": "number",
-                    "label": "Allocation Cost (Cents) Per Ml",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_details",
-                    "type": "long_text",
-                    "label": "Bank Details",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Zones",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:zones",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Zones by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:zones",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Zones",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:zones",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "meters",
-            "title": "Meters",
-            "icon": "Droplets",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"meters\" in FL-109 · Irrigation Equipment & Water Usage Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Meters",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-109-irrigation-water-usage-app",
-                    "table": "meters",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "meter_code": "meter_code",
-                        "zone_id": "zone_id",
-                        "name": "name",
-                        "serial_number": "serial_number",
-                        "meter_type": "meter_type",
-                        "install_date": "install_date",
-                        "initial_baseline_l": "initial_baseline_l",
-                        "current_reading_l": "current_reading_l",
-                        "cumulative_usage_l": "cumulative_usage_l",
-                        "baseline_epoch": "baseline_epoch",
-                        "calibration_cert_url": "calibration_cert_url",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "water_cost_cents_per_ml": "water_cost_cents_per_ml",
-                        "pumping_cost_cents_per_ml": "pumping_cost_cents_per_ml"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-109 · Irrigation Equipment & Water Usage Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Meters",
-                    "description": "Read-only reporting view bound to SQLite table \"meters\" in FL-109 · Irrigation Equipment & Water Usage Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meter_code",
-                    "type": "short_text",
-                    "label": "Meter Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_id",
-                    "type": "linked_record",
-                    "label": "Zone",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:zones",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "serial_number",
-                    "type": "short_text",
-                    "label": "Serial Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meter_type",
-                    "type": "short_text",
-                    "label": "Meter Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "install_date",
-                    "type": "date",
-                    "label": "Install Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "initial_baseline_l",
-                    "type": "number",
-                    "label": "Initial Baseline L",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "current_reading_l",
-                    "type": "number",
-                    "label": "Current Reading L",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cumulative_usage_l",
-                    "type": "number",
-                    "label": "Cumulative Usage L",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "baseline_epoch",
-                    "type": "number",
-                    "label": "Baseline Epoch",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "calibration_cert_url",
-                    "type": "url",
-                    "label": "Calibration Cert URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "water_cost_cents_per_ml",
-                    "type": "number",
-                    "label": "Water Cost (Cents) Per Ml",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pumping_cost_cents_per_ml",
-                    "type": "number",
-                    "label": "Pumping Cost (Cents) Per Ml",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Meters",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:meters",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Meters by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:meters",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Meters",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:meters",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "serial_number"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "events",
-            "title": "Events",
-            "icon": "Droplets",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"events\" in FL-109 · Irrigation Equipment & Water Usage Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Events",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-109-irrigation-water-usage-app",
-                    "table": "events",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "event_code": "event_code",
-                        "zone_id": "zone_id",
-                        "meter_id": "meter_id",
-                        "event_date": "event_date",
-                        "baseline_epoch": "baseline_epoch",
-                        "start_reading_l": "start_reading_l",
-                        "end_reading_l": "end_reading_l",
-                        "volume_used_l": "volume_used_l",
-                        "duration_minutes": "duration_minutes",
-                        "pump_pressure_kpa": "pump_pressure_kpa",
-                        "is_anomaly": "is_anomaly",
-                        "anomaly_reason": "anomaly_reason",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "water_cost_cents": "water_cost_cents",
-                        "pumping_cost_cents": "pumping_cost_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-109 · Irrigation Equipment & Water Usage Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Events",
-                    "description": "Read-only reporting view bound to SQLite table \"events\" in FL-109 · Irrigation Equipment & Water Usage Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "event_code",
-                    "type": "short_text",
-                    "label": "Event Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_id",
-                    "type": "linked_record",
-                    "label": "Zone",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:zones",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "meter_id",
-                    "type": "linked_record",
-                    "label": "Meter",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:meters",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "event_date",
-                    "type": "date",
-                    "label": "Event Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "baseline_epoch",
-                    "type": "number",
-                    "label": "Baseline Epoch",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_reading_l",
-                    "type": "number",
-                    "label": "Start Reading L",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_reading_l",
-                    "type": "number",
-                    "label": "End Reading L",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "volume_used_l",
-                    "type": "number",
-                    "label": "Volume Used L",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_minutes",
-                    "type": "number",
-                    "label": "Duration Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pump_pressure_kpa",
-                    "type": "number",
-                    "label": "Pump Pressure Kpa",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_anomaly",
-                    "type": "number",
-                    "label": "Is Anomaly",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "anomaly_reason",
-                    "type": "long_text",
-                    "label": "Anomaly Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "water_cost_cents",
-                    "type": "number",
-                    "label": "Water Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pumping_cost_cents",
-                    "type": "number",
-                    "label": "Pumping Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Events",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:events",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Events by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:events",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Events",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:events",
-                                "titleField": "event_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "replacements",
-            "title": "Replacements",
-            "icon": "Droplets",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"replacements\" in FL-109 · Irrigation Equipment & Water Usage Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Replacements",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-109-irrigation-water-usage-app",
-                    "table": "replacements",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "replacement_code": "replacement_code",
-                        "meter_id": "meter_id",
-                        "zone_id": "zone_id",
-                        "replaced_date": "replaced_date",
-                        "old_serial_number": "old_serial_number",
-                        "new_serial_number": "new_serial_number",
-                        "old_final_reading_l": "old_final_reading_l",
-                        "new_baseline_reading_l": "new_baseline_reading_l",
-                        "final_delta_l": "final_delta_l",
-                        "from_epoch": "from_epoch",
-                        "to_epoch": "to_epoch",
-                        "technician_name": "technician_name",
-                        "reason": "reason",
-                        "work_order_url": "work_order_url",
-                        "notes": "notes",
-                        "hardware_cost_cents": "hardware_cost_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-109 · Irrigation Equipment & Water Usage Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Replacements",
-                    "description": "Read-only reporting view bound to SQLite table \"replacements\" in FL-109 · Irrigation Equipment & Water Usage Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replacement_code",
-                    "type": "short_text",
-                    "label": "Replacement Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "meter_id",
-                    "type": "linked_record",
-                    "label": "Meter",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:meters",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "zone_id",
-                    "type": "linked_record",
-                    "label": "Zone",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:zones",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "replaced_date",
-                    "type": "date",
-                    "label": "Replaced Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "old_serial_number",
-                    "type": "short_text",
-                    "label": "Old Serial Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "new_serial_number",
-                    "type": "short_text",
-                    "label": "New Serial Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "old_final_reading_l",
-                    "type": "number",
-                    "label": "Old Final Reading L",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "new_baseline_reading_l",
-                    "type": "number",
-                    "label": "New Baseline Reading L",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "final_delta_l",
-                    "type": "number",
-                    "label": "Final Delta L",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "from_epoch",
-                    "type": "number",
-                    "label": "From Epoch",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "to_epoch",
-                    "type": "number",
-                    "label": "To Epoch",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "technician_name",
-                    "type": "short_text",
-                    "label": "Technician Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "work_order_url",
-                    "type": "url",
-                    "label": "Work Order URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hardware_cost_cents",
-                    "type": "number",
-                    "label": "Hardware Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Replacements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:replacements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Replacements",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:replacements",
-                                "titleField": "replacement_code",
-                                "limit": 10,
-                                "subtitleField": "replaced_date"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "readings",
-            "title": "Readings",
-            "icon": "Droplets",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"readings\" in FL-109 · Irrigation Equipment & Water Usage Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Readings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-109-irrigation-water-usage-app",
-                    "table": "readings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "reading_code": "reading_code",
-                        "meter_id": "meter_id",
-                        "zone_id": "zone_id",
-                        "event_id": "event_id",
-                        "replacement_id": "replacement_id",
-                        "reading_date": "reading_date",
-                        "reading_type": "reading_type",
-                        "baseline_epoch": "baseline_epoch",
-                        "meter_value_l": "meter_value_l",
-                        "delta_used_l": "delta_used_l",
-                        "cumulative_after_l": "cumulative_after_l",
-                        "is_anomaly": "is_anomaly",
-                        "recorded_by": "recorded_by",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-109 · Irrigation Equipment & Water Usage Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Readings",
-                    "description": "Read-only reporting view bound to SQLite table \"readings\" in FL-109 · Irrigation Equipment & Water Usage Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reading_code",
-                    "type": "short_text",
-                    "label": "Reading Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "meter_id",
-                    "type": "linked_record",
-                    "label": "Meter",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:meters",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "zone_id",
-                    "type": "linked_record",
-                    "label": "Zone",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:zones",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "event_id",
-                    "type": "linked_record",
-                    "label": "Event",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:events",
-                        "displayFieldIds": [
-                            "event_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "replacement_id",
-                    "type": "linked_record",
-                    "label": "Replacement",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:replacements",
-                        "displayFieldIds": [
-                            "replacement_code",
-                            "replaced_date"
-                        ]
-                    }
-                },
-                {
-                    "id": "reading_date",
-                    "type": "date",
-                    "label": "Reading Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reading_type",
-                    "type": "short_text",
-                    "label": "Reading Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "baseline_epoch",
-                    "type": "number",
-                    "label": "Baseline Epoch",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meter_value_l",
-                    "type": "number",
-                    "label": "Meter Value L",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "delta_used_l",
-                    "type": "number",
-                    "label": "Delta Used L",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cumulative_after_l",
-                    "type": "number",
-                    "label": "Cumulative After L",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_anomaly",
-                    "type": "number",
-                    "label": "Is Anomaly",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Readings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:readings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Readings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:readings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Readings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:readings",
-                                "titleField": "reading_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "notes",
-            "title": "Notes",
-            "icon": "Droplets",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"notes\" in FL-109 · Irrigation Equipment & Water Usage Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Notes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-109-irrigation-water-usage-app",
-                    "table": "notes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "note_code": "note_code",
-                        "zone_id": "zone_id",
-                        "meter_id": "meter_id",
-                        "event_id": "event_id",
-                        "replacement_id": "replacement_id",
-                        "note_date": "note_date",
-                        "category": "category",
-                        "title": "title",
-                        "body": "body",
-                        "author_label": "author_label",
-                        "is_internal": "is_internal",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-109 · Irrigation Equipment & Water Usage Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Notes",
-                    "description": "Read-only reporting view bound to SQLite table \"notes\" in FL-109 · Irrigation Equipment & Water Usage Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "note_code",
-                    "type": "short_text",
-                    "label": "Note Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_id",
-                    "type": "linked_record",
-                    "label": "Zone",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:zones",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "meter_id",
-                    "type": "linked_record",
-                    "label": "Meter",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:meters",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "event_id",
-                    "type": "linked_record",
-                    "label": "Event",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:events",
-                        "displayFieldIds": [
-                            "event_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "replacement_id",
-                    "type": "linked_record",
-                    "label": "Replacement",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:replacements",
-                        "displayFieldIds": [
-                            "replacement_code",
-                            "replaced_date"
-                        ]
-                    }
-                },
-                {
-                    "id": "note_date",
-                    "type": "date",
-                    "label": "Note Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "body",
-                    "type": "short_text",
-                    "label": "Body",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "author_label",
-                    "type": "short_text",
-                    "label": "Author Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Notes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:notes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Notes by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:notes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Notes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:notes",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "maintenance-expenses",
-            "title": "Maintenance Expenses",
-            "icon": "Droplets",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"maintenance_expenses\" in FL-109 · Irrigation Equipment & Water Usage Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Maintenance Expenses",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-109-irrigation-water-usage-app",
-                    "table": "maintenance_expenses",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "expense_code": "expense_code",
-                        "meter_id": "meter_id",
-                        "zone_id": "zone_id",
-                        "expense_date": "expense_date",
-                        "category": "category",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-109 · Irrigation Equipment & Water Usage Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Maintenance Expenses",
-                    "description": "Read-only reporting view bound to SQLite table \"maintenance_expenses\" in FL-109 · Irrigation Equipment & Water Usage Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "expense_code",
-                    "type": "short_text",
-                    "label": "Expense Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "meter_id",
-                    "type": "linked_record",
-                    "label": "Meter",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:meters",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "zone_id",
-                    "type": "linked_record",
-                    "label": "Zone",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:zones",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "expense_date",
-                    "type": "date",
-                    "label": "Expense Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Maintenance Expenses",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:maintenance-expenses",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Maintenance Expenses by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:maintenance-expenses",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Maintenance Expenses",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:maintenance-expenses",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-109-irrigation-water-usage-app",
-            "name": "FL-109 · Irrigation Equipment & Water Usage Log",
-            "description": "Growers link flow meters to irrigation zones, record readings before and after watering events, compare seasonal water use across blocks, flag unexpected usage spikes, and annotate meter replacements without negative usage spikes.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-109-irrigation-water-usage-forms",
-            "name": "FL-109 · Irrigation Equipment & Water Usage Log Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-109 · Irrigation Equipment & Water Usage Log's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-109-irrigation-water-usage-app",
-                "linkedSoftnAppId": "@packApp:fl-109-irrigation-water-usage-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "zones",
-                    "displayName": "Zones",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "meters",
-                    "displayName": "Meters",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "events",
-                    "displayName": "Events",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "replacements",
-                    "displayName": "Replacements",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "readings",
-                    "displayName": "Readings",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "notes",
-                    "displayName": "Notes",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "maintenance-expenses",
-                    "displayName": "Maintenance Expenses",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_zones",
-                    "kind": "chart",
-                    "name": "Total Zones",
-                    "spec": {
-                        "formId": "@pack:zones",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_zones",
-                    "kind": "chart",
-                    "name": "Zones by Status",
-                    "spec": {
-                        "formId": "@pack:zones",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_meters",
-                    "kind": "chart",
-                    "name": "Total Meters",
-                    "spec": {
-                        "formId": "@pack:meters",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_meters",
-                    "kind": "chart",
-                    "name": "Meters by Status",
-                    "spec": {
-                        "formId": "@pack:meters",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_events",
-                    "kind": "chart",
-                    "name": "Total Events",
-                    "spec": {
-                        "formId": "@pack:events",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_replacements",
-                    "kind": "chart",
-                    "name": "Total Replacements",
-                    "spec": {
-                        "formId": "@pack:replacements",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Zones",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:zones",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Zones by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:zones",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Meters",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:meters",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Meters by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:meters",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Events",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:events",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Replacements",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:replacements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "zones",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "zones",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "meters",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "meters",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "events",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "events",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "replacements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "replacements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "maintenance-expenses",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "maintenance-expenses",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "zones",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "zones",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "meters",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "meters",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "events",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "events",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "replacements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "replacements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "maintenance-expenses",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "maintenance-expenses",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-109-irrigation-water-usage",
+    "name": "FL-109 · Irrigation Equipment & Water Usage Log (SoftN + Reports)",
+    "description": "Growers link flow meters to irrigation zones, record readings before and after watering events, compare seasonal water use across blocks, flag unexpected usage spikes, and annotate meter replacements without negative usage spikes. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-109",
+      "FL-109",
+      "meter readings",
+      "farm water",
+      "irrigation",
+      "water usage",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "zones",
+      "title": "Zones",
+      "icon": "Droplets",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"zones\" in FL-109 · Irrigation Equipment & Water Usage Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Zones",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-109-irrigation-water-usage-app",
+          "table": "zones",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "zone_code": "zone_code",
+            "name": "name",
+            "block_label": "block_label",
+            "crop_type": "crop_type",
+            "area_ha_x100": "area_ha_x100",
+            "seasonal_allocation_l": "seasonal_allocation_l",
+            "owner_user_id": "owner_user_id",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "allocation_cost_cents_per_ml": "allocation_cost_cents_per_ml",
+            "bank_details": "bank_details"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-109 · Irrigation Equipment & Water Usage Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Zones",
+          "description": "Read-only reporting view bound to SQLite table \"zones\" in FL-109 · Irrigation Equipment & Water Usage Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "zone_code",
+          "type": "short_text",
+          "label": "Zone Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "block_label",
+          "type": "short_text",
+          "label": "Block Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "crop_type",
+          "type": "short_text",
+          "label": "Crop Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "area_ha_x100",
+          "type": "number",
+          "label": "Area Ha X100",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seasonal_allocation_l",
+          "type": "number",
+          "label": "Seasonal Allocation L",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "allocation_cost_cents_per_ml",
+          "type": "number",
+          "label": "Allocation Cost (Cents) Per Ml",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_details",
+          "type": "long_text",
+          "label": "Bank Details",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Zones",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:zones",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Zones by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:zones",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Zones",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:zones",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "meters",
+      "title": "Meters",
+      "icon": "Droplets",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"meters\" in FL-109 · Irrigation Equipment & Water Usage Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Meters",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-109-irrigation-water-usage-app",
+          "table": "meters",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "meter_code": "meter_code",
+            "zone_id": "zone_id",
+            "name": "name",
+            "serial_number": "serial_number",
+            "meter_type": "meter_type",
+            "install_date": "install_date",
+            "initial_baseline_l": "initial_baseline_l",
+            "current_reading_l": "current_reading_l",
+            "cumulative_usage_l": "cumulative_usage_l",
+            "baseline_epoch": "baseline_epoch",
+            "calibration_cert_url": "calibration_cert_url",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "water_cost_cents_per_ml": "water_cost_cents_per_ml",
+            "pumping_cost_cents_per_ml": "pumping_cost_cents_per_ml"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-109 · Irrigation Equipment & Water Usage Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Meters",
+          "description": "Read-only reporting view bound to SQLite table \"meters\" in FL-109 · Irrigation Equipment & Water Usage Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meter_code",
+          "type": "short_text",
+          "label": "Meter Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "zone_id",
+          "type": "linked_record",
+          "label": "Zone",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:zones",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "serial_number",
+          "type": "short_text",
+          "label": "Serial Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meter_type",
+          "type": "short_text",
+          "label": "Meter Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "install_date",
+          "type": "date",
+          "label": "Install Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "initial_baseline_l",
+          "type": "number",
+          "label": "Initial Baseline L",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_reading_l",
+          "type": "number",
+          "label": "Current Reading L",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cumulative_usage_l",
+          "type": "number",
+          "label": "Cumulative Usage L",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "baseline_epoch",
+          "type": "number",
+          "label": "Baseline Epoch",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "calibration_cert_url",
+          "type": "url",
+          "label": "Calibration Cert URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "water_cost_cents_per_ml",
+          "type": "number",
+          "label": "Water Cost (Cents) Per Ml",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pumping_cost_cents_per_ml",
+          "type": "number",
+          "label": "Pumping Cost (Cents) Per Ml",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Meters",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:meters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Meters by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:meters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Meters",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:meters",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "serial_number"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "events",
+      "title": "Events",
+      "icon": "Droplets",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"events\" in FL-109 · Irrigation Equipment & Water Usage Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Events",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-109-irrigation-water-usage-app",
+          "table": "events",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "event_code": "event_code",
+            "zone_id": "zone_id",
+            "meter_id": "meter_id",
+            "event_date": "event_date",
+            "baseline_epoch": "baseline_epoch",
+            "start_reading_l": "start_reading_l",
+            "end_reading_l": "end_reading_l",
+            "volume_used_l": "volume_used_l",
+            "duration_minutes": "duration_minutes",
+            "pump_pressure_kpa": "pump_pressure_kpa",
+            "is_anomaly": "is_anomaly",
+            "anomaly_reason": "anomaly_reason",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "water_cost_cents": "water_cost_cents",
+            "pumping_cost_cents": "pumping_cost_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-109 · Irrigation Equipment & Water Usage Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Events",
+          "description": "Read-only reporting view bound to SQLite table \"events\" in FL-109 · Irrigation Equipment & Water Usage Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "event_code",
+          "type": "short_text",
+          "label": "Event Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "zone_id",
+          "type": "linked_record",
+          "label": "Zone",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:zones",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "meter_id",
+          "type": "linked_record",
+          "label": "Meter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:meters",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "event_date",
+          "type": "date",
+          "label": "Event Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "baseline_epoch",
+          "type": "number",
+          "label": "Baseline Epoch",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_reading_l",
+          "type": "number",
+          "label": "Start Reading L",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_reading_l",
+          "type": "number",
+          "label": "End Reading L",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "volume_used_l",
+          "type": "number",
+          "label": "Volume Used L",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duration_minutes",
+          "type": "number",
+          "label": "Duration Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pump_pressure_kpa",
+          "type": "number",
+          "label": "Pump Pressure Kpa",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_anomaly",
+          "type": "number",
+          "label": "Is Anomaly",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "anomaly_reason",
+          "type": "long_text",
+          "label": "Anomaly Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "water_cost_cents",
+          "type": "number",
+          "label": "Water Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pumping_cost_cents",
+          "type": "number",
+          "label": "Pumping Cost (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Events",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:events",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Events by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:events",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Events",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:events",
+                "titleField": "event_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "replacements",
+      "title": "Replacements",
+      "icon": "Droplets",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"replacements\" in FL-109 · Irrigation Equipment & Water Usage Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Replacements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-109-irrigation-water-usage-app",
+          "table": "replacements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "replacement_code": "replacement_code",
+            "meter_id": "meter_id",
+            "zone_id": "zone_id",
+            "replaced_date": "replaced_date",
+            "old_serial_number": "old_serial_number",
+            "new_serial_number": "new_serial_number",
+            "old_final_reading_l": "old_final_reading_l",
+            "new_baseline_reading_l": "new_baseline_reading_l",
+            "final_delta_l": "final_delta_l",
+            "from_epoch": "from_epoch",
+            "to_epoch": "to_epoch",
+            "technician_name": "technician_name",
+            "reason": "reason",
+            "work_order_url": "work_order_url",
+            "notes": "notes",
+            "hardware_cost_cents": "hardware_cost_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-109 · Irrigation Equipment & Water Usage Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Replacements",
+          "description": "Read-only reporting view bound to SQLite table \"replacements\" in FL-109 · Irrigation Equipment & Water Usage Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_code",
+          "type": "short_text",
+          "label": "Replacement Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "meter_id",
+          "type": "linked_record",
+          "label": "Meter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:meters",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "zone_id",
+          "type": "linked_record",
+          "label": "Zone",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:zones",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "replaced_date",
+          "type": "date",
+          "label": "Replaced Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "old_serial_number",
+          "type": "short_text",
+          "label": "Old Serial Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "new_serial_number",
+          "type": "short_text",
+          "label": "New Serial Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "old_final_reading_l",
+          "type": "number",
+          "label": "Old Final Reading L",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "new_baseline_reading_l",
+          "type": "number",
+          "label": "New Baseline Reading L",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "final_delta_l",
+          "type": "number",
+          "label": "Final Delta L",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "from_epoch",
+          "type": "number",
+          "label": "From Epoch",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "to_epoch",
+          "type": "number",
+          "label": "To Epoch",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "technician_name",
+          "type": "short_text",
+          "label": "Technician Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "work_order_url",
+          "type": "url",
+          "label": "Work Order URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hardware_cost_cents",
+          "type": "number",
+          "label": "Hardware Cost (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Replacements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:replacements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Replacements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:replacements",
+                "titleField": "replacement_code",
+                "limit": 10,
+                "subtitleField": "replaced_date"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "readings",
+      "title": "Readings",
+      "icon": "Droplets",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"readings\" in FL-109 · Irrigation Equipment & Water Usage Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Readings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-109-irrigation-water-usage-app",
+          "table": "readings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "reading_code": "reading_code",
+            "meter_id": "meter_id",
+            "zone_id": "zone_id",
+            "event_id": "event_id",
+            "replacement_id": "replacement_id",
+            "reading_date": "reading_date",
+            "reading_type": "reading_type",
+            "baseline_epoch": "baseline_epoch",
+            "meter_value_l": "meter_value_l",
+            "delta_used_l": "delta_used_l",
+            "cumulative_after_l": "cumulative_after_l",
+            "is_anomaly": "is_anomaly",
+            "recorded_by": "recorded_by",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-109 · Irrigation Equipment & Water Usage Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Readings",
+          "description": "Read-only reporting view bound to SQLite table \"readings\" in FL-109 · Irrigation Equipment & Water Usage Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reading_code",
+          "type": "short_text",
+          "label": "Reading Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "meter_id",
+          "type": "linked_record",
+          "label": "Meter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:meters",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "zone_id",
+          "type": "linked_record",
+          "label": "Zone",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:zones",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "event_id",
+          "type": "linked_record",
+          "label": "Event",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:events",
+            "displayFieldIds": [
+              "event_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "replacement_id",
+          "type": "linked_record",
+          "label": "Replacement",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:replacements",
+            "displayFieldIds": [
+              "replacement_code",
+              "replaced_date"
+            ]
+          }
+        },
+        {
+          "id": "reading_date",
+          "type": "date",
+          "label": "Reading Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reading_type",
+          "type": "short_text",
+          "label": "Reading Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "baseline_epoch",
+          "type": "number",
+          "label": "Baseline Epoch",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meter_value_l",
+          "type": "number",
+          "label": "Meter Value L",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "delta_used_l",
+          "type": "number",
+          "label": "Delta Used L",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cumulative_after_l",
+          "type": "number",
+          "label": "Cumulative After L",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_anomaly",
+          "type": "number",
+          "label": "Is Anomaly",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Readings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:readings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Readings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:readings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Readings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:readings",
+                "titleField": "reading_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "notes",
+      "title": "Notes",
+      "icon": "Droplets",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"notes\" in FL-109 · Irrigation Equipment & Water Usage Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Notes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-109-irrigation-water-usage-app",
+          "table": "notes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "note_code": "note_code",
+            "zone_id": "zone_id",
+            "meter_id": "meter_id",
+            "event_id": "event_id",
+            "replacement_id": "replacement_id",
+            "note_date": "note_date",
+            "category": "category",
+            "title": "title",
+            "body": "body",
+            "author_label": "author_label",
+            "is_internal": "is_internal",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-109 · Irrigation Equipment & Water Usage Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Notes",
+          "description": "Read-only reporting view bound to SQLite table \"notes\" in FL-109 · Irrigation Equipment & Water Usage Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "note_code",
+          "type": "short_text",
+          "label": "Note Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "zone_id",
+          "type": "linked_record",
+          "label": "Zone",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:zones",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "meter_id",
+          "type": "linked_record",
+          "label": "Meter",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:meters",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "event_id",
+          "type": "linked_record",
+          "label": "Event",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:events",
+            "displayFieldIds": [
+              "event_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "replacement_id",
+          "type": "linked_record",
+          "label": "Replacement",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:replacements",
+            "displayFieldIds": [
+              "replacement_code",
+              "replaced_date"
+            ]
+          }
+        },
+        {
+          "id": "note_date",
+          "type": "date",
+          "label": "Note Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "body",
+          "type": "short_text",
+          "label": "Body",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "author_label",
+          "type": "short_text",
+          "label": "Author Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Notes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:notes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Notes by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:notes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Notes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:notes",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "maintenance-expenses",
+      "title": "Maintenance Expenses",
+      "icon": "Droplets",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"maintenance_expenses\" in FL-109 · Irrigation Equipment & Water Usage Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Maintenance Expenses",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-109-irrigation-water-usage-app",
+          "table": "maintenance_expenses",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "expense_code": "expense_code",
+            "meter_id": "meter_id",
+            "zone_id": "zone_id",
+            "expense_date": "expense_date",
+            "category": "category",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-109 · Irrigation Equipment & Water Usage Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Maintenance Expenses",
+          "description": "Read-only reporting view bound to SQLite table \"maintenance_expenses\" in FL-109 · Irrigation Equipment & Water Usage Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "expense_code",
+          "type": "short_text",
+          "label": "Expense Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "meter_id",
+          "type": "linked_record",
+          "label": "Meter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:meters",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "zone_id",
+          "type": "linked_record",
+          "label": "Zone",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:zones",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "expense_date",
+          "type": "date",
+          "label": "Expense Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Maintenance Expenses",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:maintenance-expenses",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Maintenance Expenses by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:maintenance-expenses",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Maintenance Expenses",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:maintenance-expenses",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-109-irrigation-water-usage-app",
+      "name": "FL-109 · Irrigation Equipment & Water Usage Log",
+      "description": "Growers link flow meters to irrigation zones, record readings before and after watering events, compare seasonal water use across blocks, flag unexpected usage spikes, and annotate meter replacements without negative usage spikes.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-109-irrigation-water-usage-forms",
+      "name": "FL-109 · Irrigation Equipment & Water Usage Log Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-109 · Irrigation Equipment & Water Usage Log's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-109-irrigation-water-usage-app",
+        "linkedSoftnAppId": "@packApp:fl-109-irrigation-water-usage-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "zones",
+          "displayName": "Zones",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "meters",
+          "displayName": "Meters",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "events",
+          "displayName": "Events",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "replacements",
+          "displayName": "Replacements",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "readings",
+          "displayName": "Readings",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "notes",
+          "displayName": "Notes",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "maintenance-expenses",
+          "displayName": "Maintenance Expenses",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_zones",
+          "kind": "chart",
+          "name": "Total Zones",
+          "spec": {
+            "formId": "@pack:zones",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_zones",
+          "kind": "chart",
+          "name": "Zones by Status",
+          "spec": {
+            "formId": "@pack:zones",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_meters",
+          "kind": "chart",
+          "name": "Total Meters",
+          "spec": {
+            "formId": "@pack:meters",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_meters",
+          "kind": "chart",
+          "name": "Meters by Status",
+          "spec": {
+            "formId": "@pack:meters",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_events",
+          "kind": "chart",
+          "name": "Total Events",
+          "spec": {
+            "formId": "@pack:events",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_replacements",
+          "kind": "chart",
+          "name": "Total Replacements",
+          "spec": {
+            "formId": "@pack:replacements",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Zones",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:zones",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Zones by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:zones",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Meters",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:meters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Meters by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:meters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Events",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:events",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Replacements",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:replacements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "zones",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "zones",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "meters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "meters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "events",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "events",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "replacements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "replacements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "maintenance-expenses",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "maintenance-expenses",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "zones",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "zones",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "meters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "meters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "events",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "events",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "replacements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "replacements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "maintenance-expenses",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "maintenance-expenses",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -11,11 +11,11 @@
     "ready mix",
     "pour schedule"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-024-concrete-pour-bookings.softn",
-  "softnArchiveSha256": "3dedf1b6b392cc0a13fc2073dc746c988a7a6d06638edf693d9e1cc9a6484f6d",
+  "softnArchiveSha256": "563c16b3bfeaf7f3cb2fe5377c6ad36d9f5525ba925674cb7a755c0c9b40c16e",
   "softnPackAppId": "fl-024-concrete-pour-bookings-app",
   "formsPackAppId": "fl-024-concrete-pour-bookings-forms",
   "priceCents": 0,

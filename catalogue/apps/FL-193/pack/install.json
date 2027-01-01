@@ -1,2321 +1,2321 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-193-live-music-bookings",
-        "name": "FL-193 · Live Music Booking & Artist Settlements (SoftN + Reports)",
-        "description": "Live music venue promoter desk featuring an interactive Hold Calendar with ranked date holds, atomic hold-to-confirmed-show conversion that automatically identifies competing holds for release, integrated Show Sheet schedules (load-in, soundcheck, doors, set times, curfew), itemised Artist Settlement Worksheets with exact integer-cent guarantee vs door-split calculations, manual payout tracking, isolated Artist Portal, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-193",
-            "FL-193",
-            "gig booking",
-            "band management",
-            "live music",
-            "artist settlements",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "venues",
-            "title": "Venues",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"venues\" in FL-193 · Live Music Booking & Artist Settlements.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Venues",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-193-live-music-bookings-app",
-                    "table": "venues",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "venue_code": "venue_code",
-                        "name": "name",
-                        "room_name": "room_name",
-                        "suburb": "suburb",
-                        "capacity": "capacity",
-                        "default_soundcheck_time": "default_soundcheck_time",
-                        "default_curfew_time": "default_curfew_time",
-                        "production_fee_cents": "production_fee_cents",
-                        "tech_spec_url": "tech_spec_url",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "pa_system_notes": "pa_system_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-193 · Live Music Booking & Artist Settlements application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Venues",
-                    "description": "Read-only reporting view bound to SQLite table \"venues\" in FL-193 · Live Music Booking & Artist Settlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_code",
-                    "type": "short_text",
-                    "label": "Venue Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "room_name",
-                    "type": "short_text",
-                    "label": "Room Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity",
-                    "type": "number",
-                    "label": "Capacity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_soundcheck_time",
-                    "type": "time",
-                    "label": "Default Soundcheck Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_curfew_time",
-                    "type": "time",
-                    "label": "Default Curfew Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "production_fee_cents",
-                    "type": "number",
-                    "label": "Production Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tech_spec_url",
-                    "type": "url",
-                    "label": "Tech Spec URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pa_system_notes",
-                    "type": "long_text",
-                    "label": "Pa System Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Venues",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:venues",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Venues by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:venues",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Venues",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:venues",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "artists",
-            "title": "Artists",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"artists\" in FL-193 · Live Music Booking & Artist Settlements.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Artists",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-193-live-music-bookings-app",
-                    "table": "artists",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "artist_code": "artist_code",
-                        "stage_name": "stage_name",
-                        "genre": "genre",
-                        "home_city": "home_city",
-                        "member_count": "member_count",
-                        "owner_user_id": "owner_user_id",
-                        "agent_name": "agent_name",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "artist_abn": "artist_abn",
-                        "payout_bank_details": "payout_bank_details",
-                        "epk_url": "epk_url",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-193 · Live Music Booking & Artist Settlements application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Artists",
-                    "description": "Read-only reporting view bound to SQLite table \"artists\" in FL-193 · Live Music Booking & Artist Settlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "artist_code",
-                    "type": "short_text",
-                    "label": "Artist Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "stage_name",
-                    "type": "short_text",
-                    "label": "Stage Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "genre",
-                    "type": "short_text",
-                    "label": "Genre",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "home_city",
-                    "type": "short_text",
-                    "label": "Home City",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "member_count",
-                    "type": "number",
-                    "label": "Member Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agent_name",
-                    "type": "short_text",
-                    "label": "Agent Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "artist_abn",
-                    "type": "short_text",
-                    "label": "Artist ABN",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payout_bank_details",
-                    "type": "long_text",
-                    "label": "Payout Bank Details",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "epk_url",
-                    "type": "url",
-                    "label": "Epk URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Artists",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:artists",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Artists by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:artists",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Artists",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:artists",
-                                "titleField": "artist_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "holds",
-            "title": "Holds",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"holds\" in FL-193 · Live Music Booking & Artist Settlements.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Holds",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-193-live-music-bookings-app",
-                    "table": "holds",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "hold_code": "hold_code",
-                        "venue_id": "venue_id",
-                        "artist_id": "artist_id",
-                        "owner_user_id": "owner_user_id",
-                        "hold_date": "hold_date",
-                        "hold_rank": "hold_rank",
-                        "expires_date": "expires_date",
-                        "converted_show_id": "converted_show_id",
-                        "conflicting_show_id": "conflicting_show_id",
-                        "conflict_reason": "conflict_reason",
-                        "release_reason": "release_reason",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-193 · Live Music Booking & Artist Settlements application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Holds",
-                    "description": "Read-only reporting view bound to SQLite table \"holds\" in FL-193 · Live Music Booking & Artist Settlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hold_code",
-                    "type": "short_text",
-                    "label": "Hold Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_id",
-                    "type": "linked_record",
-                    "label": "Venue",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:venues",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "artist_id",
-                    "type": "linked_record",
-                    "label": "Artist",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:artists",
-                        "displayFieldIds": [
-                            "artist_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hold_date",
-                    "type": "date",
-                    "label": "Hold Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "hold_rank",
-                    "type": "number",
-                    "label": "Hold Rank",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "expires_date",
-                    "type": "date",
-                    "label": "Expires Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "converted_show_id",
-                    "type": "short_text",
-                    "label": "Converted Show",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "conflicting_show_id",
-                    "type": "short_text",
-                    "label": "Conflicting Show",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "conflict_reason",
-                    "type": "long_text",
-                    "label": "Conflict Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "release_reason",
-                    "type": "long_text",
-                    "label": "Release Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Holds",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:holds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Holds by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:holds",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Holds",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:holds",
-                                "titleField": "hold_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "offers",
-            "title": "Offers",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"offers\" in FL-193 · Live Music Booking & Artist Settlements.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Offers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-193-live-music-bookings-app",
-                    "table": "offers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "offer_code": "offer_code",
-                        "venue_id": "venue_id",
-                        "artist_id": "artist_id",
-                        "owner_user_id": "owner_user_id",
-                        "hold_id": "hold_id",
-                        "show_date": "show_date",
-                        "fee_model": "fee_model",
-                        "guarantee_cents": "guarantee_cents",
-                        "door_split_bps": "door_split_bps",
-                        "split_point_cents": "split_point_cents",
-                        "agreed_production_cents": "agreed_production_cents",
-                        "expires_date": "expires_date",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-193 · Live Music Booking & Artist Settlements application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Offers",
-                    "description": "Read-only reporting view bound to SQLite table \"offers\" in FL-193 · Live Music Booking & Artist Settlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "offer_code",
-                    "type": "short_text",
-                    "label": "Offer Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_id",
-                    "type": "linked_record",
-                    "label": "Venue",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:venues",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "artist_id",
-                    "type": "linked_record",
-                    "label": "Artist",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:artists",
-                        "displayFieldIds": [
-                            "artist_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hold_id",
-                    "type": "linked_record",
-                    "label": "Hold",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:holds",
-                        "displayFieldIds": [
-                            "hold_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "show_date",
-                    "type": "date",
-                    "label": "Show Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_model",
-                    "type": "short_text",
-                    "label": "Fee Model",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guarantee_cents",
-                    "type": "number",
-                    "label": "Guarantee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "door_split_bps",
-                    "type": "number",
-                    "label": "Door Split Bps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "split_point_cents",
-                    "type": "number",
-                    "label": "Split Point (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agreed_production_cents",
-                    "type": "number",
-                    "label": "Agreed Production (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "expires_date",
-                    "type": "date",
-                    "label": "Expires Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Offers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:offers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Offers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:offers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Offers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:offers",
-                                "titleField": "offer_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "shows",
-            "title": "Shows",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"shows\" in FL-193 · Live Music Booking & Artist Settlements.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Shows",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-193-live-music-bookings-app",
-                    "table": "shows",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "show_code": "show_code",
-                        "venue_id": "venue_id",
-                        "artist_id": "artist_id",
-                        "owner_user_id": "owner_user_id",
-                        "hold_id": "hold_id",
-                        "offer_id": "offer_id",
-                        "show_date": "show_date",
-                        "title": "title",
-                        "load_in_time": "load_in_time",
-                        "soundcheck_time": "soundcheck_time",
-                        "doors_time": "doors_time",
-                        "set_time": "set_time",
-                        "curfew_time": "curfew_time",
-                        "support_acts": "support_acts",
-                        "fee_model": "fee_model",
-                        "guarantee_cents": "guarantee_cents",
-                        "door_split_bps": "door_split_bps",
-                        "split_point_cents": "split_point_cents",
-                        "gross_receipts_cents": "gross_receipts_cents",
-                        "booking_fees_cents": "booking_fees_cents",
-                        "net_receipts_cents": "net_receipts_cents",
-                        "total_deductions_cents": "total_deductions_cents",
-                        "net_box_office_cents": "net_box_office_cents",
-                        "artist_settlement_cents": "artist_settlement_cents",
-                        "promoter_share_cents": "promoter_share_cents",
-                        "total_tickets_sold": "total_tickets_sold",
-                        "settlement_status": "settlement_status",
-                        "paid_cents": "paid_cents",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "void_reason": "void_reason",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "settlement_approved_at": "settlement_approved_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-193 · Live Music Booking & Artist Settlements application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Shows",
-                    "description": "Read-only reporting view bound to SQLite table \"shows\" in FL-193 · Live Music Booking & Artist Settlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "show_code",
-                    "type": "short_text",
-                    "label": "Show Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_id",
-                    "type": "linked_record",
-                    "label": "Venue",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:venues",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "artist_id",
-                    "type": "linked_record",
-                    "label": "Artist",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:artists",
-                        "displayFieldIds": [
-                            "artist_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hold_id",
-                    "type": "linked_record",
-                    "label": "Hold",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:holds",
-                        "displayFieldIds": [
-                            "hold_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "offer_id",
-                    "type": "linked_record",
-                    "label": "Offer",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:offers",
-                        "displayFieldIds": [
-                            "offer_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "show_date",
-                    "type": "date",
-                    "label": "Show Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "load_in_time",
-                    "type": "time",
-                    "label": "Load In Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "soundcheck_time",
-                    "type": "time",
-                    "label": "Soundcheck Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "doors_time",
-                    "type": "time",
-                    "label": "Doors Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "set_time",
-                    "type": "time",
-                    "label": "Set Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "curfew_time",
-                    "type": "time",
-                    "label": "Curfew Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "support_acts",
-                    "type": "short_text",
-                    "label": "Support Acts",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_model",
-                    "type": "short_text",
-                    "label": "Fee Model",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guarantee_cents",
-                    "type": "number",
-                    "label": "Guarantee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "door_split_bps",
-                    "type": "number",
-                    "label": "Door Split Bps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "split_point_cents",
-                    "type": "number",
-                    "label": "Split Point (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gross_receipts_cents",
-                    "type": "number",
-                    "label": "Gross Receipts (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_fees_cents",
-                    "type": "number",
-                    "label": "Booking Fees (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "net_receipts_cents",
-                    "type": "number",
-                    "label": "Net Receipts (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_deductions_cents",
-                    "type": "number",
-                    "label": "Total Deductions (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "net_box_office_cents",
-                    "type": "number",
-                    "label": "Net Box Office (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "artist_settlement_cents",
-                    "type": "number",
-                    "label": "Artist Settlement (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "promoter_share_cents",
-                    "type": "number",
-                    "label": "Promoter Share (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_tickets_sold",
-                    "type": "number",
-                    "label": "Total Tickets Sold",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "settlement_status",
-                    "type": "short_text",
-                    "label": "Settlement Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "settlement_approved_at",
-                    "type": "short_text",
-                    "label": "Settlement Approved At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Shows",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:shows",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Shows by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:shows",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Shows",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:shows",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "receipts",
-            "title": "Receipts",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in FL-193 · Live Music Booking & Artist Settlements.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Receipts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-193-live-music-bookings-app",
-                    "table": "receipts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "receipt_code": "receipt_code",
-                        "show_id": "show_id",
-                        "owner_user_id": "owner_user_id",
-                        "tier_name": "tier_name",
-                        "channel": "channel",
-                        "ticket_qty": "ticket_qty",
-                        "unit_price_cents": "unit_price_cents",
-                        "gross_cents": "gross_cents",
-                        "booking_fee_cents": "booking_fee_cents",
-                        "net_cents": "net_cents",
-                        "receipt_date": "receipt_date",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-193 · Live Music Booking & Artist Settlements application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Receipts",
-                    "description": "Read-only reporting view bound to SQLite table \"receipts\" in FL-193 · Live Music Booking & Artist Settlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "receipt_code",
-                    "type": "short_text",
-                    "label": "Receipt Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "show_id",
-                    "type": "linked_record",
-                    "label": "Show",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:shows",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tier_name",
-                    "type": "short_text",
-                    "label": "Tier Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "channel",
-                    "type": "short_text",
-                    "label": "Channel",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ticket_qty",
-                    "type": "number",
-                    "label": "Ticket Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_cents",
-                    "type": "number",
-                    "label": "Unit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gross_cents",
-                    "type": "number",
-                    "label": "Gross (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_fee_cents",
-                    "type": "number",
-                    "label": "Booking Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "net_cents",
-                    "type": "number",
-                    "label": "Net (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "receipt_date",
-                    "type": "date",
-                    "label": "Receipt Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Receipts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:receipts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Receipts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:receipts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Receipts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:receipts",
-                                "titleField": "receipt_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "deductions",
-            "title": "Deductions",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"deductions\" in FL-193 · Live Music Booking & Artist Settlements.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Deductions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-193-live-music-bookings-app",
-                    "table": "deductions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "deduction_code": "deduction_code",
-                        "show_id": "show_id",
-                        "owner_user_id": "owner_user_id",
-                        "category": "category",
-                        "description": "description",
-                        "amount_cents": "amount_cents",
-                        "deduction_date": "deduction_date",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-193 · Live Music Booking & Artist Settlements application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Deductions",
-                    "description": "Read-only reporting view bound to SQLite table \"deductions\" in FL-193 · Live Music Booking & Artist Settlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deduction_code",
-                    "type": "short_text",
-                    "label": "Deduction Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "show_id",
-                    "type": "linked_record",
-                    "label": "Show",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:shows",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deduction_date",
-                    "type": "date",
-                    "label": "Deduction Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Deductions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:deductions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Deductions by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:deductions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Deductions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:deductions",
-                                "titleField": "deduction_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-193-live-music-bookings-app",
-            "name": "FL-193 · Live Music Booking & Artist Settlements",
-            "description": "Live music venue promoter desk featuring an interactive Hold Calendar with ranked date holds, atomic hold-to-confirmed-show conversion that automatically identifies competing holds for release, integrated Show Sheet schedules (load-in, soundcheck, doors, set times, curfew), itemised Artist Settlement Worksheets with exact integer-cent guarantee vs door-split calculations, manual payout tracking, isolated Artist Portal, and formula-safe CSV exports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-193-live-music-bookings-forms",
-            "name": "FL-193 · Live Music Booking & Artist Settlements Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-193 · Live Music Booking & Artist Settlements's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-193-live-music-bookings-app",
-                "linkedSoftnAppId": "@packApp:fl-193-live-music-bookings-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "venues",
-                    "displayName": "Venues",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "artists",
-                    "displayName": "Artists",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "holds",
-                    "displayName": "Holds",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "offers",
-                    "displayName": "Offers",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "shows",
-                    "displayName": "Shows",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "receipts",
-                    "displayName": "Receipts",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "deductions",
-                    "displayName": "Deductions",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_venues",
-                    "kind": "chart",
-                    "name": "Total Venues",
-                    "spec": {
-                        "formId": "@pack:venues",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_venues",
-                    "kind": "chart",
-                    "name": "Venues by Status",
-                    "spec": {
-                        "formId": "@pack:venues",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_artists",
-                    "kind": "chart",
-                    "name": "Total Artists",
-                    "spec": {
-                        "formId": "@pack:artists",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_artists",
-                    "kind": "chart",
-                    "name": "Artists by Status",
-                    "spec": {
-                        "formId": "@pack:artists",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_holds",
-                    "kind": "chart",
-                    "name": "Total Holds",
-                    "spec": {
-                        "formId": "@pack:holds",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_offers",
-                    "kind": "chart",
-                    "name": "Total Offers",
-                    "spec": {
-                        "formId": "@pack:offers",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Venues",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:venues",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Venues by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:venues",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Artists",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:artists",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Artists by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:artists",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Holds",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:holds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Offers",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:offers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "venues",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "venues",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "artists",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "artists",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "holds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "holds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "offers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "offers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "shows",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "shows",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "receipts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "receipts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "deductions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "deductions",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "venues",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "venues",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "artists",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "artists",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "holds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "holds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "offers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "offers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "shows",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "shows",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "receipts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "receipts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "deductions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "deductions",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-193-live-music-bookings",
+    "name": "FL-193 · Live Music Booking & Artist Settlements (SoftN + Reports)",
+    "description": "Live music venue promoter desk featuring an interactive Hold Calendar with ranked date holds, atomic hold-to-confirmed-show conversion that automatically identifies competing holds for release, integrated Show Sheet schedules (load-in, soundcheck, doors, set times, curfew), itemised Artist Settlement Worksheets with exact integer-cent guarantee vs door-split calculations, manual payout tracking, isolated Artist Portal, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-193",
+      "FL-193",
+      "gig booking",
+      "band management",
+      "live music",
+      "artist settlements",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "venues",
+      "title": "Venues",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"venues\" in FL-193 · Live Music Booking & Artist Settlements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Venues",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-193-live-music-bookings-app",
+          "table": "venues",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "venue_code": "venue_code",
+            "name": "name",
+            "room_name": "room_name",
+            "suburb": "suburb",
+            "capacity": "capacity",
+            "default_soundcheck_time": "default_soundcheck_time",
+            "default_curfew_time": "default_curfew_time",
+            "production_fee_cents": "production_fee_cents",
+            "tech_spec_url": "tech_spec_url",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "pa_system_notes": "pa_system_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-193 · Live Music Booking & Artist Settlements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Venues",
+          "description": "Read-only reporting view bound to SQLite table \"venues\" in FL-193 · Live Music Booking & Artist Settlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_code",
+          "type": "short_text",
+          "label": "Venue Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "room_name",
+          "type": "short_text",
+          "label": "Room Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity",
+          "type": "number",
+          "label": "Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_soundcheck_time",
+          "type": "time",
+          "label": "Default Soundcheck Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_curfew_time",
+          "type": "time",
+          "label": "Default Curfew Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "production_fee_cents",
+          "type": "number",
+          "label": "Production Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tech_spec_url",
+          "type": "url",
+          "label": "Tech Spec URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pa_system_notes",
+          "type": "long_text",
+          "label": "Pa System Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Venues",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:venues",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Venues by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:venues",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Venues",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:venues",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "artists",
+      "title": "Artists",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"artists\" in FL-193 · Live Music Booking & Artist Settlements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Artists",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-193-live-music-bookings-app",
+          "table": "artists",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "artist_code": "artist_code",
+            "stage_name": "stage_name",
+            "genre": "genre",
+            "home_city": "home_city",
+            "member_count": "member_count",
+            "owner_user_id": "owner_user_id",
+            "agent_name": "agent_name",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "artist_abn": "artist_abn",
+            "payout_bank_details": "payout_bank_details",
+            "epk_url": "epk_url",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-193 · Live Music Booking & Artist Settlements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Artists",
+          "description": "Read-only reporting view bound to SQLite table \"artists\" in FL-193 · Live Music Booking & Artist Settlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "artist_code",
+          "type": "short_text",
+          "label": "Artist Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stage_name",
+          "type": "short_text",
+          "label": "Stage Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "genre",
+          "type": "short_text",
+          "label": "Genre",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "home_city",
+          "type": "short_text",
+          "label": "Home City",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "member_count",
+          "type": "number",
+          "label": "Member Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agent_name",
+          "type": "short_text",
+          "label": "Agent Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "artist_abn",
+          "type": "short_text",
+          "label": "Artist ABN",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payout_bank_details",
+          "type": "long_text",
+          "label": "Payout Bank Details",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "epk_url",
+          "type": "url",
+          "label": "Epk URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Artists",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:artists",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Artists by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:artists",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Artists",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:artists",
+                "titleField": "artist_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "holds",
+      "title": "Holds",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"holds\" in FL-193 · Live Music Booking & Artist Settlements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Holds",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-193-live-music-bookings-app",
+          "table": "holds",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "hold_code": "hold_code",
+            "venue_id": "venue_id",
+            "artist_id": "artist_id",
+            "owner_user_id": "owner_user_id",
+            "hold_date": "hold_date",
+            "hold_rank": "hold_rank",
+            "expires_date": "expires_date",
+            "converted_show_id": "converted_show_id",
+            "conflicting_show_id": "conflicting_show_id",
+            "conflict_reason": "conflict_reason",
+            "release_reason": "release_reason",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-193 · Live Music Booking & Artist Settlements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Holds",
+          "description": "Read-only reporting view bound to SQLite table \"holds\" in FL-193 · Live Music Booking & Artist Settlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hold_code",
+          "type": "short_text",
+          "label": "Hold Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "venue_id",
+          "type": "linked_record",
+          "label": "Venue",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:venues",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "artist_id",
+          "type": "linked_record",
+          "label": "Artist",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:artists",
+            "displayFieldIds": [
+              "artist_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hold_date",
+          "type": "date",
+          "label": "Hold Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "hold_rank",
+          "type": "number",
+          "label": "Hold Rank",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "expires_date",
+          "type": "date",
+          "label": "Expires Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "converted_show_id",
+          "type": "short_text",
+          "label": "Converted Show",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "conflicting_show_id",
+          "type": "short_text",
+          "label": "Conflicting Show",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "conflict_reason",
+          "type": "long_text",
+          "label": "Conflict Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "release_reason",
+          "type": "long_text",
+          "label": "Release Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Holds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:holds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Holds by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:holds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Holds",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:holds",
+                "titleField": "hold_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "offers",
+      "title": "Offers",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"offers\" in FL-193 · Live Music Booking & Artist Settlements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Offers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-193-live-music-bookings-app",
+          "table": "offers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "offer_code": "offer_code",
+            "venue_id": "venue_id",
+            "artist_id": "artist_id",
+            "owner_user_id": "owner_user_id",
+            "hold_id": "hold_id",
+            "show_date": "show_date",
+            "fee_model": "fee_model",
+            "guarantee_cents": "guarantee_cents",
+            "door_split_bps": "door_split_bps",
+            "split_point_cents": "split_point_cents",
+            "agreed_production_cents": "agreed_production_cents",
+            "expires_date": "expires_date",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-193 · Live Music Booking & Artist Settlements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Offers",
+          "description": "Read-only reporting view bound to SQLite table \"offers\" in FL-193 · Live Music Booking & Artist Settlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "offer_code",
+          "type": "short_text",
+          "label": "Offer Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "venue_id",
+          "type": "linked_record",
+          "label": "Venue",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:venues",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "artist_id",
+          "type": "linked_record",
+          "label": "Artist",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:artists",
+            "displayFieldIds": [
+              "artist_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hold_id",
+          "type": "linked_record",
+          "label": "Hold",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:holds",
+            "displayFieldIds": [
+              "hold_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "show_date",
+          "type": "date",
+          "label": "Show Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fee_model",
+          "type": "short_text",
+          "label": "Fee Model",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guarantee_cents",
+          "type": "number",
+          "label": "Guarantee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "door_split_bps",
+          "type": "number",
+          "label": "Door Split Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "split_point_cents",
+          "type": "number",
+          "label": "Split Point (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agreed_production_cents",
+          "type": "number",
+          "label": "Agreed Production (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "expires_date",
+          "type": "date",
+          "label": "Expires Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Offers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:offers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Offers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:offers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Offers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:offers",
+                "titleField": "offer_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "shows",
+      "title": "Shows",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"shows\" in FL-193 · Live Music Booking & Artist Settlements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Shows",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-193-live-music-bookings-app",
+          "table": "shows",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "show_code": "show_code",
+            "venue_id": "venue_id",
+            "artist_id": "artist_id",
+            "owner_user_id": "owner_user_id",
+            "hold_id": "hold_id",
+            "offer_id": "offer_id",
+            "show_date": "show_date",
+            "title": "title",
+            "load_in_time": "load_in_time",
+            "soundcheck_time": "soundcheck_time",
+            "doors_time": "doors_time",
+            "set_time": "set_time",
+            "curfew_time": "curfew_time",
+            "support_acts": "support_acts",
+            "fee_model": "fee_model",
+            "guarantee_cents": "guarantee_cents",
+            "door_split_bps": "door_split_bps",
+            "split_point_cents": "split_point_cents",
+            "gross_receipts_cents": "gross_receipts_cents",
+            "booking_fees_cents": "booking_fees_cents",
+            "net_receipts_cents": "net_receipts_cents",
+            "total_deductions_cents": "total_deductions_cents",
+            "net_box_office_cents": "net_box_office_cents",
+            "artist_settlement_cents": "artist_settlement_cents",
+            "promoter_share_cents": "promoter_share_cents",
+            "total_tickets_sold": "total_tickets_sold",
+            "settlement_status": "settlement_status",
+            "paid_cents": "paid_cents",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "void_reason": "void_reason",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "settlement_approved_at": "settlement_approved_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-193 · Live Music Booking & Artist Settlements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Shows",
+          "description": "Read-only reporting view bound to SQLite table \"shows\" in FL-193 · Live Music Booking & Artist Settlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "show_code",
+          "type": "short_text",
+          "label": "Show Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "venue_id",
+          "type": "linked_record",
+          "label": "Venue",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:venues",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "artist_id",
+          "type": "linked_record",
+          "label": "Artist",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:artists",
+            "displayFieldIds": [
+              "artist_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hold_id",
+          "type": "linked_record",
+          "label": "Hold",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:holds",
+            "displayFieldIds": [
+              "hold_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "offer_id",
+          "type": "linked_record",
+          "label": "Offer",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:offers",
+            "displayFieldIds": [
+              "offer_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "show_date",
+          "type": "date",
+          "label": "Show Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "load_in_time",
+          "type": "time",
+          "label": "Load In Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "soundcheck_time",
+          "type": "time",
+          "label": "Soundcheck Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "doors_time",
+          "type": "time",
+          "label": "Doors Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "set_time",
+          "type": "time",
+          "label": "Set Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "curfew_time",
+          "type": "time",
+          "label": "Curfew Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "support_acts",
+          "type": "short_text",
+          "label": "Support Acts",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_model",
+          "type": "short_text",
+          "label": "Fee Model",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guarantee_cents",
+          "type": "number",
+          "label": "Guarantee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "door_split_bps",
+          "type": "number",
+          "label": "Door Split Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "split_point_cents",
+          "type": "number",
+          "label": "Split Point (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gross_receipts_cents",
+          "type": "number",
+          "label": "Gross Receipts (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_fees_cents",
+          "type": "number",
+          "label": "Booking Fees (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "net_receipts_cents",
+          "type": "number",
+          "label": "Net Receipts (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_deductions_cents",
+          "type": "number",
+          "label": "Total Deductions (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "net_box_office_cents",
+          "type": "number",
+          "label": "Net Box Office (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "artist_settlement_cents",
+          "type": "number",
+          "label": "Artist Settlement (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "promoter_share_cents",
+          "type": "number",
+          "label": "Promoter Share (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_tickets_sold",
+          "type": "number",
+          "label": "Total Tickets Sold",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "settlement_status",
+          "type": "short_text",
+          "label": "Settlement Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "settlement_approved_at",
+          "type": "short_text",
+          "label": "Settlement Approved At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Shows",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:shows",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Shows by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:shows",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Shows",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:shows",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "receipts",
+      "title": "Receipts",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in FL-193 · Live Music Booking & Artist Settlements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Receipts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-193-live-music-bookings-app",
+          "table": "receipts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "receipt_code": "receipt_code",
+            "show_id": "show_id",
+            "owner_user_id": "owner_user_id",
+            "tier_name": "tier_name",
+            "channel": "channel",
+            "ticket_qty": "ticket_qty",
+            "unit_price_cents": "unit_price_cents",
+            "gross_cents": "gross_cents",
+            "booking_fee_cents": "booking_fee_cents",
+            "net_cents": "net_cents",
+            "receipt_date": "receipt_date",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-193 · Live Music Booking & Artist Settlements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Receipts",
+          "description": "Read-only reporting view bound to SQLite table \"receipts\" in FL-193 · Live Music Booking & Artist Settlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "receipt_code",
+          "type": "short_text",
+          "label": "Receipt Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "show_id",
+          "type": "linked_record",
+          "label": "Show",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:shows",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tier_name",
+          "type": "short_text",
+          "label": "Tier Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "channel",
+          "type": "short_text",
+          "label": "Channel",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ticket_qty",
+          "type": "number",
+          "label": "Ticket Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents",
+          "type": "number",
+          "label": "Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gross_cents",
+          "type": "number",
+          "label": "Gross (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_fee_cents",
+          "type": "number",
+          "label": "Booking Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "net_cents",
+          "type": "number",
+          "label": "Net (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "receipt_date",
+          "type": "date",
+          "label": "Receipt Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Receipts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:receipts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Receipts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:receipts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Receipts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:receipts",
+                "titleField": "receipt_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "deductions",
+      "title": "Deductions",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"deductions\" in FL-193 · Live Music Booking & Artist Settlements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Deductions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-193-live-music-bookings-app",
+          "table": "deductions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "deduction_code": "deduction_code",
+            "show_id": "show_id",
+            "owner_user_id": "owner_user_id",
+            "category": "category",
+            "description": "description",
+            "amount_cents": "amount_cents",
+            "deduction_date": "deduction_date",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-193 · Live Music Booking & Artist Settlements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Deductions",
+          "description": "Read-only reporting view bound to SQLite table \"deductions\" in FL-193 · Live Music Booking & Artist Settlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deduction_code",
+          "type": "short_text",
+          "label": "Deduction Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "show_id",
+          "type": "linked_record",
+          "label": "Show",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:shows",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deduction_date",
+          "type": "date",
+          "label": "Deduction Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Deductions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:deductions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Deductions by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:deductions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Deductions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:deductions",
+                "titleField": "deduction_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-193-live-music-bookings-app",
+      "name": "FL-193 · Live Music Booking & Artist Settlements",
+      "description": "Live music venue promoter desk featuring an interactive Hold Calendar with ranked date holds, atomic hold-to-confirmed-show conversion that automatically identifies competing holds for release, integrated Show Sheet schedules (load-in, soundcheck, doors, set times, curfew), itemised Artist Settlement Worksheets with exact integer-cent guarantee vs door-split calculations, manual payout tracking, isolated Artist Portal, and formula-safe CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-193-live-music-bookings-forms",
+      "name": "FL-193 · Live Music Booking & Artist Settlements Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-193 · Live Music Booking & Artist Settlements's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-193-live-music-bookings-app",
+        "linkedSoftnAppId": "@packApp:fl-193-live-music-bookings-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "venues",
+          "displayName": "Venues",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "artists",
+          "displayName": "Artists",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "holds",
+          "displayName": "Holds",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "offers",
+          "displayName": "Offers",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "shows",
+          "displayName": "Shows",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "receipts",
+          "displayName": "Receipts",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "deductions",
+          "displayName": "Deductions",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_venues",
+          "kind": "chart",
+          "name": "Total Venues",
+          "spec": {
+            "formId": "@pack:venues",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_venues",
+          "kind": "chart",
+          "name": "Venues by Status",
+          "spec": {
+            "formId": "@pack:venues",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_artists",
+          "kind": "chart",
+          "name": "Total Artists",
+          "spec": {
+            "formId": "@pack:artists",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_artists",
+          "kind": "chart",
+          "name": "Artists by Status",
+          "spec": {
+            "formId": "@pack:artists",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_holds",
+          "kind": "chart",
+          "name": "Total Holds",
+          "spec": {
+            "formId": "@pack:holds",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_offers",
+          "kind": "chart",
+          "name": "Total Offers",
+          "spec": {
+            "formId": "@pack:offers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Venues",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:venues",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Venues by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:venues",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Artists",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:artists",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Artists by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:artists",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Holds",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:holds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Offers",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:offers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "venues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "venues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "artists",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "artists",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "holds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "holds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "shows",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "shows",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "deductions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "deductions",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "venues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "venues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "artists",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "artists",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "holds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "holds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "shows",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "shows",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "deductions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "deductions",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

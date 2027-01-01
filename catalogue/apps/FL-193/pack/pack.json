@@ -13,11 +13,11 @@
     "live music",
     "artist settlements"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-193-live-music-bookings.softn",
-  "softnArchiveSha256": "91c068b09df2b152141d69ed2cd0252dce14befe43f31cf5941e62c16c32857b",
+  "softnArchiveSha256": "5412dd6b88c9538f468ccf3f61f33b3c4660c23ec29ff7950e2d3a6cf201656a",
   "softnPackAppId": "fl-193-live-music-bookings-app",
   "formsPackAppId": "fl-193-live-music-bookings-forms",
   "priceCents": 0,

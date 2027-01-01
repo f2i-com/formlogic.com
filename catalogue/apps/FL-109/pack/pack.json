@@ -13,11 +13,11 @@
     "irrigation",
     "water usage"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-109-irrigation-water-usage.softn",
-  "softnArchiveSha256": "3aab8500398d81ccd7807290bf7a57632ea8b44f2679dda1ab8d91f3d2a018ac",
+  "softnArchiveSha256": "be87f4d07916e3f3e81b3dbfbb0e552b0eecd27fff642dea79f7c8372cac9ede",
   "softnPackAppId": "fl-109-irrigation-water-usage-app",
   "formsPackAppId": "fl-109-irrigation-water-usage-forms",
   "priceCents": 0,

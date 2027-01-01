@@ -1,2263 +1,2263 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-108-vineyard-harvest-winery",
-        "name": "FL-108 · Vineyard Harvest & Winery Intake (SoftN + Reports)",
-        "description": "Vineyard harvest scheduling into winery receiving slots, driver load references, weighbridge gross/tare ticketing that flags tare-above-gross loads before posting, and grower statements comparing delivered vs contracted tonnes by variety and vineyard block. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-108",
-            "FL-108",
-            "grape grower",
-            "vintage intake",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "schema-meta",
-            "title": "Schema Meta",
-            "icon": "Sprout",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"schema_meta\" in FL-108 · Vineyard Harvest & Winery Intake.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Schema Meta",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-108-vineyard-harvest-winery-app",
-                    "table": "schema_meta",
-                    "primaryKey": [
-                        "key"
-                    ],
-                    "columns": {
-                        "key": "key",
-                        "value_1": "value"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-108 · Vineyard Harvest & Winery Intake application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Schema Meta",
-                    "description": "Read-only reporting view bound to SQLite table \"schema_meta\" in FL-108 · Vineyard Harvest & Winery Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "key",
-                    "type": "short_text",
-                    "label": "Key",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "value_1",
-                    "type": "short_text",
-                    "label": "Value",
-                    "required": true,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Schema Meta",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:schema-meta",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Schema Meta",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:schema-meta",
-                                "titleField": "key",
-                                "limit": 10,
-                                "subtitleField": "value_1"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "growers",
-            "title": "Growers",
-            "icon": "Sprout",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"growers\" in FL-108 · Vineyard Harvest & Winery Intake.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Growers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-108-vineyard-harvest-winery-app",
-                    "table": "growers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "grower_code": "grower_code",
-                        "grower_name": "grower_name",
-                        "trading_name": "trading_name",
-                        "region": "region",
-                        "contact_name": "contact_name",
-                        "contact_phone": "contact_phone",
-                        "contact_email": "contact_email",
-                        "abn": "abn",
-                        "status": "status",
-                        "bank_bsb": "bank_bsb",
-                        "bank_account_number": "bank_account_number",
-                        "bank_account_name": "bank_account_name",
-                        "default_freight_rate_cents_per_t": "default_freight_rate_cents_per_t",
-                        "default_crushing_cost_cents_per_t": "default_crushing_cost_cents_per_t",
-                        "internal_notes": "internal_notes",
-                        "owner_user_id": "owner_user_id",
-                        "portal_statement_email": "portal_statement_email",
-                        "payment_terms_days": "payment_terms_days"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-108 · Vineyard Harvest & Winery Intake application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Growers",
-                    "description": "Read-only reporting view bound to SQLite table \"growers\" in FL-108 · Vineyard Harvest & Winery Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "grower_code",
-                    "type": "short_text",
-                    "label": "Grower Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "grower_name",
-                    "type": "short_text",
-                    "label": "Grower Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "trading_name",
-                    "type": "short_text",
-                    "label": "Trading Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "region",
-                    "type": "short_text",
-                    "label": "Region",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "abn",
-                    "type": "short_text",
-                    "label": "ABN",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_bsb",
-                    "type": "short_text",
-                    "label": "Bank Bsb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_account_number",
-                    "type": "short_text",
-                    "label": "Bank Account Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_account_name",
-                    "type": "short_text",
-                    "label": "Bank Account Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_freight_rate_cents_per_t",
-                    "type": "number",
-                    "label": "Default Freight Rate (Cents) Per T",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_crushing_cost_cents_per_t",
-                    "type": "number",
-                    "label": "Default Crushing Cost (Cents) Per T",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "portal_statement_email",
-                    "type": "email",
-                    "label": "Portal Statement Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_terms_days",
-                    "type": "number",
-                    "label": "Payment Terms Days",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Growers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:growers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Growers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:growers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Growers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:growers",
-                                "titleField": "grower_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "blocks",
-            "title": "Blocks",
-            "icon": "Sprout",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"blocks\" in FL-108 · Vineyard Harvest & Winery Intake.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Blocks",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-108-vineyard-harvest-winery-app",
-                    "table": "blocks",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "block_code": "block_code",
-                        "grower_id": "grower_id",
-                        "block_name": "block_name",
-                        "variety": "variety",
-                        "clone": "clone",
-                        "sub_region": "sub_region",
-                        "area_hectares_hundredths": "area_hectares_hundredths",
-                        "target_baume_tenths": "target_baume_tenths",
-                        "estimated_yield_kg": "estimated_yield_kg",
-                        "harvest_method": "harvest_method",
-                        "status": "status",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "owner_user_id": "owner_user_id",
-                        "organic_cert_url": "organic_cert_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-108 · Vineyard Harvest & Winery Intake application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Blocks",
-                    "description": "Read-only reporting view bound to SQLite table \"blocks\" in FL-108 · Vineyard Harvest & Winery Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "block_code",
-                    "type": "short_text",
-                    "label": "Block Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "grower_id",
-                    "type": "linked_record",
-                    "label": "Grower",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:growers",
-                        "displayFieldIds": [
-                            "grower_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "block_name",
-                    "type": "short_text",
-                    "label": "Block Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "variety",
-                    "type": "short_text",
-                    "label": "Variety",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "clone",
-                    "type": "short_text",
-                    "label": "Clone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sub_region",
-                    "type": "short_text",
-                    "label": "Sub Region",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "area_hectares_hundredths",
-                    "type": "number",
-                    "label": "Area Hectares Hundredths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_baume_tenths",
-                    "type": "number",
-                    "label": "Target Baume Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_yield_kg",
-                    "type": "number",
-                    "label": "Estimated Yield Kg",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "harvest_method",
-                    "type": "short_text",
-                    "label": "Harvest Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "organic_cert_url",
-                    "type": "url",
-                    "label": "Organic Cert URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Blocks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:blocks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Blocks by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:blocks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Blocks",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:blocks",
-                                "titleField": "block_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "contracts",
-            "title": "Contracts",
-            "icon": "Sprout",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"contracts\" in FL-108 · Vineyard Harvest & Winery Intake.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Contracts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-108-vineyard-harvest-winery-app",
-                    "table": "contracts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "contract_code": "contract_code",
-                        "grower_id": "grower_id",
-                        "block_id": "block_id",
-                        "vintage_year": "vintage_year",
-                        "variety": "variety",
-                        "contracted_kg": "contracted_kg",
-                        "tolerance_pct": "tolerance_pct",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "min_baume_tenths": "min_baume_tenths",
-                        "max_baume_tenths": "max_baume_tenths",
-                        "status": "status",
-                        "price_per_tonne_cents": "price_per_tonne_cents",
-                        "baume_bonus_cents_per_t": "baume_bonus_cents_per_t",
-                        "freight_cost_cents_per_t": "freight_cost_cents_per_t",
-                        "crushing_cost_cents_per_t": "crushing_cost_cents_per_t",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "owner_user_id": "owner_user_id",
-                        "contract_doc_url": "contract_doc_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-108 · Vineyard Harvest & Winery Intake application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Contracts",
-                    "description": "Read-only reporting view bound to SQLite table \"contracts\" in FL-108 · Vineyard Harvest & Winery Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contract_code",
-                    "type": "short_text",
-                    "label": "Contract Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "grower_id",
-                    "type": "linked_record",
-                    "label": "Grower",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:growers",
-                        "displayFieldIds": [
-                            "grower_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "block_id",
-                    "type": "linked_record",
-                    "label": "Block",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:blocks",
-                        "displayFieldIds": [
-                            "block_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "vintage_year",
-                    "type": "number",
-                    "label": "Vintage Year",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "variety",
-                    "type": "short_text",
-                    "label": "Variety",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "contracted_kg",
-                    "type": "number",
-                    "label": "Contracted Kg",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "tolerance_pct",
-                    "type": "number",
-                    "label": "Tolerance Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_date",
-                    "type": "date",
-                    "label": "End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "min_baume_tenths",
-                    "type": "number",
-                    "label": "Min Baume Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_baume_tenths",
-                    "type": "number",
-                    "label": "Max Baume Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "price_per_tonne_cents",
-                    "type": "number",
-                    "label": "Price Per Tonne (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "baume_bonus_cents_per_t",
-                    "type": "number",
-                    "label": "Baume Bonus (Cents) Per T",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "freight_cost_cents_per_t",
-                    "type": "number",
-                    "label": "Freight Cost (Cents) Per T",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "crushing_cost_cents_per_t",
-                    "type": "number",
-                    "label": "Crushing Cost (Cents) Per T",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contract_doc_url",
-                    "type": "url",
-                    "label": "Contract Doc URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Contracts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:contracts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Contracts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:contracts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Contracts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:contracts",
-                                "titleField": "contract_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "slots",
-            "title": "Slots",
-            "icon": "Sprout",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"slots\" in FL-108 · Vineyard Harvest & Winery Intake.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Slots",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-108-vineyard-harvest-winery-app",
-                    "table": "slots",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "slot_code": "slot_code",
-                        "slot_date": "slot_date",
-                        "window_label": "window_label",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "receiving_bay": "receiving_bay",
-                        "variety_focus": "variety_focus",
-                        "capacity_kg": "capacity_kg",
-                        "status": "status",
-                        "notes": "notes",
-                        "target_tank_code": "target_tank_code"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-108 · Vineyard Harvest & Winery Intake application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Slots",
-                    "description": "Read-only reporting view bound to SQLite table \"slots\" in FL-108 · Vineyard Harvest & Winery Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "slot_code",
-                    "type": "short_text",
-                    "label": "Slot Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "slot_date",
-                    "type": "date",
-                    "label": "Slot Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "window_label",
-                    "type": "short_text",
-                    "label": "Window Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "receiving_bay",
-                    "type": "short_text",
-                    "label": "Receiving Bay",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "variety_focus",
-                    "type": "short_text",
-                    "label": "Variety Focus",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity_kg",
-                    "type": "number",
-                    "label": "Capacity Kg",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_tank_code",
-                    "type": "short_text",
-                    "label": "Target Tank Code",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Slots",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:slots",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Slots by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:slots",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Slots",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:slots",
-                                "titleField": "slot_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "loads",
-            "title": "Loads",
-            "icon": "Sprout",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"loads\" in FL-108 · Vineyard Harvest & Winery Intake.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Loads",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-108-vineyard-harvest-winery-app",
-                    "table": "loads",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "load_ref": "load_ref",
-                        "grower_id": "grower_id",
-                        "block_id": "block_id",
-                        "contract_id": "contract_id",
-                        "slot_id": "slot_id",
-                        "harvest_date": "harvest_date",
-                        "scheduled_date": "scheduled_date",
-                        "variety": "variety",
-                        "driver_name": "driver_name",
-                        "vehicle_rego": "vehicle_rego",
-                        "bin_count": "bin_count",
-                        "expected_kg": "expected_kg",
-                        "gross_weight_kg": "gross_weight_kg",
-                        "tare_weight_kg": "tare_weight_kg",
-                        "net_weight_kg": "net_weight_kg",
-                        "active_weight_id": "active_weight_id",
-                        "baume_tenths": "baume_tenths",
-                        "ph_hundredths": "ph_hundredths",
-                        "fruit_temp_tenths_c": "fruit_temp_tenths_c",
-                        "mog_pct_tenths": "mog_pct_tenths",
-                        "quality_grade": "quality_grade",
-                        "status": "status",
-                        "flag_reason": "flag_reason",
-                        "flag_detail": "flag_detail",
-                        "posted_at": "posted_at",
-                        "posted_by": "posted_by",
-                        "tank_code": "tank_code",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at",
-                        "voided_by": "voided_by",
-                        "unit_price_cents_per_t": "unit_price_cents_per_t",
-                        "gross_value_cents": "gross_value_cents",
-                        "freight_cost_cents": "freight_cost_cents",
-                        "crushing_cost_cents": "crushing_cost_cents",
-                        "gst_cents": "gst_cents",
-                        "total_payable_cents": "total_payable_cents",
-                        "net_margin_cents": "net_margin_cents",
-                        "payment_status": "payment_status",
-                        "paid_date": "paid_date",
-                        "payment_reference": "payment_reference",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "grower_acknowledgement": "grower_acknowledgement",
-                        "recorded_by": "recorded_by",
-                        "owner_user_id": "owner_user_id",
-                        "weighbridge_docket_url": "weighbridge_docket_url",
-                        "intake_batch_code": "intake_batch_code"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-108 · Vineyard Harvest & Winery Intake application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Loads",
-                    "description": "Read-only reporting view bound to SQLite table \"loads\" in FL-108 · Vineyard Harvest & Winery Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "load_ref",
-                    "type": "short_text",
-                    "label": "Load Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "grower_id",
-                    "type": "linked_record",
-                    "label": "Grower",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:growers",
-                        "displayFieldIds": [
-                            "grower_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "block_id",
-                    "type": "linked_record",
-                    "label": "Block",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:blocks",
-                        "displayFieldIds": [
-                            "block_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "contract_id",
-                    "type": "linked_record",
-                    "label": "Contract",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:contracts",
-                        "displayFieldIds": [
-                            "contract_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "slot_id",
-                    "type": "linked_record",
-                    "label": "Slot",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:slots",
-                        "displayFieldIds": [
-                            "slot_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "harvest_date",
-                    "type": "date",
-                    "label": "Harvest Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "scheduled_date",
-                    "type": "date",
-                    "label": "Scheduled Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "variety",
-                    "type": "short_text",
-                    "label": "Variety",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "driver_name",
-                    "type": "short_text",
-                    "label": "Driver Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_rego",
-                    "type": "short_text",
-                    "label": "Vehicle Rego",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bin_count",
-                    "type": "number",
-                    "label": "Bin Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "expected_kg",
-                    "type": "number",
-                    "label": "Expected Kg",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gross_weight_kg",
-                    "type": "number",
-                    "label": "Gross Weight Kg",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tare_weight_kg",
-                    "type": "number",
-                    "label": "Tare Weight Kg",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "net_weight_kg",
-                    "type": "number",
-                    "label": "Net Weight Kg",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active_weight_id",
-                    "type": "short_text",
-                    "label": "Active Weight",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "baume_tenths",
-                    "type": "number",
-                    "label": "Baume Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ph_hundredths",
-                    "type": "number",
-                    "label": "Ph Hundredths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fruit_temp_tenths_c",
-                    "type": "number",
-                    "label": "Fruit Temp Tenths C",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "mog_pct_tenths",
-                    "type": "number",
-                    "label": "Mog Pct Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quality_grade",
-                    "type": "short_text",
-                    "label": "Quality Grade",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "flag_reason",
-                    "type": "long_text",
-                    "label": "Flag Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "flag_detail",
-                    "type": "short_text",
-                    "label": "Flag Detail",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "posted_at",
-                    "type": "short_text",
-                    "label": "Posted At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "posted_by",
-                    "type": "short_text",
-                    "label": "Posted By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tank_code",
-                    "type": "short_text",
-                    "label": "Tank Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_cents_per_t",
-                    "type": "number",
-                    "label": "Unit Price (Cents) Per T",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gross_value_cents",
-                    "type": "number",
-                    "label": "Gross Value (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "freight_cost_cents",
-                    "type": "number",
-                    "label": "Freight Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "crushing_cost_cents",
-                    "type": "number",
-                    "label": "Crushing Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_payable_cents",
-                    "type": "number",
-                    "label": "Total Payable (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "net_margin_cents",
-                    "type": "number",
-                    "label": "Net Margin (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_reference",
-                    "type": "short_text",
-                    "label": "Payment Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "grower_acknowledgement",
-                    "type": "short_text",
-                    "label": "Grower Acknowledgement",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weighbridge_docket_url",
-                    "type": "url",
-                    "label": "Weighbridge Docket URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "intake_batch_code",
-                    "type": "short_text",
-                    "label": "Intake Batch Code",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Loads",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:loads",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Loads by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:loads",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Loads",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:loads",
-                                "titleField": "load_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "weights",
-            "title": "Weights",
-            "icon": "Sprout",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"weights\" in FL-108 · Vineyard Harvest & Winery Intake.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Weights",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-108-vineyard-harvest-winery-app",
-                    "table": "weights",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ticket_number": "ticket_number",
-                        "load_id": "load_id",
-                        "grower_id": "grower_id",
-                        "weighed_date": "weighed_date",
-                        "weighed_time": "weighed_time",
-                        "weighbridge_id": "weighbridge_id",
-                        "gross_weight_kg": "gross_weight_kg",
-                        "tare_weight_kg": "tare_weight_kg",
-                        "net_weight_kg": "net_weight_kg",
-                        "is_flagged": "is_flagged",
-                        "flag_code": "flag_code",
-                        "flag_message": "flag_message",
-                        "reading_status": "reading_status",
-                        "operator_name": "operator_name",
-                        "notes": "notes",
-                        "owner_user_id": "owner_user_id",
-                        "calibration_cert_ref": "calibration_cert_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-108 · Vineyard Harvest & Winery Intake application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Weights",
-                    "description": "Read-only reporting view bound to SQLite table \"weights\" in FL-108 · Vineyard Harvest & Winery Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ticket_number",
-                    "type": "short_text",
-                    "label": "Ticket Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "load_id",
-                    "type": "linked_record",
-                    "label": "Load",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:loads",
-                        "displayFieldIds": [
-                            "load_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "grower_id",
-                    "type": "linked_record",
-                    "label": "Grower",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:growers",
-                        "displayFieldIds": [
-                            "grower_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "weighed_date",
-                    "type": "date",
-                    "label": "Weighed Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "weighed_time",
-                    "type": "time",
-                    "label": "Weighed Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weighbridge_id",
-                    "type": "short_text",
-                    "label": "Weighbridge",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gross_weight_kg",
-                    "type": "number",
-                    "label": "Gross Weight Kg",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "tare_weight_kg",
-                    "type": "number",
-                    "label": "Tare Weight Kg",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "net_weight_kg",
-                    "type": "number",
-                    "label": "Net Weight Kg",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "is_flagged",
-                    "type": "number",
-                    "label": "Is Flagged",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "flag_code",
-                    "type": "short_text",
-                    "label": "Flag Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "flag_message",
-                    "type": "short_text",
-                    "label": "Flag Message",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reading_status",
-                    "type": "short_text",
-                    "label": "Reading Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "operator_name",
-                    "type": "short_text",
-                    "label": "Operator Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "calibration_cert_ref",
-                    "type": "short_text",
-                    "label": "Calibration Cert Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Weights",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:weights",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Weights",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:weights",
-                                "titleField": "ticket_number",
-                                "limit": 10,
-                                "subtitleField": "weighed_date"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-108-vineyard-harvest-winery-app",
-            "name": "FL-108 · Vineyard Harvest & Winery Intake",
-            "description": "Vineyard harvest scheduling into winery receiving slots, driver load references, weighbridge gross/tare ticketing that flags tare-above-gross loads before posting, and grower statements comparing delivered vs contracted tonnes by variety and vineyard block.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-108-vineyard-harvest-winery-forms",
-            "name": "FL-108 · Vineyard Harvest & Winery Intake Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-108 · Vineyard Harvest & Winery Intake's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-108-vineyard-harvest-winery-app",
-                "linkedSoftnAppId": "@packApp:fl-108-vineyard-harvest-winery-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "schema-meta",
-                    "displayName": "Schema Meta",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "growers",
-                    "displayName": "Growers",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "blocks",
-                    "displayName": "Blocks",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "contracts",
-                    "displayName": "Contracts",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "slots",
-                    "displayName": "Slots",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "loads",
-                    "displayName": "Loads",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "weights",
-                    "displayName": "Weights",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_schema_meta",
-                    "kind": "chart",
-                    "name": "Total Schema Meta",
-                    "spec": {
-                        "formId": "@pack:schema-meta",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "kpi_growers",
-                    "kind": "chart",
-                    "name": "Total Growers",
-                    "spec": {
-                        "formId": "@pack:growers",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_growers",
-                    "kind": "chart",
-                    "name": "Growers by Status",
-                    "spec": {
-                        "formId": "@pack:growers",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_blocks",
-                    "kind": "chart",
-                    "name": "Total Blocks",
-                    "spec": {
-                        "formId": "@pack:blocks",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_contracts",
-                    "kind": "chart",
-                    "name": "Total Contracts",
-                    "spec": {
-                        "formId": "@pack:contracts",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Schema Meta",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:schema-meta",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Growers",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:growers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Growers by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:growers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Blocks",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:blocks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Contracts",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:contracts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "schema-meta",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "schema-meta",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "growers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "growers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "blocks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "blocks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "contracts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "contracts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "slots",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "slots",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "loads",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "loads",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "weights",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "weights",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "schema-meta",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "schema-meta",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "growers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "growers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "blocks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "blocks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "contracts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "contracts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "slots",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "slots",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "loads",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "loads",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "weights",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "weights",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-108-vineyard-harvest-winery",
+    "name": "FL-108 · Vineyard Harvest & Winery Intake (SoftN + Reports)",
+    "description": "Vineyard harvest scheduling into winery receiving slots, driver load references, weighbridge gross/tare ticketing that flags tare-above-gross loads before posting, and grower statements comparing delivered vs contracted tonnes by variety and vineyard block. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-108",
+      "FL-108",
+      "grape grower",
+      "vintage intake",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "schema-meta",
+      "title": "Schema Meta",
+      "icon": "Sprout",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"schema_meta\" in FL-108 · Vineyard Harvest & Winery Intake.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Schema Meta",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-108-vineyard-harvest-winery-app",
+          "table": "schema_meta",
+          "primaryKey": [
+            "key"
+          ],
+          "columns": {
+            "key": "key",
+            "value_1": "value"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-108 · Vineyard Harvest & Winery Intake application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Schema Meta",
+          "description": "Read-only reporting view bound to SQLite table \"schema_meta\" in FL-108 · Vineyard Harvest & Winery Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "key",
+          "type": "short_text",
+          "label": "Key",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "value_1",
+          "type": "short_text",
+          "label": "Value",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Schema Meta",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:schema-meta",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Schema Meta",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:schema-meta",
+                "titleField": "key",
+                "limit": 10,
+                "subtitleField": "value_1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "growers",
+      "title": "Growers",
+      "icon": "Sprout",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"growers\" in FL-108 · Vineyard Harvest & Winery Intake.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Growers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-108-vineyard-harvest-winery-app",
+          "table": "growers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "grower_code": "grower_code",
+            "grower_name": "grower_name",
+            "trading_name": "trading_name",
+            "region": "region",
+            "contact_name": "contact_name",
+            "contact_phone": "contact_phone",
+            "contact_email": "contact_email",
+            "abn": "abn",
+            "status": "status",
+            "bank_bsb": "bank_bsb",
+            "bank_account_number": "bank_account_number",
+            "bank_account_name": "bank_account_name",
+            "default_freight_rate_cents_per_t": "default_freight_rate_cents_per_t",
+            "default_crushing_cost_cents_per_t": "default_crushing_cost_cents_per_t",
+            "internal_notes": "internal_notes",
+            "owner_user_id": "owner_user_id",
+            "portal_statement_email": "portal_statement_email",
+            "payment_terms_days": "payment_terms_days"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-108 · Vineyard Harvest & Winery Intake application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Growers",
+          "description": "Read-only reporting view bound to SQLite table \"growers\" in FL-108 · Vineyard Harvest & Winery Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "grower_code",
+          "type": "short_text",
+          "label": "Grower Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "grower_name",
+          "type": "short_text",
+          "label": "Grower Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trading_name",
+          "type": "short_text",
+          "label": "Trading Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "region",
+          "type": "short_text",
+          "label": "Region",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "abn",
+          "type": "short_text",
+          "label": "ABN",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_bsb",
+          "type": "short_text",
+          "label": "Bank Bsb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_account_number",
+          "type": "short_text",
+          "label": "Bank Account Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_account_name",
+          "type": "short_text",
+          "label": "Bank Account Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_freight_rate_cents_per_t",
+          "type": "number",
+          "label": "Default Freight Rate (Cents) Per T",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_crushing_cost_cents_per_t",
+          "type": "number",
+          "label": "Default Crushing Cost (Cents) Per T",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "portal_statement_email",
+          "type": "email",
+          "label": "Portal Statement Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_terms_days",
+          "type": "number",
+          "label": "Payment Terms Days",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Growers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:growers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Growers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:growers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Growers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:growers",
+                "titleField": "grower_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "blocks",
+      "title": "Blocks",
+      "icon": "Sprout",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"blocks\" in FL-108 · Vineyard Harvest & Winery Intake.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Blocks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-108-vineyard-harvest-winery-app",
+          "table": "blocks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "block_code": "block_code",
+            "grower_id": "grower_id",
+            "block_name": "block_name",
+            "variety": "variety",
+            "clone": "clone",
+            "sub_region": "sub_region",
+            "area_hectares_hundredths": "area_hectares_hundredths",
+            "target_baume_tenths": "target_baume_tenths",
+            "estimated_yield_kg": "estimated_yield_kg",
+            "harvest_method": "harvest_method",
+            "status": "status",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "owner_user_id": "owner_user_id",
+            "organic_cert_url": "organic_cert_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-108 · Vineyard Harvest & Winery Intake application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Blocks",
+          "description": "Read-only reporting view bound to SQLite table \"blocks\" in FL-108 · Vineyard Harvest & Winery Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "block_code",
+          "type": "short_text",
+          "label": "Block Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "grower_id",
+          "type": "linked_record",
+          "label": "Grower",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:growers",
+            "displayFieldIds": [
+              "grower_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "block_name",
+          "type": "short_text",
+          "label": "Block Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "variety",
+          "type": "short_text",
+          "label": "Variety",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "clone",
+          "type": "short_text",
+          "label": "Clone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sub_region",
+          "type": "short_text",
+          "label": "Sub Region",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "area_hectares_hundredths",
+          "type": "number",
+          "label": "Area Hectares Hundredths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_baume_tenths",
+          "type": "number",
+          "label": "Target Baume Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_yield_kg",
+          "type": "number",
+          "label": "Estimated Yield Kg",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "harvest_method",
+          "type": "short_text",
+          "label": "Harvest Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "organic_cert_url",
+          "type": "url",
+          "label": "Organic Cert URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Blocks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:blocks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Blocks by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:blocks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Blocks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:blocks",
+                "titleField": "block_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "contracts",
+      "title": "Contracts",
+      "icon": "Sprout",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"contracts\" in FL-108 · Vineyard Harvest & Winery Intake.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Contracts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-108-vineyard-harvest-winery-app",
+          "table": "contracts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "contract_code": "contract_code",
+            "grower_id": "grower_id",
+            "block_id": "block_id",
+            "vintage_year": "vintage_year",
+            "variety": "variety",
+            "contracted_kg": "contracted_kg",
+            "tolerance_pct": "tolerance_pct",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "min_baume_tenths": "min_baume_tenths",
+            "max_baume_tenths": "max_baume_tenths",
+            "status": "status",
+            "price_per_tonne_cents": "price_per_tonne_cents",
+            "baume_bonus_cents_per_t": "baume_bonus_cents_per_t",
+            "freight_cost_cents_per_t": "freight_cost_cents_per_t",
+            "crushing_cost_cents_per_t": "crushing_cost_cents_per_t",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "owner_user_id": "owner_user_id",
+            "contract_doc_url": "contract_doc_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-108 · Vineyard Harvest & Winery Intake application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Contracts",
+          "description": "Read-only reporting view bound to SQLite table \"contracts\" in FL-108 · Vineyard Harvest & Winery Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contract_code",
+          "type": "short_text",
+          "label": "Contract Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "grower_id",
+          "type": "linked_record",
+          "label": "Grower",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:growers",
+            "displayFieldIds": [
+              "grower_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "block_id",
+          "type": "linked_record",
+          "label": "Block",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:blocks",
+            "displayFieldIds": [
+              "block_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "vintage_year",
+          "type": "number",
+          "label": "Vintage Year",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "variety",
+          "type": "short_text",
+          "label": "Variety",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contracted_kg",
+          "type": "number",
+          "label": "Contracted Kg",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "tolerance_pct",
+          "type": "number",
+          "label": "Tolerance Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "min_baume_tenths",
+          "type": "number",
+          "label": "Min Baume Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_baume_tenths",
+          "type": "number",
+          "label": "Max Baume Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "price_per_tonne_cents",
+          "type": "number",
+          "label": "Price Per Tonne (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "baume_bonus_cents_per_t",
+          "type": "number",
+          "label": "Baume Bonus (Cents) Per T",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "freight_cost_cents_per_t",
+          "type": "number",
+          "label": "Freight Cost (Cents) Per T",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "crushing_cost_cents_per_t",
+          "type": "number",
+          "label": "Crushing Cost (Cents) Per T",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contract_doc_url",
+          "type": "url",
+          "label": "Contract Doc URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Contracts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:contracts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Contracts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:contracts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Contracts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:contracts",
+                "titleField": "contract_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "slots",
+      "title": "Slots",
+      "icon": "Sprout",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"slots\" in FL-108 · Vineyard Harvest & Winery Intake.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Slots",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-108-vineyard-harvest-winery-app",
+          "table": "slots",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "slot_code": "slot_code",
+            "slot_date": "slot_date",
+            "window_label": "window_label",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "receiving_bay": "receiving_bay",
+            "variety_focus": "variety_focus",
+            "capacity_kg": "capacity_kg",
+            "status": "status",
+            "notes": "notes",
+            "target_tank_code": "target_tank_code"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-108 · Vineyard Harvest & Winery Intake application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Slots",
+          "description": "Read-only reporting view bound to SQLite table \"slots\" in FL-108 · Vineyard Harvest & Winery Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "slot_code",
+          "type": "short_text",
+          "label": "Slot Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "slot_date",
+          "type": "date",
+          "label": "Slot Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "window_label",
+          "type": "short_text",
+          "label": "Window Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "receiving_bay",
+          "type": "short_text",
+          "label": "Receiving Bay",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "variety_focus",
+          "type": "short_text",
+          "label": "Variety Focus",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity_kg",
+          "type": "number",
+          "label": "Capacity Kg",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_tank_code",
+          "type": "short_text",
+          "label": "Target Tank Code",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Slots",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:slots",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Slots by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:slots",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Slots",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:slots",
+                "titleField": "slot_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "loads",
+      "title": "Loads",
+      "icon": "Sprout",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"loads\" in FL-108 · Vineyard Harvest & Winery Intake.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Loads",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-108-vineyard-harvest-winery-app",
+          "table": "loads",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "load_ref": "load_ref",
+            "grower_id": "grower_id",
+            "block_id": "block_id",
+            "contract_id": "contract_id",
+            "slot_id": "slot_id",
+            "harvest_date": "harvest_date",
+            "scheduled_date": "scheduled_date",
+            "variety": "variety",
+            "driver_name": "driver_name",
+            "vehicle_rego": "vehicle_rego",
+            "bin_count": "bin_count",
+            "expected_kg": "expected_kg",
+            "gross_weight_kg": "gross_weight_kg",
+            "tare_weight_kg": "tare_weight_kg",
+            "net_weight_kg": "net_weight_kg",
+            "active_weight_id": "active_weight_id",
+            "baume_tenths": "baume_tenths",
+            "ph_hundredths": "ph_hundredths",
+            "fruit_temp_tenths_c": "fruit_temp_tenths_c",
+            "mog_pct_tenths": "mog_pct_tenths",
+            "quality_grade": "quality_grade",
+            "status": "status",
+            "flag_reason": "flag_reason",
+            "flag_detail": "flag_detail",
+            "posted_at": "posted_at",
+            "posted_by": "posted_by",
+            "tank_code": "tank_code",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at",
+            "voided_by": "voided_by",
+            "unit_price_cents_per_t": "unit_price_cents_per_t",
+            "gross_value_cents": "gross_value_cents",
+            "freight_cost_cents": "freight_cost_cents",
+            "crushing_cost_cents": "crushing_cost_cents",
+            "gst_cents": "gst_cents",
+            "total_payable_cents": "total_payable_cents",
+            "net_margin_cents": "net_margin_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_reference": "payment_reference",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "grower_acknowledgement": "grower_acknowledgement",
+            "recorded_by": "recorded_by",
+            "owner_user_id": "owner_user_id",
+            "weighbridge_docket_url": "weighbridge_docket_url",
+            "intake_batch_code": "intake_batch_code"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-108 · Vineyard Harvest & Winery Intake application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Loads",
+          "description": "Read-only reporting view bound to SQLite table \"loads\" in FL-108 · Vineyard Harvest & Winery Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "load_ref",
+          "type": "short_text",
+          "label": "Load Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "grower_id",
+          "type": "linked_record",
+          "label": "Grower",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:growers",
+            "displayFieldIds": [
+              "grower_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "block_id",
+          "type": "linked_record",
+          "label": "Block",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:blocks",
+            "displayFieldIds": [
+              "block_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "contract_id",
+          "type": "linked_record",
+          "label": "Contract",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:contracts",
+            "displayFieldIds": [
+              "contract_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "slot_id",
+          "type": "linked_record",
+          "label": "Slot",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:slots",
+            "displayFieldIds": [
+              "slot_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "harvest_date",
+          "type": "date",
+          "label": "Harvest Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_date",
+          "type": "date",
+          "label": "Scheduled Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "variety",
+          "type": "short_text",
+          "label": "Variety",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "driver_name",
+          "type": "short_text",
+          "label": "Driver Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_rego",
+          "type": "short_text",
+          "label": "Vehicle Rego",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bin_count",
+          "type": "number",
+          "label": "Bin Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "expected_kg",
+          "type": "number",
+          "label": "Expected Kg",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gross_weight_kg",
+          "type": "number",
+          "label": "Gross Weight Kg",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tare_weight_kg",
+          "type": "number",
+          "label": "Tare Weight Kg",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "net_weight_kg",
+          "type": "number",
+          "label": "Net Weight Kg",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active_weight_id",
+          "type": "short_text",
+          "label": "Active Weight",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "baume_tenths",
+          "type": "number",
+          "label": "Baume Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ph_hundredths",
+          "type": "number",
+          "label": "Ph Hundredths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fruit_temp_tenths_c",
+          "type": "number",
+          "label": "Fruit Temp Tenths C",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mog_pct_tenths",
+          "type": "number",
+          "label": "Mog Pct Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quality_grade",
+          "type": "short_text",
+          "label": "Quality Grade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "flag_reason",
+          "type": "long_text",
+          "label": "Flag Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "flag_detail",
+          "type": "short_text",
+          "label": "Flag Detail",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "posted_at",
+          "type": "short_text",
+          "label": "Posted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "posted_by",
+          "type": "short_text",
+          "label": "Posted By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tank_code",
+          "type": "short_text",
+          "label": "Tank Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents_per_t",
+          "type": "number",
+          "label": "Unit Price (Cents) Per T",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gross_value_cents",
+          "type": "number",
+          "label": "Gross Value (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "freight_cost_cents",
+          "type": "number",
+          "label": "Freight Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "crushing_cost_cents",
+          "type": "number",
+          "label": "Crushing Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_payable_cents",
+          "type": "number",
+          "label": "Total Payable (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "net_margin_cents",
+          "type": "number",
+          "label": "Net Margin (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_reference",
+          "type": "short_text",
+          "label": "Payment Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "grower_acknowledgement",
+          "type": "short_text",
+          "label": "Grower Acknowledgement",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weighbridge_docket_url",
+          "type": "url",
+          "label": "Weighbridge Docket URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "intake_batch_code",
+          "type": "short_text",
+          "label": "Intake Batch Code",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Loads",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:loads",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Loads by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:loads",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Loads",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:loads",
+                "titleField": "load_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "weights",
+      "title": "Weights",
+      "icon": "Sprout",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"weights\" in FL-108 · Vineyard Harvest & Winery Intake.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Weights",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-108-vineyard-harvest-winery-app",
+          "table": "weights",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ticket_number": "ticket_number",
+            "load_id": "load_id",
+            "grower_id": "grower_id",
+            "weighed_date": "weighed_date",
+            "weighed_time": "weighed_time",
+            "weighbridge_id": "weighbridge_id",
+            "gross_weight_kg": "gross_weight_kg",
+            "tare_weight_kg": "tare_weight_kg",
+            "net_weight_kg": "net_weight_kg",
+            "is_flagged": "is_flagged",
+            "flag_code": "flag_code",
+            "flag_message": "flag_message",
+            "reading_status": "reading_status",
+            "operator_name": "operator_name",
+            "notes": "notes",
+            "owner_user_id": "owner_user_id",
+            "calibration_cert_ref": "calibration_cert_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-108 · Vineyard Harvest & Winery Intake application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Weights",
+          "description": "Read-only reporting view bound to SQLite table \"weights\" in FL-108 · Vineyard Harvest & Winery Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ticket_number",
+          "type": "short_text",
+          "label": "Ticket Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "load_id",
+          "type": "linked_record",
+          "label": "Load",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:loads",
+            "displayFieldIds": [
+              "load_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "grower_id",
+          "type": "linked_record",
+          "label": "Grower",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:growers",
+            "displayFieldIds": [
+              "grower_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "weighed_date",
+          "type": "date",
+          "label": "Weighed Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "weighed_time",
+          "type": "time",
+          "label": "Weighed Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weighbridge_id",
+          "type": "short_text",
+          "label": "Weighbridge",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gross_weight_kg",
+          "type": "number",
+          "label": "Gross Weight Kg",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "tare_weight_kg",
+          "type": "number",
+          "label": "Tare Weight Kg",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "net_weight_kg",
+          "type": "number",
+          "label": "Net Weight Kg",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_flagged",
+          "type": "number",
+          "label": "Is Flagged",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "flag_code",
+          "type": "short_text",
+          "label": "Flag Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "flag_message",
+          "type": "short_text",
+          "label": "Flag Message",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reading_status",
+          "type": "short_text",
+          "label": "Reading Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "operator_name",
+          "type": "short_text",
+          "label": "Operator Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "calibration_cert_ref",
+          "type": "short_text",
+          "label": "Calibration Cert Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Weights",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:weights",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Weights",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:weights",
+                "titleField": "ticket_number",
+                "limit": 10,
+                "subtitleField": "weighed_date"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-108-vineyard-harvest-winery-app",
+      "name": "FL-108 · Vineyard Harvest & Winery Intake",
+      "description": "Vineyard harvest scheduling into winery receiving slots, driver load references, weighbridge gross/tare ticketing that flags tare-above-gross loads before posting, and grower statements comparing delivered vs contracted tonnes by variety and vineyard block.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-108-vineyard-harvest-winery-forms",
+      "name": "FL-108 · Vineyard Harvest & Winery Intake Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-108 · Vineyard Harvest & Winery Intake's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-108-vineyard-harvest-winery-app",
+        "linkedSoftnAppId": "@packApp:fl-108-vineyard-harvest-winery-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "schema-meta",
+          "displayName": "Schema Meta",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "growers",
+          "displayName": "Growers",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "blocks",
+          "displayName": "Blocks",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "contracts",
+          "displayName": "Contracts",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "slots",
+          "displayName": "Slots",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "loads",
+          "displayName": "Loads",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "weights",
+          "displayName": "Weights",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_schema_meta",
+          "kind": "chart",
+          "name": "Total Schema Meta",
+          "spec": {
+            "formId": "@pack:schema-meta",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "kpi_growers",
+          "kind": "chart",
+          "name": "Total Growers",
+          "spec": {
+            "formId": "@pack:growers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_growers",
+          "kind": "chart",
+          "name": "Growers by Status",
+          "spec": {
+            "formId": "@pack:growers",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_blocks",
+          "kind": "chart",
+          "name": "Total Blocks",
+          "spec": {
+            "formId": "@pack:blocks",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_contracts",
+          "kind": "chart",
+          "name": "Total Contracts",
+          "spec": {
+            "formId": "@pack:contracts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Schema Meta",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:schema-meta",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Growers",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:growers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Growers by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:growers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Blocks",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:blocks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Contracts",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:contracts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "schema-meta",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "schema-meta",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "growers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "growers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "blocks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "blocks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "contracts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "contracts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "slots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "slots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "loads",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "loads",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "weights",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "weights",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "schema-meta",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "schema-meta",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "growers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "growers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "blocks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "blocks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "contracts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "contracts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "slots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "slots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "loads",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "loads",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "weights",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "weights",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
