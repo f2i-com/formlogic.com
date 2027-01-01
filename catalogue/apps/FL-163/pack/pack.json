@@ -16,11 +16,11 @@
     "recital planner",
     "duets"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-163-music-recital-planner.softn",
-  "softnArchiveSha256": "7b75c795a6a391e5b4d3647ddf92de885d70a739c7c45a3e8ca0d0ec5ae86305",
+  "softnArchiveSha256": "a00e690b8408513379a0be917cdd00937894036556192277d337c8b2f1c73e95",
   "softnPackAppId": "fl-163-music-recital-planner-app",
   "formsPackAppId": "fl-163-music-recital-planner-forms",
   "priceCents": 0,

@@ -1,1940 +1,1940 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-163-music-recital-planner",
-        "name": "FL-163 · Music Teacher Practice & Recital Planner (SoftN + Reports)",
-        "description": "Music teacher practice assignments, bar-level student questions, repertoire readiness, and recital programme running-order planner with accurate duet timing. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-163",
-            "FL-163",
-            "piano teacher",
-            "music lessons",
-            "music teacher",
-            "piano lessons",
-            "practice log",
-            "recital planner",
-            "duets",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "students",
-            "title": "Students",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"students\" in FL-163 · Music Teacher Practice & Recital Planner.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Students",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-163-music-recital-planner-app",
-                    "table": "students",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "student_code": "student_code",
-                        "display_name": "display_name",
-                        "instrument": "instrument",
-                        "grade_level": "grade_level",
-                        "guardian_contact": "guardian_contact",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-163 · Music Teacher Practice & Recital Planner application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Students",
-                    "description": "Read-only reporting view bound to SQLite table \"students\" in FL-163 · Music Teacher Practice & Recital Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "student_code",
-                    "type": "short_text",
-                    "label": "Student Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "display_name",
-                    "type": "short_text",
-                    "label": "Display Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "instrument",
-                    "type": "short_text",
-                    "label": "Instrument",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "grade_level",
-                    "type": "short_text",
-                    "label": "Grade Level",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guardian_contact",
-                    "type": "short_text",
-                    "label": "Guardian Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Students",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:students",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Students by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:students",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Students",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:students",
-                                "titleField": "student_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "works",
-            "title": "Works",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"works\" in FL-163 · Music Teacher Practice & Recital Planner.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Works",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-163-music-recital-planner-app",
-                    "table": "works",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "work_code": "work_code",
-                        "title": "title",
-                        "composer": "composer",
-                        "instrument": "instrument",
-                        "ensemble_type": "ensemble_type",
-                        "grade_level": "grade_level",
-                        "default_duration_sec": "default_duration_sec",
-                        "sheet_ref_url": "sheet_ref_url",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-163 · Music Teacher Practice & Recital Planner application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Works",
-                    "description": "Read-only reporting view bound to SQLite table \"works\" in FL-163 · Music Teacher Practice & Recital Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "work_code",
-                    "type": "short_text",
-                    "label": "Work Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "composer",
-                    "type": "short_text",
-                    "label": "Composer",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "instrument",
-                    "type": "short_text",
-                    "label": "Instrument",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ensemble_type",
-                    "type": "short_text",
-                    "label": "Ensemble Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "grade_level",
-                    "type": "short_text",
-                    "label": "Grade Level",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_duration_sec",
-                    "type": "number",
-                    "label": "Default Duration Sec",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sheet_ref_url",
-                    "type": "url",
-                    "label": "Sheet Ref URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Works",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:works",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Works by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:works",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Works",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:works",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "assignments",
-            "title": "Assignments",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-163 · Music Teacher Practice & Recital Planner.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Assignments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-163-music-recital-planner-app",
-                    "table": "assignments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "assignment_code": "assignment_code",
-                        "student_id": "student_id",
-                        "work_id": "work_id",
-                        "owner_user_id": "owner_user_id",
-                        "assigned_date": "assigned_date",
-                        "target_ready_date": "target_ready_date",
-                        "weekly_goal_min": "weekly_goal_min",
-                        "target_bars": "target_bars",
-                        "part_role": "part_role",
-                        "readiness": "readiness",
-                        "teacher_notes": "teacher_notes",
-                        "target_bpm": "target_bpm"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-163 · Music Teacher Practice & Recital Planner application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Assignments",
-                    "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-163 · Music Teacher Practice & Recital Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assignment_code",
-                    "type": "short_text",
-                    "label": "Assignment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "student_id",
-                    "type": "linked_record",
-                    "label": "Student",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:students",
-                        "displayFieldIds": [
-                            "student_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "work_id",
-                    "type": "linked_record",
-                    "label": "Work",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:works",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_date",
-                    "type": "date",
-                    "label": "Assigned Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "target_ready_date",
-                    "type": "date",
-                    "label": "Target Ready Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "weekly_goal_min",
-                    "type": "number",
-                    "label": "Weekly Goal Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_bars",
-                    "type": "short_text",
-                    "label": "Target Bars",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "part_role",
-                    "type": "short_text",
-                    "label": "Part Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "readiness",
-                    "type": "short_text",
-                    "label": "Readiness",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "teacher_notes",
-                    "type": "long_text",
-                    "label": "Teacher Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_bpm",
-                    "type": "number",
-                    "label": "Target Bpm",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Assignments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:assignments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Assignments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:assignments",
-                                "titleField": "assignment_code",
-                                "limit": 10,
-                                "subtitleField": "assigned_date"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "logs",
-            "title": "Logs",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"logs\" in FL-163 · Music Teacher Practice & Recital Planner.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Logs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-163-music-recital-planner-app",
-                    "table": "logs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "log_code": "log_code",
-                        "assignment_id": "assignment_id",
-                        "student_id": "student_id",
-                        "owner_user_id": "owner_user_id",
-                        "practiced_date": "practiced_date",
-                        "duration_min": "duration_min",
-                        "bar_section": "bar_section",
-                        "question_text": "question_text",
-                        "teacher_reply": "teacher_reply",
-                        "recorded_by": "recorded_by",
-                        "status": "status",
-                        "voided_at": "voided_at",
-                        "void_reason": "void_reason",
-                        "self_rating": "self_rating"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-163 · Music Teacher Practice & Recital Planner application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Logs",
-                    "description": "Read-only reporting view bound to SQLite table \"logs\" in FL-163 · Music Teacher Practice & Recital Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "log_code",
-                    "type": "short_text",
-                    "label": "Log Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "assignment_id",
-                    "type": "linked_record",
-                    "label": "Assignment",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:assignments",
-                        "displayFieldIds": [
-                            "assignment_code",
-                            "assigned_date"
-                        ]
-                    }
-                },
-                {
-                    "id": "student_id",
-                    "type": "linked_record",
-                    "label": "Student",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:students",
-                        "displayFieldIds": [
-                            "student_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "practiced_date",
-                    "type": "date",
-                    "label": "Practiced Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_min",
-                    "type": "number",
-                    "label": "Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bar_section",
-                    "type": "short_text",
-                    "label": "Bar Section",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "question_text",
-                    "type": "short_text",
-                    "label": "Question Text",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "teacher_reply",
-                    "type": "short_text",
-                    "label": "Teacher Reply",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "self_rating",
-                    "type": "number",
-                    "label": "Self Rating",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Logs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:logs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Logs by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:logs",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Logs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:logs",
-                                "titleField": "log_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "recitals",
-            "title": "Recitals",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"recitals\" in FL-163 · Music Teacher Practice & Recital Planner.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Recitals",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-163-music-recital-planner-app",
-                    "table": "recitals",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "recital_code": "recital_code",
-                        "title": "title",
-                        "recital_date": "recital_date",
-                        "start_time": "start_time",
-                        "venue_name": "venue_name",
-                        "venue_address": "venue_address",
-                        "changeover_sec": "changeover_sec",
-                        "intermission_sec": "intermission_sec",
-                        "entry_fee_cents": "entry_fee_cents",
-                        "venue_cost_cents": "venue_cost_cents",
-                        "tickets_collected_cents": "tickets_collected_cents",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "cancelled_at": "cancelled_at",
-                        "cancel_reason": "cancel_reason",
-                        "dress_rehearsal_date": "dress_rehearsal_date"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-163 · Music Teacher Practice & Recital Planner application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Recitals",
-                    "description": "Read-only reporting view bound to SQLite table \"recitals\" in FL-163 · Music Teacher Practice & Recital Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recital_code",
-                    "type": "short_text",
-                    "label": "Recital Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recital_date",
-                    "type": "date",
-                    "label": "Recital Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_name",
-                    "type": "short_text",
-                    "label": "Venue Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_address",
-                    "type": "long_text",
-                    "label": "Venue Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "changeover_sec",
-                    "type": "number",
-                    "label": "Changeover Sec",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "intermission_sec",
-                    "type": "number",
-                    "label": "Intermission Sec",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_fee_cents",
-                    "type": "number",
-                    "label": "Entry Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_cost_cents",
-                    "type": "number",
-                    "label": "Venue Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tickets_collected_cents",
-                    "type": "number",
-                    "label": "Tickets Collected (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dress_rehearsal_date",
-                    "type": "date",
-                    "label": "Dress Rehearsal Date",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Recitals",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:recitals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Recitals by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:recitals",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Recitals",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:recitals",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "performances",
-            "title": "Performances",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"performances\" in FL-163 · Music Teacher Practice & Recital Planner.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Performances",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-163-music-recital-planner-app",
-                    "table": "performances",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "slot_code": "slot_code",
-                        "recital_id": "recital_id",
-                        "work_id": "work_id",
-                        "slot_order": "slot_order",
-                        "slot_type": "slot_type",
-                        "duration_sec": "duration_sec",
-                        "accompanist_name": "accompanist_name",
-                        "stage_notes": "stage_notes",
-                        "status": "status",
-                        "cancelled_at": "cancelled_at",
-                        "cancel_reason": "cancel_reason",
-                        "programme_note": "programme_note"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-163 · Music Teacher Practice & Recital Planner application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Performances",
-                    "description": "Read-only reporting view bound to SQLite table \"performances\" in FL-163 · Music Teacher Practice & Recital Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "slot_code",
-                    "type": "short_text",
-                    "label": "Slot Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recital_id",
-                    "type": "linked_record",
-                    "label": "Recital",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:recitals",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "work_id",
-                    "type": "linked_record",
-                    "label": "Work",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:works",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "slot_order",
-                    "type": "number",
-                    "label": "Slot Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "slot_type",
-                    "type": "short_text",
-                    "label": "Slot Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_sec",
-                    "type": "number",
-                    "label": "Duration Sec",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accompanist_name",
-                    "type": "short_text",
-                    "label": "Accompanist Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stage_notes",
-                    "type": "long_text",
-                    "label": "Stage Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "programme_note",
-                    "type": "short_text",
-                    "label": "Programme Note",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Performances",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:performances",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Performances by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:performances",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Performances",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:performances",
-                                "titleField": "slot_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "performance-students",
-            "title": "Performance Students",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"performance_students\" in FL-163 · Music Teacher Practice & Recital Planner.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Performance Students",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-163-music-recital-planner-app",
-                    "table": "performance_students",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "performance_id": "performance_id",
-                        "recital_id": "recital_id",
-                        "student_id": "student_id",
-                        "assignment_id": "assignment_id",
-                        "owner_user_id": "owner_user_id",
-                        "credit_role": "credit_role",
-                        "billing_order": "billing_order"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-163 · Music Teacher Practice & Recital Planner application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Performance Students",
-                    "description": "Read-only reporting view bound to SQLite table \"performance_students\" in FL-163 · Music Teacher Practice & Recital Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "performance_id",
-                    "type": "linked_record",
-                    "label": "Performance",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:performances",
-                        "displayFieldIds": [
-                            "slot_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "recital_id",
-                    "type": "linked_record",
-                    "label": "Recital",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:recitals",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "student_id",
-                    "type": "linked_record",
-                    "label": "Student",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:students",
-                        "displayFieldIds": [
-                            "student_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "assignment_id",
-                    "type": "linked_record",
-                    "label": "Assignment",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:assignments",
-                        "displayFieldIds": [
-                            "assignment_code",
-                            "assigned_date"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "credit_role",
-                    "type": "short_text",
-                    "label": "Credit Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_order",
-                    "type": "number",
-                    "label": "Billing Order",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Performance Students",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:performance-students",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Performance Students",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:performance-students",
-                                "titleField": "credit_role",
-                                "limit": 10,
-                                "subtitleField": "billing_order"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-163-music-recital-planner-app",
-            "name": "FL-163 · Music Teacher Practice & Recital Planner",
-            "description": "Music teacher practice assignments, bar-level student questions, repertoire readiness, and recital programme running-order planner with accurate duet timing.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-163-music-recital-planner-forms",
-            "name": "FL-163 · Music Teacher Practice & Recital Planner Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-163 · Music Teacher Practice & Recital Planner's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-163-music-recital-planner-app",
-                "linkedSoftnAppId": "@packApp:fl-163-music-recital-planner-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "students",
-                    "displayName": "Students",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "works",
-                    "displayName": "Works",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "assignments",
-                    "displayName": "Assignments",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "logs",
-                    "displayName": "Logs",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "recitals",
-                    "displayName": "Recitals",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "performances",
-                    "displayName": "Performances",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "performance-students",
-                    "displayName": "Performance Students",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_students",
-                    "kind": "chart",
-                    "name": "Total Students",
-                    "spec": {
-                        "formId": "@pack:students",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_students",
-                    "kind": "chart",
-                    "name": "Students by Status",
-                    "spec": {
-                        "formId": "@pack:students",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_works",
-                    "kind": "chart",
-                    "name": "Total Works",
-                    "spec": {
-                        "formId": "@pack:works",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_works",
-                    "kind": "chart",
-                    "name": "Works by Status",
-                    "spec": {
-                        "formId": "@pack:works",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_assignments",
-                    "kind": "chart",
-                    "name": "Total Assignments",
-                    "spec": {
-                        "formId": "@pack:assignments",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_logs",
-                    "kind": "chart",
-                    "name": "Total Logs",
-                    "spec": {
-                        "formId": "@pack:logs",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Students",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:students",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Students by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:students",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Works",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:works",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Works by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:works",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Assignments",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:assignments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Logs",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:logs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "students",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "students",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "works",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "works",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "logs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "logs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "recitals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "recitals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "performances",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "performances",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "performance-students",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "performance-students",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "students",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "students",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "works",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "works",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "logs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "logs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "recitals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "recitals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "performances",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "performances",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "performance-students",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "performance-students",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-163-music-recital-planner",
+    "name": "FL-163 · Music Teacher Practice & Recital Planner (SoftN + Reports)",
+    "description": "Music teacher practice assignments, bar-level student questions, repertoire readiness, and recital programme running-order planner with accurate duet timing. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-163",
+      "FL-163",
+      "piano teacher",
+      "music lessons",
+      "music teacher",
+      "piano lessons",
+      "practice log",
+      "recital planner",
+      "duets",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "students",
+      "title": "Students",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"students\" in FL-163 · Music Teacher Practice & Recital Planner.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Students",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-163-music-recital-planner-app",
+          "table": "students",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "student_code": "student_code",
+            "display_name": "display_name",
+            "instrument": "instrument",
+            "grade_level": "grade_level",
+            "guardian_contact": "guardian_contact",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-163 · Music Teacher Practice & Recital Planner application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Students",
+          "description": "Read-only reporting view bound to SQLite table \"students\" in FL-163 · Music Teacher Practice & Recital Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "student_code",
+          "type": "short_text",
+          "label": "Student Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "display_name",
+          "type": "short_text",
+          "label": "Display Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "instrument",
+          "type": "short_text",
+          "label": "Instrument",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "grade_level",
+          "type": "short_text",
+          "label": "Grade Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guardian_contact",
+          "type": "short_text",
+          "label": "Guardian Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Students",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:students",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Students by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:students",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Students",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:students",
+                "titleField": "student_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "works",
+      "title": "Works",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"works\" in FL-163 · Music Teacher Practice & Recital Planner.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Works",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-163-music-recital-planner-app",
+          "table": "works",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "work_code": "work_code",
+            "title": "title",
+            "composer": "composer",
+            "instrument": "instrument",
+            "ensemble_type": "ensemble_type",
+            "grade_level": "grade_level",
+            "default_duration_sec": "default_duration_sec",
+            "sheet_ref_url": "sheet_ref_url",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-163 · Music Teacher Practice & Recital Planner application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Works",
+          "description": "Read-only reporting view bound to SQLite table \"works\" in FL-163 · Music Teacher Practice & Recital Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_code",
+          "type": "short_text",
+          "label": "Work Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "composer",
+          "type": "short_text",
+          "label": "Composer",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "instrument",
+          "type": "short_text",
+          "label": "Instrument",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ensemble_type",
+          "type": "short_text",
+          "label": "Ensemble Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "grade_level",
+          "type": "short_text",
+          "label": "Grade Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_duration_sec",
+          "type": "number",
+          "label": "Default Duration Sec",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sheet_ref_url",
+          "type": "url",
+          "label": "Sheet Ref URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Works",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:works",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Works by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:works",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Works",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:works",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "assignments",
+      "title": "Assignments",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-163 · Music Teacher Practice & Recital Planner.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Assignments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-163-music-recital-planner-app",
+          "table": "assignments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "assignment_code": "assignment_code",
+            "student_id": "student_id",
+            "work_id": "work_id",
+            "owner_user_id": "owner_user_id",
+            "assigned_date": "assigned_date",
+            "target_ready_date": "target_ready_date",
+            "weekly_goal_min": "weekly_goal_min",
+            "target_bars": "target_bars",
+            "part_role": "part_role",
+            "readiness": "readiness",
+            "teacher_notes": "teacher_notes",
+            "target_bpm": "target_bpm"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-163 · Music Teacher Practice & Recital Planner application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Assignments",
+          "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-163 · Music Teacher Practice & Recital Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assignment_code",
+          "type": "short_text",
+          "label": "Assignment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "student_id",
+          "type": "linked_record",
+          "label": "Student",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:students",
+            "displayFieldIds": [
+              "student_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "work_id",
+          "type": "linked_record",
+          "label": "Work",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:works",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_date",
+          "type": "date",
+          "label": "Assigned Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "target_ready_date",
+          "type": "date",
+          "label": "Target Ready Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "weekly_goal_min",
+          "type": "number",
+          "label": "Weekly Goal Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_bars",
+          "type": "short_text",
+          "label": "Target Bars",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "part_role",
+          "type": "short_text",
+          "label": "Part Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "readiness",
+          "type": "short_text",
+          "label": "Readiness",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "teacher_notes",
+          "type": "long_text",
+          "label": "Teacher Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_bpm",
+          "type": "number",
+          "label": "Target Bpm",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Assignments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assignments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Assignments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:assignments",
+                "titleField": "assignment_code",
+                "limit": 10,
+                "subtitleField": "assigned_date"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "logs",
+      "title": "Logs",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"logs\" in FL-163 · Music Teacher Practice & Recital Planner.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Logs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-163-music-recital-planner-app",
+          "table": "logs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "log_code": "log_code",
+            "assignment_id": "assignment_id",
+            "student_id": "student_id",
+            "owner_user_id": "owner_user_id",
+            "practiced_date": "practiced_date",
+            "duration_min": "duration_min",
+            "bar_section": "bar_section",
+            "question_text": "question_text",
+            "teacher_reply": "teacher_reply",
+            "recorded_by": "recorded_by",
+            "status": "status",
+            "voided_at": "voided_at",
+            "void_reason": "void_reason",
+            "self_rating": "self_rating"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-163 · Music Teacher Practice & Recital Planner application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Logs",
+          "description": "Read-only reporting view bound to SQLite table \"logs\" in FL-163 · Music Teacher Practice & Recital Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "log_code",
+          "type": "short_text",
+          "label": "Log Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "assignment_id",
+          "type": "linked_record",
+          "label": "Assignment",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:assignments",
+            "displayFieldIds": [
+              "assignment_code",
+              "assigned_date"
+            ]
+          }
+        },
+        {
+          "id": "student_id",
+          "type": "linked_record",
+          "label": "Student",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:students",
+            "displayFieldIds": [
+              "student_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "practiced_date",
+          "type": "date",
+          "label": "Practiced Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duration_min",
+          "type": "number",
+          "label": "Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bar_section",
+          "type": "short_text",
+          "label": "Bar Section",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "question_text",
+          "type": "short_text",
+          "label": "Question Text",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "teacher_reply",
+          "type": "short_text",
+          "label": "Teacher Reply",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "self_rating",
+          "type": "number",
+          "label": "Self Rating",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Logs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:logs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Logs by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:logs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Logs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:logs",
+                "titleField": "log_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "recitals",
+      "title": "Recitals",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"recitals\" in FL-163 · Music Teacher Practice & Recital Planner.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Recitals",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-163-music-recital-planner-app",
+          "table": "recitals",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "recital_code": "recital_code",
+            "title": "title",
+            "recital_date": "recital_date",
+            "start_time": "start_time",
+            "venue_name": "venue_name",
+            "venue_address": "venue_address",
+            "changeover_sec": "changeover_sec",
+            "intermission_sec": "intermission_sec",
+            "entry_fee_cents": "entry_fee_cents",
+            "venue_cost_cents": "venue_cost_cents",
+            "tickets_collected_cents": "tickets_collected_cents",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "cancelled_at": "cancelled_at",
+            "cancel_reason": "cancel_reason",
+            "dress_rehearsal_date": "dress_rehearsal_date"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-163 · Music Teacher Practice & Recital Planner application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Recitals",
+          "description": "Read-only reporting view bound to SQLite table \"recitals\" in FL-163 · Music Teacher Practice & Recital Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recital_code",
+          "type": "short_text",
+          "label": "Recital Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recital_date",
+          "type": "date",
+          "label": "Recital Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_name",
+          "type": "short_text",
+          "label": "Venue Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_address",
+          "type": "long_text",
+          "label": "Venue Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "changeover_sec",
+          "type": "number",
+          "label": "Changeover Sec",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "intermission_sec",
+          "type": "number",
+          "label": "Intermission Sec",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entry_fee_cents",
+          "type": "number",
+          "label": "Entry Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_cost_cents",
+          "type": "number",
+          "label": "Venue Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tickets_collected_cents",
+          "type": "number",
+          "label": "Tickets Collected (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dress_rehearsal_date",
+          "type": "date",
+          "label": "Dress Rehearsal Date",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Recitals",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:recitals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Recitals by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:recitals",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Recitals",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:recitals",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "performances",
+      "title": "Performances",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"performances\" in FL-163 · Music Teacher Practice & Recital Planner.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Performances",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-163-music-recital-planner-app",
+          "table": "performances",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "slot_code": "slot_code",
+            "recital_id": "recital_id",
+            "work_id": "work_id",
+            "slot_order": "slot_order",
+            "slot_type": "slot_type",
+            "duration_sec": "duration_sec",
+            "accompanist_name": "accompanist_name",
+            "stage_notes": "stage_notes",
+            "status": "status",
+            "cancelled_at": "cancelled_at",
+            "cancel_reason": "cancel_reason",
+            "programme_note": "programme_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-163 · Music Teacher Practice & Recital Planner application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Performances",
+          "description": "Read-only reporting view bound to SQLite table \"performances\" in FL-163 · Music Teacher Practice & Recital Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "slot_code",
+          "type": "short_text",
+          "label": "Slot Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recital_id",
+          "type": "linked_record",
+          "label": "Recital",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:recitals",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "work_id",
+          "type": "linked_record",
+          "label": "Work",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:works",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "slot_order",
+          "type": "number",
+          "label": "Slot Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "slot_type",
+          "type": "short_text",
+          "label": "Slot Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duration_sec",
+          "type": "number",
+          "label": "Duration Sec",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accompanist_name",
+          "type": "short_text",
+          "label": "Accompanist Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stage_notes",
+          "type": "long_text",
+          "label": "Stage Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "programme_note",
+          "type": "short_text",
+          "label": "Programme Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Performances",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:performances",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Performances by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:performances",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Performances",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:performances",
+                "titleField": "slot_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "performance-students",
+      "title": "Performance Students",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"performance_students\" in FL-163 · Music Teacher Practice & Recital Planner.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Performance Students",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-163-music-recital-planner-app",
+          "table": "performance_students",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "performance_id": "performance_id",
+            "recital_id": "recital_id",
+            "student_id": "student_id",
+            "assignment_id": "assignment_id",
+            "owner_user_id": "owner_user_id",
+            "credit_role": "credit_role",
+            "billing_order": "billing_order"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-163 · Music Teacher Practice & Recital Planner application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Performance Students",
+          "description": "Read-only reporting view bound to SQLite table \"performance_students\" in FL-163 · Music Teacher Practice & Recital Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "performance_id",
+          "type": "linked_record",
+          "label": "Performance",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:performances",
+            "displayFieldIds": [
+              "slot_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "recital_id",
+          "type": "linked_record",
+          "label": "Recital",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:recitals",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "student_id",
+          "type": "linked_record",
+          "label": "Student",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:students",
+            "displayFieldIds": [
+              "student_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "assignment_id",
+          "type": "linked_record",
+          "label": "Assignment",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:assignments",
+            "displayFieldIds": [
+              "assignment_code",
+              "assigned_date"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "credit_role",
+          "type": "short_text",
+          "label": "Credit Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_order",
+          "type": "number",
+          "label": "Billing Order",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Performance Students",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:performance-students",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Performance Students",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:performance-students",
+                "titleField": "credit_role",
+                "limit": 10,
+                "subtitleField": "billing_order"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-163-music-recital-planner-app",
+      "name": "FL-163 · Music Teacher Practice & Recital Planner",
+      "description": "Music teacher practice assignments, bar-level student questions, repertoire readiness, and recital programme running-order planner with accurate duet timing.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-163-music-recital-planner-forms",
+      "name": "FL-163 · Music Teacher Practice & Recital Planner Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-163 · Music Teacher Practice & Recital Planner's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-163-music-recital-planner-app",
+        "linkedSoftnAppId": "@packApp:fl-163-music-recital-planner-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "students",
+          "displayName": "Students",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "works",
+          "displayName": "Works",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "assignments",
+          "displayName": "Assignments",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "logs",
+          "displayName": "Logs",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "recitals",
+          "displayName": "Recitals",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "performances",
+          "displayName": "Performances",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "performance-students",
+          "displayName": "Performance Students",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_students",
+          "kind": "chart",
+          "name": "Total Students",
+          "spec": {
+            "formId": "@pack:students",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_students",
+          "kind": "chart",
+          "name": "Students by Status",
+          "spec": {
+            "formId": "@pack:students",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_works",
+          "kind": "chart",
+          "name": "Total Works",
+          "spec": {
+            "formId": "@pack:works",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_works",
+          "kind": "chart",
+          "name": "Works by Status",
+          "spec": {
+            "formId": "@pack:works",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_assignments",
+          "kind": "chart",
+          "name": "Total Assignments",
+          "spec": {
+            "formId": "@pack:assignments",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_logs",
+          "kind": "chart",
+          "name": "Total Logs",
+          "spec": {
+            "formId": "@pack:logs",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Students",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:students",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Students by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:students",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Works",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:works",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Works by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:works",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Assignments",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:assignments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Logs",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:logs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "students",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "students",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "works",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "works",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "logs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "logs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "recitals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "recitals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "performances",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "performances",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "performance-students",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "performance-students",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "students",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "students",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "works",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "works",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "logs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "logs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "recitals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "recitals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "performances",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "performances",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "performance-students",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "performance-students",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
