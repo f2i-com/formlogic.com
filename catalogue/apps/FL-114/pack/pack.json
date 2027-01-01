@@ -11,11 +11,11 @@
     "core library",
     "geological samples"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-114-drill-core-sample-register.softn",
-  "softnArchiveSha256": "66c587f00c94bb1acd249a4038301fae9290ed6815cc111e0091da8e41447798",
+  "softnArchiveSha256": "c8cac471c044ce97c853c4c6684e944976bdab3bfe36a65345402d897575db42",
   "softnPackAppId": "fl-114-drill-core-sample-register-app",
   "formsPackAppId": "fl-114-drill-core-sample-register-forms",
   "priceCents": 0,

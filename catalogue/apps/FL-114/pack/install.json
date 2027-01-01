@@ -4,7 +4,7 @@
     "id": "fl-114-drill-core-sample-register",
     "name": "FL-114 · Drill Core Tray & Sample Register (SoftN + Reports)",
     "description": "Core library and geological sample register where exploration teams assign trays to depth intervals, record rack positions and tray photos, log lithology, request sample intervals and build laboratory dispatch lists, with a hole-by-hole depth strip that raises visible gap and overlap exceptions and blocks dispatch until overlaps are resolved. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-114",

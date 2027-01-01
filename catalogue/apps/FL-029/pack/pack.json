@@ -11,11 +11,11 @@
     "land survey",
     "survey bookings"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-029-survey-field-records.softn",
-  "softnArchiveSha256": "64852790186f859d1a83014bce8a7f031a189df699bafbf03a68c96ab51520c8",
+  "softnArchiveSha256": "ef150e5c03e9c36dbe71a766990d3d7a0f4b466e74c1b3873229e33016af3d0b",
   "softnPackAppId": "fl-029-survey-field-records-app",
   "formsPackAppId": "fl-029-survey-field-records-forms",
   "priceCents": 0,

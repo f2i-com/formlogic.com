@@ -11,11 +11,11 @@
     "trade show",
     "exhibitor services"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-198-exhibition-stand-orders.softn",
-  "softnArchiveSha256": "f02a910561332f4c8e43a0e01abf91082ac442cf6f1ad300c61bd1986bc96a07",
+  "softnArchiveSha256": "8759c2da2ad003800e8d79dc81535d8144c327f884d32b1ed0e09dfa3ed381fc",
   "softnPackAppId": "fl-198-exhibition-stand-orders-app",
   "formsPackAppId": "fl-198-exhibition-stand-orders-forms",
   "priceCents": 0,
