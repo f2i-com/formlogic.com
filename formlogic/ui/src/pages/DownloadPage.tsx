@@ -28,6 +28,13 @@ function detectPlatform(): Platform {
   return 'unknown';
 }
 
+/** What OAIY publishes for a desktop, and for which machines. */
+const INSTALLERS: Partial<Record<Platform, { name: string; machines: string }>> = {
+  windows: { name: 'Windows', machines: 'For 64-bit Windows.' },
+  macos: { name: 'Mac', machines: 'For Macs with Apple silicon.' },
+  linux: { name: 'Linux', machines: 'For 64-bit Intel and AMD computers.' },
+};
+
 const PLATFORM_LABELS: Record<Platform, string> = {
   windows: 'Windows',
   macos: 'macOS',
@@ -40,7 +47,7 @@ const PLATFORM_LABELS: Record<Platform, string> = {
 export function DownloadPage() {
   useDocumentTitle('Download OAIY');
   const platform = useMemo(() => detectPlatform(), []);
-  const hasInstaller = platform === 'windows';
+  const installer = INSTALLERS[platform];
 
   return (
     <div className="min-h-[100dvh] w-full overflow-x-clip flex flex-col items-center justify-center px-6 py-16 bg-white dark:bg-slate-950">
@@ -50,12 +57,12 @@ export function DownloadPage() {
         </div>
         <h1 className="mt-6 text-3xl font-bold tracking-tight text-gray-900 dark:text-white">Get OAIY for your desktop</h1>
         <p className="mt-3 text-sm leading-relaxed text-gray-600 dark:text-slate-300">
-          Connect your Windows computer to FormLogic to run local AI models, pair hardware
+          Connect your computer to FormLogic to run local AI models, pair hardware
           and keep automations running when your browser is closed.
         </p>
 
         <div className="mt-8 flex flex-col gap-3 text-left">
-          {hasInstaller ? (
+          {installer ? (
             <>
               <a
                 href={OAIY_URL}
@@ -65,8 +72,8 @@ export function DownloadPage() {
               >
                 <Monitor className="h-5 w-5 shrink-0" />
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold">Get OAIY for Windows</span>
-                  <span className="block text-xs opacity-80">Installs from oaiy.com, then pairs with this account from Settings</span>
+                  <span className="block text-sm font-semibold">Get OAIY for {installer.name}</span>
+                  <span className="block text-xs opacity-80">{installer.machines} Installs from oaiy.com, then pairs with this account from Settings</span>
                 </span>
               </a>
             </>
@@ -78,7 +85,7 @@ export function DownloadPage() {
                   No installer for {PLATFORM_LABELS[platform]} yet
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-gray-500 dark:text-slate-400">
-                  OAIY currently ships for Windows only. On {PLATFORM_LABELS[platform]}, use the web app —
+                  OAIY comes for Windows, Mac and Linux computers. On {PLATFORM_LABELS[platform]}, use the web app —
                   you can install it to your home screen from your browser's menu for an app-like experience.
                 </p>
               </div>
@@ -96,7 +103,7 @@ export function DownloadPage() {
             </span>
           </Link>
 
-          {!hasInstaller && (
+          {!installer && (
             <a
               href={OAIY_URL}
               target="_blank"

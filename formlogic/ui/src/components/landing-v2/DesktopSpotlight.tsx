@@ -119,8 +119,8 @@ export function DesktopSpotlight() {
             </a>
           </div>
           <span className="lv2-desktop__note">
-            <Monitor size={15} /> Windows desktop UI today; a Linux headless runtime is also
-            available. The web app works everywhere.
+            <Monitor size={15} /> For Windows, Linux and Macs with Apple silicon, or a Linux server
+            with no screen. The web app works everywhere.
           </span>
         </div>
       </div>

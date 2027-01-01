@@ -470,7 +470,7 @@ Security controls include server-enforced RBAC, HttpOnly session cookies, CSRF p
 <summary><strong>Current beta boundaries</strong></summary>
 
 - The hosted service is in public beta.
-- The paired desktop (OAIY) currently targets Windows; the web app works across modern browsers.
+- The paired desktop (OAIY) runs on Windows, Linux and Macs with Apple silicon; the web app works across modern browsers.
 - Aokie is a Windows hardware beta and only catalogued Bluetooth dongles are supported.
 - Aokie auto-answer defaults off and must be explicitly enabled.
 - Local models are the default Aokie path; configured remote providers receive the data required for their request.
