@@ -11,11 +11,11 @@
     "bridal makeup",
     "wedding stylist"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-153-mobile-wedding-beauty.softn",
-  "softnArchiveSha256": "0eeff9b5b77cd8e55175a032ea36325d06b85053034edd791da3e8574dd03711",
+  "softnArchiveSha256": "db30ea3364e425cd7aaaab204436589fd742c516ecdf64180700e1f9d6c88ffe",
   "softnPackAppId": "fl-153-mobile-wedding-beauty-app",
   "formsPackAppId": "fl-153-mobile-wedding-beauty-forms",
   "priceCents": 0,

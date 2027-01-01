@@ -11,11 +11,11 @@
     "barbershop",
     "haircut waitlist"
   ],
-  "version": "1.1.1",
+  "version": "1.2.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-151-barber-walk-in-queue.softn",
-  "softnArchiveSha256": "203eedfdb9893298e4c8999d1bc0820be9a3afac832b78aeb30e60e80b251d11",
+  "softnArchiveSha256": "8e3981f0628e6658bed14dcaee5bdc440c943309ef7b66610f9571b0d9610fb0",
   "softnPackAppId": "fl-151-barber-walk-in-queue-app",
   "formsPackAppId": "fl-151-barber-walk-in-queue-forms",
   "priceCents": 0,

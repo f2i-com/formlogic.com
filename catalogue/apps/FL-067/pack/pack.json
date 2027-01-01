@@ -13,11 +13,11 @@
     "rooming list",
     "activity planner"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-067-group-retreat-planner.softn",
-  "softnArchiveSha256": "b96bd5ec71b7af3f4c73e6b8a59c5ab83ae8a1c512a636929f3734674ce7594f",
+  "softnArchiveSha256": "4c64ed8341b9ceae0ba1b20e478ecee0b2288bd43c941a4345f20cd8de125d8c",
   "softnPackAppId": "fl-067-group-retreat-planner-app",
   "formsPackAppId": "fl-067-group-retreat-planner-forms",
   "priceCents": 0,

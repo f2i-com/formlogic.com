@@ -1,2040 +1,2040 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-067-group-retreat-planner",
-        "name": "FL-067 · Group Retreat Rooming & Activity Planner (SoftN + Reports)",
-        "description": "Retreat hosts collect accommodation preferences, allocate shared rooms, swap beds, and schedule small-group workshops. Facilitators receive attendance lists for their own activities, coordinators spot overlapping workshops and dietary needs, and a room change always leaves workshop choices intact. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-067",
-            "FL-067",
-            "retreat organiser",
-            "residential workshop",
-            "rooming list",
-            "activity planner",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "retreats",
-            "title": "Retreats",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"retreats\" in FL-067 · Group Retreat Rooming & Activity Planner.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Retreats",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-067-group-retreat-planner-app",
-                    "table": "retreats",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "retreat_code": "retreat_code",
-                        "name": "name",
-                        "venue_name": "venue_name",
-                        "venue_address": "venue_address",
-                        "venue_url": "venue_url",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "default_session_cap": "default_session_cap",
-                        "max_sessions_per_guest": "max_sessions_per_guest",
-                        "base_fee_cents": "base_fee_cents",
-                        "currency": "currency",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "venue_wholesale_cost_cents": "venue_wholesale_cost_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-067 · Group Retreat Rooming & Activity Planner application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Retreats",
-                    "description": "Read-only reporting view bound to SQLite table \"retreats\" in FL-067 · Group Retreat Rooming & Activity Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retreat_code",
-                    "type": "short_text",
-                    "label": "Retreat Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_name",
-                    "type": "short_text",
-                    "label": "Venue Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_address",
-                    "type": "long_text",
-                    "label": "Venue Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_url",
-                    "type": "url",
-                    "label": "Venue URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_date",
-                    "type": "date",
-                    "label": "End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "default_session_cap",
-                    "type": "number",
-                    "label": "Default Session Cap",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_sessions_per_guest",
-                    "type": "number",
-                    "label": "Max Sessions Per Guest",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "base_fee_cents",
-                    "type": "number",
-                    "label": "Base Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "currency",
-                    "type": "short_text",
-                    "label": "Currency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_wholesale_cost_cents",
-                    "type": "number",
-                    "label": "Venue Wholesale Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Retreats",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:retreats",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Retreats by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:retreats",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Retreats",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:retreats",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "rooms",
-            "title": "Rooms",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-067 · Group Retreat Rooming & Activity Planner.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Rooms",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-067-group-retreat-planner-app",
-                    "table": "rooms",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "retreat_id": "retreat_id",
-                        "room_code": "room_code",
-                        "name": "name",
-                        "building_wing": "building_wing",
-                        "accommodation_type": "accommodation_type",
-                        "bed_config": "bed_config",
-                        "capacity": "capacity",
-                        "rate_cents": "rate_cents",
-                        "accessible": "accessible",
-                        "quiet_zone": "quiet_zone",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "venue_cost_cents": "venue_cost_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-067 · Group Retreat Rooming & Activity Planner application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Rooms",
-                    "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-067 · Group Retreat Rooming & Activity Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retreat_id",
-                    "type": "linked_record",
-                    "label": "Retreat",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:retreats",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "room_code",
-                    "type": "short_text",
-                    "label": "Room Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "building_wing",
-                    "type": "short_text",
-                    "label": "Building Wing",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accommodation_type",
-                    "type": "short_text",
-                    "label": "Accommodation Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bed_config",
-                    "type": "short_text",
-                    "label": "Bed Config",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity",
-                    "type": "number",
-                    "label": "Capacity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rate_cents",
-                    "type": "number",
-                    "label": "Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accessible",
-                    "type": "number",
-                    "label": "Accessible",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quiet_zone",
-                    "type": "number",
-                    "label": "Quiet Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_cost_cents",
-                    "type": "number",
-                    "label": "Venue Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Rooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Rooms by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Rooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:rooms",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "guests",
-            "title": "Guests",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"guests\" in FL-067 · Group Retreat Rooming & Activity Planner.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Guests",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-067-group-retreat-planner-app",
-                    "table": "guests",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "guest_code": "guest_code",
-                        "retreat_id": "retreat_id",
-                        "full_name": "full_name",
-                        "email": "email",
-                        "phone": "phone",
-                        "preferred_accommodation_type": "preferred_accommodation_type",
-                        "roommate_request": "roommate_request",
-                        "dietary_requirements": "dietary_requirements",
-                        "accessibility_needs": "accessibility_needs",
-                        "emergency_contact_name": "emergency_contact_name",
-                        "emergency_contact_phone": "emergency_contact_phone",
-                        "medical_notes": "medical_notes",
-                        "internal_notes": "internal_notes",
-                        "owner_user_id": "owner_user_id",
-                        "base_fee_cents": "base_fee_cents",
-                        "room_fee_cents": "room_fee_cents",
-                        "workshop_fee_cents": "workshop_fee_cents",
-                        "total_fee_cents": "total_fee_cents",
-                        "paid_cents": "paid_cents",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-067 · Group Retreat Rooming & Activity Planner application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Guests",
-                    "description": "Read-only reporting view bound to SQLite table \"guests\" in FL-067 · Group Retreat Rooming & Activity Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_code",
-                    "type": "short_text",
-                    "label": "Guest Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "retreat_id",
-                    "type": "linked_record",
-                    "label": "Retreat",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:retreats",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_accommodation_type",
-                    "type": "short_text",
-                    "label": "Preferred Accommodation Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "roommate_request",
-                    "type": "short_text",
-                    "label": "Roommate Request",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dietary_requirements",
-                    "type": "short_text",
-                    "label": "Dietary Requirements",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accessibility_needs",
-                    "type": "short_text",
-                    "label": "Accessibility Needs",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact_name",
-                    "type": "short_text",
-                    "label": "Emergency Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact_phone",
-                    "type": "phone",
-                    "label": "Emergency Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "medical_notes",
-                    "type": "long_text",
-                    "label": "Medical Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "base_fee_cents",
-                    "type": "number",
-                    "label": "Base Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "room_fee_cents",
-                    "type": "number",
-                    "label": "Room Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "workshop_fee_cents",
-                    "type": "number",
-                    "label": "Workshop Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_fee_cents",
-                    "type": "number",
-                    "label": "Total Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Guests",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:guests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Guests by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:guests",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Guests",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:guests",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "assignments",
-            "title": "Assignments",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-067 · Group Retreat Rooming & Activity Planner.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Assignments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-067-group-retreat-planner-app",
-                    "table": "assignments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "retreat_id": "retreat_id",
-                        "guest_id": "guest_id",
-                        "room_id": "room_id",
-                        "bed_label": "bed_label",
-                        "check_in_date": "check_in_date",
-                        "check_out_date": "check_out_date",
-                        "locked_rate_cents": "locked_rate_cents",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-067 · Group Retreat Rooming & Activity Planner application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Assignments",
-                    "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-067 · Group Retreat Rooming & Activity Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retreat_id",
-                    "type": "linked_record",
-                    "label": "Retreat",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:retreats",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "guest_id",
-                    "type": "linked_record",
-                    "label": "Guest",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:guests",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "room_id",
-                    "type": "linked_record",
-                    "label": "Room",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rooms",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "bed_label",
-                    "type": "short_text",
-                    "label": "Bed Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "check_in_date",
-                    "type": "date",
-                    "label": "Check In Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "check_out_date",
-                    "type": "date",
-                    "label": "Check Out Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_rate_cents",
-                    "type": "number",
-                    "label": "Locked Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Assignments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:assignments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Assignments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:assignments",
-                                "titleField": "bed_label",
-                                "limit": 10,
-                                "subtitleField": "check_in_date"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "sessions",
-            "title": "Sessions",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-067 · Group Retreat Rooming & Activity Planner.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sessions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-067-group-retreat-planner-app",
-                    "table": "sessions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "retreat_id": "retreat_id",
-                        "session_code": "session_code",
-                        "title": "title",
-                        "category": "category",
-                        "session_date": "session_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "location": "location",
-                        "facilitator_name": "facilitator_name",
-                        "facilitator_user_id": "facilitator_user_id",
-                        "capacity": "capacity",
-                        "materials_fee_cents": "materials_fee_cents",
-                        "description": "description",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "facilitator_fee_cents": "facilitator_fee_cents",
-                        "handout_url": "handout_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-067 · Group Retreat Rooming & Activity Planner application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sessions",
-                    "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-067 · Group Retreat Rooming & Activity Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retreat_id",
-                    "type": "linked_record",
-                    "label": "Retreat",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:retreats",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "session_code",
-                    "type": "short_text",
-                    "label": "Session Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_date",
-                    "type": "date",
-                    "label": "Session Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "location",
-                    "type": "short_text",
-                    "label": "Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "facilitator_name",
-                    "type": "short_text",
-                    "label": "Facilitator Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "facilitator_user_id",
-                    "type": "short_text",
-                    "label": "Facilitator User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity",
-                    "type": "number",
-                    "label": "Capacity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "materials_fee_cents",
-                    "type": "number",
-                    "label": "Materials Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "facilitator_fee_cents",
-                    "type": "number",
-                    "label": "Facilitator Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handout_url",
-                    "type": "url",
-                    "label": "Handout URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sessions by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sessions",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "enrolments",
-            "title": "Enrolments",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"enrolments\" in FL-067 · Group Retreat Rooming & Activity Planner.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Enrolments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-067-group-retreat-planner-app",
-                    "table": "enrolments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "retreat_id": "retreat_id",
-                        "guest_id": "guest_id",
-                        "session_id": "session_id",
-                        "status": "status",
-                        "locked_fee_cents": "locked_fee_cents",
-                        "notes": "notes",
-                        "checked_in_at": "checked_in_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-067 · Group Retreat Rooming & Activity Planner application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Enrolments",
-                    "description": "Read-only reporting view bound to SQLite table \"enrolments\" in FL-067 · Group Retreat Rooming & Activity Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retreat_id",
-                    "type": "linked_record",
-                    "label": "Retreat",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:retreats",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "guest_id",
-                    "type": "linked_record",
-                    "label": "Guest",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:guests",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_fee_cents",
-                    "type": "number",
-                    "label": "Locked Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_in_at",
-                    "type": "short_text",
-                    "label": "Checked In At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Enrolments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:enrolments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Enrolments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:enrolments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Enrolments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:enrolments",
-                                "titleField": "checked_in_at",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-067 · Group Retreat Rooming & Activity Planner.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-067-group-retreat-planner-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payment_code": "payment_code",
-                        "retreat_id": "retreat_id",
-                        "guest_id": "guest_id",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "paid_date": "paid_date",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by",
-                        "voided_by": "voided_by",
-                        "voided_at": "voided_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-067 · Group Retreat Rooming & Activity Planner application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-067 · Group Retreat Rooming & Activity Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_code",
-                    "type": "short_text",
-                    "label": "Payment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "retreat_id",
-                    "type": "linked_record",
-                    "label": "Retreat",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:retreats",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "guest_id",
-                    "type": "linked_record",
-                    "label": "Guest",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:guests",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-067-group-retreat-planner-app",
-            "name": "FL-067 · Group Retreat Rooming & Activity Planner",
-            "description": "Retreat hosts collect accommodation preferences, allocate shared rooms, swap beds, and schedule small-group workshops. Facilitators receive attendance lists for their own activities, coordinators spot overlapping workshops and dietary needs, and a room change always leaves workshop choices intact.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-067-group-retreat-planner-forms",
-            "name": "FL-067 · Group Retreat Rooming & Activity Planner Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-067 · Group Retreat Rooming & Activity Planner's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-067-group-retreat-planner-app",
-                "linkedSoftnAppId": "@packApp:fl-067-group-retreat-planner-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "retreats",
-                    "displayName": "Retreats",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "rooms",
-                    "displayName": "Rooms",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "guests",
-                    "displayName": "Guests",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "assignments",
-                    "displayName": "Assignments",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "sessions",
-                    "displayName": "Sessions",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "enrolments",
-                    "displayName": "Enrolments",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_retreats",
-                    "kind": "chart",
-                    "name": "Total Retreats",
-                    "spec": {
-                        "formId": "@pack:retreats",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_retreats",
-                    "kind": "chart",
-                    "name": "Retreats by Status",
-                    "spec": {
-                        "formId": "@pack:retreats",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_rooms",
-                    "kind": "chart",
-                    "name": "Total Rooms",
-                    "spec": {
-                        "formId": "@pack:rooms",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_rooms",
-                    "kind": "chart",
-                    "name": "Rooms by Status",
-                    "spec": {
-                        "formId": "@pack:rooms",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_guests",
-                    "kind": "chart",
-                    "name": "Total Guests",
-                    "spec": {
-                        "formId": "@pack:guests",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_assignments",
-                    "kind": "chart",
-                    "name": "Total Assignments",
-                    "spec": {
-                        "formId": "@pack:assignments",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Retreats",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:retreats",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Retreats by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:retreats",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Rooms",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Rooms by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Guests",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:guests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Assignments",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:assignments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "retreats",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "retreats",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "enrolments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "enrolments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "retreats",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "retreats",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "enrolments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "enrolments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-067-group-retreat-planner",
+    "name": "FL-067 · Group Retreat Rooming & Activity Planner (SoftN + Reports)",
+    "description": "Retreat hosts collect accommodation preferences, allocate shared rooms, swap beds, and schedule small-group workshops. Facilitators receive attendance lists for their own activities, coordinators spot overlapping workshops and dietary needs, and a room change always leaves workshop choices intact. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-067",
+      "FL-067",
+      "retreat organiser",
+      "residential workshop",
+      "rooming list",
+      "activity planner",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "retreats",
+      "title": "Retreats",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"retreats\" in FL-067 · Group Retreat Rooming & Activity Planner.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Retreats",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-067-group-retreat-planner-app",
+          "table": "retreats",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "retreat_code": "retreat_code",
+            "name": "name",
+            "venue_name": "venue_name",
+            "venue_address": "venue_address",
+            "venue_url": "venue_url",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "default_session_cap": "default_session_cap",
+            "max_sessions_per_guest": "max_sessions_per_guest",
+            "base_fee_cents": "base_fee_cents",
+            "currency": "currency",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "venue_wholesale_cost_cents": "venue_wholesale_cost_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-067 · Group Retreat Rooming & Activity Planner application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Retreats",
+          "description": "Read-only reporting view bound to SQLite table \"retreats\" in FL-067 · Group Retreat Rooming & Activity Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retreat_code",
+          "type": "short_text",
+          "label": "Retreat Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "venue_name",
+          "type": "short_text",
+          "label": "Venue Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_address",
+          "type": "long_text",
+          "label": "Venue Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_url",
+          "type": "url",
+          "label": "Venue URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "default_session_cap",
+          "type": "number",
+          "label": "Default Session Cap",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_sessions_per_guest",
+          "type": "number",
+          "label": "Max Sessions Per Guest",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_fee_cents",
+          "type": "number",
+          "label": "Base Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "currency",
+          "type": "short_text",
+          "label": "Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_wholesale_cost_cents",
+          "type": "number",
+          "label": "Venue Wholesale Cost (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Retreats",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:retreats",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Retreats by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:retreats",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Retreats",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:retreats",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rooms",
+      "title": "Rooms",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-067 · Group Retreat Rooming & Activity Planner.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rooms",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-067-group-retreat-planner-app",
+          "table": "rooms",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "retreat_id": "retreat_id",
+            "room_code": "room_code",
+            "name": "name",
+            "building_wing": "building_wing",
+            "accommodation_type": "accommodation_type",
+            "bed_config": "bed_config",
+            "capacity": "capacity",
+            "rate_cents": "rate_cents",
+            "accessible": "accessible",
+            "quiet_zone": "quiet_zone",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "venue_cost_cents": "venue_cost_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-067 · Group Retreat Rooming & Activity Planner application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rooms",
+          "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-067 · Group Retreat Rooming & Activity Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retreat_id",
+          "type": "linked_record",
+          "label": "Retreat",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:retreats",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_code",
+          "type": "short_text",
+          "label": "Room Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "building_wing",
+          "type": "short_text",
+          "label": "Building Wing",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accommodation_type",
+          "type": "short_text",
+          "label": "Accommodation Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bed_config",
+          "type": "short_text",
+          "label": "Bed Config",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity",
+          "type": "number",
+          "label": "Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rate_cents",
+          "type": "number",
+          "label": "Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accessible",
+          "type": "number",
+          "label": "Accessible",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quiet_zone",
+          "type": "number",
+          "label": "Quiet Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_cost_cents",
+          "type": "number",
+          "label": "Venue Cost (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rooms",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rooms by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rooms",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rooms",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "guests",
+      "title": "Guests",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"guests\" in FL-067 · Group Retreat Rooming & Activity Planner.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Guests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-067-group-retreat-planner-app",
+          "table": "guests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "guest_code": "guest_code",
+            "retreat_id": "retreat_id",
+            "full_name": "full_name",
+            "email": "email",
+            "phone": "phone",
+            "preferred_accommodation_type": "preferred_accommodation_type",
+            "roommate_request": "roommate_request",
+            "dietary_requirements": "dietary_requirements",
+            "accessibility_needs": "accessibility_needs",
+            "emergency_contact_name": "emergency_contact_name",
+            "emergency_contact_phone": "emergency_contact_phone",
+            "medical_notes": "medical_notes",
+            "internal_notes": "internal_notes",
+            "owner_user_id": "owner_user_id",
+            "base_fee_cents": "base_fee_cents",
+            "room_fee_cents": "room_fee_cents",
+            "workshop_fee_cents": "workshop_fee_cents",
+            "total_fee_cents": "total_fee_cents",
+            "paid_cents": "paid_cents",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-067 · Group Retreat Rooming & Activity Planner application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Guests",
+          "description": "Read-only reporting view bound to SQLite table \"guests\" in FL-067 · Group Retreat Rooming & Activity Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guest_code",
+          "type": "short_text",
+          "label": "Guest Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "retreat_id",
+          "type": "linked_record",
+          "label": "Retreat",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:retreats",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preferred_accommodation_type",
+          "type": "short_text",
+          "label": "Preferred Accommodation Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "roommate_request",
+          "type": "short_text",
+          "label": "Roommate Request",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dietary_requirements",
+          "type": "short_text",
+          "label": "Dietary Requirements",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accessibility_needs",
+          "type": "short_text",
+          "label": "Accessibility Needs",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact_name",
+          "type": "short_text",
+          "label": "Emergency Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact_phone",
+          "type": "phone",
+          "label": "Emergency Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "medical_notes",
+          "type": "long_text",
+          "label": "Medical Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_fee_cents",
+          "type": "number",
+          "label": "Base Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_fee_cents",
+          "type": "number",
+          "label": "Room Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "workshop_fee_cents",
+          "type": "number",
+          "label": "Workshop Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_fee_cents",
+          "type": "number",
+          "label": "Total Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Guests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:guests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Guests by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:guests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Guests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:guests",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "assignments",
+      "title": "Assignments",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-067 · Group Retreat Rooming & Activity Planner.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Assignments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-067-group-retreat-planner-app",
+          "table": "assignments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "retreat_id": "retreat_id",
+            "guest_id": "guest_id",
+            "room_id": "room_id",
+            "bed_label": "bed_label",
+            "check_in_date": "check_in_date",
+            "check_out_date": "check_out_date",
+            "locked_rate_cents": "locked_rate_cents",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-067 · Group Retreat Rooming & Activity Planner application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Assignments",
+          "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-067 · Group Retreat Rooming & Activity Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retreat_id",
+          "type": "linked_record",
+          "label": "Retreat",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:retreats",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "guest_id",
+          "type": "linked_record",
+          "label": "Guest",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:guests",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "bed_label",
+          "type": "short_text",
+          "label": "Bed Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "check_in_date",
+          "type": "date",
+          "label": "Check In Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "check_out_date",
+          "type": "date",
+          "label": "Check Out Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_rate_cents",
+          "type": "number",
+          "label": "Locked Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Assignments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assignments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Assignments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:assignments",
+                "titleField": "bed_label",
+                "limit": 10,
+                "subtitleField": "check_in_date"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sessions",
+      "title": "Sessions",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-067 · Group Retreat Rooming & Activity Planner.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sessions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-067-group-retreat-planner-app",
+          "table": "sessions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "retreat_id": "retreat_id",
+            "session_code": "session_code",
+            "title": "title",
+            "category": "category",
+            "session_date": "session_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "location": "location",
+            "facilitator_name": "facilitator_name",
+            "facilitator_user_id": "facilitator_user_id",
+            "capacity": "capacity",
+            "materials_fee_cents": "materials_fee_cents",
+            "description": "description",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "facilitator_fee_cents": "facilitator_fee_cents",
+            "handout_url": "handout_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-067 · Group Retreat Rooming & Activity Planner application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sessions",
+          "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-067 · Group Retreat Rooming & Activity Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retreat_id",
+          "type": "linked_record",
+          "label": "Retreat",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:retreats",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "session_code",
+          "type": "short_text",
+          "label": "Session Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_date",
+          "type": "date",
+          "label": "Session Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "location",
+          "type": "short_text",
+          "label": "Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "facilitator_name",
+          "type": "short_text",
+          "label": "Facilitator Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "facilitator_user_id",
+          "type": "short_text",
+          "label": "Facilitator User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity",
+          "type": "number",
+          "label": "Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "materials_fee_cents",
+          "type": "number",
+          "label": "Materials Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "facilitator_fee_cents",
+          "type": "number",
+          "label": "Facilitator Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handout_url",
+          "type": "url",
+          "label": "Handout URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sessions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sessions by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sessions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sessions",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "enrolments",
+      "title": "Enrolments",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"enrolments\" in FL-067 · Group Retreat Rooming & Activity Planner.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Enrolments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-067-group-retreat-planner-app",
+          "table": "enrolments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "retreat_id": "retreat_id",
+            "guest_id": "guest_id",
+            "session_id": "session_id",
+            "status": "status",
+            "locked_fee_cents": "locked_fee_cents",
+            "notes": "notes",
+            "checked_in_at": "checked_in_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-067 · Group Retreat Rooming & Activity Planner application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Enrolments",
+          "description": "Read-only reporting view bound to SQLite table \"enrolments\" in FL-067 · Group Retreat Rooming & Activity Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retreat_id",
+          "type": "linked_record",
+          "label": "Retreat",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:retreats",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "guest_id",
+          "type": "linked_record",
+          "label": "Guest",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:guests",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_fee_cents",
+          "type": "number",
+          "label": "Locked Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_in_at",
+          "type": "short_text",
+          "label": "Checked In At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Enrolments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:enrolments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Enrolments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:enrolments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Enrolments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:enrolments",
+                "titleField": "checked_in_at",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-067 · Group Retreat Rooming & Activity Planner.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-067-group-retreat-planner-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payment_code": "payment_code",
+            "retreat_id": "retreat_id",
+            "guest_id": "guest_id",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "paid_date": "paid_date",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by",
+            "voided_by": "voided_by",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-067 · Group Retreat Rooming & Activity Planner application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-067 · Group Retreat Rooming & Activity Planner. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_code",
+          "type": "short_text",
+          "label": "Payment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "retreat_id",
+          "type": "linked_record",
+          "label": "Retreat",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:retreats",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "guest_id",
+          "type": "linked_record",
+          "label": "Guest",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:guests",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-067-group-retreat-planner-app",
+      "name": "FL-067 · Group Retreat Rooming & Activity Planner",
+      "description": "Retreat hosts collect accommodation preferences, allocate shared rooms, swap beds, and schedule small-group workshops. Facilitators receive attendance lists for their own activities, coordinators spot overlapping workshops and dietary needs, and a room change always leaves workshop choices intact.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-067-group-retreat-planner-forms",
+      "name": "FL-067 · Group Retreat Rooming & Activity Planner Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-067 · Group Retreat Rooming & Activity Planner's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-067-group-retreat-planner-app",
+        "linkedSoftnAppId": "@packApp:fl-067-group-retreat-planner-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "retreats",
+          "displayName": "Retreats",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rooms",
+          "displayName": "Rooms",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "guests",
+          "displayName": "Guests",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "assignments",
+          "displayName": "Assignments",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sessions",
+          "displayName": "Sessions",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "enrolments",
+          "displayName": "Enrolments",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_retreats",
+          "kind": "chart",
+          "name": "Total Retreats",
+          "spec": {
+            "formId": "@pack:retreats",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_retreats",
+          "kind": "chart",
+          "name": "Retreats by Status",
+          "spec": {
+            "formId": "@pack:retreats",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_rooms",
+          "kind": "chart",
+          "name": "Total Rooms",
+          "spec": {
+            "formId": "@pack:rooms",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_rooms",
+          "kind": "chart",
+          "name": "Rooms by Status",
+          "spec": {
+            "formId": "@pack:rooms",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_guests",
+          "kind": "chart",
+          "name": "Total Guests",
+          "spec": {
+            "formId": "@pack:guests",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_assignments",
+          "kind": "chart",
+          "name": "Total Assignments",
+          "spec": {
+            "formId": "@pack:assignments",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Retreats",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:retreats",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Retreats by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:retreats",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Rooms",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Rooms by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Guests",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:guests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Assignments",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:assignments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "retreats",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "retreats",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "enrolments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "enrolments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "retreats",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "retreats",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "enrolments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "enrolments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -15,11 +15,11 @@
     "baseline comparison",
     "kaizen"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-238-staff-suggestions-trials.softn",
-  "softnArchiveSha256": "31f6ed17109dbf7c5566f955a31ab60eab78e2e69991cd6889a5b94dbff44d72",
+  "softnArchiveSha256": "c57780b3e5e40604b226b654a2b2dfb318c5bfbc87b87daf60023e8d1ac4c38d",
   "softnPackAppId": "fl-238-staff-suggestions-trials-app",
   "formsPackAppId": "fl-238-staff-suggestions-trials-forms",
   "priceCents": 0,

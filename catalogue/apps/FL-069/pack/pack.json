@@ -11,11 +11,11 @@
     "tourist information",
     "referral vouchers"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-069-visitor-centre-referrals.softn",
-  "softnArchiveSha256": "62149775e93e148311924ef15a9a6c9ae7ec8ccbeea6f4bcaad8d88653d6f4ac",
+  "softnArchiveSha256": "0b79b2ffc7870ad3925dc36b39796623b346f40fef97cd33062e266dd32f0e05",
   "softnPackAppId": "fl-069-visitor-centre-referrals-app",
   "formsPackAppId": "fl-069-visitor-centre-referrals-forms",
   "priceCents": 0,

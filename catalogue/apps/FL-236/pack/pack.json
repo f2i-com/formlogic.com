@@ -16,11 +16,11 @@
     "it closure",
     "exceptions"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-236-employee-departure-returns.softn",
-  "softnArchiveSha256": "6836754da13f821df19aea9e643636d500b950e5df9f560af22b821f0a130a06",
+  "softnArchiveSha256": "e30bcc7d74124c8b0c23411b66c8d2c850276f8395fe251d9fdb93103d6bb4cd",
   "softnPackAppId": "fl-236-employee-departure-returns-app",
   "formsPackAppId": "fl-236-employee-departure-returns-forms",
   "priceCents": 0,

@@ -4,7 +4,7 @@
     "id": "fl-236-employee-departure-returns",
     "name": "FL-236 · Employee Departure & Property Returns (SoftN + Reports)",
     "description": "Scheduled employee departures, departmental IT and work-handover task sign-offs, independent physical property custody tracking with return receipts, and a post-final-day custody exceptions sheet. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-236",
