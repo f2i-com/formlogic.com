@@ -13,11 +13,11 @@
     "medical records",
     "privacy governance"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-150-medical-records-requests.softn",
-  "softnArchiveSha256": "22d2ac2f662ab80c5d0b758c78e5a3cee999c5c1626c82422ecd5e27ee3a3c34",
+  "softnArchiveSha256": "68320164255aa59b5f1328bf83f791f2e570e586ede84d3af960605cf670eed6",
   "softnPackAppId": "fl-150-medical-records-requests-app",
   "formsPackAppId": "fl-150-medical-records-requests-forms",
   "priceCents": 0,

@@ -4,7 +4,7 @@
     "id": "fl-235-new-starter-desk-access",
     "name": "FL-235 · New Starter Desk & Access Coordination (SoftN + Reports)",
     "description": "Workplace onboarding coordination console for hiring managers, facilities, IT operations, HR, and team leads featuring role-based desk/equipment/access checklist templates, start-date countdown & readiness matrix, atomic start-date shifts that recalculate open deadlines while strictly preserving completed tasks, immutable task confirmations (without storing credentials), equipment cost ledger, and formula-safe pure-PHP CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-235",

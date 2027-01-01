@@ -11,11 +11,11 @@
     "fishing charter",
     "private cruise"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-066-charter-boat-seat-sales.softn",
-  "softnArchiveSha256": "d0a69df628ea05022267d60524ff9bbbcef73b7bd05d5c1da79d5acb70fe337a",
+  "softnArchiveSha256": "c8c64a64de131f757668cc0ce579aefc46f4952a04ab8fe2e69797734ed66d7d",
   "softnPackAppId": "fl-066-charter-boat-seat-sales-app",
   "formsPackAppId": "fl-066-charter-boat-seat-sales-forms",
   "priceCents": 0,

@@ -13,11 +13,11 @@
     "desk allocation",
     "access coordination"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-235-new-starter-desk-access.softn",
-  "softnArchiveSha256": "de9aedfaf4c5c5940cc50c49e90c051ba36138a94d47491bfeeeef557aa327ee",
+  "softnArchiveSha256": "0477ac3ae9496afe29bb4bbc1590916c0282f8bd79af1c8030d430ebd2dfd7c3",
   "softnPackAppId": "fl-235-new-starter-desk-access-app",
   "formsPackAppId": "fl-235-new-starter-desk-access-forms",
   "priceCents": 0,
