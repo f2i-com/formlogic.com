@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-054-physical-key-register.softn",
-  "softnArchiveSha256": "4a51209d2d2c510975065d9688d9383120b86f8cd422482190309e31437de167",
+  "softnArchiveSha256": "8ebb9db34e762316cf1ad500204c1807dcd4a0eae3d5bcb26dd4ce8efb3c9f42",
   "softnPackAppId": "fl-054-physical-key-register-app",
   "formsPackAppId": "fl-054-physical-key-register-forms",
   "priceCents": 0,
