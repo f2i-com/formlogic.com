@@ -11,11 +11,11 @@
     "wedding cakes",
     "cake decorating"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-072-custom-cake-orders.softn",
-  "softnArchiveSha256": "145723f72c434ae88d5baac3f97ea4d297bbc0aab24c6ea2bfc7aaa7abf06f5b",
+  "softnArchiveSha256": "16c5e4f9bc3f96ed857c991b706c495794506989059ae1b498c97393e1baa530",
   "softnPackAppId": "fl-072-custom-cake-orders-app",
   "formsPackAppId": "fl-072-custom-cake-orders-forms",
   "priceCents": 0,

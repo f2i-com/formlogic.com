@@ -11,11 +11,11 @@
     "web hosting",
     "domain expiry"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-212-domain-hosting-renewals.softn",
-  "softnArchiveSha256": "66fe6c3e6b571bdc2800b3ef97b8eb8ab71f821b57dae18603ccb0a7a3734995",
+  "softnArchiveSha256": "62a619df4559b3214daf1394b9e702770d49c2ee530887b705e68c0e2e90a2e1",
   "softnPackAppId": "fl-212-domain-hosting-renewals-app",
   "formsPackAppId": "fl-212-domain-hosting-renewals-forms",
   "priceCents": 0,

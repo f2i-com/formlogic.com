@@ -11,11 +11,11 @@
     "scaffold rental",
     "material returns"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-007-scaffolding-hire.softn",
-  "softnArchiveSha256": "19e0530aaa68ec16f83f88e2a781543db5615b2a87dc432661ae55b3ca1a89a7",
+  "softnArchiveSha256": "7edd19fc5de2e506053f4d25341abb42584c1e5504a2bffd67faa5fef5f105ab",
   "softnPackAppId": "fl-007-scaffolding-hire-app",
   "formsPackAppId": "fl-007-scaffolding-hire-forms",
   "priceCents": 0,

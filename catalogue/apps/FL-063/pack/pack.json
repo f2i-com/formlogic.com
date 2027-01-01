@@ -11,11 +11,11 @@
     "tour operator",
     "sightseeing bookings"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-063-guided-tour-departures.softn",
-  "softnArchiveSha256": "46caa42a2d5da5bf4e8a558b2797781074d3af8bfb0eb1d3ab60e9b51ecf4ed5",
+  "softnArchiveSha256": "ef1e8d48350613b981ddd7aef754cd27c2d09b0a6db63ff0072cac6b833d2ec9",
   "softnPackAppId": "fl-063-guided-tour-departures-app",
   "formsPackAppId": "fl-063-guided-tour-departures-forms",
   "priceCents": 0,

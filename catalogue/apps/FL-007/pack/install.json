@@ -1,1742 +1,1742 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-007-scaffolding-hire",
-        "name": "FL-007 · Scaffolding Hire & Quantity Reconciliation (SoftN + Reports)",
-        "description": "Scaffolding hire yard and job-site quantity reconciliation ledger for frames, ledgers, braces, steel decks, and couplers with progressive partial returns, time-weighted ongoing hire statements, separate damaged/missing stock charges, reversible docket corrections, and manual payment tracking. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-007",
-            "FL-007",
-            "scaffold rental",
-            "material returns",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "components",
-            "title": "Components",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"components\" in FL-007 · Scaffolding Hire & Quantity Reconciliation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Components",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-007-scaffolding-hire-app",
-                    "table": "components",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "sku": "sku",
-                        "external_ref_id": "external_ref_id",
-                        "name": "name",
-                        "category": "category",
-                        "unit": "unit",
-                        "bundle_size": "bundle_size",
-                        "weight_kg_tenths": "weight_kg_tenths",
-                        "total_yard_qty": "total_yard_qty",
-                        "quarantine_damaged_qty": "quarantine_damaged_qty",
-                        "lost_written_off_qty": "lost_written_off_qty",
-                        "daily_rate_cents": "daily_rate_cents",
-                        "weekly_rate_cents": "weekly_rate_cents",
-                        "repair_fee_cents": "repair_fee_cents",
-                        "replacement_cost_cents": "replacement_cost_cents",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-007 · Scaffolding Hire & Quantity Reconciliation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Components",
-                    "description": "Read-only reporting view bound to SQLite table \"components\" in FL-007 · Scaffolding Hire & Quantity Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sku",
-                    "type": "short_text",
-                    "label": "SKU",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit",
-                    "type": "short_text",
-                    "label": "Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bundle_size",
-                    "type": "number",
-                    "label": "Bundle Size",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weight_kg_tenths",
-                    "type": "number",
-                    "label": "Weight Kg Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_yard_qty",
-                    "type": "number",
-                    "label": "Total Yard Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quarantine_damaged_qty",
-                    "type": "number",
-                    "label": "Quarantine Damaged Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lost_written_off_qty",
-                    "type": "number",
-                    "label": "Lost Written Off Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "daily_rate_cents",
-                    "type": "number",
-                    "label": "Daily Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weekly_rate_cents",
-                    "type": "number",
-                    "label": "Weekly Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "repair_fee_cents",
-                    "type": "number",
-                    "label": "Repair Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replacement_cost_cents",
-                    "type": "number",
-                    "label": "Replacement Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Components",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:components",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Components by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:components",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Components",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:components",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "sku"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "sites",
-            "title": "Sites",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-007 · Scaffolding Hire & Quantity Reconciliation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sites",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-007-scaffolding-hire-app",
-                    "table": "sites",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "site_code": "site_code",
-                        "site_name": "site_name",
-                        "site_address": "site_address",
-                        "builder_name": "builder_name",
-                        "contact_name": "contact_name",
-                        "contact_phone": "contact_phone",
-                        "owner_user_id": "owner_user_id",
-                        "charge_period_override": "charge_period_override",
-                        "start_date": "start_date",
-                        "expected_end_date": "expected_end_date",
-                        "status": "status",
-                        "notes": "notes",
-                        "purchase_order": "purchase_order",
-                        "bond_cents": "bond_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-007 · Scaffolding Hire & Quantity Reconciliation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sites",
-                    "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-007 · Scaffolding Hire & Quantity Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_code",
-                    "type": "short_text",
-                    "label": "Site Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_name",
-                    "type": "short_text",
-                    "label": "Site Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_address",
-                    "type": "long_text",
-                    "label": "Site Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "builder_name",
-                    "type": "short_text",
-                    "label": "Builder Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_period_override",
-                    "type": "short_text",
-                    "label": "Charge Period Override",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "expected_end_date",
-                    "type": "date",
-                    "label": "Expected End Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "purchase_order",
-                    "type": "short_text",
-                    "label": "Purchase Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bond_cents",
-                    "type": "number",
-                    "label": "Bond (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sites by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sites",
-                                "titleField": "site_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "dispatches",
-            "title": "Dispatches",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"dispatches\" in FL-007 · Scaffolding Hire & Quantity Reconciliation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Dispatches",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-007-scaffolding-hire-app",
-                    "table": "dispatches",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "docket_number": "docket_number",
-                        "site_id": "site_id",
-                        "docket_type": "docket_type",
-                        "effective_date": "effective_date",
-                        "status": "status",
-                        "driver_name": "driver_name",
-                        "vehicle_rego": "vehicle_rego",
-                        "site_contact_signed": "site_contact_signed",
-                        "notes": "notes",
-                        "total_pieces": "total_pieces",
-                        "total_weight_kg_tenths": "total_weight_kg_tenths",
-                        "reverses_dispatch_id": "reverses_dispatch_id",
-                        "created_by": "created_by",
-                        "external_docket_ref": "external_docket_ref",
-                        "inspection_checklist_json": "inspection_checklist_json"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-007 · Scaffolding Hire & Quantity Reconciliation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Dispatches",
-                    "description": "Read-only reporting view bound to SQLite table \"dispatches\" in FL-007 · Scaffolding Hire & Quantity Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "docket_number",
-                    "type": "short_text",
-                    "label": "Docket Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "site_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "docket_type",
-                    "type": "short_text",
-                    "label": "Docket Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "effective_date",
-                    "type": "date",
-                    "label": "Effective Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "driver_name",
-                    "type": "short_text",
-                    "label": "Driver Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_rego",
-                    "type": "short_text",
-                    "label": "Vehicle Rego",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_contact_signed",
-                    "type": "short_text",
-                    "label": "Site Contact Signed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_pieces",
-                    "type": "number",
-                    "label": "Total Pieces",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_weight_kg_tenths",
-                    "type": "number",
-                    "label": "Total Weight Kg Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reverses_dispatch_id",
-                    "type": "short_text",
-                    "label": "Reverses Dispatch",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "created_by",
-                    "type": "short_text",
-                    "label": "Created By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_docket_ref",
-                    "type": "short_text",
-                    "label": "External Docket Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspection_checklist_json",
-                    "type": "long_text",
-                    "label": "Inspection Checklist Json",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Dispatches",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:dispatches",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Dispatches by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:dispatches",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Dispatches",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:dispatches",
-                                "titleField": "docket_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "movements",
-            "title": "Movements",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"movements\" in FL-007 · Scaffolding Hire & Quantity Reconciliation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Movements",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-007-scaffolding-hire-app",
-                    "table": "movements",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "dispatch_id": "dispatch_id",
-                        "site_id": "site_id",
-                        "component_id": "component_id",
-                        "movement_type": "movement_type",
-                        "effective_date": "effective_date",
-                        "qty_dispatched": "qty_dispatched",
-                        "qty_returned_good": "qty_returned_good",
-                        "qty_returned_damaged": "qty_returned_damaged",
-                        "qty_missing": "qty_missing",
-                        "on_hire_delta": "on_hire_delta",
-                        "bundles_count": "bundles_count",
-                        "condition_notes": "condition_notes",
-                        "reverses_movement_id": "reverses_movement_id",
-                        "is_reversed": "is_reversed"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-007 · Scaffolding Hire & Quantity Reconciliation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Movements",
-                    "description": "Read-only reporting view bound to SQLite table \"movements\" in FL-007 · Scaffolding Hire & Quantity Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dispatch_id",
-                    "type": "linked_record",
-                    "label": "Dispatch",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:dispatches",
-                        "displayFieldIds": [
-                            "docket_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "site_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "component_id",
-                    "type": "linked_record",
-                    "label": "Component",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:components",
-                        "displayFieldIds": [
-                            "name",
-                            "sku"
-                        ]
-                    }
-                },
-                {
-                    "id": "movement_type",
-                    "type": "short_text",
-                    "label": "Movement Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "effective_date",
-                    "type": "date",
-                    "label": "Effective Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_dispatched",
-                    "type": "number",
-                    "label": "Qty Dispatched",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_returned_good",
-                    "type": "number",
-                    "label": "Qty Returned Good",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_returned_damaged",
-                    "type": "number",
-                    "label": "Qty Returned Damaged",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_missing",
-                    "type": "number",
-                    "label": "Qty Missing",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "on_hire_delta",
-                    "type": "number",
-                    "label": "On Hire Delta",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bundles_count",
-                    "type": "number",
-                    "label": "Bundles Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_notes",
-                    "type": "long_text",
-                    "label": "Condition Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reverses_movement_id",
-                    "type": "short_text",
-                    "label": "Reverses Movement",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_reversed",
-                    "type": "number",
-                    "label": "Is Reversed",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Movements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:movements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Movements",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:movements",
-                                "titleField": "movement_type",
-                                "limit": 10,
-                                "subtitleField": "effective_date"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "adjustments",
-            "title": "Adjustments",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"adjustments\" in FL-007 · Scaffolding Hire & Quantity Reconciliation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Adjustments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-007-scaffolding-hire-app",
-                    "table": "adjustments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "site_id": "site_id",
-                        "dispatch_id": "dispatch_id",
-                        "movement_id": "movement_id",
-                        "component_id": "component_id",
-                        "adjustment_type": "adjustment_type",
-                        "charge_bucket": "charge_bucket",
-                        "effective_date": "effective_date",
-                        "qty": "qty",
-                        "unit_amount_cents": "unit_amount_cents",
-                        "amount_cents": "amount_cents",
-                        "description": "description",
-                        "voided": "voided",
-                        "void_reason": "void_reason",
-                        "created_by": "created_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-007 · Scaffolding Hire & Quantity Reconciliation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Adjustments",
-                    "description": "Read-only reporting view bound to SQLite table \"adjustments\" in FL-007 · Scaffolding Hire & Quantity Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "site_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "dispatch_id",
-                    "type": "linked_record",
-                    "label": "Dispatch",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:dispatches",
-                        "displayFieldIds": [
-                            "docket_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "movement_id",
-                    "type": "linked_record",
-                    "label": "Movement",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:movements",
-                        "displayFieldIds": [
-                            "movement_type",
-                            "effective_date"
-                        ]
-                    }
-                },
-                {
-                    "id": "component_id",
-                    "type": "linked_record",
-                    "label": "Component",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:components",
-                        "displayFieldIds": [
-                            "name",
-                            "sku"
-                        ]
-                    }
-                },
-                {
-                    "id": "adjustment_type",
-                    "type": "short_text",
-                    "label": "Adjustment Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_bucket",
-                    "type": "short_text",
-                    "label": "Charge Bucket",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "effective_date",
-                    "type": "date",
-                    "label": "Effective Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "qty",
-                    "type": "number",
-                    "label": "Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_amount_cents",
-                    "type": "number",
-                    "label": "Unit Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "voided",
-                    "type": "number",
-                    "label": "Voided",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "created_by",
-                    "type": "short_text",
-                    "label": "Created By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Adjustments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:adjustments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Adjustments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:adjustments",
-                                "titleField": "description",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-007 · Scaffolding Hire & Quantity Reconciliation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-007-scaffolding-hire-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "site_id": "site_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "allocation": "allocation",
-                        "method": "method",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-007 · Scaffolding Hire & Quantity Reconciliation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-007 · Scaffolding Hire & Quantity Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "site_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "allocation",
-                    "type": "short_text",
-                    "label": "Allocation",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-007-scaffolding-hire-app",
-            "name": "FL-007 · Scaffolding Hire & Quantity Reconciliation",
-            "description": "Scaffolding hire yard and job-site quantity reconciliation ledger for frames, ledgers, braces, steel decks, and couplers with progressive partial returns, time-weighted ongoing hire statements, separate damaged/missing stock charges, reversible docket corrections, and manual payment tracking.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-007-scaffolding-hire-forms",
-            "name": "FL-007 · Scaffolding Hire & Quantity Reconciliation Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-007 · Scaffolding Hire & Quantity Reconciliation's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-007-scaffolding-hire-app",
-                "linkedSoftnAppId": "@packApp:fl-007-scaffolding-hire-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "components",
-                    "displayName": "Components",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "sites",
-                    "displayName": "Sites",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "dispatches",
-                    "displayName": "Dispatches",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "movements",
-                    "displayName": "Movements",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "adjustments",
-                    "displayName": "Adjustments",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_components",
-                    "kind": "chart",
-                    "name": "Total Components",
-                    "spec": {
-                        "formId": "@pack:components",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_components",
-                    "kind": "chart",
-                    "name": "Components by Category",
-                    "spec": {
-                        "formId": "@pack:components",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_sites",
-                    "kind": "chart",
-                    "name": "Total Sites",
-                    "spec": {
-                        "formId": "@pack:sites",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_sites",
-                    "kind": "chart",
-                    "name": "Sites by Status",
-                    "spec": {
-                        "formId": "@pack:sites",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_dispatches",
-                    "kind": "chart",
-                    "name": "Total Dispatches",
-                    "spec": {
-                        "formId": "@pack:dispatches",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_movements",
-                    "kind": "chart",
-                    "name": "Total Movements",
-                    "spec": {
-                        "formId": "@pack:movements",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Components",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:components",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Components by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:components",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Sites",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Sites by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Dispatches",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:dispatches",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Movements",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:movements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "components",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "components",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "dispatches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "dispatches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "movements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "movements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "adjustments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "adjustments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "components",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "components",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "dispatches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "dispatches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "movements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "movements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "adjustments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "adjustments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-007-scaffolding-hire",
+    "name": "FL-007 · Scaffolding Hire & Quantity Reconciliation (SoftN + Reports)",
+    "description": "Scaffolding hire yard and job-site quantity reconciliation ledger for frames, ledgers, braces, steel decks, and couplers with progressive partial returns, time-weighted ongoing hire statements, separate damaged/missing stock charges, reversible docket corrections, and manual payment tracking. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-007",
+      "FL-007",
+      "scaffold rental",
+      "material returns",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "components",
+      "title": "Components",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"components\" in FL-007 · Scaffolding Hire & Quantity Reconciliation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Components",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-007-scaffolding-hire-app",
+          "table": "components",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "sku": "sku",
+            "external_ref_id": "external_ref_id",
+            "name": "name",
+            "category": "category",
+            "unit": "unit",
+            "bundle_size": "bundle_size",
+            "weight_kg_tenths": "weight_kg_tenths",
+            "total_yard_qty": "total_yard_qty",
+            "quarantine_damaged_qty": "quarantine_damaged_qty",
+            "lost_written_off_qty": "lost_written_off_qty",
+            "daily_rate_cents": "daily_rate_cents",
+            "weekly_rate_cents": "weekly_rate_cents",
+            "repair_fee_cents": "repair_fee_cents",
+            "replacement_cost_cents": "replacement_cost_cents",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-007 · Scaffolding Hire & Quantity Reconciliation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Components",
+          "description": "Read-only reporting view bound to SQLite table \"components\" in FL-007 · Scaffolding Hire & Quantity Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sku",
+          "type": "short_text",
+          "label": "SKU",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bundle_size",
+          "type": "number",
+          "label": "Bundle Size",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weight_kg_tenths",
+          "type": "number",
+          "label": "Weight Kg Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_yard_qty",
+          "type": "number",
+          "label": "Total Yard Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quarantine_damaged_qty",
+          "type": "number",
+          "label": "Quarantine Damaged Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lost_written_off_qty",
+          "type": "number",
+          "label": "Lost Written Off Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "daily_rate_cents",
+          "type": "number",
+          "label": "Daily Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weekly_rate_cents",
+          "type": "number",
+          "label": "Weekly Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "repair_fee_cents",
+          "type": "number",
+          "label": "Repair Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_cost_cents",
+          "type": "number",
+          "label": "Replacement Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Components",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:components",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Components by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:components",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Components",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:components",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "sku"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sites",
+      "title": "Sites",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-007 · Scaffolding Hire & Quantity Reconciliation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sites",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-007-scaffolding-hire-app",
+          "table": "sites",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_code": "site_code",
+            "site_name": "site_name",
+            "site_address": "site_address",
+            "builder_name": "builder_name",
+            "contact_name": "contact_name",
+            "contact_phone": "contact_phone",
+            "owner_user_id": "owner_user_id",
+            "charge_period_override": "charge_period_override",
+            "start_date": "start_date",
+            "expected_end_date": "expected_end_date",
+            "status": "status",
+            "notes": "notes",
+            "purchase_order": "purchase_order",
+            "bond_cents": "bond_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-007 · Scaffolding Hire & Quantity Reconciliation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sites",
+          "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-007 · Scaffolding Hire & Quantity Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_code",
+          "type": "short_text",
+          "label": "Site Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_name",
+          "type": "short_text",
+          "label": "Site Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_address",
+          "type": "long_text",
+          "label": "Site Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "builder_name",
+          "type": "short_text",
+          "label": "Builder Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_period_override",
+          "type": "short_text",
+          "label": "Charge Period Override",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expected_end_date",
+          "type": "date",
+          "label": "Expected End Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "purchase_order",
+          "type": "short_text",
+          "label": "Purchase Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bond_cents",
+          "type": "number",
+          "label": "Bond (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sites",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sites",
+                "titleField": "site_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "dispatches",
+      "title": "Dispatches",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"dispatches\" in FL-007 · Scaffolding Hire & Quantity Reconciliation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Dispatches",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-007-scaffolding-hire-app",
+          "table": "dispatches",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "docket_number": "docket_number",
+            "site_id": "site_id",
+            "docket_type": "docket_type",
+            "effective_date": "effective_date",
+            "status": "status",
+            "driver_name": "driver_name",
+            "vehicle_rego": "vehicle_rego",
+            "site_contact_signed": "site_contact_signed",
+            "notes": "notes",
+            "total_pieces": "total_pieces",
+            "total_weight_kg_tenths": "total_weight_kg_tenths",
+            "reverses_dispatch_id": "reverses_dispatch_id",
+            "created_by": "created_by",
+            "external_docket_ref": "external_docket_ref",
+            "inspection_checklist_json": "inspection_checklist_json"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-007 · Scaffolding Hire & Quantity Reconciliation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Dispatches",
+          "description": "Read-only reporting view bound to SQLite table \"dispatches\" in FL-007 · Scaffolding Hire & Quantity Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "docket_number",
+          "type": "short_text",
+          "label": "Docket Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "docket_type",
+          "type": "short_text",
+          "label": "Docket Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "effective_date",
+          "type": "date",
+          "label": "Effective Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "driver_name",
+          "type": "short_text",
+          "label": "Driver Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_rego",
+          "type": "short_text",
+          "label": "Vehicle Rego",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_contact_signed",
+          "type": "short_text",
+          "label": "Site Contact Signed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_pieces",
+          "type": "number",
+          "label": "Total Pieces",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_weight_kg_tenths",
+          "type": "number",
+          "label": "Total Weight Kg Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reverses_dispatch_id",
+          "type": "short_text",
+          "label": "Reverses Dispatch",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_docket_ref",
+          "type": "short_text",
+          "label": "External Docket Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspection_checklist_json",
+          "type": "long_text",
+          "label": "Inspection Checklist Json",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Dispatches",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:dispatches",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Dispatches by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:dispatches",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Dispatches",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:dispatches",
+                "titleField": "docket_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "movements",
+      "title": "Movements",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"movements\" in FL-007 · Scaffolding Hire & Quantity Reconciliation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Movements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-007-scaffolding-hire-app",
+          "table": "movements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "dispatch_id": "dispatch_id",
+            "site_id": "site_id",
+            "component_id": "component_id",
+            "movement_type": "movement_type",
+            "effective_date": "effective_date",
+            "qty_dispatched": "qty_dispatched",
+            "qty_returned_good": "qty_returned_good",
+            "qty_returned_damaged": "qty_returned_damaged",
+            "qty_missing": "qty_missing",
+            "on_hire_delta": "on_hire_delta",
+            "bundles_count": "bundles_count",
+            "condition_notes": "condition_notes",
+            "reverses_movement_id": "reverses_movement_id",
+            "is_reversed": "is_reversed"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-007 · Scaffolding Hire & Quantity Reconciliation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Movements",
+          "description": "Read-only reporting view bound to SQLite table \"movements\" in FL-007 · Scaffolding Hire & Quantity Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dispatch_id",
+          "type": "linked_record",
+          "label": "Dispatch",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:dispatches",
+            "displayFieldIds": [
+              "docket_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "component_id",
+          "type": "linked_record",
+          "label": "Component",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:components",
+            "displayFieldIds": [
+              "name",
+              "sku"
+            ]
+          }
+        },
+        {
+          "id": "movement_type",
+          "type": "short_text",
+          "label": "Movement Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "effective_date",
+          "type": "date",
+          "label": "Effective Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "qty_dispatched",
+          "type": "number",
+          "label": "Qty Dispatched",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_returned_good",
+          "type": "number",
+          "label": "Qty Returned Good",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_returned_damaged",
+          "type": "number",
+          "label": "Qty Returned Damaged",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_missing",
+          "type": "number",
+          "label": "Qty Missing",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "on_hire_delta",
+          "type": "number",
+          "label": "On Hire Delta",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bundles_count",
+          "type": "number",
+          "label": "Bundles Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_notes",
+          "type": "long_text",
+          "label": "Condition Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reverses_movement_id",
+          "type": "short_text",
+          "label": "Reverses Movement",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_reversed",
+          "type": "number",
+          "label": "Is Reversed",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Movements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:movements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Movements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:movements",
+                "titleField": "movement_type",
+                "limit": 10,
+                "subtitleField": "effective_date"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "adjustments",
+      "title": "Adjustments",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"adjustments\" in FL-007 · Scaffolding Hire & Quantity Reconciliation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Adjustments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-007-scaffolding-hire-app",
+          "table": "adjustments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_id": "site_id",
+            "dispatch_id": "dispatch_id",
+            "movement_id": "movement_id",
+            "component_id": "component_id",
+            "adjustment_type": "adjustment_type",
+            "charge_bucket": "charge_bucket",
+            "effective_date": "effective_date",
+            "qty": "qty",
+            "unit_amount_cents": "unit_amount_cents",
+            "amount_cents": "amount_cents",
+            "description": "description",
+            "voided": "voided",
+            "void_reason": "void_reason",
+            "created_by": "created_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-007 · Scaffolding Hire & Quantity Reconciliation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Adjustments",
+          "description": "Read-only reporting view bound to SQLite table \"adjustments\" in FL-007 · Scaffolding Hire & Quantity Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "dispatch_id",
+          "type": "linked_record",
+          "label": "Dispatch",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:dispatches",
+            "displayFieldIds": [
+              "docket_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "movement_id",
+          "type": "linked_record",
+          "label": "Movement",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:movements",
+            "displayFieldIds": [
+              "movement_type",
+              "effective_date"
+            ]
+          }
+        },
+        {
+          "id": "component_id",
+          "type": "linked_record",
+          "label": "Component",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:components",
+            "displayFieldIds": [
+              "name",
+              "sku"
+            ]
+          }
+        },
+        {
+          "id": "adjustment_type",
+          "type": "short_text",
+          "label": "Adjustment Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "charge_bucket",
+          "type": "short_text",
+          "label": "Charge Bucket",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "effective_date",
+          "type": "date",
+          "label": "Effective Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "qty",
+          "type": "number",
+          "label": "Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_amount_cents",
+          "type": "number",
+          "label": "Unit Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "voided",
+          "type": "number",
+          "label": "Voided",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Adjustments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:adjustments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Adjustments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:adjustments",
+                "titleField": "description",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-007 · Scaffolding Hire & Quantity Reconciliation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-007-scaffolding-hire-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_id": "site_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "allocation": "allocation",
+            "method": "method",
+            "reference": "reference",
+            "notes": "notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-007 · Scaffolding Hire & Quantity Reconciliation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-007 · Scaffolding Hire & Quantity Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "allocation",
+          "type": "short_text",
+          "label": "Allocation",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-007-scaffolding-hire-app",
+      "name": "FL-007 · Scaffolding Hire & Quantity Reconciliation",
+      "description": "Scaffolding hire yard and job-site quantity reconciliation ledger for frames, ledgers, braces, steel decks, and couplers with progressive partial returns, time-weighted ongoing hire statements, separate damaged/missing stock charges, reversible docket corrections, and manual payment tracking.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-007-scaffolding-hire-forms",
+      "name": "FL-007 · Scaffolding Hire & Quantity Reconciliation Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-007 · Scaffolding Hire & Quantity Reconciliation's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-007-scaffolding-hire-app",
+        "linkedSoftnAppId": "@packApp:fl-007-scaffolding-hire-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "components",
+          "displayName": "Components",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sites",
+          "displayName": "Sites",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "dispatches",
+          "displayName": "Dispatches",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "movements",
+          "displayName": "Movements",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "adjustments",
+          "displayName": "Adjustments",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_components",
+          "kind": "chart",
+          "name": "Total Components",
+          "spec": {
+            "formId": "@pack:components",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_components",
+          "kind": "chart",
+          "name": "Components by Category",
+          "spec": {
+            "formId": "@pack:components",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_sites",
+          "kind": "chart",
+          "name": "Total Sites",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_sites",
+          "kind": "chart",
+          "name": "Sites by Status",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_dispatches",
+          "kind": "chart",
+          "name": "Total Dispatches",
+          "spec": {
+            "formId": "@pack:dispatches",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_movements",
+          "kind": "chart",
+          "name": "Total Movements",
+          "spec": {
+            "formId": "@pack:movements",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Components",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:components",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Components by Category",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:components",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Sites",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Dispatches",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:dispatches",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Movements",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:movements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "components",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "components",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "dispatches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "dispatches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "movements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "movements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "adjustments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "adjustments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "components",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "components",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "dispatches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "dispatches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "movements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "movements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "adjustments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "adjustments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

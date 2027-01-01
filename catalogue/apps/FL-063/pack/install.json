@@ -1,2077 +1,2077 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-063-guided-tour-departures",
-        "name": "FL-063 · Guided Tour Departures & Guest Lists (SoftN + Reports)",
-        "description": "Manage guided tour timetables, ordered pickup stops, and departure manifests with exact guide seat capacities. Bookings support guests joining at different stops, a four-person group cannot take three remaining places without an explicit audited group split, and guides tick off passengers by stop on a phone without exposing the rest of the booking party's details. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-063",
-            "FL-063",
-            "tour operator",
-            "sightseeing bookings",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "tours",
-            "title": "Tours",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"tours\" in FL-063 · Guided Tour Departures & Guest Lists.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Tours",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-063-guided-tour-departures-app",
-                    "table": "tours",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "tour_code": "tour_code",
-                        "tour_name": "tour_name",
-                        "tour_category": "tour_category",
-                        "default_guide_name": "default_guide_name",
-                        "default_capacity": "default_capacity",
-                        "duration_minutes": "duration_minutes",
-                        "route_distance_km": "route_distance_km",
-                        "default_departure_times_json": "default_departure_times_json",
-                        "adult_price_cents": "adult_price_cents",
-                        "concession_price_cents": "concession_price_cents",
-                        "operator_wholesale_cost_cents": "operator_wholesale_cost_cents",
-                        "description": "description",
-                        "internal_operator_notes": "internal_operator_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-063 · Guided Tour Departures & Guest Lists application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Tours",
-                    "description": "Read-only reporting view bound to SQLite table \"tours\" in FL-063 · Guided Tour Departures & Guest Lists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tour_code",
-                    "type": "short_text",
-                    "label": "Tour Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "tour_name",
-                    "type": "short_text",
-                    "label": "Tour Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "tour_category",
-                    "type": "short_text",
-                    "label": "Tour Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_guide_name",
-                    "type": "short_text",
-                    "label": "Default Guide Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_capacity",
-                    "type": "number",
-                    "label": "Default Capacity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_minutes",
-                    "type": "number",
-                    "label": "Duration Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "route_distance_km",
-                    "type": "number",
-                    "label": "Route Distance Km",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_departure_times_json",
-                    "type": "long_text",
-                    "label": "Default Departure Times Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "adult_price_cents",
-                    "type": "number",
-                    "label": "Adult Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "concession_price_cents",
-                    "type": "number",
-                    "label": "Concession Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "operator_wholesale_cost_cents",
-                    "type": "number",
-                    "label": "Operator Wholesale Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_operator_notes",
-                    "type": "long_text",
-                    "label": "Internal Operator Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Tours",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tours",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Tours by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tours",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Tours",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:tours",
-                                "titleField": "tour_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "stops",
-            "title": "Stops",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"stops\" in FL-063 · Guided Tour Departures & Guest Lists.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Stops",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-063-guided-tour-departures-app",
-                    "table": "stops",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "tour_id": "tour_id",
-                        "stop_code": "stop_code",
-                        "stop_name": "stop_name",
-                        "stop_order": "stop_order",
-                        "offset_minutes": "offset_minutes",
-                        "meeting_landmark": "meeting_landmark",
-                        "address": "address",
-                        "internal_driver_notes": "internal_driver_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-063 · Guided Tour Departures & Guest Lists application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Stops",
-                    "description": "Read-only reporting view bound to SQLite table \"stops\" in FL-063 · Guided Tour Departures & Guest Lists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tour_id",
-                    "type": "linked_record",
-                    "label": "Tour",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:tours",
-                        "displayFieldIds": [
-                            "tour_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "stop_code",
-                    "type": "short_text",
-                    "label": "Stop Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "stop_name",
-                    "type": "short_text",
-                    "label": "Stop Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "stop_order",
-                    "type": "number",
-                    "label": "Stop Order",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "offset_minutes",
-                    "type": "number",
-                    "label": "Offset Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meeting_landmark",
-                    "type": "short_text",
-                    "label": "Meeting Landmark",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "address",
-                    "type": "long_text",
-                    "label": "Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_driver_notes",
-                    "type": "long_text",
-                    "label": "Internal Driver Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Stops",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stops",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Stops by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stops",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Stops",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:stops",
-                                "titleField": "stop_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "departures",
-            "title": "Departures",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"departures\" in FL-063 · Guided Tour Departures & Guest Lists.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Departures",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-063-guided-tour-departures-app",
-                    "table": "departures",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "departure_code": "departure_code",
-                        "tour_id": "tour_id",
-                        "departure_date": "departure_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "guide_name": "guide_name",
-                        "guide_user_id": "guide_user_id",
-                        "vehicle_label": "vehicle_label",
-                        "capacity": "capacity",
-                        "adult_price_cents": "adult_price_cents",
-                        "concession_price_cents": "concession_price_cents",
-                        "status": "status",
-                        "public_notes": "public_notes",
-                        "internal_guide_notes": "internal_guide_notes",
-                        "departed_at": "departed_at",
-                        "completed_at": "completed_at",
-                        "cancelled_at": "cancelled_at",
-                        "cancellation_reason": "cancellation_reason",
-                        "meeting_map_url": "meeting_map_url",
-                        "supplier_cost_cents": "supplier_cost_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-063 · Guided Tour Departures & Guest Lists application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Departures",
-                    "description": "Read-only reporting view bound to SQLite table \"departures\" in FL-063 · Guided Tour Departures & Guest Lists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "departure_code",
-                    "type": "short_text",
-                    "label": "Departure Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "tour_id",
-                    "type": "linked_record",
-                    "label": "Tour",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:tours",
-                        "displayFieldIds": [
-                            "tour_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "departure_date",
-                    "type": "date",
-                    "label": "Departure Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "guide_name",
-                    "type": "short_text",
-                    "label": "Guide Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guide_user_id",
-                    "type": "short_text",
-                    "label": "Guide User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_label",
-                    "type": "short_text",
-                    "label": "Vehicle Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity",
-                    "type": "number",
-                    "label": "Capacity",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "adult_price_cents",
-                    "type": "number",
-                    "label": "Adult Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "concession_price_cents",
-                    "type": "number",
-                    "label": "Concession Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "public_notes",
-                    "type": "long_text",
-                    "label": "Public Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_guide_notes",
-                    "type": "long_text",
-                    "label": "Internal Guide Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "departed_at",
-                    "type": "short_text",
-                    "label": "Departed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancellation_reason",
-                    "type": "long_text",
-                    "label": "Cancellation Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meeting_map_url",
-                    "type": "url",
-                    "label": "Meeting Map URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_cost_cents",
-                    "type": "number",
-                    "label": "Supplier Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Departures",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:departures",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Departures by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:departures",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Departures",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:departures",
-                                "titleField": "departure_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "bookings",
-            "title": "Bookings",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-063 · Guided Tour Departures & Guest Lists.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bookings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-063-guided-tour-departures-app",
-                    "table": "bookings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_ref": "booking_ref",
-                        "split_group_id": "split_group_id",
-                        "split_leg_index": "split_leg_index",
-                        "split_total_guests": "split_total_guests",
-                        "departure_id": "departure_id",
-                        "lead_guest_name": "lead_guest_name",
-                        "lead_guest_email": "lead_guest_email",
-                        "lead_guest_phone": "lead_guest_phone",
-                        "owner_user_id": "owner_user_id",
-                        "agent_booking_ref": "agent_booking_ref",
-                        "party_size": "party_size",
-                        "adult_count": "adult_count",
-                        "concession_count": "concession_count",
-                        "locked_adult_price_cents": "locked_adult_price_cents",
-                        "locked_concession_price_cents": "locked_concession_price_cents",
-                        "subtotal_cents": "subtotal_cents",
-                        "gst_cents": "gst_cents",
-                        "total_inc_gst_cents": "total_inc_gst_cents",
-                        "status": "status",
-                        "guest_notes": "guest_notes",
-                        "internal_notes": "internal_notes",
-                        "cancellation_reason": "cancellation_reason",
-                        "cancelled_at": "cancelled_at",
-                        "completed_at": "completed_at",
-                        "invoice_reference": "invoice_reference",
-                        "external_voucher_url": "external_voucher_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-063 · Guided Tour Departures & Guest Lists application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bookings",
-                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-063 · Guided Tour Departures & Guest Lists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_ref",
-                    "type": "short_text",
-                    "label": "Booking Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "split_group_id",
-                    "type": "short_text",
-                    "label": "Split Group",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "split_leg_index",
-                    "type": "number",
-                    "label": "Split Leg Index",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "split_total_guests",
-                    "type": "number",
-                    "label": "Split Total Guests",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "departure_id",
-                    "type": "linked_record",
-                    "label": "Departure",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:departures",
-                        "displayFieldIds": [
-                            "departure_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "lead_guest_name",
-                    "type": "short_text",
-                    "label": "Lead Guest Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "lead_guest_email",
-                    "type": "email",
-                    "label": "Lead Guest Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lead_guest_phone",
-                    "type": "phone",
-                    "label": "Lead Guest Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agent_booking_ref",
-                    "type": "short_text",
-                    "label": "Agent Booking Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "party_size",
-                    "type": "number",
-                    "label": "Party Size",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "adult_count",
-                    "type": "number",
-                    "label": "Adult Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "concession_count",
-                    "type": "number",
-                    "label": "Concession Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_adult_price_cents",
-                    "type": "number",
-                    "label": "Locked Adult Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_concession_price_cents",
-                    "type": "number",
-                    "label": "Locked Concession Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_cents",
-                    "type": "number",
-                    "label": "Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_inc_gst_cents",
-                    "type": "number",
-                    "label": "Total Inc GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_notes",
-                    "type": "long_text",
-                    "label": "Guest Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancellation_reason",
-                    "type": "long_text",
-                    "label": "Cancellation Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invoice_reference",
-                    "type": "short_text",
-                    "label": "Invoice Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_voucher_url",
-                    "type": "url",
-                    "label": "External Voucher URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Bookings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bookings",
-                                "titleField": "booking_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "passengers",
-            "title": "Passengers",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"passengers\" in FL-063 · Guided Tour Departures & Guest Lists.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Passengers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-063-guided-tour-departures-app",
-                    "table": "passengers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_id": "booking_id",
-                        "departure_id": "departure_id",
-                        "stop_id": "stop_id",
-                        "owner_user_id": "owner_user_id",
-                        "passenger_name": "passenger_name",
-                        "fare_type": "fare_type",
-                        "dietary_medical_notes": "dietary_medical_notes",
-                        "accessibility_flag": "accessibility_flag",
-                        "checkin_status": "checkin_status",
-                        "checked_in_at": "checked_in_at",
-                        "checked_in_by": "checked_in_by",
-                        "waiver_signed": "waiver_signed",
-                        "emergency_contact_phone": "emergency_contact_phone"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-063 · Guided Tour Departures & Guest Lists application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Passengers",
-                    "description": "Read-only reporting view bound to SQLite table \"passengers\" in FL-063 · Guided Tour Departures & Guest Lists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "departure_id",
-                    "type": "linked_record",
-                    "label": "Departure",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:departures",
-                        "displayFieldIds": [
-                            "departure_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "stop_id",
-                    "type": "linked_record",
-                    "label": "Stop",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:stops",
-                        "displayFieldIds": [
-                            "stop_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "passenger_name",
-                    "type": "short_text",
-                    "label": "Passenger Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "fare_type",
-                    "type": "short_text",
-                    "label": "Fare Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dietary_medical_notes",
-                    "type": "long_text",
-                    "label": "Dietary Medical Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accessibility_flag",
-                    "type": "number",
-                    "label": "Accessibility Flag",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checkin_status",
-                    "type": "short_text",
-                    "label": "Checkin Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_in_at",
-                    "type": "short_text",
-                    "label": "Checked In At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_in_by",
-                    "type": "short_text",
-                    "label": "Checked In By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "waiver_signed",
-                    "type": "number",
-                    "label": "Waiver Signed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact_phone",
-                    "type": "phone",
-                    "label": "Emergency Contact Phone",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Passengers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:passengers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Passengers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:passengers",
-                                "titleField": "passenger_name",
-                                "limit": 10,
-                                "subtitleField": "fare_type"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "checkins",
-            "title": "Checkins",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"checkins\" in FL-063 · Guided Tour Departures & Guest Lists.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Checkins",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-063-guided-tour-departures-app",
-                    "table": "checkins",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "departure_id": "departure_id",
-                        "stop_id": "stop_id",
-                        "booking_id": "booking_id",
-                        "passenger_id": "passenger_id",
-                        "owner_user_id": "owner_user_id",
-                        "action": "action",
-                        "recorded_by": "recorded_by",
-                        "recorded_role": "recorded_role",
-                        "note": "note"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-063 · Guided Tour Departures & Guest Lists application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Checkins",
-                    "description": "Read-only reporting view bound to SQLite table \"checkins\" in FL-063 · Guided Tour Departures & Guest Lists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "departure_id",
-                    "type": "linked_record",
-                    "label": "Departure",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:departures",
-                        "displayFieldIds": [
-                            "departure_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "stop_id",
-                    "type": "linked_record",
-                    "label": "Stop",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:stops",
-                        "displayFieldIds": [
-                            "stop_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "passenger_id",
-                    "type": "linked_record",
-                    "label": "Passenger",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:passengers",
-                        "displayFieldIds": [
-                            "passenger_name",
-                            "fare_type"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "action",
-                    "type": "short_text",
-                    "label": "Action",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_role",
-                    "type": "short_text",
-                    "label": "Recorded Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "note",
-                    "type": "short_text",
-                    "label": "Note",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Checkins",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:checkins",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Checkins",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:checkins",
-                                "titleField": "action",
-                                "limit": 10,
-                                "subtitleField": "recorded_by"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-063 · Guided Tour Departures & Guest Lists.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-063-guided-tour-departures-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_id": "booking_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference_no": "reference_no",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-063 · Guided Tour Departures & Guest Lists application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-063 · Guided Tour Departures & Guest Lists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_no",
-                    "type": "short_text",
-                    "label": "Reference No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference_no",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-063-guided-tour-departures-app",
-            "name": "FL-063 · Guided Tour Departures & Guest Lists",
-            "description": "Manage guided tour timetables, ordered pickup stops, and departure manifests with exact guide seat capacities. Bookings support guests joining at different stops, a four-person group cannot take three remaining places without an explicit audited group split, and guides tick off passengers by stop on a phone without exposing the rest of the booking party's details.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-063-guided-tour-departures-forms",
-            "name": "FL-063 · Guided Tour Departures & Guest Lists Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-063 · Guided Tour Departures & Guest Lists's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-063-guided-tour-departures-app",
-                "linkedSoftnAppId": "@packApp:fl-063-guided-tour-departures-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "tours",
-                    "displayName": "Tours",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "stops",
-                    "displayName": "Stops",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "departures",
-                    "displayName": "Departures",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "bookings",
-                    "displayName": "Bookings",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "passengers",
-                    "displayName": "Passengers",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "checkins",
-                    "displayName": "Checkins",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_tours",
-                    "kind": "chart",
-                    "name": "Total Tours",
-                    "spec": {
-                        "formId": "@pack:tours",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_tours",
-                    "kind": "chart",
-                    "name": "Tours by Status",
-                    "spec": {
-                        "formId": "@pack:tours",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_stops",
-                    "kind": "chart",
-                    "name": "Total Stops",
-                    "spec": {
-                        "formId": "@pack:stops",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_stops",
-                    "kind": "chart",
-                    "name": "Stops by Status",
-                    "spec": {
-                        "formId": "@pack:stops",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_departures",
-                    "kind": "chart",
-                    "name": "Total Departures",
-                    "spec": {
-                        "formId": "@pack:departures",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_bookings",
-                    "kind": "chart",
-                    "name": "Total Bookings",
-                    "spec": {
-                        "formId": "@pack:bookings",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Tours",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:tours",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Tours by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:tours",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Stops",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:stops",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Stops by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:stops",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Departures",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:departures",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Bookings",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "tours",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tours",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stops",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stops",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "departures",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "departures",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "passengers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "passengers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "checkins",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "checkins",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "tours",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tours",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stops",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stops",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "departures",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "departures",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "passengers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "passengers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "checkins",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "checkins",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-063-guided-tour-departures",
+    "name": "FL-063 · Guided Tour Departures & Guest Lists (SoftN + Reports)",
+    "description": "Manage guided tour timetables, ordered pickup stops, and departure manifests with exact guide seat capacities. Bookings support guests joining at different stops, a four-person group cannot take three remaining places without an explicit audited group split, and guides tick off passengers by stop on a phone without exposing the rest of the booking party's details. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-063",
+      "FL-063",
+      "tour operator",
+      "sightseeing bookings",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "tours",
+      "title": "Tours",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"tours\" in FL-063 · Guided Tour Departures & Guest Lists.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Tours",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-063-guided-tour-departures-app",
+          "table": "tours",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "tour_code": "tour_code",
+            "tour_name": "tour_name",
+            "tour_category": "tour_category",
+            "default_guide_name": "default_guide_name",
+            "default_capacity": "default_capacity",
+            "duration_minutes": "duration_minutes",
+            "route_distance_km": "route_distance_km",
+            "default_departure_times_json": "default_departure_times_json",
+            "adult_price_cents": "adult_price_cents",
+            "concession_price_cents": "concession_price_cents",
+            "operator_wholesale_cost_cents": "operator_wholesale_cost_cents",
+            "description": "description",
+            "internal_operator_notes": "internal_operator_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-063 · Guided Tour Departures & Guest Lists application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Tours",
+          "description": "Read-only reporting view bound to SQLite table \"tours\" in FL-063 · Guided Tour Departures & Guest Lists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tour_code",
+          "type": "short_text",
+          "label": "Tour Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "tour_name",
+          "type": "short_text",
+          "label": "Tour Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "tour_category",
+          "type": "short_text",
+          "label": "Tour Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_guide_name",
+          "type": "short_text",
+          "label": "Default Guide Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_capacity",
+          "type": "number",
+          "label": "Default Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duration_minutes",
+          "type": "number",
+          "label": "Duration Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "route_distance_km",
+          "type": "number",
+          "label": "Route Distance Km",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_departure_times_json",
+          "type": "long_text",
+          "label": "Default Departure Times Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adult_price_cents",
+          "type": "number",
+          "label": "Adult Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "concession_price_cents",
+          "type": "number",
+          "label": "Concession Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "operator_wholesale_cost_cents",
+          "type": "number",
+          "label": "Operator Wholesale Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_operator_notes",
+          "type": "long_text",
+          "label": "Internal Operator Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Tours",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tours",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Tours by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tours",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Tours",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:tours",
+                "titleField": "tour_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "stops",
+      "title": "Stops",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"stops\" in FL-063 · Guided Tour Departures & Guest Lists.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Stops",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-063-guided-tour-departures-app",
+          "table": "stops",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "tour_id": "tour_id",
+            "stop_code": "stop_code",
+            "stop_name": "stop_name",
+            "stop_order": "stop_order",
+            "offset_minutes": "offset_minutes",
+            "meeting_landmark": "meeting_landmark",
+            "address": "address",
+            "internal_driver_notes": "internal_driver_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-063 · Guided Tour Departures & Guest Lists application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Stops",
+          "description": "Read-only reporting view bound to SQLite table \"stops\" in FL-063 · Guided Tour Departures & Guest Lists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tour_id",
+          "type": "linked_record",
+          "label": "Tour",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tours",
+            "displayFieldIds": [
+              "tour_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "stop_code",
+          "type": "short_text",
+          "label": "Stop Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stop_name",
+          "type": "short_text",
+          "label": "Stop Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stop_order",
+          "type": "number",
+          "label": "Stop Order",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "offset_minutes",
+          "type": "number",
+          "label": "Offset Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meeting_landmark",
+          "type": "short_text",
+          "label": "Meeting Landmark",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "address",
+          "type": "long_text",
+          "label": "Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_driver_notes",
+          "type": "long_text",
+          "label": "Internal Driver Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Stops",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stops",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Stops by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stops",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Stops",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:stops",
+                "titleField": "stop_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "departures",
+      "title": "Departures",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"departures\" in FL-063 · Guided Tour Departures & Guest Lists.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Departures",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-063-guided-tour-departures-app",
+          "table": "departures",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "departure_code": "departure_code",
+            "tour_id": "tour_id",
+            "departure_date": "departure_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "guide_name": "guide_name",
+            "guide_user_id": "guide_user_id",
+            "vehicle_label": "vehicle_label",
+            "capacity": "capacity",
+            "adult_price_cents": "adult_price_cents",
+            "concession_price_cents": "concession_price_cents",
+            "status": "status",
+            "public_notes": "public_notes",
+            "internal_guide_notes": "internal_guide_notes",
+            "departed_at": "departed_at",
+            "completed_at": "completed_at",
+            "cancelled_at": "cancelled_at",
+            "cancellation_reason": "cancellation_reason",
+            "meeting_map_url": "meeting_map_url",
+            "supplier_cost_cents": "supplier_cost_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-063 · Guided Tour Departures & Guest Lists application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Departures",
+          "description": "Read-only reporting view bound to SQLite table \"departures\" in FL-063 · Guided Tour Departures & Guest Lists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "departure_code",
+          "type": "short_text",
+          "label": "Departure Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "tour_id",
+          "type": "linked_record",
+          "label": "Tour",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tours",
+            "displayFieldIds": [
+              "tour_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "departure_date",
+          "type": "date",
+          "label": "Departure Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "guide_name",
+          "type": "short_text",
+          "label": "Guide Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guide_user_id",
+          "type": "short_text",
+          "label": "Guide User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_label",
+          "type": "short_text",
+          "label": "Vehicle Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity",
+          "type": "number",
+          "label": "Capacity",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "adult_price_cents",
+          "type": "number",
+          "label": "Adult Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "concession_price_cents",
+          "type": "number",
+          "label": "Concession Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "public_notes",
+          "type": "long_text",
+          "label": "Public Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_guide_notes",
+          "type": "long_text",
+          "label": "Internal Guide Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "departed_at",
+          "type": "short_text",
+          "label": "Departed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancellation_reason",
+          "type": "long_text",
+          "label": "Cancellation Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meeting_map_url",
+          "type": "url",
+          "label": "Meeting Map URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_cost_cents",
+          "type": "number",
+          "label": "Supplier Cost (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Departures",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:departures",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Departures by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:departures",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Departures",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:departures",
+                "titleField": "departure_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bookings",
+      "title": "Bookings",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-063 · Guided Tour Departures & Guest Lists.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bookings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-063-guided-tour-departures-app",
+          "table": "bookings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_ref": "booking_ref",
+            "split_group_id": "split_group_id",
+            "split_leg_index": "split_leg_index",
+            "split_total_guests": "split_total_guests",
+            "departure_id": "departure_id",
+            "lead_guest_name": "lead_guest_name",
+            "lead_guest_email": "lead_guest_email",
+            "lead_guest_phone": "lead_guest_phone",
+            "owner_user_id": "owner_user_id",
+            "agent_booking_ref": "agent_booking_ref",
+            "party_size": "party_size",
+            "adult_count": "adult_count",
+            "concession_count": "concession_count",
+            "locked_adult_price_cents": "locked_adult_price_cents",
+            "locked_concession_price_cents": "locked_concession_price_cents",
+            "subtotal_cents": "subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_inc_gst_cents": "total_inc_gst_cents",
+            "status": "status",
+            "guest_notes": "guest_notes",
+            "internal_notes": "internal_notes",
+            "cancellation_reason": "cancellation_reason",
+            "cancelled_at": "cancelled_at",
+            "completed_at": "completed_at",
+            "invoice_reference": "invoice_reference",
+            "external_voucher_url": "external_voucher_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-063 · Guided Tour Departures & Guest Lists application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bookings",
+          "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-063 · Guided Tour Departures & Guest Lists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_ref",
+          "type": "short_text",
+          "label": "Booking Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "split_group_id",
+          "type": "short_text",
+          "label": "Split Group",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "split_leg_index",
+          "type": "number",
+          "label": "Split Leg Index",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "split_total_guests",
+          "type": "number",
+          "label": "Split Total Guests",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "departure_id",
+          "type": "linked_record",
+          "label": "Departure",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:departures",
+            "displayFieldIds": [
+              "departure_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "lead_guest_name",
+          "type": "short_text",
+          "label": "Lead Guest Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "lead_guest_email",
+          "type": "email",
+          "label": "Lead Guest Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lead_guest_phone",
+          "type": "phone",
+          "label": "Lead Guest Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agent_booking_ref",
+          "type": "short_text",
+          "label": "Agent Booking Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "party_size",
+          "type": "number",
+          "label": "Party Size",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "adult_count",
+          "type": "number",
+          "label": "Adult Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "concession_count",
+          "type": "number",
+          "label": "Concession Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_adult_price_cents",
+          "type": "number",
+          "label": "Locked Adult Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_concession_price_cents",
+          "type": "number",
+          "label": "Locked Concession Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_inc_gst_cents",
+          "type": "number",
+          "label": "Total Inc GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guest_notes",
+          "type": "long_text",
+          "label": "Guest Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancellation_reason",
+          "type": "long_text",
+          "label": "Cancellation Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_reference",
+          "type": "short_text",
+          "label": "Invoice Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_voucher_url",
+          "type": "url",
+          "label": "External Voucher URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bookings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bookings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bookings",
+                "titleField": "booking_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "passengers",
+      "title": "Passengers",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"passengers\" in FL-063 · Guided Tour Departures & Guest Lists.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Passengers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-063-guided-tour-departures-app",
+          "table": "passengers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_id": "booking_id",
+            "departure_id": "departure_id",
+            "stop_id": "stop_id",
+            "owner_user_id": "owner_user_id",
+            "passenger_name": "passenger_name",
+            "fare_type": "fare_type",
+            "dietary_medical_notes": "dietary_medical_notes",
+            "accessibility_flag": "accessibility_flag",
+            "checkin_status": "checkin_status",
+            "checked_in_at": "checked_in_at",
+            "checked_in_by": "checked_in_by",
+            "waiver_signed": "waiver_signed",
+            "emergency_contact_phone": "emergency_contact_phone"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-063 · Guided Tour Departures & Guest Lists application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Passengers",
+          "description": "Read-only reporting view bound to SQLite table \"passengers\" in FL-063 · Guided Tour Departures & Guest Lists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "departure_id",
+          "type": "linked_record",
+          "label": "Departure",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:departures",
+            "displayFieldIds": [
+              "departure_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "stop_id",
+          "type": "linked_record",
+          "label": "Stop",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:stops",
+            "displayFieldIds": [
+              "stop_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "passenger_name",
+          "type": "short_text",
+          "label": "Passenger Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fare_type",
+          "type": "short_text",
+          "label": "Fare Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dietary_medical_notes",
+          "type": "long_text",
+          "label": "Dietary Medical Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accessibility_flag",
+          "type": "number",
+          "label": "Accessibility Flag",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checkin_status",
+          "type": "short_text",
+          "label": "Checkin Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_in_at",
+          "type": "short_text",
+          "label": "Checked In At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_in_by",
+          "type": "short_text",
+          "label": "Checked In By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waiver_signed",
+          "type": "number",
+          "label": "Waiver Signed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact_phone",
+          "type": "phone",
+          "label": "Emergency Contact Phone",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Passengers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:passengers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Passengers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:passengers",
+                "titleField": "passenger_name",
+                "limit": 10,
+                "subtitleField": "fare_type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "checkins",
+      "title": "Checkins",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"checkins\" in FL-063 · Guided Tour Departures & Guest Lists.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Checkins",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-063-guided-tour-departures-app",
+          "table": "checkins",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "departure_id": "departure_id",
+            "stop_id": "stop_id",
+            "booking_id": "booking_id",
+            "passenger_id": "passenger_id",
+            "owner_user_id": "owner_user_id",
+            "action": "action",
+            "recorded_by": "recorded_by",
+            "recorded_role": "recorded_role",
+            "note": "note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-063 · Guided Tour Departures & Guest Lists application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Checkins",
+          "description": "Read-only reporting view bound to SQLite table \"checkins\" in FL-063 · Guided Tour Departures & Guest Lists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "departure_id",
+          "type": "linked_record",
+          "label": "Departure",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:departures",
+            "displayFieldIds": [
+              "departure_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "stop_id",
+          "type": "linked_record",
+          "label": "Stop",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:stops",
+            "displayFieldIds": [
+              "stop_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "passenger_id",
+          "type": "linked_record",
+          "label": "Passenger",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:passengers",
+            "displayFieldIds": [
+              "passenger_name",
+              "fare_type"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "action",
+          "type": "short_text",
+          "label": "Action",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_role",
+          "type": "short_text",
+          "label": "Recorded Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "note",
+          "type": "short_text",
+          "label": "Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Checkins",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:checkins",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Checkins",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:checkins",
+                "titleField": "action",
+                "limit": 10,
+                "subtitleField": "recorded_by"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-063 · Guided Tour Departures & Guest Lists.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-063-guided-tour-departures-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_id": "booking_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference_no": "reference_no",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-063 · Guided Tour Departures & Guest Lists application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-063 · Guided Tour Departures & Guest Lists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_no",
+          "type": "short_text",
+          "label": "Reference No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference_no",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-063-guided-tour-departures-app",
+      "name": "FL-063 · Guided Tour Departures & Guest Lists",
+      "description": "Manage guided tour timetables, ordered pickup stops, and departure manifests with exact guide seat capacities. Bookings support guests joining at different stops, a four-person group cannot take three remaining places without an explicit audited group split, and guides tick off passengers by stop on a phone without exposing the rest of the booking party's details.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-063-guided-tour-departures-forms",
+      "name": "FL-063 · Guided Tour Departures & Guest Lists Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-063 · Guided Tour Departures & Guest Lists's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-063-guided-tour-departures-app",
+        "linkedSoftnAppId": "@packApp:fl-063-guided-tour-departures-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "tours",
+          "displayName": "Tours",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "stops",
+          "displayName": "Stops",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "departures",
+          "displayName": "Departures",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bookings",
+          "displayName": "Bookings",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "passengers",
+          "displayName": "Passengers",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "checkins",
+          "displayName": "Checkins",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_tours",
+          "kind": "chart",
+          "name": "Total Tours",
+          "spec": {
+            "formId": "@pack:tours",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_tours",
+          "kind": "chart",
+          "name": "Tours by Status",
+          "spec": {
+            "formId": "@pack:tours",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_stops",
+          "kind": "chart",
+          "name": "Total Stops",
+          "spec": {
+            "formId": "@pack:stops",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_stops",
+          "kind": "chart",
+          "name": "Stops by Status",
+          "spec": {
+            "formId": "@pack:stops",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_departures",
+          "kind": "chart",
+          "name": "Total Departures",
+          "spec": {
+            "formId": "@pack:departures",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_bookings",
+          "kind": "chart",
+          "name": "Total Bookings",
+          "spec": {
+            "formId": "@pack:bookings",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Tours",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:tours",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Tours by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:tours",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Stops",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:stops",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Stops by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:stops",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Departures",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:departures",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "tours",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tours",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stops",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stops",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "departures",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "departures",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "passengers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "passengers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "checkins",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "checkins",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "tours",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tours",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stops",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stops",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "departures",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "departures",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "passengers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "passengers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "checkins",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "checkins",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

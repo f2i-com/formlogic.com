@@ -1,2230 +1,2230 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-072-custom-cake-orders",
-        "name": "FL-072 · Custom Cake Orders & Design Approval (SoftN + Reports)",
-        "description": "Australian custom cake studio and wedding cake order register featuring an interactive SVG multi-tier designer, immutable design revision approval workflow where any new revision invalidates prior production approval, production calendar & bench tasks, printable decorator bench cards, and manual deposit/balance tracking. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-072",
-            "FL-072",
-            "wedding cakes",
-            "cake decorating",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "flavours",
-            "title": "Flavours",
-            "icon": "Cake",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"flavours\" in FL-072 · Custom Cake Orders & Design Approval.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Flavours",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-072-custom-cake-orders-app",
-                    "table": "flavours",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "flavour_code": "flavour_code",
-                        "flavour_name": "flavour_name",
-                        "sponge_type": "sponge_type",
-                        "filling_description": "filling_description",
-                        "allergens_csv": "allergens_csv",
-                        "surcharge_cents": "surcharge_cents",
-                        "internal_ingredient_cost_cents": "internal_ingredient_cost_cents",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Flavours",
-                    "description": "Read-only reporting view bound to SQLite table \"flavours\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "flavour_code",
-                    "type": "short_text",
-                    "label": "Flavour Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "flavour_name",
-                    "type": "short_text",
-                    "label": "Flavour Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sponge_type",
-                    "type": "short_text",
-                    "label": "Sponge Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "filling_description",
-                    "type": "long_text",
-                    "label": "Filling Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "allergens_csv",
-                    "type": "short_text",
-                    "label": "Allergens CSV",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "surcharge_cents",
-                    "type": "number",
-                    "label": "Surcharge (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_ingredient_cost_cents",
-                    "type": "number",
-                    "label": "Internal Ingredient Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Flavours",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:flavours",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Flavours by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:flavours",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Flavours",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:flavours",
-                                "titleField": "flavour_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "orders",
-            "title": "Orders",
-            "icon": "Cake",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-072 · Custom Cake Orders & Design Approval.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Orders",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-072-custom-cake-orders-app",
-                    "table": "orders",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_number": "order_number",
-                        "external_ref_id": "external_ref_id",
-                        "customer_name": "customer_name",
-                        "customer_email": "customer_email",
-                        "customer_phone": "customer_phone",
-                        "owner_user_id": "owner_user_id",
-                        "event_type": "event_type",
-                        "event_date": "event_date",
-                        "pickup_date": "pickup_date",
-                        "pickup_time": "pickup_time",
-                        "fulfilment_type": "fulfilment_type",
-                        "delivery_address": "delivery_address",
-                        "servings_target": "servings_target",
-                        "allergen_notes": "allergen_notes",
-                        "inscription_text": "inscription_text",
-                        "tiers_subtotal_cents": "tiers_subtotal_cents",
-                        "decorations_cents": "decorations_cents",
-                        "delivery_fee_cents": "delivery_fee_cents",
-                        "subtotal_cents": "subtotal_cents",
-                        "gst_cents": "gst_cents",
-                        "total_cents": "total_cents",
-                        "deposit_due_cents": "deposit_due_cents",
-                        "paid_cents": "paid_cents",
-                        "active_design_id": "active_design_id",
-                        "approved_revision_id": "approved_revision_id",
-                        "approved_revision_number": "approved_revision_number",
-                        "status": "status",
-                        "internal_cost_cents": "internal_cost_cents",
-                        "internal_labour_minutes": "internal_labour_minutes",
-                        "internal_bakery_notes": "internal_bakery_notes",
-                        "production_started_at": "production_started_at",
-                        "bench_card_signed_by": "bench_card_signed_by",
-                        "collected_at": "collected_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Orders",
-                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_number",
-                    "type": "short_text",
-                    "label": "Order Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_name",
-                    "type": "short_text",
-                    "label": "Customer Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_email",
-                    "type": "email",
-                    "label": "Customer Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_phone",
-                    "type": "phone",
-                    "label": "Customer Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "event_type",
-                    "type": "short_text",
-                    "label": "Event Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "event_date",
-                    "type": "date",
-                    "label": "Event Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pickup_date",
-                    "type": "date",
-                    "label": "Pickup Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pickup_time",
-                    "type": "time",
-                    "label": "Pickup Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fulfilment_type",
-                    "type": "short_text",
-                    "label": "Fulfilment Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_address",
-                    "type": "long_text",
-                    "label": "Delivery Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "servings_target",
-                    "type": "number",
-                    "label": "Servings Target",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "allergen_notes",
-                    "type": "long_text",
-                    "label": "Allergen Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inscription_text",
-                    "type": "short_text",
-                    "label": "Inscription Text",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tiers_subtotal_cents",
-                    "type": "number",
-                    "label": "Tiers Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decorations_cents",
-                    "type": "number",
-                    "label": "Decorations (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_fee_cents",
-                    "type": "number",
-                    "label": "Delivery Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_cents",
-                    "type": "number",
-                    "label": "Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_due_cents",
-                    "type": "number",
-                    "label": "Deposit Due (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active_design_id",
-                    "type": "short_text",
-                    "label": "Active Design",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_revision_id",
-                    "type": "short_text",
-                    "label": "Approved Revision",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_revision_number",
-                    "type": "number",
-                    "label": "Approved Revision Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_cost_cents",
-                    "type": "number",
-                    "label": "Internal Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_labour_minutes",
-                    "type": "number",
-                    "label": "Internal Labour Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_bakery_notes",
-                    "type": "long_text",
-                    "label": "Internal Bakery Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "production_started_at",
-                    "type": "short_text",
-                    "label": "Production Started At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bench_card_signed_by",
-                    "type": "short_text",
-                    "label": "Bench Card Signed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_at",
-                    "type": "short_text",
-                    "label": "Collected At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Orders by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:orders",
-                                "titleField": "customer_name",
-                                "limit": 10,
-                                "subtitleField": "order_number"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "tiers",
-            "title": "Tiers",
-            "icon": "Cake",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"tiers\" in FL-072 · Custom Cake Orders & Design Approval.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Tiers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-072-custom-cake-orders-app",
-                    "table": "tiers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_id": "order_id",
-                        "tier_index": "tier_index",
-                        "tier_size_label": "tier_size_label",
-                        "diameter_mm": "diameter_mm",
-                        "height_mm": "height_mm",
-                        "shape": "shape",
-                        "servings": "servings",
-                        "flavour_id": "flavour_id",
-                        "flavour_name_snapshot": "flavour_name_snapshot",
-                        "filling_snapshot": "filling_snapshot",
-                        "finish_style": "finish_style",
-                        "finish_color_hex": "finish_color_hex",
-                        "tier_price_cents": "tier_price_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Tiers",
-                    "description": "Read-only reporting view bound to SQLite table \"tiers\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "order_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "tier_index",
-                    "type": "number",
-                    "label": "Tier Index",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tier_size_label",
-                    "type": "short_text",
-                    "label": "Tier Size Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "diameter_mm",
-                    "type": "number",
-                    "label": "Diameter Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "height_mm",
-                    "type": "number",
-                    "label": "Height Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shape",
-                    "type": "short_text",
-                    "label": "Shape",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "servings",
-                    "type": "number",
-                    "label": "Servings",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "flavour_id",
-                    "type": "linked_record",
-                    "label": "Flavour",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:flavours",
-                        "displayFieldIds": [
-                            "flavour_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "flavour_name_snapshot",
-                    "type": "short_text",
-                    "label": "Flavour Name Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "filling_snapshot",
-                    "type": "short_text",
-                    "label": "Filling Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "finish_style",
-                    "type": "short_text",
-                    "label": "Finish Style",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "finish_color_hex",
-                    "type": "short_text",
-                    "label": "Finish Color Hex",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tier_price_cents",
-                    "type": "number",
-                    "label": "Tier Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Tiers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tiers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Tiers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:tiers",
-                                "titleField": "tier_index",
-                                "limit": 10,
-                                "subtitleField": "tier_size_label"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "designs",
-            "title": "Designs",
-            "icon": "Cake",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"designs\" in FL-072 · Custom Cake Orders & Design Approval.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Designs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-072-custom-cake-orders-app",
-                    "table": "designs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_id": "order_id",
-                        "design_code": "design_code",
-                        "theme_title": "theme_title",
-                        "color_palette": "color_palette",
-                        "inspiration_url": "inspiration_url",
-                        "latest_revision_number": "latest_revision_number",
-                        "latest_revision_id": "latest_revision_id"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Designs",
-                    "description": "Read-only reporting view bound to SQLite table \"designs\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "order_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "design_code",
-                    "type": "short_text",
-                    "label": "Design Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "theme_title",
-                    "type": "short_text",
-                    "label": "Theme Title",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "color_palette",
-                    "type": "short_text",
-                    "label": "Color Palette",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspiration_url",
-                    "type": "url",
-                    "label": "Inspiration URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "latest_revision_number",
-                    "type": "number",
-                    "label": "Latest Revision Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "latest_revision_id",
-                    "type": "short_text",
-                    "label": "Latest Revision",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Designs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:designs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Designs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:designs",
-                                "titleField": "design_code",
-                                "limit": 10,
-                                "subtitleField": "theme_title"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "revisions",
-            "title": "Revisions",
-            "icon": "Cake",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"revisions\" in FL-072 · Custom Cake Orders & Design Approval.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Revisions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-072-custom-cake-orders-app",
-                    "table": "revisions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "design_id": "design_id",
-                        "order_id": "order_id",
-                        "revision_number": "revision_number",
-                        "revision_summary": "revision_summary",
-                        "finish_spec": "finish_spec",
-                        "decoration_spec": "decoration_spec",
-                        "inscription_spec": "inscription_spec",
-                        "sketch_url": "sketch_url",
-                        "tier_snapshot_json": "tier_snapshot_json",
-                        "quoted_decorations_cents": "quoted_decorations_cents",
-                        "quoted_total_cents": "quoted_total_cents",
-                        "status": "status",
-                        "superseded_by_revision_id": "superseded_by_revision_id",
-                        "superseded_at": "superseded_at",
-                        "published_by": "published_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Revisions",
-                    "description": "Read-only reporting view bound to SQLite table \"revisions\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "design_id",
-                    "type": "linked_record",
-                    "label": "Design",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:designs",
-                        "displayFieldIds": [
-                            "design_code",
-                            "theme_title"
-                        ]
-                    }
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "order_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "revision_number",
-                    "type": "number",
-                    "label": "Revision Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "revision_summary",
-                    "type": "long_text",
-                    "label": "Revision Summary",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "finish_spec",
-                    "type": "short_text",
-                    "label": "Finish Spec",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decoration_spec",
-                    "type": "short_text",
-                    "label": "Decoration Spec",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inscription_spec",
-                    "type": "short_text",
-                    "label": "Inscription Spec",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sketch_url",
-                    "type": "url",
-                    "label": "Sketch URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tier_snapshot_json",
-                    "type": "long_text",
-                    "label": "Tier Snapshot Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quoted_decorations_cents",
-                    "type": "number",
-                    "label": "Quoted Decorations (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quoted_total_cents",
-                    "type": "number",
-                    "label": "Quoted Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "superseded_by_revision_id",
-                    "type": "short_text",
-                    "label": "Superseded By Revision",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "superseded_at",
-                    "type": "short_text",
-                    "label": "Superseded At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "published_by",
-                    "type": "short_text",
-                    "label": "Published By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Revisions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:revisions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Revisions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:revisions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Revisions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:revisions",
-                                "titleField": "revision_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "approvals",
-            "title": "Approvals",
-            "icon": "Cake",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-072 · Custom Cake Orders & Design Approval.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Approvals",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-072-custom-cake-orders-app",
-                    "table": "approvals",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_id": "order_id",
-                        "design_id": "design_id",
-                        "revision_id": "revision_id",
-                        "revision_number": "revision_number",
-                        "decision": "decision",
-                        "decided_by_name": "decided_by_name",
-                        "decided_by_role": "decided_by_role",
-                        "decided_by_user_id": "decided_by_user_id",
-                        "approval_notes": "approval_notes",
-                        "is_active": "is_active",
-                        "invalidated_at": "invalidated_at",
-                        "invalidated_by_revision_id": "invalidated_by_revision_id"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Approvals",
-                    "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "order_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "design_id",
-                    "type": "linked_record",
-                    "label": "Design",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:designs",
-                        "displayFieldIds": [
-                            "design_code",
-                            "theme_title"
-                        ]
-                    }
-                },
-                {
-                    "id": "revision_id",
-                    "type": "linked_record",
-                    "label": "Revision",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:revisions",
-                        "displayFieldIds": [
-                            "revision_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "revision_number",
-                    "type": "number",
-                    "label": "Revision Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "decision",
-                    "type": "short_text",
-                    "label": "Decision",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_by_name",
-                    "type": "short_text",
-                    "label": "Decided By Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_by_role",
-                    "type": "short_text",
-                    "label": "Decided By Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_by_user_id",
-                    "type": "short_text",
-                    "label": "Decided By User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approval_notes",
-                    "type": "long_text",
-                    "label": "Approval Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_active",
-                    "type": "number",
-                    "label": "Is Active",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invalidated_at",
-                    "type": "short_text",
-                    "label": "Invalidated At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invalidated_by_revision_id",
-                    "type": "short_text",
-                    "label": "Invalidated By Revision",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Approvals",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:approvals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Approvals",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:approvals",
-                                "titleField": "revision_number",
-                                "limit": 10,
-                                "subtitleField": "decision"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "tasks",
-            "title": "Tasks",
-            "icon": "Cake",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"tasks\" in FL-072 · Custom Cake Orders & Design Approval.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Tasks",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-072-custom-cake-orders-app",
-                    "table": "tasks",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_id": "order_id",
-                        "task_stage": "task_stage",
-                        "title": "title",
-                        "scheduled_date": "scheduled_date",
-                        "assigned_decorator": "assigned_decorator",
-                        "duration_minutes": "duration_minutes",
-                        "status": "status",
-                        "completed_at": "completed_at",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Tasks",
-                    "description": "Read-only reporting view bound to SQLite table \"tasks\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "order_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "task_stage",
-                    "type": "short_text",
-                    "label": "Task Stage",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "scheduled_date",
-                    "type": "date",
-                    "label": "Scheduled Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_decorator",
-                    "type": "short_text",
-                    "label": "Assigned Decorator",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_minutes",
-                    "type": "number",
-                    "label": "Duration Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Tasks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tasks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Tasks by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tasks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Tasks",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:tasks",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Cake",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-072 · Custom Cake Orders & Design Approval.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-072-custom-cake-orders-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_id": "order_id",
-                        "entry_type": "entry_type",
-                        "description": "description",
-                        "amount_cents": "amount_cents",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "order_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "entry_type",
-                    "type": "short_text",
-                    "label": "Entry Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "payment_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-072-custom-cake-orders-app",
-            "name": "FL-072 · Custom Cake Orders & Design Approval",
-            "description": "Australian custom cake studio and wedding cake order register featuring an interactive SVG multi-tier designer, immutable design revision approval workflow where any new revision invalidates prior production approval, production calendar & bench tasks, printable decorator bench cards, and manual deposit/balance tracking.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-072-custom-cake-orders-forms",
-            "name": "FL-072 · Custom Cake Orders & Design Approval Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-072 · Custom Cake Orders & Design Approval's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-072-custom-cake-orders-app",
-                "linkedSoftnAppId": "@packApp:fl-072-custom-cake-orders-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "flavours",
-                    "displayName": "Flavours",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "orders",
-                    "displayName": "Orders",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "tiers",
-                    "displayName": "Tiers",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "designs",
-                    "displayName": "Designs",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "revisions",
-                    "displayName": "Revisions",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "approvals",
-                    "displayName": "Approvals",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "tasks",
-                    "displayName": "Tasks",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_flavours",
-                    "kind": "chart",
-                    "name": "Total Flavours",
-                    "spec": {
-                        "formId": "@pack:flavours",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_flavours",
-                    "kind": "chart",
-                    "name": "Flavours by Status",
-                    "spec": {
-                        "formId": "@pack:flavours",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_orders",
-                    "kind": "chart",
-                    "name": "Total Orders",
-                    "spec": {
-                        "formId": "@pack:orders",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_orders",
-                    "kind": "chart",
-                    "name": "Orders by Status",
-                    "spec": {
-                        "formId": "@pack:orders",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_tiers",
-                    "kind": "chart",
-                    "name": "Total Tiers",
-                    "spec": {
-                        "formId": "@pack:tiers",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_designs",
-                    "kind": "chart",
-                    "name": "Total Designs",
-                    "spec": {
-                        "formId": "@pack:designs",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Flavours",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:flavours",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Flavours by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:flavours",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Orders",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Orders by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Tiers",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:tiers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Designs",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:designs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "flavours",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "flavours",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tiers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tiers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "designs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "designs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "revisions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "revisions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tasks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tasks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "flavours",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "flavours",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tiers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tiers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "designs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "designs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "revisions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "revisions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tasks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tasks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-072-custom-cake-orders",
+    "name": "FL-072 · Custom Cake Orders & Design Approval (SoftN + Reports)",
+    "description": "Australian custom cake studio and wedding cake order register featuring an interactive SVG multi-tier designer, immutable design revision approval workflow where any new revision invalidates prior production approval, production calendar & bench tasks, printable decorator bench cards, and manual deposit/balance tracking. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-072",
+      "FL-072",
+      "wedding cakes",
+      "cake decorating",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "flavours",
+      "title": "Flavours",
+      "icon": "Cake",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"flavours\" in FL-072 · Custom Cake Orders & Design Approval.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Flavours",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-072-custom-cake-orders-app",
+          "table": "flavours",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "flavour_code": "flavour_code",
+            "flavour_name": "flavour_name",
+            "sponge_type": "sponge_type",
+            "filling_description": "filling_description",
+            "allergens_csv": "allergens_csv",
+            "surcharge_cents": "surcharge_cents",
+            "internal_ingredient_cost_cents": "internal_ingredient_cost_cents",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Flavours",
+          "description": "Read-only reporting view bound to SQLite table \"flavours\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "flavour_code",
+          "type": "short_text",
+          "label": "Flavour Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "flavour_name",
+          "type": "short_text",
+          "label": "Flavour Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sponge_type",
+          "type": "short_text",
+          "label": "Sponge Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "filling_description",
+          "type": "long_text",
+          "label": "Filling Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "allergens_csv",
+          "type": "short_text",
+          "label": "Allergens CSV",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "surcharge_cents",
+          "type": "number",
+          "label": "Surcharge (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_ingredient_cost_cents",
+          "type": "number",
+          "label": "Internal Ingredient Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Flavours",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:flavours",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Flavours by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:flavours",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Flavours",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:flavours",
+                "titleField": "flavour_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "orders",
+      "title": "Orders",
+      "icon": "Cake",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-072 · Custom Cake Orders & Design Approval.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Orders",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-072-custom-cake-orders-app",
+          "table": "orders",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_number": "order_number",
+            "external_ref_id": "external_ref_id",
+            "customer_name": "customer_name",
+            "customer_email": "customer_email",
+            "customer_phone": "customer_phone",
+            "owner_user_id": "owner_user_id",
+            "event_type": "event_type",
+            "event_date": "event_date",
+            "pickup_date": "pickup_date",
+            "pickup_time": "pickup_time",
+            "fulfilment_type": "fulfilment_type",
+            "delivery_address": "delivery_address",
+            "servings_target": "servings_target",
+            "allergen_notes": "allergen_notes",
+            "inscription_text": "inscription_text",
+            "tiers_subtotal_cents": "tiers_subtotal_cents",
+            "decorations_cents": "decorations_cents",
+            "delivery_fee_cents": "delivery_fee_cents",
+            "subtotal_cents": "subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_cents": "total_cents",
+            "deposit_due_cents": "deposit_due_cents",
+            "paid_cents": "paid_cents",
+            "active_design_id": "active_design_id",
+            "approved_revision_id": "approved_revision_id",
+            "approved_revision_number": "approved_revision_number",
+            "status": "status",
+            "internal_cost_cents": "internal_cost_cents",
+            "internal_labour_minutes": "internal_labour_minutes",
+            "internal_bakery_notes": "internal_bakery_notes",
+            "production_started_at": "production_started_at",
+            "bench_card_signed_by": "bench_card_signed_by",
+            "collected_at": "collected_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Orders",
+          "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_number",
+          "type": "short_text",
+          "label": "Order Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_name",
+          "type": "short_text",
+          "label": "Customer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_email",
+          "type": "email",
+          "label": "Customer Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_phone",
+          "type": "phone",
+          "label": "Customer Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "event_type",
+          "type": "short_text",
+          "label": "Event Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "event_date",
+          "type": "date",
+          "label": "Event Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pickup_date",
+          "type": "date",
+          "label": "Pickup Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pickup_time",
+          "type": "time",
+          "label": "Pickup Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fulfilment_type",
+          "type": "short_text",
+          "label": "Fulfilment Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_address",
+          "type": "long_text",
+          "label": "Delivery Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "servings_target",
+          "type": "number",
+          "label": "Servings Target",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "allergen_notes",
+          "type": "long_text",
+          "label": "Allergen Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inscription_text",
+          "type": "short_text",
+          "label": "Inscription Text",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tiers_subtotal_cents",
+          "type": "number",
+          "label": "Tiers Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decorations_cents",
+          "type": "number",
+          "label": "Decorations (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_fee_cents",
+          "type": "number",
+          "label": "Delivery Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_due_cents",
+          "type": "number",
+          "label": "Deposit Due (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active_design_id",
+          "type": "short_text",
+          "label": "Active Design",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_revision_id",
+          "type": "short_text",
+          "label": "Approved Revision",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_revision_number",
+          "type": "number",
+          "label": "Approved Revision Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_labour_minutes",
+          "type": "number",
+          "label": "Internal Labour Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_bakery_notes",
+          "type": "long_text",
+          "label": "Internal Bakery Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "production_started_at",
+          "type": "short_text",
+          "label": "Production Started At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bench_card_signed_by",
+          "type": "short_text",
+          "label": "Bench Card Signed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_at",
+          "type": "short_text",
+          "label": "Collected At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Orders",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Orders by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Orders",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:orders",
+                "titleField": "customer_name",
+                "limit": 10,
+                "subtitleField": "order_number"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "tiers",
+      "title": "Tiers",
+      "icon": "Cake",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"tiers\" in FL-072 · Custom Cake Orders & Design Approval.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Tiers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-072-custom-cake-orders-app",
+          "table": "tiers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_id": "order_id",
+            "tier_index": "tier_index",
+            "tier_size_label": "tier_size_label",
+            "diameter_mm": "diameter_mm",
+            "height_mm": "height_mm",
+            "shape": "shape",
+            "servings": "servings",
+            "flavour_id": "flavour_id",
+            "flavour_name_snapshot": "flavour_name_snapshot",
+            "filling_snapshot": "filling_snapshot",
+            "finish_style": "finish_style",
+            "finish_color_hex": "finish_color_hex",
+            "tier_price_cents": "tier_price_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Tiers",
+          "description": "Read-only reporting view bound to SQLite table \"tiers\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "customer_name",
+              "order_number"
+            ]
+          }
+        },
+        {
+          "id": "tier_index",
+          "type": "number",
+          "label": "Tier Index",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tier_size_label",
+          "type": "short_text",
+          "label": "Tier Size Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "diameter_mm",
+          "type": "number",
+          "label": "Diameter Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "height_mm",
+          "type": "number",
+          "label": "Height Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shape",
+          "type": "short_text",
+          "label": "Shape",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "servings",
+          "type": "number",
+          "label": "Servings",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "flavour_id",
+          "type": "linked_record",
+          "label": "Flavour",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:flavours",
+            "displayFieldIds": [
+              "flavour_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "flavour_name_snapshot",
+          "type": "short_text",
+          "label": "Flavour Name Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "filling_snapshot",
+          "type": "short_text",
+          "label": "Filling Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finish_style",
+          "type": "short_text",
+          "label": "Finish Style",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finish_color_hex",
+          "type": "short_text",
+          "label": "Finish Color Hex",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tier_price_cents",
+          "type": "number",
+          "label": "Tier Price (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Tiers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tiers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Tiers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:tiers",
+                "titleField": "tier_index",
+                "limit": 10,
+                "subtitleField": "tier_size_label"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "designs",
+      "title": "Designs",
+      "icon": "Cake",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"designs\" in FL-072 · Custom Cake Orders & Design Approval.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Designs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-072-custom-cake-orders-app",
+          "table": "designs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_id": "order_id",
+            "design_code": "design_code",
+            "theme_title": "theme_title",
+            "color_palette": "color_palette",
+            "inspiration_url": "inspiration_url",
+            "latest_revision_number": "latest_revision_number",
+            "latest_revision_id": "latest_revision_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Designs",
+          "description": "Read-only reporting view bound to SQLite table \"designs\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "customer_name",
+              "order_number"
+            ]
+          }
+        },
+        {
+          "id": "design_code",
+          "type": "short_text",
+          "label": "Design Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "theme_title",
+          "type": "short_text",
+          "label": "Theme Title",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "color_palette",
+          "type": "short_text",
+          "label": "Color Palette",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspiration_url",
+          "type": "url",
+          "label": "Inspiration URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "latest_revision_number",
+          "type": "number",
+          "label": "Latest Revision Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "latest_revision_id",
+          "type": "short_text",
+          "label": "Latest Revision",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Designs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:designs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Designs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:designs",
+                "titleField": "design_code",
+                "limit": 10,
+                "subtitleField": "theme_title"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "revisions",
+      "title": "Revisions",
+      "icon": "Cake",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"revisions\" in FL-072 · Custom Cake Orders & Design Approval.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Revisions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-072-custom-cake-orders-app",
+          "table": "revisions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "design_id": "design_id",
+            "order_id": "order_id",
+            "revision_number": "revision_number",
+            "revision_summary": "revision_summary",
+            "finish_spec": "finish_spec",
+            "decoration_spec": "decoration_spec",
+            "inscription_spec": "inscription_spec",
+            "sketch_url": "sketch_url",
+            "tier_snapshot_json": "tier_snapshot_json",
+            "quoted_decorations_cents": "quoted_decorations_cents",
+            "quoted_total_cents": "quoted_total_cents",
+            "status": "status",
+            "superseded_by_revision_id": "superseded_by_revision_id",
+            "superseded_at": "superseded_at",
+            "published_by": "published_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Revisions",
+          "description": "Read-only reporting view bound to SQLite table \"revisions\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "design_id",
+          "type": "linked_record",
+          "label": "Design",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:designs",
+            "displayFieldIds": [
+              "design_code",
+              "theme_title"
+            ]
+          }
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "customer_name",
+              "order_number"
+            ]
+          }
+        },
+        {
+          "id": "revision_number",
+          "type": "number",
+          "label": "Revision Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "revision_summary",
+          "type": "long_text",
+          "label": "Revision Summary",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "finish_spec",
+          "type": "short_text",
+          "label": "Finish Spec",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decoration_spec",
+          "type": "short_text",
+          "label": "Decoration Spec",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inscription_spec",
+          "type": "short_text",
+          "label": "Inscription Spec",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sketch_url",
+          "type": "url",
+          "label": "Sketch URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tier_snapshot_json",
+          "type": "long_text",
+          "label": "Tier Snapshot Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quoted_decorations_cents",
+          "type": "number",
+          "label": "Quoted Decorations (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quoted_total_cents",
+          "type": "number",
+          "label": "Quoted Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "superseded_by_revision_id",
+          "type": "short_text",
+          "label": "Superseded By Revision",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "superseded_at",
+          "type": "short_text",
+          "label": "Superseded At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "published_by",
+          "type": "short_text",
+          "label": "Published By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Revisions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:revisions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Revisions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:revisions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Revisions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:revisions",
+                "titleField": "revision_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "approvals",
+      "title": "Approvals",
+      "icon": "Cake",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-072 · Custom Cake Orders & Design Approval.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Approvals",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-072-custom-cake-orders-app",
+          "table": "approvals",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_id": "order_id",
+            "design_id": "design_id",
+            "revision_id": "revision_id",
+            "revision_number": "revision_number",
+            "decision": "decision",
+            "decided_by_name": "decided_by_name",
+            "decided_by_role": "decided_by_role",
+            "decided_by_user_id": "decided_by_user_id",
+            "approval_notes": "approval_notes",
+            "is_active": "is_active",
+            "invalidated_at": "invalidated_at",
+            "invalidated_by_revision_id": "invalidated_by_revision_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Approvals",
+          "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "customer_name",
+              "order_number"
+            ]
+          }
+        },
+        {
+          "id": "design_id",
+          "type": "linked_record",
+          "label": "Design",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:designs",
+            "displayFieldIds": [
+              "design_code",
+              "theme_title"
+            ]
+          }
+        },
+        {
+          "id": "revision_id",
+          "type": "linked_record",
+          "label": "Revision",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:revisions",
+            "displayFieldIds": [
+              "revision_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "revision_number",
+          "type": "number",
+          "label": "Revision Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "decision",
+          "type": "short_text",
+          "label": "Decision",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "decided_by_name",
+          "type": "short_text",
+          "label": "Decided By Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_by_role",
+          "type": "short_text",
+          "label": "Decided By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_by_user_id",
+          "type": "short_text",
+          "label": "Decided By User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approval_notes",
+          "type": "long_text",
+          "label": "Approval Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_active",
+          "type": "number",
+          "label": "Is Active",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invalidated_at",
+          "type": "short_text",
+          "label": "Invalidated At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invalidated_by_revision_id",
+          "type": "short_text",
+          "label": "Invalidated By Revision",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Approvals",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Approvals",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:approvals",
+                "titleField": "revision_number",
+                "limit": 10,
+                "subtitleField": "decision"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "tasks",
+      "title": "Tasks",
+      "icon": "Cake",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"tasks\" in FL-072 · Custom Cake Orders & Design Approval.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Tasks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-072-custom-cake-orders-app",
+          "table": "tasks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_id": "order_id",
+            "task_stage": "task_stage",
+            "title": "title",
+            "scheduled_date": "scheduled_date",
+            "assigned_decorator": "assigned_decorator",
+            "duration_minutes": "duration_minutes",
+            "status": "status",
+            "completed_at": "completed_at",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Tasks",
+          "description": "Read-only reporting view bound to SQLite table \"tasks\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "customer_name",
+              "order_number"
+            ]
+          }
+        },
+        {
+          "id": "task_stage",
+          "type": "short_text",
+          "label": "Task Stage",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_date",
+          "type": "date",
+          "label": "Scheduled Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "assigned_decorator",
+          "type": "short_text",
+          "label": "Assigned Decorator",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duration_minutes",
+          "type": "number",
+          "label": "Duration Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Tasks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tasks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Tasks by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tasks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Tasks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:tasks",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Cake",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-072 · Custom Cake Orders & Design Approval.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-072-custom-cake-orders-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_id": "order_id",
+            "entry_type": "entry_type",
+            "description": "description",
+            "amount_cents": "amount_cents",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-072 · Custom Cake Orders & Design Approval application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-072 · Custom Cake Orders & Design Approval. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "customer_name",
+              "order_number"
+            ]
+          }
+        },
+        {
+          "id": "entry_type",
+          "type": "short_text",
+          "label": "Entry Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "payment_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-072-custom-cake-orders-app",
+      "name": "FL-072 · Custom Cake Orders & Design Approval",
+      "description": "Australian custom cake studio and wedding cake order register featuring an interactive SVG multi-tier designer, immutable design revision approval workflow where any new revision invalidates prior production approval, production calendar & bench tasks, printable decorator bench cards, and manual deposit/balance tracking.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-072-custom-cake-orders-forms",
+      "name": "FL-072 · Custom Cake Orders & Design Approval Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-072 · Custom Cake Orders & Design Approval's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-072-custom-cake-orders-app",
+        "linkedSoftnAppId": "@packApp:fl-072-custom-cake-orders-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "flavours",
+          "displayName": "Flavours",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "orders",
+          "displayName": "Orders",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "tiers",
+          "displayName": "Tiers",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "designs",
+          "displayName": "Designs",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "revisions",
+          "displayName": "Revisions",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "approvals",
+          "displayName": "Approvals",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "tasks",
+          "displayName": "Tasks",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_flavours",
+          "kind": "chart",
+          "name": "Total Flavours",
+          "spec": {
+            "formId": "@pack:flavours",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_flavours",
+          "kind": "chart",
+          "name": "Flavours by Status",
+          "spec": {
+            "formId": "@pack:flavours",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_orders",
+          "kind": "chart",
+          "name": "Total Orders",
+          "spec": {
+            "formId": "@pack:orders",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_orders",
+          "kind": "chart",
+          "name": "Orders by Status",
+          "spec": {
+            "formId": "@pack:orders",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_tiers",
+          "kind": "chart",
+          "name": "Total Tiers",
+          "spec": {
+            "formId": "@pack:tiers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_designs",
+          "kind": "chart",
+          "name": "Total Designs",
+          "spec": {
+            "formId": "@pack:designs",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Flavours",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:flavours",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Flavours by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:flavours",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Orders",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Orders by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Tiers",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:tiers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Designs",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:designs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "flavours",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "flavours",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tiers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tiers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "designs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "designs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tasks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tasks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "flavours",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "flavours",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tiers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tiers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "designs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "designs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tasks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tasks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
