@@ -1,2105 +1,2105 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-199-independent-cinema-seats",
-        "name": "FL-199 · Independent Cinema Screenings & Seat Reservations (SoftN + Reports)",
-        "description": "Independent cinema scheduling with cleaning turnaround buffers, private-hire seat blocks, interactive box-office seat reservations and ticket printing, usher door validation, and screening occupancy comparison. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-199",
-            "FL-199",
-            "movie theatre",
-            "box office",
-            "cinema",
-            "seat reservations",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "films",
-            "title": "Films",
-            "icon": "Film",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"films\" in FL-199 · Independent Cinema Screenings & Seat Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Films",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-199-independent-cinema-seats-app",
-                    "table": "films",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "film_code": "film_code",
-                        "title": "title",
-                        "director": "director",
-                        "classification": "classification",
-                        "runtime_min": "runtime_min",
-                        "genre": "genre",
-                        "language": "language",
-                        "distributor_name": "distributor_name",
-                        "distributor_split_pct": "distributor_split_pct",
-                        "minimum_guarantee_cents": "minimum_guarantee_cents",
-                        "trailer_url": "trailer_url",
-                        "release_date": "release_date",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "audio_description_available": "audio_description_available"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-199 · Independent Cinema Screenings & Seat Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Films",
-                    "description": "Read-only reporting view bound to SQLite table \"films\" in FL-199 · Independent Cinema Screenings & Seat Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "film_code",
-                    "type": "short_text",
-                    "label": "Film Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "director",
-                    "type": "short_text",
-                    "label": "Director",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "classification",
-                    "type": "short_text",
-                    "label": "Classification",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "runtime_min",
-                    "type": "number",
-                    "label": "Runtime Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "genre",
-                    "type": "short_text",
-                    "label": "Genre",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "language",
-                    "type": "short_text",
-                    "label": "Language",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "distributor_name",
-                    "type": "short_text",
-                    "label": "Distributor Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "distributor_split_pct",
-                    "type": "number",
-                    "label": "Distributor Split Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "minimum_guarantee_cents",
-                    "type": "number",
-                    "label": "Minimum Guarantee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trailer_url",
-                    "type": "url",
-                    "label": "Trailer URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "release_date",
-                    "type": "date",
-                    "label": "Release Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "audio_description_available",
-                    "type": "number",
-                    "label": "AUDio Description Available",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Films",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:films",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Films by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:films",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Films",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:films",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "screens",
-            "title": "Screens",
-            "icon": "Film",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"screens\" in FL-199 · Independent Cinema Screenings & Seat Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Screens",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-199-independent-cinema-seats-app",
-                    "table": "screens",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "screen_code": "screen_code",
-                        "name": "name",
-                        "projection_format": "projection_format",
-                        "sound_system": "sound_system",
-                        "turnaround_min": "turnaround_min",
-                        "rows_csv": "rows_csv",
-                        "seats_per_row": "seats_per_row",
-                        "capacity": "capacity",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "hearing_loop_equipped": "hearing_loop_equipped"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-199 · Independent Cinema Screenings & Seat Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Screens",
-                    "description": "Read-only reporting view bound to SQLite table \"screens\" in FL-199 · Independent Cinema Screenings & Seat Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "screen_code",
-                    "type": "short_text",
-                    "label": "Screen Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "projection_format",
-                    "type": "short_text",
-                    "label": "Projection Format",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sound_system",
-                    "type": "short_text",
-                    "label": "Sound System",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "turnaround_min",
-                    "type": "number",
-                    "label": "Turnaround Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rows_csv",
-                    "type": "short_text",
-                    "label": "Rows CSV",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seats_per_row",
-                    "type": "number",
-                    "label": "Seats Per Row",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity",
-                    "type": "number",
-                    "label": "Capacity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hearing_loop_equipped",
-                    "type": "number",
-                    "label": "Hearing Loop Equipped",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Screens",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:screens",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Screens by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:screens",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Screens",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:screens",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "seats",
-            "title": "Seats",
-            "icon": "Film",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"seats\" in FL-199 · Independent Cinema Screenings & Seat Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Seats",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-199-independent-cinema-seats-app",
-                    "table": "seats",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "seat_uid": "seat_uid",
-                        "screen_id": "screen_id",
-                        "row_label": "row_label",
-                        "seat_number": "seat_number",
-                        "seat_label": "seat_label",
-                        "seat_type": "seat_type",
-                        "price_tier": "price_tier",
-                        "is_active": "is_active",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-199 · Independent Cinema Screenings & Seat Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Seats",
-                    "description": "Read-only reporting view bound to SQLite table \"seats\" in FL-199 · Independent Cinema Screenings & Seat Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seat_uid",
-                    "type": "short_text",
-                    "label": "Seat Uid",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "screen_id",
-                    "type": "linked_record",
-                    "label": "Screen",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:screens",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "row_label",
-                    "type": "short_text",
-                    "label": "Row Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "seat_number",
-                    "type": "number",
-                    "label": "Seat Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "seat_label",
-                    "type": "short_text",
-                    "label": "Seat Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "seat_type",
-                    "type": "short_text",
-                    "label": "Seat Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "price_tier",
-                    "type": "short_text",
-                    "label": "Price Tier",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_active",
-                    "type": "number",
-                    "label": "Is Active",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Seats",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:seats",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Seats",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:seats",
-                                "titleField": "seat_uid",
-                                "limit": 10,
-                                "subtitleField": "row_label"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "screenings",
-            "title": "Screenings",
-            "icon": "Film",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"screenings\" in FL-199 · Independent Cinema Screenings & Seat Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Screenings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-199-independent-cinema-seats-app",
-                    "table": "screenings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "screening_code": "screening_code",
-                        "film_id": "film_id",
-                        "screen_id": "screen_id",
-                        "screening_date": "screening_date",
-                        "start_time": "start_time",
-                        "start_minute": "start_minute",
-                        "runtime_min": "runtime_min",
-                        "cleaning_buffer_min": "cleaning_buffer_min",
-                        "end_minute": "end_minute",
-                        "buffer_end_minute": "buffer_end_minute",
-                        "presentation_format": "presentation_format",
-                        "open_captioned": "open_captioned",
-                        "adult_price_cents": "adult_price_cents",
-                        "concession_price_cents": "concession_price_cents",
-                        "member_price_cents": "member_price_cents",
-                        "distributor_split_pct": "distributor_split_pct",
-                        "settlement_status": "settlement_status",
-                        "settled_date": "settled_date",
-                        "settlement_ref": "settlement_ref",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "usher_briefing_note": "usher_briefing_note"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-199 · Independent Cinema Screenings & Seat Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Screenings",
-                    "description": "Read-only reporting view bound to SQLite table \"screenings\" in FL-199 · Independent Cinema Screenings & Seat Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "screening_code",
-                    "type": "short_text",
-                    "label": "Screening Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "film_id",
-                    "type": "linked_record",
-                    "label": "Film",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:films",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "screen_id",
-                    "type": "linked_record",
-                    "label": "Screen",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:screens",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "screening_date",
-                    "type": "date",
-                    "label": "Screening Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_minute",
-                    "type": "number",
-                    "label": "Start Minute",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "runtime_min",
-                    "type": "number",
-                    "label": "Runtime Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "cleaning_buffer_min",
-                    "type": "number",
-                    "label": "Cleaning Buffer Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "end_minute",
-                    "type": "number",
-                    "label": "End Minute",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "buffer_end_minute",
-                    "type": "number",
-                    "label": "Buffer End Minute",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "presentation_format",
-                    "type": "short_text",
-                    "label": "Presentation Format",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "open_captioned",
-                    "type": "number",
-                    "label": "Open Captioned",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "adult_price_cents",
-                    "type": "number",
-                    "label": "Adult Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "concession_price_cents",
-                    "type": "number",
-                    "label": "Concession Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "member_price_cents",
-                    "type": "number",
-                    "label": "Member Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "distributor_split_pct",
-                    "type": "number",
-                    "label": "Distributor Split Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "settlement_status",
-                    "type": "short_text",
-                    "label": "Settlement Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "settled_date",
-                    "type": "date",
-                    "label": "Settled Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "settlement_ref",
-                    "type": "short_text",
-                    "label": "Settlement Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "usher_briefing_note",
-                    "type": "short_text",
-                    "label": "Usher Briefing Note",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Screenings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:screenings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Screenings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:screenings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Screenings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:screenings",
-                                "titleField": "screening_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "holds",
-            "title": "Holds",
-            "icon": "Film",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"holds\" in FL-199 · Independent Cinema Screenings & Seat Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Holds",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-199-independent-cinema-seats-app",
-                    "table": "holds",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "hold_code": "hold_code",
-                        "screening_id": "screening_id",
-                        "seat_id": "seat_id",
-                        "hold_type": "hold_type",
-                        "counter_code": "counter_code",
-                        "group_ref": "group_ref",
-                        "holder_name": "holder_name",
-                        "expires_at": "expires_at",
-                        "converted_ticket_id": "converted_ticket_id",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-199 · Independent Cinema Screenings & Seat Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Holds",
-                    "description": "Read-only reporting view bound to SQLite table \"holds\" in FL-199 · Independent Cinema Screenings & Seat Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hold_code",
-                    "type": "short_text",
-                    "label": "Hold Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "screening_id",
-                    "type": "linked_record",
-                    "label": "Screening",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:screenings",
-                        "displayFieldIds": [
-                            "screening_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "seat_id",
-                    "type": "linked_record",
-                    "label": "Seat",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:seats",
-                        "displayFieldIds": [
-                            "seat_uid",
-                            "row_label"
-                        ]
-                    }
-                },
-                {
-                    "id": "hold_type",
-                    "type": "short_text",
-                    "label": "Hold Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "counter_code",
-                    "type": "short_text",
-                    "label": "Counter Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "group_ref",
-                    "type": "short_text",
-                    "label": "Group Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "holder_name",
-                    "type": "short_text",
-                    "label": "Holder Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "expires_at",
-                    "type": "short_text",
-                    "label": "Expires At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "converted_ticket_id",
-                    "type": "short_text",
-                    "label": "Converted Ticket",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Holds",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:holds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Holds by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:holds",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Holds",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:holds",
-                                "titleField": "hold_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "tickets",
-            "title": "Tickets",
-            "icon": "Film",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"tickets\" in FL-199 · Independent Cinema Screenings & Seat Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Tickets",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-199-independent-cinema-seats-app",
-                    "table": "tickets",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ticket_code": "ticket_code",
-                        "screening_id": "screening_id",
-                        "seat_id": "seat_id",
-                        "hold_id": "hold_id",
-                        "counter_code": "counter_code",
-                        "ticket_type": "ticket_type",
-                        "price_cents": "price_cents",
-                        "payment_status": "payment_status",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "paid_at": "paid_at",
-                        "refunded_at": "refunded_at",
-                        "refund_reason": "refund_reason",
-                        "patron_name": "patron_name",
-                        "patron_email": "patron_email",
-                        "patron_phone": "patron_phone",
-                        "owner_user_id": "owner_user_id",
-                        "printed_count": "printed_count",
-                        "last_printed_at": "last_printed_at",
-                        "attendance_confirmed": "attendance_confirmed",
-                        "arrival_note": "arrival_note",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "accessibility_requirement": "accessibility_requirement"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-199 · Independent Cinema Screenings & Seat Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Tickets",
-                    "description": "Read-only reporting view bound to SQLite table \"tickets\" in FL-199 · Independent Cinema Screenings & Seat Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ticket_code",
-                    "type": "short_text",
-                    "label": "Ticket Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "screening_id",
-                    "type": "linked_record",
-                    "label": "Screening",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:screenings",
-                        "displayFieldIds": [
-                            "screening_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "seat_id",
-                    "type": "linked_record",
-                    "label": "Seat",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:seats",
-                        "displayFieldIds": [
-                            "seat_uid",
-                            "row_label"
-                        ]
-                    }
-                },
-                {
-                    "id": "hold_id",
-                    "type": "linked_record",
-                    "label": "Hold",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:holds",
-                        "displayFieldIds": [
-                            "hold_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "counter_code",
-                    "type": "short_text",
-                    "label": "Counter Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ticket_type",
-                    "type": "short_text",
-                    "label": "Ticket Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "price_cents",
-                    "type": "number",
-                    "label": "Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_at",
-                    "type": "short_text",
-                    "label": "Paid At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "refunded_at",
-                    "type": "short_text",
-                    "label": "Refunded At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "refund_reason",
-                    "type": "long_text",
-                    "label": "Refund Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "patron_name",
-                    "type": "short_text",
-                    "label": "Patron Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "patron_email",
-                    "type": "email",
-                    "label": "Patron Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "patron_phone",
-                    "type": "phone",
-                    "label": "Patron Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "printed_count",
-                    "type": "number",
-                    "label": "Printed Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_printed_at",
-                    "type": "short_text",
-                    "label": "Last Printed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "attendance_confirmed",
-                    "type": "number",
-                    "label": "Attendance Confirmed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "arrival_note",
-                    "type": "short_text",
-                    "label": "Arrival Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accessibility_requirement",
-                    "type": "short_text",
-                    "label": "Accessibility Requirement",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Tickets",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tickets",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Tickets by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tickets",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Tickets",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:tickets",
-                                "titleField": "ticket_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "scans",
-            "title": "Scans",
-            "icon": "Film",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"scans\" in FL-199 · Independent Cinema Screenings & Seat Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Scans",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-199-independent-cinema-seats-app",
-                    "table": "scans",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "scan_code": "scan_code",
-                        "screening_id": "screening_id",
-                        "ticket_id": "ticket_id",
-                        "barcode_entered": "barcode_entered",
-                        "usher_name": "usher_name",
-                        "door_gate": "door_gate",
-                        "result": "result",
-                        "reason": "reason",
-                        "scanned_at": "scanned_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-199 · Independent Cinema Screenings & Seat Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Scans",
-                    "description": "Read-only reporting view bound to SQLite table \"scans\" in FL-199 · Independent Cinema Screenings & Seat Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scan_code",
-                    "type": "short_text",
-                    "label": "Scan Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "screening_id",
-                    "type": "linked_record",
-                    "label": "Screening",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:screenings",
-                        "displayFieldIds": [
-                            "screening_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "ticket_id",
-                    "type": "linked_record",
-                    "label": "Ticket",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:tickets",
-                        "displayFieldIds": [
-                            "ticket_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "barcode_entered",
-                    "type": "short_text",
-                    "label": "Barcode Entered",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "usher_name",
-                    "type": "short_text",
-                    "label": "Usher Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "door_gate",
-                    "type": "short_text",
-                    "label": "Door Gate",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "result",
-                    "type": "short_text",
-                    "label": "Result",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scanned_at",
-                    "type": "short_text",
-                    "label": "Scanned At",
-                    "required": true,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Scans",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:scans",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Scans",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:scans",
-                                "titleField": "scan_code",
-                                "limit": 10,
-                                "subtitleField": "barcode_entered"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-199-independent-cinema-seats-app",
-            "name": "FL-199 · Independent Cinema Screenings & Seat Reservations",
-            "description": "Independent cinema scheduling with cleaning turnaround buffers, private-hire seat blocks, interactive box-office seat reservations and ticket printing, usher door validation, and screening occupancy comparison.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-199-independent-cinema-seats-forms",
-            "name": "FL-199 · Independent Cinema Screenings & Seat Reservations Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-199 · Independent Cinema Screenings & Seat Reservations's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-199-independent-cinema-seats-app",
-                "linkedSoftnAppId": "@packApp:fl-199-independent-cinema-seats-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "films",
-                    "displayName": "Films",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "screens",
-                    "displayName": "Screens",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "seats",
-                    "displayName": "Seats",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "screenings",
-                    "displayName": "Screenings",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "holds",
-                    "displayName": "Holds",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "tickets",
-                    "displayName": "Tickets",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "scans",
-                    "displayName": "Scans",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_films",
-                    "kind": "chart",
-                    "name": "Total Films",
-                    "spec": {
-                        "formId": "@pack:films",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_films",
-                    "kind": "chart",
-                    "name": "Films by Status",
-                    "spec": {
-                        "formId": "@pack:films",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_screens",
-                    "kind": "chart",
-                    "name": "Total Screens",
-                    "spec": {
-                        "formId": "@pack:screens",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_screens",
-                    "kind": "chart",
-                    "name": "Screens by Status",
-                    "spec": {
-                        "formId": "@pack:screens",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_seats",
-                    "kind": "chart",
-                    "name": "Total Seats",
-                    "spec": {
-                        "formId": "@pack:seats",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_screenings",
-                    "kind": "chart",
-                    "name": "Total Screenings",
-                    "spec": {
-                        "formId": "@pack:screenings",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Films",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:films",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Films by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:films",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Screens",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:screens",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Screens by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:screens",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Seats",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:seats",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Screenings",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:screenings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "films",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "films",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "screens",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "screens",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "seats",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "seats",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "screenings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "screenings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "holds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "holds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tickets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tickets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "scans",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "scans",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "films",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "films",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "screens",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "screens",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "seats",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "seats",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "screenings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "screenings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "holds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "holds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tickets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tickets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "scans",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "scans",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-199-independent-cinema-seats",
+    "name": "FL-199 · Independent Cinema Screenings & Seat Reservations (SoftN + Reports)",
+    "description": "Independent cinema scheduling with cleaning turnaround buffers, private-hire seat blocks, interactive box-office seat reservations and ticket printing, usher door validation, and screening occupancy comparison. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-199",
+      "FL-199",
+      "movie theatre",
+      "box office",
+      "cinema",
+      "seat reservations",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "films",
+      "title": "Films",
+      "icon": "Film",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"films\" in FL-199 · Independent Cinema Screenings & Seat Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Films",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-199-independent-cinema-seats-app",
+          "table": "films",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "film_code": "film_code",
+            "title": "title",
+            "director": "director",
+            "classification": "classification",
+            "runtime_min": "runtime_min",
+            "genre": "genre",
+            "language": "language",
+            "distributor_name": "distributor_name",
+            "distributor_split_pct": "distributor_split_pct",
+            "minimum_guarantee_cents": "minimum_guarantee_cents",
+            "trailer_url": "trailer_url",
+            "release_date": "release_date",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "audio_description_available": "audio_description_available"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-199 · Independent Cinema Screenings & Seat Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Films",
+          "description": "Read-only reporting view bound to SQLite table \"films\" in FL-199 · Independent Cinema Screenings & Seat Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "film_code",
+          "type": "short_text",
+          "label": "Film Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "director",
+          "type": "short_text",
+          "label": "Director",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "classification",
+          "type": "short_text",
+          "label": "Classification",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "runtime_min",
+          "type": "number",
+          "label": "Runtime Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "genre",
+          "type": "short_text",
+          "label": "Genre",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "language",
+          "type": "short_text",
+          "label": "Language",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "distributor_name",
+          "type": "short_text",
+          "label": "Distributor Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "distributor_split_pct",
+          "type": "number",
+          "label": "Distributor Split Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "minimum_guarantee_cents",
+          "type": "number",
+          "label": "Minimum Guarantee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trailer_url",
+          "type": "url",
+          "label": "Trailer URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "release_date",
+          "type": "date",
+          "label": "Release Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "audio_description_available",
+          "type": "number",
+          "label": "AUDio Description Available",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Films",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:films",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Films by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:films",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Films",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:films",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "screens",
+      "title": "Screens",
+      "icon": "Film",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"screens\" in FL-199 · Independent Cinema Screenings & Seat Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Screens",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-199-independent-cinema-seats-app",
+          "table": "screens",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "screen_code": "screen_code",
+            "name": "name",
+            "projection_format": "projection_format",
+            "sound_system": "sound_system",
+            "turnaround_min": "turnaround_min",
+            "rows_csv": "rows_csv",
+            "seats_per_row": "seats_per_row",
+            "capacity": "capacity",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "hearing_loop_equipped": "hearing_loop_equipped"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-199 · Independent Cinema Screenings & Seat Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Screens",
+          "description": "Read-only reporting view bound to SQLite table \"screens\" in FL-199 · Independent Cinema Screenings & Seat Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "screen_code",
+          "type": "short_text",
+          "label": "Screen Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "projection_format",
+          "type": "short_text",
+          "label": "Projection Format",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sound_system",
+          "type": "short_text",
+          "label": "Sound System",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "turnaround_min",
+          "type": "number",
+          "label": "Turnaround Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rows_csv",
+          "type": "short_text",
+          "label": "Rows CSV",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seats_per_row",
+          "type": "number",
+          "label": "Seats Per Row",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity",
+          "type": "number",
+          "label": "Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hearing_loop_equipped",
+          "type": "number",
+          "label": "Hearing Loop Equipped",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Screens",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:screens",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Screens by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:screens",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Screens",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:screens",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "seats",
+      "title": "Seats",
+      "icon": "Film",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"seats\" in FL-199 · Independent Cinema Screenings & Seat Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Seats",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-199-independent-cinema-seats-app",
+          "table": "seats",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "seat_uid": "seat_uid",
+            "screen_id": "screen_id",
+            "row_label": "row_label",
+            "seat_number": "seat_number",
+            "seat_label": "seat_label",
+            "seat_type": "seat_type",
+            "price_tier": "price_tier",
+            "is_active": "is_active",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-199 · Independent Cinema Screenings & Seat Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Seats",
+          "description": "Read-only reporting view bound to SQLite table \"seats\" in FL-199 · Independent Cinema Screenings & Seat Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seat_uid",
+          "type": "short_text",
+          "label": "Seat Uid",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "screen_id",
+          "type": "linked_record",
+          "label": "Screen",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:screens",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "row_label",
+          "type": "short_text",
+          "label": "Row Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "seat_number",
+          "type": "number",
+          "label": "Seat Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "seat_label",
+          "type": "short_text",
+          "label": "Seat Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "seat_type",
+          "type": "short_text",
+          "label": "Seat Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "price_tier",
+          "type": "short_text",
+          "label": "Price Tier",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_active",
+          "type": "number",
+          "label": "Is Active",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Seats",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:seats",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Seats",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:seats",
+                "titleField": "seat_uid",
+                "limit": 10,
+                "subtitleField": "row_label"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "screenings",
+      "title": "Screenings",
+      "icon": "Film",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"screenings\" in FL-199 · Independent Cinema Screenings & Seat Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Screenings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-199-independent-cinema-seats-app",
+          "table": "screenings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "screening_code": "screening_code",
+            "film_id": "film_id",
+            "screen_id": "screen_id",
+            "screening_date": "screening_date",
+            "start_time": "start_time",
+            "start_minute": "start_minute",
+            "runtime_min": "runtime_min",
+            "cleaning_buffer_min": "cleaning_buffer_min",
+            "end_minute": "end_minute",
+            "buffer_end_minute": "buffer_end_minute",
+            "presentation_format": "presentation_format",
+            "open_captioned": "open_captioned",
+            "adult_price_cents": "adult_price_cents",
+            "concession_price_cents": "concession_price_cents",
+            "member_price_cents": "member_price_cents",
+            "distributor_split_pct": "distributor_split_pct",
+            "settlement_status": "settlement_status",
+            "settled_date": "settled_date",
+            "settlement_ref": "settlement_ref",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "usher_briefing_note": "usher_briefing_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-199 · Independent Cinema Screenings & Seat Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Screenings",
+          "description": "Read-only reporting view bound to SQLite table \"screenings\" in FL-199 · Independent Cinema Screenings & Seat Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "screening_code",
+          "type": "short_text",
+          "label": "Screening Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "film_id",
+          "type": "linked_record",
+          "label": "Film",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:films",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "screen_id",
+          "type": "linked_record",
+          "label": "Screen",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:screens",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "screening_date",
+          "type": "date",
+          "label": "Screening Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_minute",
+          "type": "number",
+          "label": "Start Minute",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "runtime_min",
+          "type": "number",
+          "label": "Runtime Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cleaning_buffer_min",
+          "type": "number",
+          "label": "Cleaning Buffer Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "end_minute",
+          "type": "number",
+          "label": "End Minute",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "buffer_end_minute",
+          "type": "number",
+          "label": "Buffer End Minute",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "presentation_format",
+          "type": "short_text",
+          "label": "Presentation Format",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "open_captioned",
+          "type": "number",
+          "label": "Open Captioned",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adult_price_cents",
+          "type": "number",
+          "label": "Adult Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "concession_price_cents",
+          "type": "number",
+          "label": "Concession Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "member_price_cents",
+          "type": "number",
+          "label": "Member Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "distributor_split_pct",
+          "type": "number",
+          "label": "Distributor Split Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "settlement_status",
+          "type": "short_text",
+          "label": "Settlement Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "settled_date",
+          "type": "date",
+          "label": "Settled Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "settlement_ref",
+          "type": "short_text",
+          "label": "Settlement Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "usher_briefing_note",
+          "type": "short_text",
+          "label": "Usher Briefing Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Screenings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:screenings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Screenings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:screenings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Screenings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:screenings",
+                "titleField": "screening_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "holds",
+      "title": "Holds",
+      "icon": "Film",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"holds\" in FL-199 · Independent Cinema Screenings & Seat Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Holds",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-199-independent-cinema-seats-app",
+          "table": "holds",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "hold_code": "hold_code",
+            "screening_id": "screening_id",
+            "seat_id": "seat_id",
+            "hold_type": "hold_type",
+            "counter_code": "counter_code",
+            "group_ref": "group_ref",
+            "holder_name": "holder_name",
+            "expires_at": "expires_at",
+            "converted_ticket_id": "converted_ticket_id",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-199 · Independent Cinema Screenings & Seat Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Holds",
+          "description": "Read-only reporting view bound to SQLite table \"holds\" in FL-199 · Independent Cinema Screenings & Seat Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hold_code",
+          "type": "short_text",
+          "label": "Hold Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "screening_id",
+          "type": "linked_record",
+          "label": "Screening",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:screenings",
+            "displayFieldIds": [
+              "screening_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "seat_id",
+          "type": "linked_record",
+          "label": "Seat",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:seats",
+            "displayFieldIds": [
+              "seat_uid",
+              "row_label"
+            ]
+          }
+        },
+        {
+          "id": "hold_type",
+          "type": "short_text",
+          "label": "Hold Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "counter_code",
+          "type": "short_text",
+          "label": "Counter Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "group_ref",
+          "type": "short_text",
+          "label": "Group Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "holder_name",
+          "type": "short_text",
+          "label": "Holder Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "expires_at",
+          "type": "short_text",
+          "label": "Expires At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "converted_ticket_id",
+          "type": "short_text",
+          "label": "Converted Ticket",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Holds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:holds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Holds by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:holds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Holds",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:holds",
+                "titleField": "hold_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "tickets",
+      "title": "Tickets",
+      "icon": "Film",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"tickets\" in FL-199 · Independent Cinema Screenings & Seat Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Tickets",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-199-independent-cinema-seats-app",
+          "table": "tickets",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ticket_code": "ticket_code",
+            "screening_id": "screening_id",
+            "seat_id": "seat_id",
+            "hold_id": "hold_id",
+            "counter_code": "counter_code",
+            "ticket_type": "ticket_type",
+            "price_cents": "price_cents",
+            "payment_status": "payment_status",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "paid_at": "paid_at",
+            "refunded_at": "refunded_at",
+            "refund_reason": "refund_reason",
+            "patron_name": "patron_name",
+            "patron_email": "patron_email",
+            "patron_phone": "patron_phone",
+            "owner_user_id": "owner_user_id",
+            "printed_count": "printed_count",
+            "last_printed_at": "last_printed_at",
+            "attendance_confirmed": "attendance_confirmed",
+            "arrival_note": "arrival_note",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "accessibility_requirement": "accessibility_requirement"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-199 · Independent Cinema Screenings & Seat Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Tickets",
+          "description": "Read-only reporting view bound to SQLite table \"tickets\" in FL-199 · Independent Cinema Screenings & Seat Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ticket_code",
+          "type": "short_text",
+          "label": "Ticket Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "screening_id",
+          "type": "linked_record",
+          "label": "Screening",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:screenings",
+            "displayFieldIds": [
+              "screening_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "seat_id",
+          "type": "linked_record",
+          "label": "Seat",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:seats",
+            "displayFieldIds": [
+              "seat_uid",
+              "row_label"
+            ]
+          }
+        },
+        {
+          "id": "hold_id",
+          "type": "linked_record",
+          "label": "Hold",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:holds",
+            "displayFieldIds": [
+              "hold_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "counter_code",
+          "type": "short_text",
+          "label": "Counter Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ticket_type",
+          "type": "short_text",
+          "label": "Ticket Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "price_cents",
+          "type": "number",
+          "label": "Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_at",
+          "type": "short_text",
+          "label": "Paid At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "refunded_at",
+          "type": "short_text",
+          "label": "Refunded At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "refund_reason",
+          "type": "long_text",
+          "label": "Refund Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "patron_name",
+          "type": "short_text",
+          "label": "Patron Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "patron_email",
+          "type": "email",
+          "label": "Patron Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "patron_phone",
+          "type": "phone",
+          "label": "Patron Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "printed_count",
+          "type": "number",
+          "label": "Printed Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_printed_at",
+          "type": "short_text",
+          "label": "Last Printed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attendance_confirmed",
+          "type": "number",
+          "label": "Attendance Confirmed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "arrival_note",
+          "type": "short_text",
+          "label": "Arrival Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accessibility_requirement",
+          "type": "short_text",
+          "label": "Accessibility Requirement",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Tickets",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tickets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Tickets by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tickets",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Tickets",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:tickets",
+                "titleField": "ticket_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "scans",
+      "title": "Scans",
+      "icon": "Film",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"scans\" in FL-199 · Independent Cinema Screenings & Seat Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Scans",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-199-independent-cinema-seats-app",
+          "table": "scans",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "scan_code": "scan_code",
+            "screening_id": "screening_id",
+            "ticket_id": "ticket_id",
+            "barcode_entered": "barcode_entered",
+            "usher_name": "usher_name",
+            "door_gate": "door_gate",
+            "result": "result",
+            "reason": "reason",
+            "scanned_at": "scanned_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-199 · Independent Cinema Screenings & Seat Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Scans",
+          "description": "Read-only reporting view bound to SQLite table \"scans\" in FL-199 · Independent Cinema Screenings & Seat Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scan_code",
+          "type": "short_text",
+          "label": "Scan Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "screening_id",
+          "type": "linked_record",
+          "label": "Screening",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:screenings",
+            "displayFieldIds": [
+              "screening_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "ticket_id",
+          "type": "linked_record",
+          "label": "Ticket",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:tickets",
+            "displayFieldIds": [
+              "ticket_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "barcode_entered",
+          "type": "short_text",
+          "label": "Barcode Entered",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "usher_name",
+          "type": "short_text",
+          "label": "Usher Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "door_gate",
+          "type": "short_text",
+          "label": "Door Gate",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "result",
+          "type": "short_text",
+          "label": "Result",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scanned_at",
+          "type": "short_text",
+          "label": "Scanned At",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Scans",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:scans",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Scans",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:scans",
+                "titleField": "scan_code",
+                "limit": 10,
+                "subtitleField": "barcode_entered"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-199-independent-cinema-seats-app",
+      "name": "FL-199 · Independent Cinema Screenings & Seat Reservations",
+      "description": "Independent cinema scheduling with cleaning turnaround buffers, private-hire seat blocks, interactive box-office seat reservations and ticket printing, usher door validation, and screening occupancy comparison.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-199-independent-cinema-seats-forms",
+      "name": "FL-199 · Independent Cinema Screenings & Seat Reservations Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-199 · Independent Cinema Screenings & Seat Reservations's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-199-independent-cinema-seats-app",
+        "linkedSoftnAppId": "@packApp:fl-199-independent-cinema-seats-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "films",
+          "displayName": "Films",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "screens",
+          "displayName": "Screens",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "seats",
+          "displayName": "Seats",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "screenings",
+          "displayName": "Screenings",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "holds",
+          "displayName": "Holds",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "tickets",
+          "displayName": "Tickets",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "scans",
+          "displayName": "Scans",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_films",
+          "kind": "chart",
+          "name": "Total Films",
+          "spec": {
+            "formId": "@pack:films",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_films",
+          "kind": "chart",
+          "name": "Films by Status",
+          "spec": {
+            "formId": "@pack:films",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_screens",
+          "kind": "chart",
+          "name": "Total Screens",
+          "spec": {
+            "formId": "@pack:screens",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_screens",
+          "kind": "chart",
+          "name": "Screens by Status",
+          "spec": {
+            "formId": "@pack:screens",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_seats",
+          "kind": "chart",
+          "name": "Total Seats",
+          "spec": {
+            "formId": "@pack:seats",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_screenings",
+          "kind": "chart",
+          "name": "Total Screenings",
+          "spec": {
+            "formId": "@pack:screenings",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Films",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:films",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Films by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:films",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Screens",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:screens",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Screens by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:screens",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Seats",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:seats",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Screenings",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:screenings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "films",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "films",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "screens",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "screens",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "seats",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "seats",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "screenings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "screenings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "holds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "holds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tickets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tickets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "scans",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "scans",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "films",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "films",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "screens",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "screens",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "seats",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "seats",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "screenings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "screenings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "holds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "holds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tickets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tickets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "scans",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "scans",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

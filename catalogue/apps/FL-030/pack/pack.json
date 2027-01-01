@@ -11,11 +11,11 @@
     "construction billing",
     "staged claims"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-030-progress-claims-retention.softn",
-  "softnArchiveSha256": "a22388447229623ee465f0ec7fcdc73826b072a5b4811f2f645cf9f4ff15138a",
+  "softnArchiveSha256": "66baff04fd94b8d316b63de911de829390ffbbde5c0c1dad6acdb281125f2ca9",
   "softnPackAppId": "fl-030-progress-claims-retention-app",
   "formsPackAppId": "fl-030-progress-claims-retention-forms",
   "priceCents": 0,

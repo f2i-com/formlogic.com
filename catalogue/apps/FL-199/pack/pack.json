@@ -13,11 +13,11 @@
     "cinema",
     "seat reservations"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-199-independent-cinema-seats.softn",
-  "softnArchiveSha256": "3b492f5daccf5545be4040e745ed2895ecbf574186247cba7e67c535761cbaa8",
+  "softnArchiveSha256": "3f6974c4193c84692c130ed036f6f9891567b0cb0d75cc29f8d1ab6d08872f52",
   "softnPackAppId": "fl-199-independent-cinema-seats-app",
   "formsPackAppId": "fl-199-independent-cinema-seats-forms",
   "priceCents": 0,

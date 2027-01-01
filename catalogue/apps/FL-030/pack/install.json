@@ -1,2014 +1,2014 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-030-progress-claims-retention",
-        "name": "FL-030 · Progress Claims & Retention Tracking (SoftN + Reports)",
-        "description": "Construction contract work-package progress claims, cumulative-vs-prior waterfall calculations, assessed adjustments, capped retention ledgers, staged PC/DLP retention releases, and manual payment tracking. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-030",
-            "FL-030",
-            "construction billing",
-            "staged claims",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "contracts",
-            "title": "Contracts",
-            "icon": "FileSpreadsheet",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"contracts\" in FL-030 · Progress Claims & Retention Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Contracts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-030-progress-claims-retention-app",
-                    "table": "contracts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "contract_code": "contract_code",
-                        "external_ref_id": "external_ref_id",
-                        "project_name": "project_name",
-                        "head_contractor_name": "head_contractor_name",
-                        "subcontractor_name": "subcontractor_name",
-                        "abn_subcontractor": "abn_subcontractor",
-                        "site_address": "site_address",
-                        "suburb": "suburb",
-                        "state": "state",
-                        "owner_user_id": "owner_user_id",
-                        "retention_rate_bps": "retention_rate_bps",
-                        "retention_cap_bps": "retention_cap_bps",
-                        "pc_release_pct": "pc_release_pct",
-                        "dlp_months": "dlp_months",
-                        "gst_percent": "gst_percent",
-                        "payment_terms_days": "payment_terms_days",
-                        "reference_doc_url": "reference_doc_url",
-                        "internal_notes": "internal_notes",
-                        "notes": "notes",
-                        "status": "status",
-                        "created_by": "created_by",
-                        "pc_date": "pc_date",
-                        "dlp_expiry_date": "dlp_expiry_date",
-                        "superintendent_name": "superintendent_name"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "state"
-                },
-                "closedMessage": "Managed via the FL-030 · Progress Claims & Retention Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Contracts",
-                    "description": "Read-only reporting view bound to SQLite table \"contracts\" in FL-030 · Progress Claims & Retention Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contract_code",
-                    "type": "short_text",
-                    "label": "Contract Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "project_name",
-                    "type": "short_text",
-                    "label": "Project Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "head_contractor_name",
-                    "type": "short_text",
-                    "label": "Head Contractor Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subcontractor_name",
-                    "type": "short_text",
-                    "label": "Subcontractor Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "abn_subcontractor",
-                    "type": "short_text",
-                    "label": "ABN Subcontractor",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_address",
-                    "type": "long_text",
-                    "label": "Site Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "state",
-                    "type": "short_text",
-                    "label": "State",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retention_rate_bps",
-                    "type": "number",
-                    "label": "Retention Rate Bps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retention_cap_bps",
-                    "type": "number",
-                    "label": "Retention Cap Bps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pc_release_pct",
-                    "type": "number",
-                    "label": "Pc Release Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dlp_months",
-                    "type": "number",
-                    "label": "Dlp Months",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_percent",
-                    "type": "number",
-                    "label": "GST Percent",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_terms_days",
-                    "type": "number",
-                    "label": "Payment Terms Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_doc_url",
-                    "type": "url",
-                    "label": "Reference Doc URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "created_by",
-                    "type": "short_text",
-                    "label": "Created By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pc_date",
-                    "type": "date",
-                    "label": "Pc Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dlp_expiry_date",
-                    "type": "date",
-                    "label": "Dlp Expiry Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "superintendent_name",
-                    "type": "short_text",
-                    "label": "Superintendent Name",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Contracts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:contracts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Contracts by State",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:contracts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "state",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Contracts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:contracts",
-                                "titleField": "contract_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "packages",
-            "title": "Packages",
-            "icon": "FileSpreadsheet",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"packages\" in FL-030 · Progress Claims & Retention Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Packages",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-030-progress-claims-retention-app",
-                    "table": "packages",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "contract_id": "contract_id",
-                        "package_code": "package_code",
-                        "trade_name": "trade_name",
-                        "agreed_amount_cents": "agreed_amount_cents",
-                        "approved_cumulative_cents": "approved_cumulative_cents",
-                        "is_variation": "is_variation",
-                        "sort_order": "sort_order",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-030 · Progress Claims & Retention Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Packages",
-                    "description": "Read-only reporting view bound to SQLite table \"packages\" in FL-030 · Progress Claims & Retention Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contract_id",
-                    "type": "linked_record",
-                    "label": "Contract",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:contracts",
-                        "displayFieldIds": [
-                            "contract_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "package_code",
-                    "type": "short_text",
-                    "label": "Package Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "trade_name",
-                    "type": "short_text",
-                    "label": "Trade Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "agreed_amount_cents",
-                    "type": "number",
-                    "label": "Agreed Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_cumulative_cents",
-                    "type": "number",
-                    "label": "Approved Cumulative (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_variation",
-                    "type": "number",
-                    "label": "Is Variation",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Packages",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:packages",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Packages by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:packages",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Packages",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:packages",
-                                "titleField": "package_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "claims",
-            "title": "Claims",
-            "icon": "FileSpreadsheet",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"claims\" in FL-030 · Progress Claims & Retention Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Claims",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-030-progress-claims-retention-app",
-                    "table": "claims",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "claim_code": "claim_code",
-                        "contract_id": "contract_id",
-                        "claim_no": "claim_no",
-                        "period_end_date": "period_end_date",
-                        "submitted_date": "submitted_date",
-                        "due_date": "due_date",
-                        "prior_approved_cumulative_cents": "prior_approved_cumulative_cents",
-                        "claimed_cumulative_cents": "claimed_cumulative_cents",
-                        "gross_this_claim_cents": "gross_this_claim_cents",
-                        "lines_json": "lines_json",
-                        "status": "status",
-                        "notes": "notes",
-                        "created_by": "created_by",
-                        "payment_schedule_ref": "payment_schedule_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-030 · Progress Claims & Retention Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Claims",
-                    "description": "Read-only reporting view bound to SQLite table \"claims\" in FL-030 · Progress Claims & Retention Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "claim_code",
-                    "type": "short_text",
-                    "label": "Claim Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "contract_id",
-                    "type": "linked_record",
-                    "label": "Contract",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:contracts",
-                        "displayFieldIds": [
-                            "contract_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "claim_no",
-                    "type": "number",
-                    "label": "Claim No",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "period_end_date",
-                    "type": "date",
-                    "label": "Period End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "submitted_date",
-                    "type": "date",
-                    "label": "Submitted Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "prior_approved_cumulative_cents",
-                    "type": "number",
-                    "label": "Prior Approved Cumulative (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "claimed_cumulative_cents",
-                    "type": "number",
-                    "label": "Claimed Cumulative (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "gross_this_claim_cents",
-                    "type": "number",
-                    "label": "Gross This Claim (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "lines_json",
-                    "type": "long_text",
-                    "label": "Lines Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "created_by",
-                    "type": "short_text",
-                    "label": "Created By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_schedule_ref",
-                    "type": "short_text",
-                    "label": "Payment Schedule Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Claims",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:claims",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Claims by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:claims",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Claims",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:claims",
-                                "titleField": "claim_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "assessments",
-            "title": "Assessments",
-            "icon": "FileSpreadsheet",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"assessments\" in FL-030 · Progress Claims & Retention Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Assessments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-030-progress-claims-retention-app",
-                    "table": "assessments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "assessment_code": "assessment_code",
-                        "claim_id": "claim_id",
-                        "contract_id": "contract_id",
-                        "assessed_date": "assessed_date",
-                        "assessor_name": "assessor_name",
-                        "prior_approved_cumulative_cents": "prior_approved_cumulative_cents",
-                        "claimed_cumulative_cents": "claimed_cumulative_cents",
-                        "assessed_cumulative_cents": "assessed_cumulative_cents",
-                        "gross_this_claim_cents": "gross_this_claim_cents",
-                        "adjustments_cents": "adjustments_cents",
-                        "adjustment_reason": "adjustment_reason",
-                        "net_after_adjustments_cents": "net_after_adjustments_cents",
-                        "retention_withheld_cents": "retention_withheld_cents",
-                        "subtotal_ex_gst_cents": "subtotal_ex_gst_cents",
-                        "gst_cents": "gst_cents",
-                        "certified_payable_cents": "certified_payable_cents",
-                        "assessed_lines_json": "assessed_lines_json",
-                        "notes": "notes",
-                        "created_by": "created_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-030 · Progress Claims & Retention Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Assessments",
-                    "description": "Read-only reporting view bound to SQLite table \"assessments\" in FL-030 · Progress Claims & Retention Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assessment_code",
-                    "type": "short_text",
-                    "label": "Assessment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "claim_id",
-                    "type": "linked_record",
-                    "label": "Claim",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:claims",
-                        "displayFieldIds": [
-                            "claim_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "contract_id",
-                    "type": "linked_record",
-                    "label": "Contract",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:contracts",
-                        "displayFieldIds": [
-                            "contract_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "assessed_date",
-                    "type": "date",
-                    "label": "Assessed Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "assessor_name",
-                    "type": "short_text",
-                    "label": "Assessor Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "prior_approved_cumulative_cents",
-                    "type": "number",
-                    "label": "Prior Approved Cumulative (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "claimed_cumulative_cents",
-                    "type": "number",
-                    "label": "Claimed Cumulative (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assessed_cumulative_cents",
-                    "type": "number",
-                    "label": "Assessed Cumulative (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gross_this_claim_cents",
-                    "type": "number",
-                    "label": "Gross This Claim (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "adjustments_cents",
-                    "type": "number",
-                    "label": "Adjustments (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "adjustment_reason",
-                    "type": "long_text",
-                    "label": "Adjustment Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "net_after_adjustments_cents",
-                    "type": "number",
-                    "label": "Net After Adjustments (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retention_withheld_cents",
-                    "type": "number",
-                    "label": "Retention Withheld (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_ex_gst_cents",
-                    "type": "number",
-                    "label": "Subtotal Ex GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "certified_payable_cents",
-                    "type": "number",
-                    "label": "Certified Payable (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assessed_lines_json",
-                    "type": "long_text",
-                    "label": "Assessed Lines Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "created_by",
-                    "type": "short_text",
-                    "label": "Created By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Assessments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:assessments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Assessments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:assessments",
-                                "titleField": "assessment_code",
-                                "limit": 10,
-                                "subtitleField": "assessed_date"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "retentions",
-            "title": "Retentions",
-            "icon": "FileSpreadsheet",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"retentions\" in FL-030 · Progress Claims & Retention Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Retentions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-030-progress-claims-retention-app",
-                    "table": "retentions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "contract_id": "contract_id",
-                        "claim_id": "claim_id",
-                        "assessment_id": "assessment_id",
-                        "amount_cents": "amount_cents",
-                        "withheld_date": "withheld_date",
-                        "status": "status",
-                        "notes": "notes",
-                        "created_by": "created_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-030 · Progress Claims & Retention Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Retentions",
-                    "description": "Read-only reporting view bound to SQLite table \"retentions\" in FL-030 · Progress Claims & Retention Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contract_id",
-                    "type": "linked_record",
-                    "label": "Contract",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:contracts",
-                        "displayFieldIds": [
-                            "contract_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "claim_id",
-                    "type": "linked_record",
-                    "label": "Claim",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:claims",
-                        "displayFieldIds": [
-                            "claim_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "assessment_id",
-                    "type": "linked_record",
-                    "label": "Assessment",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:assessments",
-                        "displayFieldIds": [
-                            "assessment_code",
-                            "assessed_date"
-                        ]
-                    }
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "withheld_date",
-                    "type": "date",
-                    "label": "Withheld Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "created_by",
-                    "type": "short_text",
-                    "label": "Created By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Retentions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:retentions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Retentions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:retentions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Retentions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:retentions",
-                                "titleField": "withheld_date",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "releases",
-            "title": "Releases",
-            "icon": "FileSpreadsheet",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"releases\" in FL-030 · Progress Claims & Retention Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Releases",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-030-progress-claims-retention-app",
-                    "table": "releases",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "release_code": "release_code",
-                        "contract_id": "contract_id",
-                        "release_stage": "release_stage",
-                        "amount_cents": "amount_cents",
-                        "release_date": "release_date",
-                        "approved_by": "approved_by",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "status": "status",
-                        "created_by": "created_by",
-                        "payment_method": "payment_method"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-030 · Progress Claims & Retention Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Releases",
-                    "description": "Read-only reporting view bound to SQLite table \"releases\" in FL-030 · Progress Claims & Retention Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "release_code",
-                    "type": "short_text",
-                    "label": "Release Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "contract_id",
-                    "type": "linked_record",
-                    "label": "Contract",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:contracts",
-                        "displayFieldIds": [
-                            "contract_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "release_stage",
-                    "type": "short_text",
-                    "label": "Release Stage",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "release_date",
-                    "type": "date",
-                    "label": "Release Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_by",
-                    "type": "short_text",
-                    "label": "Approved By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "created_by",
-                    "type": "short_text",
-                    "label": "Created By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Releases",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:releases",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Releases by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:releases",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Releases",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:releases",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "FileSpreadsheet",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-030 · Progress Claims & Retention Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-030-progress-claims-retention-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "contract_id": "contract_id",
-                        "claim_id": "claim_id",
-                        "method": "method",
-                        "amount_cents": "amount_cents",
-                        "payment_date": "payment_date",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-030 · Progress Claims & Retention Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-030 · Progress Claims & Retention Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contract_id",
-                    "type": "linked_record",
-                    "label": "Contract",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:contracts",
-                        "displayFieldIds": [
-                            "contract_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "claim_id",
-                    "type": "linked_record",
-                    "label": "Claim",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:claims",
-                        "displayFieldIds": [
-                            "claim_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-030-progress-claims-retention-app",
-            "name": "FL-030 · Progress Claims & Retention Tracking",
-            "description": "Construction contract work-package progress claims, cumulative-vs-prior waterfall calculations, assessed adjustments, capped retention ledgers, staged PC/DLP retention releases, and manual payment tracking.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-030-progress-claims-retention-forms",
-            "name": "FL-030 · Progress Claims & Retention Tracking Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-030 · Progress Claims & Retention Tracking's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-030-progress-claims-retention-app",
-                "linkedSoftnAppId": "@packApp:fl-030-progress-claims-retention-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "contracts",
-                    "displayName": "Contracts",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "packages",
-                    "displayName": "Packages",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "claims",
-                    "displayName": "Claims",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "assessments",
-                    "displayName": "Assessments",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "retentions",
-                    "displayName": "Retentions",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "releases",
-                    "displayName": "Releases",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_contracts",
-                    "kind": "chart",
-                    "name": "Total Contracts",
-                    "spec": {
-                        "formId": "@pack:contracts",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_contracts",
-                    "kind": "chart",
-                    "name": "Contracts by State",
-                    "spec": {
-                        "formId": "@pack:contracts",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "state",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_packages",
-                    "kind": "chart",
-                    "name": "Total Packages",
-                    "spec": {
-                        "formId": "@pack:packages",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_packages",
-                    "kind": "chart",
-                    "name": "Packages by Status",
-                    "spec": {
-                        "formId": "@pack:packages",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_claims",
-                    "kind": "chart",
-                    "name": "Total Claims",
-                    "spec": {
-                        "formId": "@pack:claims",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_assessments",
-                    "kind": "chart",
-                    "name": "Total Assessments",
-                    "spec": {
-                        "formId": "@pack:assessments",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Contracts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:contracts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Contracts by State",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:contracts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "state",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Packages",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:packages",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Packages by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:packages",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Claims",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:claims",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Assessments",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:assessments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "contracts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "contracts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "packages",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "packages",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "claims",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "claims",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assessments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assessments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "retentions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "retentions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "releases",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "releases",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "contracts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "contracts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "packages",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "packages",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "claims",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "claims",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assessments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assessments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "retentions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "retentions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "releases",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "releases",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-030-progress-claims-retention",
+    "name": "FL-030 · Progress Claims & Retention Tracking (SoftN + Reports)",
+    "description": "Construction contract work-package progress claims, cumulative-vs-prior waterfall calculations, assessed adjustments, capped retention ledgers, staged PC/DLP retention releases, and manual payment tracking. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-030",
+      "FL-030",
+      "construction billing",
+      "staged claims",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "contracts",
+      "title": "Contracts",
+      "icon": "FileSpreadsheet",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"contracts\" in FL-030 · Progress Claims & Retention Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Contracts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-030-progress-claims-retention-app",
+          "table": "contracts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "contract_code": "contract_code",
+            "external_ref_id": "external_ref_id",
+            "project_name": "project_name",
+            "head_contractor_name": "head_contractor_name",
+            "subcontractor_name": "subcontractor_name",
+            "abn_subcontractor": "abn_subcontractor",
+            "site_address": "site_address",
+            "suburb": "suburb",
+            "state": "state",
+            "owner_user_id": "owner_user_id",
+            "retention_rate_bps": "retention_rate_bps",
+            "retention_cap_bps": "retention_cap_bps",
+            "pc_release_pct": "pc_release_pct",
+            "dlp_months": "dlp_months",
+            "gst_percent": "gst_percent",
+            "payment_terms_days": "payment_terms_days",
+            "reference_doc_url": "reference_doc_url",
+            "internal_notes": "internal_notes",
+            "notes": "notes",
+            "status": "status",
+            "created_by": "created_by",
+            "pc_date": "pc_date",
+            "dlp_expiry_date": "dlp_expiry_date",
+            "superintendent_name": "superintendent_name"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "state"
+        },
+        "closedMessage": "Managed via the FL-030 · Progress Claims & Retention Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Contracts",
+          "description": "Read-only reporting view bound to SQLite table \"contracts\" in FL-030 · Progress Claims & Retention Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contract_code",
+          "type": "short_text",
+          "label": "Contract Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "project_name",
+          "type": "short_text",
+          "label": "Project Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "head_contractor_name",
+          "type": "short_text",
+          "label": "Head Contractor Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subcontractor_name",
+          "type": "short_text",
+          "label": "Subcontractor Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "abn_subcontractor",
+          "type": "short_text",
+          "label": "ABN Subcontractor",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_address",
+          "type": "long_text",
+          "label": "Site Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "state",
+          "type": "short_text",
+          "label": "State",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retention_rate_bps",
+          "type": "number",
+          "label": "Retention Rate Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retention_cap_bps",
+          "type": "number",
+          "label": "Retention Cap Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pc_release_pct",
+          "type": "number",
+          "label": "Pc Release Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dlp_months",
+          "type": "number",
+          "label": "Dlp Months",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_percent",
+          "type": "number",
+          "label": "GST Percent",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_terms_days",
+          "type": "number",
+          "label": "Payment Terms Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_doc_url",
+          "type": "url",
+          "label": "Reference Doc URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pc_date",
+          "type": "date",
+          "label": "Pc Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dlp_expiry_date",
+          "type": "date",
+          "label": "Dlp Expiry Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "superintendent_name",
+          "type": "short_text",
+          "label": "Superintendent Name",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Contracts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:contracts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Contracts by State",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:contracts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "state",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Contracts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:contracts",
+                "titleField": "contract_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "packages",
+      "title": "Packages",
+      "icon": "FileSpreadsheet",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"packages\" in FL-030 · Progress Claims & Retention Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Packages",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-030-progress-claims-retention-app",
+          "table": "packages",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "contract_id": "contract_id",
+            "package_code": "package_code",
+            "trade_name": "trade_name",
+            "agreed_amount_cents": "agreed_amount_cents",
+            "approved_cumulative_cents": "approved_cumulative_cents",
+            "is_variation": "is_variation",
+            "sort_order": "sort_order",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-030 · Progress Claims & Retention Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Packages",
+          "description": "Read-only reporting view bound to SQLite table \"packages\" in FL-030 · Progress Claims & Retention Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contract_id",
+          "type": "linked_record",
+          "label": "Contract",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:contracts",
+            "displayFieldIds": [
+              "contract_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "package_code",
+          "type": "short_text",
+          "label": "Package Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trade_name",
+          "type": "short_text",
+          "label": "Trade Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "agreed_amount_cents",
+          "type": "number",
+          "label": "Agreed Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "approved_cumulative_cents",
+          "type": "number",
+          "label": "Approved Cumulative (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_variation",
+          "type": "number",
+          "label": "Is Variation",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Packages",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Packages by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Packages",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:packages",
+                "titleField": "package_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "claims",
+      "title": "Claims",
+      "icon": "FileSpreadsheet",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"claims\" in FL-030 · Progress Claims & Retention Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Claims",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-030-progress-claims-retention-app",
+          "table": "claims",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "claim_code": "claim_code",
+            "contract_id": "contract_id",
+            "claim_no": "claim_no",
+            "period_end_date": "period_end_date",
+            "submitted_date": "submitted_date",
+            "due_date": "due_date",
+            "prior_approved_cumulative_cents": "prior_approved_cumulative_cents",
+            "claimed_cumulative_cents": "claimed_cumulative_cents",
+            "gross_this_claim_cents": "gross_this_claim_cents",
+            "lines_json": "lines_json",
+            "status": "status",
+            "notes": "notes",
+            "created_by": "created_by",
+            "payment_schedule_ref": "payment_schedule_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-030 · Progress Claims & Retention Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Claims",
+          "description": "Read-only reporting view bound to SQLite table \"claims\" in FL-030 · Progress Claims & Retention Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_code",
+          "type": "short_text",
+          "label": "Claim Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contract_id",
+          "type": "linked_record",
+          "label": "Contract",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:contracts",
+            "displayFieldIds": [
+              "contract_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "claim_no",
+          "type": "number",
+          "label": "Claim No",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_end_date",
+          "type": "date",
+          "label": "Period End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "submitted_date",
+          "type": "date",
+          "label": "Submitted Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "prior_approved_cumulative_cents",
+          "type": "number",
+          "label": "Prior Approved Cumulative (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claimed_cumulative_cents",
+          "type": "number",
+          "label": "Claimed Cumulative (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gross_this_claim_cents",
+          "type": "number",
+          "label": "Gross This Claim (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "lines_json",
+          "type": "long_text",
+          "label": "Lines Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_schedule_ref",
+          "type": "short_text",
+          "label": "Payment Schedule Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Claims",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:claims",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Claims by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:claims",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Claims",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:claims",
+                "titleField": "claim_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "assessments",
+      "title": "Assessments",
+      "icon": "FileSpreadsheet",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"assessments\" in FL-030 · Progress Claims & Retention Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Assessments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-030-progress-claims-retention-app",
+          "table": "assessments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "assessment_code": "assessment_code",
+            "claim_id": "claim_id",
+            "contract_id": "contract_id",
+            "assessed_date": "assessed_date",
+            "assessor_name": "assessor_name",
+            "prior_approved_cumulative_cents": "prior_approved_cumulative_cents",
+            "claimed_cumulative_cents": "claimed_cumulative_cents",
+            "assessed_cumulative_cents": "assessed_cumulative_cents",
+            "gross_this_claim_cents": "gross_this_claim_cents",
+            "adjustments_cents": "adjustments_cents",
+            "adjustment_reason": "adjustment_reason",
+            "net_after_adjustments_cents": "net_after_adjustments_cents",
+            "retention_withheld_cents": "retention_withheld_cents",
+            "subtotal_ex_gst_cents": "subtotal_ex_gst_cents",
+            "gst_cents": "gst_cents",
+            "certified_payable_cents": "certified_payable_cents",
+            "assessed_lines_json": "assessed_lines_json",
+            "notes": "notes",
+            "created_by": "created_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-030 · Progress Claims & Retention Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Assessments",
+          "description": "Read-only reporting view bound to SQLite table \"assessments\" in FL-030 · Progress Claims & Retention Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assessment_code",
+          "type": "short_text",
+          "label": "Assessment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "claim_id",
+          "type": "linked_record",
+          "label": "Claim",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:claims",
+            "displayFieldIds": [
+              "claim_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "contract_id",
+          "type": "linked_record",
+          "label": "Contract",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:contracts",
+            "displayFieldIds": [
+              "contract_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "assessed_date",
+          "type": "date",
+          "label": "Assessed Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "assessor_name",
+          "type": "short_text",
+          "label": "Assessor Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "prior_approved_cumulative_cents",
+          "type": "number",
+          "label": "Prior Approved Cumulative (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claimed_cumulative_cents",
+          "type": "number",
+          "label": "Claimed Cumulative (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assessed_cumulative_cents",
+          "type": "number",
+          "label": "Assessed Cumulative (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gross_this_claim_cents",
+          "type": "number",
+          "label": "Gross This Claim (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adjustments_cents",
+          "type": "number",
+          "label": "Adjustments (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adjustment_reason",
+          "type": "long_text",
+          "label": "Adjustment Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "net_after_adjustments_cents",
+          "type": "number",
+          "label": "Net After Adjustments (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retention_withheld_cents",
+          "type": "number",
+          "label": "Retention Withheld (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_ex_gst_cents",
+          "type": "number",
+          "label": "Subtotal Ex GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "certified_payable_cents",
+          "type": "number",
+          "label": "Certified Payable (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assessed_lines_json",
+          "type": "long_text",
+          "label": "Assessed Lines Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Assessments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assessments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Assessments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:assessments",
+                "titleField": "assessment_code",
+                "limit": 10,
+                "subtitleField": "assessed_date"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "retentions",
+      "title": "Retentions",
+      "icon": "FileSpreadsheet",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"retentions\" in FL-030 · Progress Claims & Retention Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Retentions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-030-progress-claims-retention-app",
+          "table": "retentions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "contract_id": "contract_id",
+            "claim_id": "claim_id",
+            "assessment_id": "assessment_id",
+            "amount_cents": "amount_cents",
+            "withheld_date": "withheld_date",
+            "status": "status",
+            "notes": "notes",
+            "created_by": "created_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-030 · Progress Claims & Retention Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Retentions",
+          "description": "Read-only reporting view bound to SQLite table \"retentions\" in FL-030 · Progress Claims & Retention Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contract_id",
+          "type": "linked_record",
+          "label": "Contract",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:contracts",
+            "displayFieldIds": [
+              "contract_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "claim_id",
+          "type": "linked_record",
+          "label": "Claim",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:claims",
+            "displayFieldIds": [
+              "claim_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "assessment_id",
+          "type": "linked_record",
+          "label": "Assessment",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:assessments",
+            "displayFieldIds": [
+              "assessment_code",
+              "assessed_date"
+            ]
+          }
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "withheld_date",
+          "type": "date",
+          "label": "Withheld Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Retentions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:retentions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Retentions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:retentions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Retentions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:retentions",
+                "titleField": "withheld_date",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "releases",
+      "title": "Releases",
+      "icon": "FileSpreadsheet",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"releases\" in FL-030 · Progress Claims & Retention Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Releases",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-030-progress-claims-retention-app",
+          "table": "releases",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "release_code": "release_code",
+            "contract_id": "contract_id",
+            "release_stage": "release_stage",
+            "amount_cents": "amount_cents",
+            "release_date": "release_date",
+            "approved_by": "approved_by",
+            "reference": "reference",
+            "notes": "notes",
+            "status": "status",
+            "created_by": "created_by",
+            "payment_method": "payment_method"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-030 · Progress Claims & Retention Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Releases",
+          "description": "Read-only reporting view bound to SQLite table \"releases\" in FL-030 · Progress Claims & Retention Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "release_code",
+          "type": "short_text",
+          "label": "Release Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contract_id",
+          "type": "linked_record",
+          "label": "Contract",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:contracts",
+            "displayFieldIds": [
+              "contract_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "release_stage",
+          "type": "short_text",
+          "label": "Release Stage",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "release_date",
+          "type": "date",
+          "label": "Release Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "approved_by",
+          "type": "short_text",
+          "label": "Approved By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Releases",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:releases",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Releases by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:releases",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Releases",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:releases",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "FileSpreadsheet",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-030 · Progress Claims & Retention Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-030-progress-claims-retention-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "contract_id": "contract_id",
+            "claim_id": "claim_id",
+            "method": "method",
+            "amount_cents": "amount_cents",
+            "payment_date": "payment_date",
+            "reference": "reference",
+            "notes": "notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-030 · Progress Claims & Retention Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-030 · Progress Claims & Retention Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contract_id",
+          "type": "linked_record",
+          "label": "Contract",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:contracts",
+            "displayFieldIds": [
+              "contract_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "claim_id",
+          "type": "linked_record",
+          "label": "Claim",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:claims",
+            "displayFieldIds": [
+              "claim_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-030-progress-claims-retention-app",
+      "name": "FL-030 · Progress Claims & Retention Tracking",
+      "description": "Construction contract work-package progress claims, cumulative-vs-prior waterfall calculations, assessed adjustments, capped retention ledgers, staged PC/DLP retention releases, and manual payment tracking.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-030-progress-claims-retention-forms",
+      "name": "FL-030 · Progress Claims & Retention Tracking Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-030 · Progress Claims & Retention Tracking's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-030-progress-claims-retention-app",
+        "linkedSoftnAppId": "@packApp:fl-030-progress-claims-retention-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "contracts",
+          "displayName": "Contracts",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "packages",
+          "displayName": "Packages",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "claims",
+          "displayName": "Claims",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "assessments",
+          "displayName": "Assessments",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "retentions",
+          "displayName": "Retentions",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "releases",
+          "displayName": "Releases",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_contracts",
+          "kind": "chart",
+          "name": "Total Contracts",
+          "spec": {
+            "formId": "@pack:contracts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_contracts",
+          "kind": "chart",
+          "name": "Contracts by State",
+          "spec": {
+            "formId": "@pack:contracts",
+            "viz": "bar",
+            "groupBy": {
+              "field": "state",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_packages",
+          "kind": "chart",
+          "name": "Total Packages",
+          "spec": {
+            "formId": "@pack:packages",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_packages",
+          "kind": "chart",
+          "name": "Packages by Status",
+          "spec": {
+            "formId": "@pack:packages",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_claims",
+          "kind": "chart",
+          "name": "Total Claims",
+          "spec": {
+            "formId": "@pack:claims",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_assessments",
+          "kind": "chart",
+          "name": "Total Assessments",
+          "spec": {
+            "formId": "@pack:assessments",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Contracts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:contracts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Contracts by State",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:contracts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "state",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Packages",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Packages by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Claims",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:claims",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Assessments",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:assessments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "contracts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "contracts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assessments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assessments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "retentions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "retentions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "releases",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "releases",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "contracts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "contracts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assessments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assessments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "retentions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "retentions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "releases",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "releases",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
