@@ -11,11 +11,11 @@
     "custom frames",
     "art mounting"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-088-picture-framing-workshop.softn",
-  "softnArchiveSha256": "54054b2f94848ebdd2495272f674c4dd5d1e6885aa70b1cc2bc5624a871d4abb",
+  "softnArchiveSha256": "be6eeb3972e3efb692d16081715f73fc73f83e795c23fed4ce35dbb7c5659dfc",
   "softnPackAppId": "fl-088-picture-framing-workshop-app",
   "formsPackAppId": "fl-088-picture-framing-workshop-forms",
   "priceCents": 0,

@@ -1,2457 +1,2457 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-088-picture-framing-workshop",
-        "name": "FL-088 · Picture Framing Quotes & Workshop Orders (SoftN + Reports)",
-        "description": "Custom picture framing quotes, live proportional SVG mount & moulding comparisons, and dimensioned workshop cutting sheets where widening the mount changes frame dimensions without resizing the artwork. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-088",
-            "FL-088",
-            "custom frames",
-            "art mounting",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "customers",
-            "title": "Customers",
-            "icon": "Frame",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"customers\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Customers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-088-picture-framing-workshop-app",
-                    "table": "customers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "customer_code": "customer_code",
-                        "owner_user_id": "owner_user_id",
-                        "full_name": "full_name",
-                        "email": "email",
-                        "phone": "phone",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Customers",
-                    "description": "Read-only reporting view bound to SQLite table \"customers\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_code",
-                    "type": "short_text",
-                    "label": "Customer Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Customers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:customers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Customers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:customers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Customers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:customers",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "artworks",
-            "title": "Artworks",
-            "icon": "Frame",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"artworks\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Artworks",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-088-picture-framing-workshop-app",
-                    "table": "artworks",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "artwork_code": "artwork_code",
-                        "customer_id": "customer_id",
-                        "owner_user_id": "owner_user_id",
-                        "title": "title",
-                        "artist_name": "artist_name",
-                        "medium": "medium",
-                        "artwork_width_mm": "artwork_width_mm",
-                        "artwork_height_mm": "artwork_height_mm",
-                        "condition_notes": "condition_notes",
-                        "intake_photo_url": "intake_photo_url",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "storage_bay": "storage_bay"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Artworks",
-                    "description": "Read-only reporting view bound to SQLite table \"artworks\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "artwork_code",
-                    "type": "short_text",
-                    "label": "Artwork Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_id",
-                    "type": "linked_record",
-                    "label": "Customer",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:customers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "artist_name",
-                    "type": "short_text",
-                    "label": "Artist Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "medium",
-                    "type": "short_text",
-                    "label": "Medium",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "artwork_width_mm",
-                    "type": "number",
-                    "label": "Artwork Width Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "artwork_height_mm",
-                    "type": "number",
-                    "label": "Artwork Height Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_notes",
-                    "type": "long_text",
-                    "label": "Condition Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "intake_photo_url",
-                    "type": "url",
-                    "label": "Intake Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "storage_bay",
-                    "type": "short_text",
-                    "label": "Storage Bay",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Artworks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:artworks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Artworks by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:artworks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Artworks",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:artworks",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "profiles",
-            "title": "Profiles",
-            "icon": "Frame",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"profiles\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Profiles",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-088-picture-framing-workshop-app",
-                    "table": "profiles",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "profile_code": "profile_code",
-                        "name": "name",
-                        "timber_finish": "timber_finish",
-                        "finish_colour_hex": "finish_colour_hex",
-                        "face_width_mm": "face_width_mm",
-                        "rebate_depth_mm": "rebate_depth_mm",
-                        "rebate_allowance_mm": "rebate_allowance_mm",
-                        "retail_price_per_metre_cents": "retail_price_per_metre_cents",
-                        "wholesale_cost_per_metre_cents": "wholesale_cost_per_metre_cents",
-                        "supplier_name": "supplier_name",
-                        "supplier_sku": "supplier_sku",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Profiles",
-                    "description": "Read-only reporting view bound to SQLite table \"profiles\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "profile_code",
-                    "type": "short_text",
-                    "label": "Profile Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "timber_finish",
-                    "type": "short_text",
-                    "label": "Timber Finish",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "finish_colour_hex",
-                    "type": "short_text",
-                    "label": "Finish Colour Hex",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "face_width_mm",
-                    "type": "number",
-                    "label": "Face Width Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rebate_depth_mm",
-                    "type": "number",
-                    "label": "Rebate Depth Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rebate_allowance_mm",
-                    "type": "number",
-                    "label": "Rebate Allowance Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retail_price_per_metre_cents",
-                    "type": "number",
-                    "label": "Retail Price Per Metre (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wholesale_cost_per_metre_cents",
-                    "type": "number",
-                    "label": "Wholesale Cost Per Metre (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_name",
-                    "type": "short_text",
-                    "label": "Supplier Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_sku",
-                    "type": "short_text",
-                    "label": "Supplier SKU",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Profiles",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:profiles",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Profiles by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:profiles",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Profiles",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:profiles",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "options",
-            "title": "Options",
-            "icon": "Frame",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"options\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Options",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-088-picture-framing-workshop-app",
-                    "table": "options",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "option_code": "option_code",
-                        "category": "category",
-                        "name": "name",
-                        "pricing_mode": "pricing_mode",
-                        "retail_unit_price_cents": "retail_unit_price_cents",
-                        "wholesale_unit_cost_cents": "wholesale_unit_cost_cents",
-                        "swatch_colour_hex": "swatch_colour_hex",
-                        "supplier_sku": "supplier_sku",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Options",
-                    "description": "Read-only reporting view bound to SQLite table \"options\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "option_code",
-                    "type": "short_text",
-                    "label": "Option Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pricing_mode",
-                    "type": "short_text",
-                    "label": "Pricing Mode",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retail_unit_price_cents",
-                    "type": "number",
-                    "label": "Retail Unit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wholesale_unit_cost_cents",
-                    "type": "number",
-                    "label": "Wholesale Unit Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "swatch_colour_hex",
-                    "type": "short_text",
-                    "label": "Swatch Colour Hex",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_sku",
-                    "type": "short_text",
-                    "label": "Supplier SKU",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Options",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:options",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Options by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:options",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Options",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:options",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "quotes",
-            "title": "Quotes",
-            "icon": "Frame",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"quotes\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Quotes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-088-picture-framing-workshop-app",
-                    "table": "quotes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "quote_number": "quote_number",
-                        "customer_id": "customer_id",
-                        "artwork_id": "artwork_id",
-                        "owner_user_id": "owner_user_id",
-                        "selected_design_id": "selected_design_id",
-                        "status": "status",
-                        "quote_date": "quote_date",
-                        "due_date": "due_date",
-                        "approved_at": "approved_at",
-                        "approved_by": "approved_by",
-                        "collected_at": "collected_at",
-                        "collected_by": "collected_by",
-                        "cancel_reason": "cancel_reason",
-                        "locked_subtotal_cents": "locked_subtotal_cents",
-                        "locked_gst_cents": "locked_gst_cents",
-                        "locked_total_cents": "locked_total_cents",
-                        "locked_wholesale_cost_cents": "locked_wholesale_cost_cents",
-                        "deposit_required_cents": "deposit_required_cents",
-                        "customer_notes": "customer_notes",
-                        "internal_notes": "internal_notes",
-                        "pickup_notes": "pickup_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Quotes",
-                    "description": "Read-only reporting view bound to SQLite table \"quotes\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quote_number",
-                    "type": "short_text",
-                    "label": "Quote Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_id",
-                    "type": "linked_record",
-                    "label": "Customer",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:customers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "artwork_id",
-                    "type": "linked_record",
-                    "label": "Artwork",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:artworks",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "selected_design_id",
-                    "type": "short_text",
-                    "label": "Selected Design",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quote_date",
-                    "type": "date",
-                    "label": "Quote Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_at",
-                    "type": "short_text",
-                    "label": "Approved At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_by",
-                    "type": "short_text",
-                    "label": "Approved By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_at",
-                    "type": "short_text",
-                    "label": "Collected At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_by",
-                    "type": "short_text",
-                    "label": "Collected By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_subtotal_cents",
-                    "type": "number",
-                    "label": "Locked Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_gst_cents",
-                    "type": "number",
-                    "label": "Locked GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_total_cents",
-                    "type": "number",
-                    "label": "Locked Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_wholesale_cost_cents",
-                    "type": "number",
-                    "label": "Locked Wholesale Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_required_cents",
-                    "type": "number",
-                    "label": "Deposit Required (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_notes",
-                    "type": "long_text",
-                    "label": "Customer Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pickup_notes",
-                    "type": "long_text",
-                    "label": "Pickup Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Quotes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:quotes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Quotes by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:quotes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Quotes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:quotes",
-                                "titleField": "quote_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "designs",
-            "title": "Designs",
-            "icon": "Frame",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"designs\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Designs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-088-picture-framing-workshop-app",
-                    "table": "designs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "quote_id": "quote_id",
-                        "design_code": "design_code",
-                        "owner_user_id": "owner_user_id",
-                        "label": "label",
-                        "profile_id": "profile_id",
-                        "glazing_option_id": "glazing_option_id",
-                        "mount_option_id": "mount_option_id",
-                        "backing_option_id": "backing_option_id",
-                        "labour_option_id": "labour_option_id",
-                        "artwork_width_mm": "artwork_width_mm",
-                        "artwork_height_mm": "artwork_height_mm",
-                        "mount_top_mm": "mount_top_mm",
-                        "mount_bottom_mm": "mount_bottom_mm",
-                        "mount_left_mm": "mount_left_mm",
-                        "mount_right_mm": "mount_right_mm",
-                        "window_overlap_mm": "window_overlap_mm",
-                        "fitting_allowance_mm": "fitting_allowance_mm",
-                        "mitre_allowance_mm": "mitre_allowance_mm",
-                        "window_width_mm": "window_width_mm",
-                        "window_height_mm": "window_height_mm",
-                        "glass_width_mm": "glass_width_mm",
-                        "glass_height_mm": "glass_height_mm",
-                        "frame_rebate_width_mm": "frame_rebate_width_mm",
-                        "frame_rebate_height_mm": "frame_rebate_height_mm",
-                        "frame_outer_width_mm": "frame_outer_width_mm",
-                        "frame_outer_height_mm": "frame_outer_height_mm",
-                        "moulding_length_mm": "moulding_length_mm",
-                        "moulding_retail_cents": "moulding_retail_cents",
-                        "glazing_retail_cents": "glazing_retail_cents",
-                        "mount_retail_cents": "mount_retail_cents",
-                        "backing_retail_cents": "backing_retail_cents",
-                        "labour_retail_cents": "labour_retail_cents",
-                        "subtotal_cents": "subtotal_cents",
-                        "gst_cents": "gst_cents",
-                        "total_cents": "total_cents",
-                        "wholesale_cost_cents": "wholesale_cost_cents",
-                        "is_selected": "is_selected"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Designs",
-                    "description": "Read-only reporting view bound to SQLite table \"designs\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quote_id",
-                    "type": "linked_record",
-                    "label": "Quote",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:quotes",
-                        "displayFieldIds": [
-                            "quote_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "design_code",
-                    "type": "short_text",
-                    "label": "Design Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "label",
-                    "type": "short_text",
-                    "label": "Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "profile_id",
-                    "type": "linked_record",
-                    "label": "Profile",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:profiles",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "glazing_option_id",
-                    "type": "short_text",
-                    "label": "Glazing Option",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "mount_option_id",
-                    "type": "short_text",
-                    "label": "Mount Option",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "backing_option_id",
-                    "type": "short_text",
-                    "label": "Backing Option",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "labour_option_id",
-                    "type": "short_text",
-                    "label": "Labour Option",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "artwork_width_mm",
-                    "type": "number",
-                    "label": "Artwork Width Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "artwork_height_mm",
-                    "type": "number",
-                    "label": "Artwork Height Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "mount_top_mm",
-                    "type": "number",
-                    "label": "Mount Top Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "mount_bottom_mm",
-                    "type": "number",
-                    "label": "Mount Bottom Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "mount_left_mm",
-                    "type": "number",
-                    "label": "Mount Left Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "mount_right_mm",
-                    "type": "number",
-                    "label": "Mount Right Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "window_overlap_mm",
-                    "type": "number",
-                    "label": "Window Overlap Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fitting_allowance_mm",
-                    "type": "number",
-                    "label": "Fitting Allowance Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "mitre_allowance_mm",
-                    "type": "number",
-                    "label": "Mitre Allowance Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "window_width_mm",
-                    "type": "number",
-                    "label": "Window Width Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "window_height_mm",
-                    "type": "number",
-                    "label": "Window Height Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "glass_width_mm",
-                    "type": "number",
-                    "label": "Glass Width Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "glass_height_mm",
-                    "type": "number",
-                    "label": "Glass Height Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "frame_rebate_width_mm",
-                    "type": "number",
-                    "label": "Frame Rebate Width Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "frame_rebate_height_mm",
-                    "type": "number",
-                    "label": "Frame Rebate Height Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "frame_outer_width_mm",
-                    "type": "number",
-                    "label": "Frame Outer Width Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "frame_outer_height_mm",
-                    "type": "number",
-                    "label": "Frame Outer Height Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "moulding_length_mm",
-                    "type": "number",
-                    "label": "Moulding Length Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "moulding_retail_cents",
-                    "type": "number",
-                    "label": "Moulding Retail (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "glazing_retail_cents",
-                    "type": "number",
-                    "label": "Glazing Retail (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "mount_retail_cents",
-                    "type": "number",
-                    "label": "Mount Retail (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "backing_retail_cents",
-                    "type": "number",
-                    "label": "Backing Retail (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "labour_retail_cents",
-                    "type": "number",
-                    "label": "Labour Retail (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_cents",
-                    "type": "number",
-                    "label": "Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wholesale_cost_cents",
-                    "type": "number",
-                    "label": "Wholesale Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_selected",
-                    "type": "number",
-                    "label": "Is Selected",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Designs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:designs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Designs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:designs",
-                                "titleField": "design_code",
-                                "limit": 10,
-                                "subtitleField": "label"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "cut-lines",
-            "title": "Cut Lines",
-            "icon": "Frame",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"cut_lines\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Cut Lines",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-088-picture-framing-workshop-app",
-                    "table": "cut_lines",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "quote_id": "quote_id",
-                        "design_id": "design_id",
-                        "owner_user_id": "owner_user_id",
-                        "line_code": "line_code",
-                        "component_type": "component_type",
-                        "material_name": "material_name",
-                        "material_code": "material_code",
-                        "cut_width_mm": "cut_width_mm",
-                        "cut_height_mm": "cut_height_mm",
-                        "aperture_width_mm": "aperture_width_mm",
-                        "aperture_height_mm": "aperture_height_mm",
-                        "quantity": "quantity",
-                        "allowance_note": "allowance_note",
-                        "cut_status": "cut_status",
-                        "completed_by": "completed_by",
-                        "completed_at": "completed_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Cut Lines",
-                    "description": "Read-only reporting view bound to SQLite table \"cut_lines\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quote_id",
-                    "type": "linked_record",
-                    "label": "Quote",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:quotes",
-                        "displayFieldIds": [
-                            "quote_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "design_id",
-                    "type": "linked_record",
-                    "label": "Design",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:designs",
-                        "displayFieldIds": [
-                            "design_code",
-                            "label"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "line_code",
-                    "type": "short_text",
-                    "label": "Line Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "component_type",
-                    "type": "short_text",
-                    "label": "Component Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "material_name",
-                    "type": "short_text",
-                    "label": "Material Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "material_code",
-                    "type": "short_text",
-                    "label": "Material Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cut_width_mm",
-                    "type": "number",
-                    "label": "Cut Width Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "cut_height_mm",
-                    "type": "number",
-                    "label": "Cut Height Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "aperture_width_mm",
-                    "type": "number",
-                    "label": "Aperture Width Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "aperture_height_mm",
-                    "type": "number",
-                    "label": "Aperture Height Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "allowance_note",
-                    "type": "short_text",
-                    "label": "Allowance Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cut_status",
-                    "type": "short_text",
-                    "label": "Cut Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_by",
-                    "type": "short_text",
-                    "label": "Completed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Cut Lines",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:cut-lines",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Cut Lines",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:cut-lines",
-                                "titleField": "line_code",
-                                "limit": 10,
-                                "subtitleField": "component_type"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Frame",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-088-picture-framing-workshop-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payment_ref": "payment_ref",
-                        "quote_id": "quote_id",
-                        "customer_id": "customer_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_type": "payment_type",
-                        "amount_cents": "amount_cents",
-                        "currency": "currency",
-                        "payment_method": "payment_method",
-                        "receipt_ref": "receipt_ref",
-                        "paid_date": "paid_date",
-                        "recorded_by": "recorded_by",
-                        "notes": "notes",
-                        "status": "status",
-                        "voided_at": "voided_at",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quote_id",
-                    "type": "linked_record",
-                    "label": "Quote",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:quotes",
-                        "displayFieldIds": [
-                            "quote_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "customer_id",
-                    "type": "linked_record",
-                    "label": "Customer",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:customers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_type",
-                    "type": "short_text",
-                    "label": "Payment Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "currency",
-                    "type": "short_text",
-                    "label": "Currency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "receipt_ref",
-                    "type": "short_text",
-                    "label": "Receipt Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "payment_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-088-picture-framing-workshop-app",
-            "name": "FL-088 · Picture Framing Quotes & Workshop Orders",
-            "description": "Custom picture framing quotes, live proportional SVG mount & moulding comparisons, and dimensioned workshop cutting sheets where widening the mount changes frame dimensions without resizing the artwork.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-088-picture-framing-workshop-forms",
-            "name": "FL-088 · Picture Framing Quotes & Workshop Orders Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-088 · Picture Framing Quotes & Workshop Orders's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-088-picture-framing-workshop-app",
-                "linkedSoftnAppId": "@packApp:fl-088-picture-framing-workshop-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "customers",
-                    "displayName": "Customers",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "artworks",
-                    "displayName": "Artworks",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "profiles",
-                    "displayName": "Profiles",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "options",
-                    "displayName": "Options",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "quotes",
-                    "displayName": "Quotes",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "designs",
-                    "displayName": "Designs",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "cut-lines",
-                    "displayName": "Cut Lines",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_customers",
-                    "kind": "chart",
-                    "name": "Total Customers",
-                    "spec": {
-                        "formId": "@pack:customers",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_customers",
-                    "kind": "chart",
-                    "name": "Customers by Status",
-                    "spec": {
-                        "formId": "@pack:customers",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_artworks",
-                    "kind": "chart",
-                    "name": "Total Artworks",
-                    "spec": {
-                        "formId": "@pack:artworks",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_artworks",
-                    "kind": "chart",
-                    "name": "Artworks by Status",
-                    "spec": {
-                        "formId": "@pack:artworks",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_profiles",
-                    "kind": "chart",
-                    "name": "Total Profiles",
-                    "spec": {
-                        "formId": "@pack:profiles",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_options",
-                    "kind": "chart",
-                    "name": "Total Options",
-                    "spec": {
-                        "formId": "@pack:options",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Customers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:customers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Customers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:customers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Artworks",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:artworks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Artworks by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:artworks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Profiles",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:profiles",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Options",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:options",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "customers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "customers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "artworks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "artworks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "profiles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "profiles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "options",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "options",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "quotes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "quotes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "designs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "designs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cut-lines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cut-lines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "customers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "customers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "artworks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "artworks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "profiles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "profiles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "options",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "options",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "quotes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "quotes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "designs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "designs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cut-lines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cut-lines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-088-picture-framing-workshop",
+    "name": "FL-088 · Picture Framing Quotes & Workshop Orders (SoftN + Reports)",
+    "description": "Custom picture framing quotes, live proportional SVG mount & moulding comparisons, and dimensioned workshop cutting sheets where widening the mount changes frame dimensions without resizing the artwork. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-088",
+      "FL-088",
+      "custom frames",
+      "art mounting",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "customers",
+      "title": "Customers",
+      "icon": "Frame",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"customers\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Customers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-088-picture-framing-workshop-app",
+          "table": "customers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "customer_code": "customer_code",
+            "owner_user_id": "owner_user_id",
+            "full_name": "full_name",
+            "email": "email",
+            "phone": "phone",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Customers",
+          "description": "Read-only reporting view bound to SQLite table \"customers\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_code",
+          "type": "short_text",
+          "label": "Customer Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Customers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:customers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Customers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:customers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Customers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:customers",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "artworks",
+      "title": "Artworks",
+      "icon": "Frame",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"artworks\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Artworks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-088-picture-framing-workshop-app",
+          "table": "artworks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "artwork_code": "artwork_code",
+            "customer_id": "customer_id",
+            "owner_user_id": "owner_user_id",
+            "title": "title",
+            "artist_name": "artist_name",
+            "medium": "medium",
+            "artwork_width_mm": "artwork_width_mm",
+            "artwork_height_mm": "artwork_height_mm",
+            "condition_notes": "condition_notes",
+            "intake_photo_url": "intake_photo_url",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "storage_bay": "storage_bay"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Artworks",
+          "description": "Read-only reporting view bound to SQLite table \"artworks\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "artwork_code",
+          "type": "short_text",
+          "label": "Artwork Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_id",
+          "type": "linked_record",
+          "label": "Customer",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:customers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "artist_name",
+          "type": "short_text",
+          "label": "Artist Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "medium",
+          "type": "short_text",
+          "label": "Medium",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "artwork_width_mm",
+          "type": "number",
+          "label": "Artwork Width Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "artwork_height_mm",
+          "type": "number",
+          "label": "Artwork Height Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "condition_notes",
+          "type": "long_text",
+          "label": "Condition Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "intake_photo_url",
+          "type": "url",
+          "label": "Intake Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "storage_bay",
+          "type": "short_text",
+          "label": "Storage Bay",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Artworks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:artworks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Artworks by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:artworks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Artworks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:artworks",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "profiles",
+      "title": "Profiles",
+      "icon": "Frame",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"profiles\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Profiles",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-088-picture-framing-workshop-app",
+          "table": "profiles",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "profile_code": "profile_code",
+            "name": "name",
+            "timber_finish": "timber_finish",
+            "finish_colour_hex": "finish_colour_hex",
+            "face_width_mm": "face_width_mm",
+            "rebate_depth_mm": "rebate_depth_mm",
+            "rebate_allowance_mm": "rebate_allowance_mm",
+            "retail_price_per_metre_cents": "retail_price_per_metre_cents",
+            "wholesale_cost_per_metre_cents": "wholesale_cost_per_metre_cents",
+            "supplier_name": "supplier_name",
+            "supplier_sku": "supplier_sku",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Profiles",
+          "description": "Read-only reporting view bound to SQLite table \"profiles\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "profile_code",
+          "type": "short_text",
+          "label": "Profile Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "timber_finish",
+          "type": "short_text",
+          "label": "Timber Finish",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finish_colour_hex",
+          "type": "short_text",
+          "label": "Finish Colour Hex",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "face_width_mm",
+          "type": "number",
+          "label": "Face Width Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rebate_depth_mm",
+          "type": "number",
+          "label": "Rebate Depth Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rebate_allowance_mm",
+          "type": "number",
+          "label": "Rebate Allowance Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retail_price_per_metre_cents",
+          "type": "number",
+          "label": "Retail Price Per Metre (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wholesale_cost_per_metre_cents",
+          "type": "number",
+          "label": "Wholesale Cost Per Metre (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_name",
+          "type": "short_text",
+          "label": "Supplier Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_sku",
+          "type": "short_text",
+          "label": "Supplier SKU",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Profiles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:profiles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Profiles by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:profiles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Profiles",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:profiles",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "options",
+      "title": "Options",
+      "icon": "Frame",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"options\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Options",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-088-picture-framing-workshop-app",
+          "table": "options",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "option_code": "option_code",
+            "category": "category",
+            "name": "name",
+            "pricing_mode": "pricing_mode",
+            "retail_unit_price_cents": "retail_unit_price_cents",
+            "wholesale_unit_cost_cents": "wholesale_unit_cost_cents",
+            "swatch_colour_hex": "swatch_colour_hex",
+            "supplier_sku": "supplier_sku",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Options",
+          "description": "Read-only reporting view bound to SQLite table \"options\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "option_code",
+          "type": "short_text",
+          "label": "Option Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pricing_mode",
+          "type": "short_text",
+          "label": "Pricing Mode",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retail_unit_price_cents",
+          "type": "number",
+          "label": "Retail Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wholesale_unit_cost_cents",
+          "type": "number",
+          "label": "Wholesale Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "swatch_colour_hex",
+          "type": "short_text",
+          "label": "Swatch Colour Hex",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_sku",
+          "type": "short_text",
+          "label": "Supplier SKU",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Options",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:options",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Options by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:options",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Options",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:options",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "quotes",
+      "title": "Quotes",
+      "icon": "Frame",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"quotes\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Quotes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-088-picture-framing-workshop-app",
+          "table": "quotes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "quote_number": "quote_number",
+            "customer_id": "customer_id",
+            "artwork_id": "artwork_id",
+            "owner_user_id": "owner_user_id",
+            "selected_design_id": "selected_design_id",
+            "status": "status",
+            "quote_date": "quote_date",
+            "due_date": "due_date",
+            "approved_at": "approved_at",
+            "approved_by": "approved_by",
+            "collected_at": "collected_at",
+            "collected_by": "collected_by",
+            "cancel_reason": "cancel_reason",
+            "locked_subtotal_cents": "locked_subtotal_cents",
+            "locked_gst_cents": "locked_gst_cents",
+            "locked_total_cents": "locked_total_cents",
+            "locked_wholesale_cost_cents": "locked_wholesale_cost_cents",
+            "deposit_required_cents": "deposit_required_cents",
+            "customer_notes": "customer_notes",
+            "internal_notes": "internal_notes",
+            "pickup_notes": "pickup_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Quotes",
+          "description": "Read-only reporting view bound to SQLite table \"quotes\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_number",
+          "type": "short_text",
+          "label": "Quote Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_id",
+          "type": "linked_record",
+          "label": "Customer",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:customers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "artwork_id",
+          "type": "linked_record",
+          "label": "Artwork",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:artworks",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "selected_design_id",
+          "type": "short_text",
+          "label": "Selected Design",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_date",
+          "type": "date",
+          "label": "Quote Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "approved_at",
+          "type": "short_text",
+          "label": "Approved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_by",
+          "type": "short_text",
+          "label": "Approved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_at",
+          "type": "short_text",
+          "label": "Collected At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_by",
+          "type": "short_text",
+          "label": "Collected By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_subtotal_cents",
+          "type": "number",
+          "label": "Locked Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_gst_cents",
+          "type": "number",
+          "label": "Locked GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_total_cents",
+          "type": "number",
+          "label": "Locked Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_wholesale_cost_cents",
+          "type": "number",
+          "label": "Locked Wholesale Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_required_cents",
+          "type": "number",
+          "label": "Deposit Required (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_notes",
+          "type": "long_text",
+          "label": "Customer Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pickup_notes",
+          "type": "long_text",
+          "label": "Pickup Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Quotes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:quotes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Quotes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:quotes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Quotes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:quotes",
+                "titleField": "quote_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "designs",
+      "title": "Designs",
+      "icon": "Frame",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"designs\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Designs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-088-picture-framing-workshop-app",
+          "table": "designs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "quote_id": "quote_id",
+            "design_code": "design_code",
+            "owner_user_id": "owner_user_id",
+            "label": "label",
+            "profile_id": "profile_id",
+            "glazing_option_id": "glazing_option_id",
+            "mount_option_id": "mount_option_id",
+            "backing_option_id": "backing_option_id",
+            "labour_option_id": "labour_option_id",
+            "artwork_width_mm": "artwork_width_mm",
+            "artwork_height_mm": "artwork_height_mm",
+            "mount_top_mm": "mount_top_mm",
+            "mount_bottom_mm": "mount_bottom_mm",
+            "mount_left_mm": "mount_left_mm",
+            "mount_right_mm": "mount_right_mm",
+            "window_overlap_mm": "window_overlap_mm",
+            "fitting_allowance_mm": "fitting_allowance_mm",
+            "mitre_allowance_mm": "mitre_allowance_mm",
+            "window_width_mm": "window_width_mm",
+            "window_height_mm": "window_height_mm",
+            "glass_width_mm": "glass_width_mm",
+            "glass_height_mm": "glass_height_mm",
+            "frame_rebate_width_mm": "frame_rebate_width_mm",
+            "frame_rebate_height_mm": "frame_rebate_height_mm",
+            "frame_outer_width_mm": "frame_outer_width_mm",
+            "frame_outer_height_mm": "frame_outer_height_mm",
+            "moulding_length_mm": "moulding_length_mm",
+            "moulding_retail_cents": "moulding_retail_cents",
+            "glazing_retail_cents": "glazing_retail_cents",
+            "mount_retail_cents": "mount_retail_cents",
+            "backing_retail_cents": "backing_retail_cents",
+            "labour_retail_cents": "labour_retail_cents",
+            "subtotal_cents": "subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_cents": "total_cents",
+            "wholesale_cost_cents": "wholesale_cost_cents",
+            "is_selected": "is_selected"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Designs",
+          "description": "Read-only reporting view bound to SQLite table \"designs\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_id",
+          "type": "linked_record",
+          "label": "Quote",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:quotes",
+            "displayFieldIds": [
+              "quote_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "design_code",
+          "type": "short_text",
+          "label": "Design Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "label",
+          "type": "short_text",
+          "label": "Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "profile_id",
+          "type": "linked_record",
+          "label": "Profile",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:profiles",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "glazing_option_id",
+          "type": "short_text",
+          "label": "Glazing Option",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mount_option_id",
+          "type": "short_text",
+          "label": "Mount Option",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "backing_option_id",
+          "type": "short_text",
+          "label": "Backing Option",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "labour_option_id",
+          "type": "short_text",
+          "label": "Labour Option",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "artwork_width_mm",
+          "type": "number",
+          "label": "Artwork Width Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "artwork_height_mm",
+          "type": "number",
+          "label": "Artwork Height Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "mount_top_mm",
+          "type": "number",
+          "label": "Mount Top Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mount_bottom_mm",
+          "type": "number",
+          "label": "Mount Bottom Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mount_left_mm",
+          "type": "number",
+          "label": "Mount Left Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mount_right_mm",
+          "type": "number",
+          "label": "Mount Right Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "window_overlap_mm",
+          "type": "number",
+          "label": "Window Overlap Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fitting_allowance_mm",
+          "type": "number",
+          "label": "Fitting Allowance Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mitre_allowance_mm",
+          "type": "number",
+          "label": "Mitre Allowance Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "window_width_mm",
+          "type": "number",
+          "label": "Window Width Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "window_height_mm",
+          "type": "number",
+          "label": "Window Height Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "glass_width_mm",
+          "type": "number",
+          "label": "Glass Width Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "glass_height_mm",
+          "type": "number",
+          "label": "Glass Height Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "frame_rebate_width_mm",
+          "type": "number",
+          "label": "Frame Rebate Width Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "frame_rebate_height_mm",
+          "type": "number",
+          "label": "Frame Rebate Height Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "frame_outer_width_mm",
+          "type": "number",
+          "label": "Frame Outer Width Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "frame_outer_height_mm",
+          "type": "number",
+          "label": "Frame Outer Height Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "moulding_length_mm",
+          "type": "number",
+          "label": "Moulding Length Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "moulding_retail_cents",
+          "type": "number",
+          "label": "Moulding Retail (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "glazing_retail_cents",
+          "type": "number",
+          "label": "Glazing Retail (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mount_retail_cents",
+          "type": "number",
+          "label": "Mount Retail (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "backing_retail_cents",
+          "type": "number",
+          "label": "Backing Retail (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "labour_retail_cents",
+          "type": "number",
+          "label": "Labour Retail (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wholesale_cost_cents",
+          "type": "number",
+          "label": "Wholesale Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_selected",
+          "type": "number",
+          "label": "Is Selected",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Designs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:designs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Designs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:designs",
+                "titleField": "design_code",
+                "limit": 10,
+                "subtitleField": "label"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "cut-lines",
+      "title": "Cut Lines",
+      "icon": "Frame",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"cut_lines\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Cut Lines",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-088-picture-framing-workshop-app",
+          "table": "cut_lines",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "quote_id": "quote_id",
+            "design_id": "design_id",
+            "owner_user_id": "owner_user_id",
+            "line_code": "line_code",
+            "component_type": "component_type",
+            "material_name": "material_name",
+            "material_code": "material_code",
+            "cut_width_mm": "cut_width_mm",
+            "cut_height_mm": "cut_height_mm",
+            "aperture_width_mm": "aperture_width_mm",
+            "aperture_height_mm": "aperture_height_mm",
+            "quantity": "quantity",
+            "allowance_note": "allowance_note",
+            "cut_status": "cut_status",
+            "completed_by": "completed_by",
+            "completed_at": "completed_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Cut Lines",
+          "description": "Read-only reporting view bound to SQLite table \"cut_lines\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_id",
+          "type": "linked_record",
+          "label": "Quote",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:quotes",
+            "displayFieldIds": [
+              "quote_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "design_id",
+          "type": "linked_record",
+          "label": "Design",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:designs",
+            "displayFieldIds": [
+              "design_code",
+              "label"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_code",
+          "type": "short_text",
+          "label": "Line Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "component_type",
+          "type": "short_text",
+          "label": "Component Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "material_name",
+          "type": "short_text",
+          "label": "Material Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "material_code",
+          "type": "short_text",
+          "label": "Material Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cut_width_mm",
+          "type": "number",
+          "label": "Cut Width Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cut_height_mm",
+          "type": "number",
+          "label": "Cut Height Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "aperture_width_mm",
+          "type": "number",
+          "label": "Aperture Width Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "aperture_height_mm",
+          "type": "number",
+          "label": "Aperture Height Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "allowance_note",
+          "type": "short_text",
+          "label": "Allowance Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cut_status",
+          "type": "short_text",
+          "label": "Cut Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_by",
+          "type": "short_text",
+          "label": "Completed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Cut Lines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cut-lines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Cut Lines",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:cut-lines",
+                "titleField": "line_code",
+                "limit": 10,
+                "subtitleField": "component_type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Frame",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-088 · Picture Framing Quotes & Workshop Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-088-picture-framing-workshop-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payment_ref": "payment_ref",
+            "quote_id": "quote_id",
+            "customer_id": "customer_id",
+            "owner_user_id": "owner_user_id",
+            "payment_type": "payment_type",
+            "amount_cents": "amount_cents",
+            "currency": "currency",
+            "payment_method": "payment_method",
+            "receipt_ref": "receipt_ref",
+            "paid_date": "paid_date",
+            "recorded_by": "recorded_by",
+            "notes": "notes",
+            "status": "status",
+            "voided_at": "voided_at",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-088 · Picture Framing Quotes & Workshop Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-088 · Picture Framing Quotes & Workshop Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quote_id",
+          "type": "linked_record",
+          "label": "Quote",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:quotes",
+            "displayFieldIds": [
+              "quote_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "customer_id",
+          "type": "linked_record",
+          "label": "Customer",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:customers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_type",
+          "type": "short_text",
+          "label": "Payment Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "currency",
+          "type": "short_text",
+          "label": "Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "receipt_ref",
+          "type": "short_text",
+          "label": "Receipt Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "payment_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-088-picture-framing-workshop-app",
+      "name": "FL-088 · Picture Framing Quotes & Workshop Orders",
+      "description": "Custom picture framing quotes, live proportional SVG mount & moulding comparisons, and dimensioned workshop cutting sheets where widening the mount changes frame dimensions without resizing the artwork.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-088-picture-framing-workshop-forms",
+      "name": "FL-088 · Picture Framing Quotes & Workshop Orders Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-088 · Picture Framing Quotes & Workshop Orders's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-088-picture-framing-workshop-app",
+        "linkedSoftnAppId": "@packApp:fl-088-picture-framing-workshop-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "customers",
+          "displayName": "Customers",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "artworks",
+          "displayName": "Artworks",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "profiles",
+          "displayName": "Profiles",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "options",
+          "displayName": "Options",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "quotes",
+          "displayName": "Quotes",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "designs",
+          "displayName": "Designs",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "cut-lines",
+          "displayName": "Cut Lines",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_customers",
+          "kind": "chart",
+          "name": "Total Customers",
+          "spec": {
+            "formId": "@pack:customers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_customers",
+          "kind": "chart",
+          "name": "Customers by Status",
+          "spec": {
+            "formId": "@pack:customers",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_artworks",
+          "kind": "chart",
+          "name": "Total Artworks",
+          "spec": {
+            "formId": "@pack:artworks",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_artworks",
+          "kind": "chart",
+          "name": "Artworks by Status",
+          "spec": {
+            "formId": "@pack:artworks",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_profiles",
+          "kind": "chart",
+          "name": "Total Profiles",
+          "spec": {
+            "formId": "@pack:profiles",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_options",
+          "kind": "chart",
+          "name": "Total Options",
+          "spec": {
+            "formId": "@pack:options",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Customers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:customers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Customers by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:customers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Artworks",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:artworks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Artworks by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:artworks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Profiles",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:profiles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Options",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:options",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "customers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "customers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "artworks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "artworks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "profiles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "profiles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "options",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "options",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "designs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "designs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cut-lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cut-lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "customers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "customers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "artworks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "artworks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "profiles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "profiles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "options",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "options",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "designs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "designs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cut-lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cut-lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

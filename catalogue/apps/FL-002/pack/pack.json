@@ -11,11 +11,11 @@
     "event rentals",
     "party supplies"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-002-party-hire-packages.softn",
-  "softnArchiveSha256": "87aeb84dc04ca32fca927f99dc7bbd95fb1d06d70a1c80589037e17c78cd77e2",
+  "softnArchiveSha256": "84cdb099a2d6b5ce785496824850f54ac812c026a3a97e5f89e835a9ac987354",
   "softnPackAppId": "fl-002-party-hire-packages-app",
   "formsPackAppId": "fl-002-party-hire-packages-forms",
   "priceCents": 0,

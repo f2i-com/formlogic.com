@@ -1,2304 +1,2304 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-002-party-hire-packages",
-        "name": "FL-002 · Party Hire Package Planning (SoftN + Reports)",
-        "description": "Party hire and event rental package planner with marquee, table, chair, and lighting component inventory, turnaround-aware sweep-line availability, atomic package confirmation, customer-separated van packing checklists, and missing-component dispatch checks. Includes the standalone SoftN v2 application plus 10 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-002",
-            "FL-002",
-            "event rentals",
-            "party supplies",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "components",
-            "title": "Components",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"components\" in FL-002 · Party Hire Package Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Components",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-002-party-hire-packages-app",
-                    "table": "components",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "sku": "sku",
-                        "external_ref_id": "external_ref_id",
-                        "name": "name",
-                        "category": "category",
-                        "total_qty": "total_qty",
-                        "maintenance_qty": "maintenance_qty",
-                        "quantity_unit": "quantity_unit",
-                        "daily_rate_cents": "daily_rate_cents",
-                        "replacement_cost_cents": "replacement_cost_cents",
-                        "weight_kg_tenths": "weight_kg_tenths",
-                        "status": "status",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Components",
-                    "description": "Read-only reporting view bound to SQLite table \"components\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sku",
-                    "type": "short_text",
-                    "label": "SKU",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_qty",
-                    "type": "number",
-                    "label": "Total Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "maintenance_qty",
-                    "type": "number",
-                    "label": "Maintenance Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity_unit",
-                    "type": "short_text",
-                    "label": "Quantity Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "daily_rate_cents",
-                    "type": "number",
-                    "label": "Daily Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replacement_cost_cents",
-                    "type": "number",
-                    "label": "Replacement Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weight_kg_tenths",
-                    "type": "number",
-                    "label": "Weight Kg Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Components",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:components",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Components by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:components",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Components",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:components",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "sku"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "kits",
-            "title": "Kits",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"kits\" in FL-002 · Party Hire Package Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Kits",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-002-party-hire-packages-app",
-                    "table": "kits",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "code": "code",
-                        "name": "name",
-                        "guest_capacity": "guest_capacity",
-                        "package_price_cents": "package_price_cents",
-                        "deposit_cents": "deposit_cents",
-                        "turnaround_days_override": "turnaround_days_override",
-                        "description": "description",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Kits",
-                    "description": "Read-only reporting view bound to SQLite table \"kits\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "code",
-                    "type": "short_text",
-                    "label": "Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_capacity",
-                    "type": "number",
-                    "label": "Guest Capacity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "package_price_cents",
-                    "type": "number",
-                    "label": "Package Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_cents",
-                    "type": "number",
-                    "label": "Deposit (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "turnaround_days_override",
-                    "type": "number",
-                    "label": "Turnaround Days Override",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Kits",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:kits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Kits by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:kits",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Kits",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:kits",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "code"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "kit-items",
-            "title": "Kit Items",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"kit_items\" in FL-002 · Party Hire Package Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Kit Items",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-002-party-hire-packages-app",
-                    "table": "kit_items",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "kit_id": "kit_id",
-                        "component_id": "component_id",
-                        "qty_required": "qty_required"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Kit Items",
-                    "description": "Read-only reporting view bound to SQLite table \"kit_items\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "kit_id",
-                    "type": "linked_record",
-                    "label": "Kit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:kits",
-                        "displayFieldIds": [
-                            "name",
-                            "code"
-                        ]
-                    }
-                },
-                {
-                    "id": "component_id",
-                    "type": "linked_record",
-                    "label": "Component",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:components",
-                        "displayFieldIds": [
-                            "name",
-                            "sku"
-                        ]
-                    }
-                },
-                {
-                    "id": "qty_required",
-                    "type": "number",
-                    "label": "Qty Required",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Kit Items",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:kit-items",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Kit Items",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:kit-items",
-                                "titleField": "qty_required",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "reservations",
-            "title": "Reservations",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"reservations\" in FL-002 · Party Hire Package Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Reservations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-002-party-hire-packages-app",
-                    "table": "reservations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "reservation_code": "reservation_code",
-                        "event_name": "event_name",
-                        "customer_name": "customer_name",
-                        "customer_contact": "customer_contact",
-                        "customer_user_id": "customer_user_id",
-                        "venue_address": "venue_address",
-                        "delivery_date": "delivery_date",
-                        "event_date": "event_date",
-                        "collection_date": "collection_date",
-                        "turnaround_days": "turnaround_days",
-                        "hold_end_date": "hold_end_date",
-                        "status": "status",
-                        "package_subtotal_cents": "package_subtotal_cents",
-                        "delivery_fee_cents": "delivery_fee_cents",
-                        "notes": "notes",
-                        "created_by_user_id": "created_by_user_id",
-                        "customer_ref": "customer_ref",
-                        "deposit_cents": "deposit_cents",
-                        "deposit_status": "deposit_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Reservations",
-                    "description": "Read-only reporting view bound to SQLite table \"reservations\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reservation_code",
-                    "type": "short_text",
-                    "label": "Reservation Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "event_name",
-                    "type": "short_text",
-                    "label": "Event Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_name",
-                    "type": "short_text",
-                    "label": "Customer Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_contact",
-                    "type": "short_text",
-                    "label": "Customer Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_user_id",
-                    "type": "short_text",
-                    "label": "Customer User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_address",
-                    "type": "long_text",
-                    "label": "Venue Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_date",
-                    "type": "date",
-                    "label": "Delivery Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "event_date",
-                    "type": "date",
-                    "label": "Event Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "collection_date",
-                    "type": "date",
-                    "label": "Collection Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "turnaround_days",
-                    "type": "number",
-                    "label": "Turnaround Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hold_end_date",
-                    "type": "date",
-                    "label": "Hold End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "package_subtotal_cents",
-                    "type": "number",
-                    "label": "Package Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_fee_cents",
-                    "type": "number",
-                    "label": "Delivery Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "created_by_user_id",
-                    "type": "short_text",
-                    "label": "Created By User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_ref",
-                    "type": "short_text",
-                    "label": "Customer Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_cents",
-                    "type": "number",
-                    "label": "Deposit (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_status",
-                    "type": "short_text",
-                    "label": "Deposit Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Reservations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reservations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Reservations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reservations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Reservations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:reservations",
-                                "titleField": "customer_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "reservation-kits",
-            "title": "Reservation Kits",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"reservation_kits\" in FL-002 · Party Hire Package Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Reservation Kits",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-002-party-hire-packages-app",
-                    "table": "reservation_kits",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "reservation_id": "reservation_id",
-                        "kit_id": "kit_id",
-                        "kit_name": "kit_name",
-                        "qty": "qty",
-                        "unit_price_cents": "unit_price_cents",
-                        "line_total_cents": "line_total_cents"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Reservation Kits",
-                    "description": "Read-only reporting view bound to SQLite table \"reservation_kits\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reservation_id",
-                    "type": "linked_record",
-                    "label": "Reservation",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:reservations",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "kit_id",
-                    "type": "linked_record",
-                    "label": "Kit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:kits",
-                        "displayFieldIds": [
-                            "name",
-                            "code"
-                        ]
-                    }
-                },
-                {
-                    "id": "kit_name",
-                    "type": "short_text",
-                    "label": "Kit Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "qty",
-                    "type": "number",
-                    "label": "Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_cents",
-                    "type": "number",
-                    "label": "Unit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "line_total_cents",
-                    "type": "number",
-                    "label": "Line Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Reservation Kits",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reservation-kits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Reservation Kits",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:reservation-kits",
-                                "titleField": "kit_name",
-                                "limit": 10,
-                                "subtitleField": "qty"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "reservation-components",
-            "title": "Reservation Components",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"reservation_components\" in FL-002 · Party Hire Package Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Reservation Components",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-002-party-hire-packages-app",
-                    "table": "reservation_components",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "reservation_id": "reservation_id",
-                        "component_id": "component_id",
-                        "source_type": "source_type",
-                        "qty_required": "qty_required",
-                        "qty_returned": "qty_returned",
-                        "qty_damaged_or_missing": "qty_damaged_or_missing"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Reservation Components",
-                    "description": "Read-only reporting view bound to SQLite table \"reservation_components\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reservation_id",
-                    "type": "linked_record",
-                    "label": "Reservation",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:reservations",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "component_id",
-                    "type": "linked_record",
-                    "label": "Component",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:components",
-                        "displayFieldIds": [
-                            "name",
-                            "sku"
-                        ]
-                    }
-                },
-                {
-                    "id": "source_type",
-                    "type": "short_text",
-                    "label": "Source Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_required",
-                    "type": "number",
-                    "label": "Qty Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_returned",
-                    "type": "number",
-                    "label": "Qty Returned",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_damaged_or_missing",
-                    "type": "number",
-                    "label": "Qty Damaged Or Missing",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Reservation Components",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reservation-components",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Reservation Components",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:reservation-components",
-                                "titleField": "source_type",
-                                "limit": 10,
-                                "subtitleField": "qty_required"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "loads",
-            "title": "Loads",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"loads\" in FL-002 · Party Hire Package Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Loads",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-002-party-hire-packages-app",
-                    "table": "loads",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "load_code": "load_code",
-                        "van_name": "van_name",
-                        "driver_name": "driver_name",
-                        "load_date": "load_date",
-                        "load_type": "load_type",
-                        "status": "status",
-                        "notes": "notes",
-                        "dispatched_at": "dispatched_at",
-                        "van_capacity_kg": "van_capacity_kg",
-                        "dispatch_override_reason": "dispatch_override_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Loads",
-                    "description": "Read-only reporting view bound to SQLite table \"loads\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "load_code",
-                    "type": "short_text",
-                    "label": "Load Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "van_name",
-                    "type": "short_text",
-                    "label": "Van Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "driver_name",
-                    "type": "short_text",
-                    "label": "Driver Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "load_date",
-                    "type": "date",
-                    "label": "Load Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "load_type",
-                    "type": "short_text",
-                    "label": "Load Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dispatched_at",
-                    "type": "short_text",
-                    "label": "Dispatched At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "van_capacity_kg",
-                    "type": "number",
-                    "label": "Van Capacity Kg",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dispatch_override_reason",
-                    "type": "long_text",
-                    "label": "Dispatch Override Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Loads",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:loads",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Loads by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:loads",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Loads",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:loads",
-                                "titleField": "load_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "load-items",
-            "title": "Load Items",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"load_items\" in FL-002 · Party Hire Package Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Load Items",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-002-party-hire-packages-app",
-                    "table": "load_items",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "load_id": "load_id",
-                        "reservation_id": "reservation_id",
-                        "component_id": "component_id",
-                        "qty_required": "qty_required",
-                        "qty_packed": "qty_packed",
-                        "qty_missing": "qty_missing",
-                        "checked_by_user_id": "checked_by_user_id",
-                        "notes": "notes",
-                        "bay_label": "bay_label"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Load Items",
-                    "description": "Read-only reporting view bound to SQLite table \"load_items\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "load_id",
-                    "type": "linked_record",
-                    "label": "Load",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:loads",
-                        "displayFieldIds": [
-                            "load_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "reservation_id",
-                    "type": "linked_record",
-                    "label": "Reservation",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:reservations",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "component_id",
-                    "type": "linked_record",
-                    "label": "Component",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:components",
-                        "displayFieldIds": [
-                            "name",
-                            "sku"
-                        ]
-                    }
-                },
-                {
-                    "id": "qty_required",
-                    "type": "number",
-                    "label": "Qty Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_packed",
-                    "type": "number",
-                    "label": "Qty Packed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_missing",
-                    "type": "number",
-                    "label": "Qty Missing",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_by_user_id",
-                    "type": "short_text",
-                    "label": "Checked By User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bay_label",
-                    "type": "short_text",
-                    "label": "Bay Label",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Load Items",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:load-items",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Load Items",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:load-items",
-                                "titleField": "qty_required",
-                                "limit": 10,
-                                "subtitleField": "qty_packed"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "charges",
-            "title": "Charges",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-002 · Party Hire Package Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Charges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-002-party-hire-packages-app",
-                    "table": "charges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "reservation_id": "reservation_id",
-                        "charge_type": "charge_type",
-                        "description": "description",
-                        "quantity": "quantity",
-                        "unit_amount_cents": "unit_amount_cents",
-                        "amount_cents": "amount_cents",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Charges",
-                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reservation_id",
-                    "type": "linked_record",
-                    "label": "Reservation",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:reservations",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "charge_type",
-                    "type": "short_text",
-                    "label": "Charge Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_amount_cents",
-                    "type": "number",
-                    "label": "Unit Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Charges by Charge Type",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "charge_type",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:charges",
-                                "titleField": "charge_type",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Tent",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-002 · Party Hire Package Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-002-party-hire-packages-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "reservation_id": "reservation_id",
-                        "allocation": "allocation",
-                        "method": "method",
-                        "amount_cents": "amount_cents",
-                        "reference": "reference",
-                        "recorded_by_user_id": "recorded_by_user_id",
-                        "recorded_at": "recorded_at"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reservation_id",
-                    "type": "linked_record",
-                    "label": "Reservation",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:reservations",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "allocation",
-                    "type": "short_text",
-                    "label": "Allocation",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by_user_id",
-                    "type": "short_text",
-                    "label": "Recorded By User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_at",
-                    "type": "short_text",
-                    "label": "Recorded At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-002-party-hire-packages-app",
-            "name": "FL-002 · Party Hire Package Planning",
-            "description": "Party hire and event rental package planner with marquee, table, chair, and lighting component inventory, turnaround-aware sweep-line availability, atomic package confirmation, customer-separated van packing checklists, and missing-component dispatch checks.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-002-party-hire-packages-forms",
-            "name": "FL-002 · Party Hire Package Planning Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-002 · Party Hire Package Planning's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-002-party-hire-packages-app",
-                "linkedSoftnAppId": "@packApp:fl-002-party-hire-packages-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "components",
-                    "displayName": "Components",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "kits",
-                    "displayName": "Kits",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "kit-items",
-                    "displayName": "Kit Items",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "reservations",
-                    "displayName": "Reservations",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "reservation-kits",
-                    "displayName": "Reservation Kits",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "reservation-components",
-                    "displayName": "Reservation Components",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "loads",
-                    "displayName": "Loads",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "load-items",
-                    "displayName": "Load Items",
-                    "sortOrder": 7,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "charges",
-                    "displayName": "Charges",
-                    "sortOrder": 8,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 9,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_components",
-                    "kind": "chart",
-                    "name": "Total Components",
-                    "spec": {
-                        "formId": "@pack:components",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_components",
-                    "kind": "chart",
-                    "name": "Components by Category",
-                    "spec": {
-                        "formId": "@pack:components",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_kits",
-                    "kind": "chart",
-                    "name": "Total Kits",
-                    "spec": {
-                        "formId": "@pack:kits",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_kits",
-                    "kind": "chart",
-                    "name": "Kits by Status",
-                    "spec": {
-                        "formId": "@pack:kits",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_kit_items",
-                    "kind": "chart",
-                    "name": "Total Kit Items",
-                    "spec": {
-                        "formId": "@pack:kit-items",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_reservations",
-                    "kind": "chart",
-                    "name": "Total Reservations",
-                    "spec": {
-                        "formId": "@pack:reservations",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Components",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:components",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Components by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:components",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Kits",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:kits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Kits by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:kits",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Kit Items",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:kit-items",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Reservations",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:reservations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "components",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "components",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "kits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "kits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "kit-items",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "kit-items",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reservations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reservations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reservation-kits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reservation-kits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reservation-components",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reservation-components",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "loads",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "loads",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "load-items",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "load-items",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "components",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "components",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "kits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "kits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "kit-items",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "kit-items",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reservations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reservations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reservation-kits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reservation-kits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reservation-components",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reservation-components",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "loads",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "loads",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "load-items",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "load-items",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-002-party-hire-packages",
+    "name": "FL-002 · Party Hire Package Planning (SoftN + Reports)",
+    "description": "Party hire and event rental package planner with marquee, table, chair, and lighting component inventory, turnaround-aware sweep-line availability, atomic package confirmation, customer-separated van packing checklists, and missing-component dispatch checks. Includes the standalone SoftN v2 application plus 10 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-002",
+      "FL-002",
+      "event rentals",
+      "party supplies",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "components",
+      "title": "Components",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"components\" in FL-002 · Party Hire Package Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Components",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-002-party-hire-packages-app",
+          "table": "components",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "sku": "sku",
+            "external_ref_id": "external_ref_id",
+            "name": "name",
+            "category": "category",
+            "total_qty": "total_qty",
+            "maintenance_qty": "maintenance_qty",
+            "quantity_unit": "quantity_unit",
+            "daily_rate_cents": "daily_rate_cents",
+            "replacement_cost_cents": "replacement_cost_cents",
+            "weight_kg_tenths": "weight_kg_tenths",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Components",
+          "description": "Read-only reporting view bound to SQLite table \"components\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sku",
+          "type": "short_text",
+          "label": "SKU",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_qty",
+          "type": "number",
+          "label": "Total Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "maintenance_qty",
+          "type": "number",
+          "label": "Maintenance Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity_unit",
+          "type": "short_text",
+          "label": "Quantity Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "daily_rate_cents",
+          "type": "number",
+          "label": "Daily Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_cost_cents",
+          "type": "number",
+          "label": "Replacement Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weight_kg_tenths",
+          "type": "number",
+          "label": "Weight Kg Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Components",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:components",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Components by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:components",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Components",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:components",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "sku"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "kits",
+      "title": "Kits",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"kits\" in FL-002 · Party Hire Package Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Kits",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-002-party-hire-packages-app",
+          "table": "kits",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "code": "code",
+            "name": "name",
+            "guest_capacity": "guest_capacity",
+            "package_price_cents": "package_price_cents",
+            "deposit_cents": "deposit_cents",
+            "turnaround_days_override": "turnaround_days_override",
+            "description": "description",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Kits",
+          "description": "Read-only reporting view bound to SQLite table \"kits\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "code",
+          "type": "short_text",
+          "label": "Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "guest_capacity",
+          "type": "number",
+          "label": "Guest Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "package_price_cents",
+          "type": "number",
+          "label": "Package Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_cents",
+          "type": "number",
+          "label": "Deposit (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "turnaround_days_override",
+          "type": "number",
+          "label": "Turnaround Days Override",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Kits",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:kits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Kits by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:kits",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Kits",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:kits",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "code"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "kit-items",
+      "title": "Kit Items",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"kit_items\" in FL-002 · Party Hire Package Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Kit Items",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-002-party-hire-packages-app",
+          "table": "kit_items",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "kit_id": "kit_id",
+            "component_id": "component_id",
+            "qty_required": "qty_required"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Kit Items",
+          "description": "Read-only reporting view bound to SQLite table \"kit_items\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "kit_id",
+          "type": "linked_record",
+          "label": "Kit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:kits",
+            "displayFieldIds": [
+              "name",
+              "code"
+            ]
+          }
+        },
+        {
+          "id": "component_id",
+          "type": "linked_record",
+          "label": "Component",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:components",
+            "displayFieldIds": [
+              "name",
+              "sku"
+            ]
+          }
+        },
+        {
+          "id": "qty_required",
+          "type": "number",
+          "label": "Qty Required",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Kit Items",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:kit-items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Kit Items",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:kit-items",
+                "titleField": "qty_required",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "reservations",
+      "title": "Reservations",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"reservations\" in FL-002 · Party Hire Package Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Reservations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-002-party-hire-packages-app",
+          "table": "reservations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "reservation_code": "reservation_code",
+            "event_name": "event_name",
+            "customer_name": "customer_name",
+            "customer_contact": "customer_contact",
+            "customer_user_id": "customer_user_id",
+            "venue_address": "venue_address",
+            "delivery_date": "delivery_date",
+            "event_date": "event_date",
+            "collection_date": "collection_date",
+            "turnaround_days": "turnaround_days",
+            "hold_end_date": "hold_end_date",
+            "status": "status",
+            "package_subtotal_cents": "package_subtotal_cents",
+            "delivery_fee_cents": "delivery_fee_cents",
+            "notes": "notes",
+            "created_by_user_id": "created_by_user_id",
+            "customer_ref": "customer_ref",
+            "deposit_cents": "deposit_cents",
+            "deposit_status": "deposit_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Reservations",
+          "description": "Read-only reporting view bound to SQLite table \"reservations\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reservation_code",
+          "type": "short_text",
+          "label": "Reservation Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "event_name",
+          "type": "short_text",
+          "label": "Event Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_name",
+          "type": "short_text",
+          "label": "Customer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_contact",
+          "type": "short_text",
+          "label": "Customer Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_user_id",
+          "type": "short_text",
+          "label": "Customer User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_address",
+          "type": "long_text",
+          "label": "Venue Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_date",
+          "type": "date",
+          "label": "Delivery Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "event_date",
+          "type": "date",
+          "label": "Event Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "collection_date",
+          "type": "date",
+          "label": "Collection Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "turnaround_days",
+          "type": "number",
+          "label": "Turnaround Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hold_end_date",
+          "type": "date",
+          "label": "Hold End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "package_subtotal_cents",
+          "type": "number",
+          "label": "Package Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_fee_cents",
+          "type": "number",
+          "label": "Delivery Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by_user_id",
+          "type": "short_text",
+          "label": "Created By User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_ref",
+          "type": "short_text",
+          "label": "Customer Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_cents",
+          "type": "number",
+          "label": "Deposit (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_status",
+          "type": "short_text",
+          "label": "Deposit Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Reservations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reservations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Reservations by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reservations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Reservations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:reservations",
+                "titleField": "customer_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "reservation-kits",
+      "title": "Reservation Kits",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"reservation_kits\" in FL-002 · Party Hire Package Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Reservation Kits",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-002-party-hire-packages-app",
+          "table": "reservation_kits",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "reservation_id": "reservation_id",
+            "kit_id": "kit_id",
+            "kit_name": "kit_name",
+            "qty": "qty",
+            "unit_price_cents": "unit_price_cents",
+            "line_total_cents": "line_total_cents"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Reservation Kits",
+          "description": "Read-only reporting view bound to SQLite table \"reservation_kits\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reservation_id",
+          "type": "linked_record",
+          "label": "Reservation",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:reservations",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "kit_id",
+          "type": "linked_record",
+          "label": "Kit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:kits",
+            "displayFieldIds": [
+              "name",
+              "code"
+            ]
+          }
+        },
+        {
+          "id": "kit_name",
+          "type": "short_text",
+          "label": "Kit Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "qty",
+          "type": "number",
+          "label": "Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents",
+          "type": "number",
+          "label": "Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_total_cents",
+          "type": "number",
+          "label": "Line Total (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Reservation Kits",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reservation-kits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Reservation Kits",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:reservation-kits",
+                "titleField": "kit_name",
+                "limit": 10,
+                "subtitleField": "qty"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "reservation-components",
+      "title": "Reservation Components",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"reservation_components\" in FL-002 · Party Hire Package Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Reservation Components",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-002-party-hire-packages-app",
+          "table": "reservation_components",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "reservation_id": "reservation_id",
+            "component_id": "component_id",
+            "source_type": "source_type",
+            "qty_required": "qty_required",
+            "qty_returned": "qty_returned",
+            "qty_damaged_or_missing": "qty_damaged_or_missing"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Reservation Components",
+          "description": "Read-only reporting view bound to SQLite table \"reservation_components\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reservation_id",
+          "type": "linked_record",
+          "label": "Reservation",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:reservations",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "component_id",
+          "type": "linked_record",
+          "label": "Component",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:components",
+            "displayFieldIds": [
+              "name",
+              "sku"
+            ]
+          }
+        },
+        {
+          "id": "source_type",
+          "type": "short_text",
+          "label": "Source Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_required",
+          "type": "number",
+          "label": "Qty Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_returned",
+          "type": "number",
+          "label": "Qty Returned",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_damaged_or_missing",
+          "type": "number",
+          "label": "Qty Damaged Or Missing",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Reservation Components",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reservation-components",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Reservation Components",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:reservation-components",
+                "titleField": "source_type",
+                "limit": 10,
+                "subtitleField": "qty_required"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "loads",
+      "title": "Loads",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"loads\" in FL-002 · Party Hire Package Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Loads",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-002-party-hire-packages-app",
+          "table": "loads",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "load_code": "load_code",
+            "van_name": "van_name",
+            "driver_name": "driver_name",
+            "load_date": "load_date",
+            "load_type": "load_type",
+            "status": "status",
+            "notes": "notes",
+            "dispatched_at": "dispatched_at",
+            "van_capacity_kg": "van_capacity_kg",
+            "dispatch_override_reason": "dispatch_override_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Loads",
+          "description": "Read-only reporting view bound to SQLite table \"loads\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "load_code",
+          "type": "short_text",
+          "label": "Load Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "van_name",
+          "type": "short_text",
+          "label": "Van Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "driver_name",
+          "type": "short_text",
+          "label": "Driver Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "load_date",
+          "type": "date",
+          "label": "Load Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "load_type",
+          "type": "short_text",
+          "label": "Load Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dispatched_at",
+          "type": "short_text",
+          "label": "Dispatched At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "van_capacity_kg",
+          "type": "number",
+          "label": "Van Capacity Kg",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dispatch_override_reason",
+          "type": "long_text",
+          "label": "Dispatch Override Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Loads",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:loads",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Loads by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:loads",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Loads",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:loads",
+                "titleField": "load_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "load-items",
+      "title": "Load Items",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"load_items\" in FL-002 · Party Hire Package Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Load Items",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-002-party-hire-packages-app",
+          "table": "load_items",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "load_id": "load_id",
+            "reservation_id": "reservation_id",
+            "component_id": "component_id",
+            "qty_required": "qty_required",
+            "qty_packed": "qty_packed",
+            "qty_missing": "qty_missing",
+            "checked_by_user_id": "checked_by_user_id",
+            "notes": "notes",
+            "bay_label": "bay_label"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Load Items",
+          "description": "Read-only reporting view bound to SQLite table \"load_items\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "load_id",
+          "type": "linked_record",
+          "label": "Load",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:loads",
+            "displayFieldIds": [
+              "load_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "reservation_id",
+          "type": "linked_record",
+          "label": "Reservation",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:reservations",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "component_id",
+          "type": "linked_record",
+          "label": "Component",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:components",
+            "displayFieldIds": [
+              "name",
+              "sku"
+            ]
+          }
+        },
+        {
+          "id": "qty_required",
+          "type": "number",
+          "label": "Qty Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_packed",
+          "type": "number",
+          "label": "Qty Packed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_missing",
+          "type": "number",
+          "label": "Qty Missing",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_by_user_id",
+          "type": "short_text",
+          "label": "Checked By User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bay_label",
+          "type": "short_text",
+          "label": "Bay Label",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Load Items",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:load-items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Load Items",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:load-items",
+                "titleField": "qty_required",
+                "limit": 10,
+                "subtitleField": "qty_packed"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "charges",
+      "title": "Charges",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-002 · Party Hire Package Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-002-party-hire-packages-app",
+          "table": "charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "reservation_id": "reservation_id",
+            "charge_type": "charge_type",
+            "description": "description",
+            "quantity": "quantity",
+            "unit_amount_cents": "unit_amount_cents",
+            "amount_cents": "amount_cents",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Charges",
+          "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reservation_id",
+          "type": "linked_record",
+          "label": "Reservation",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:reservations",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "charge_type",
+          "type": "short_text",
+          "label": "Charge Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_amount_cents",
+          "type": "number",
+          "label": "Unit Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Charges by Charge Type",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "charge_type",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:charges",
+                "titleField": "charge_type",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Tent",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-002 · Party Hire Package Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-002-party-hire-packages-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "reservation_id": "reservation_id",
+            "allocation": "allocation",
+            "method": "method",
+            "amount_cents": "amount_cents",
+            "reference": "reference",
+            "recorded_by_user_id": "recorded_by_user_id",
+            "recorded_at": "recorded_at"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-002 · Party Hire Package Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-002 · Party Hire Package Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reservation_id",
+          "type": "linked_record",
+          "label": "Reservation",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:reservations",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "allocation",
+          "type": "short_text",
+          "label": "Allocation",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by_user_id",
+          "type": "short_text",
+          "label": "Recorded By User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_at",
+          "type": "short_text",
+          "label": "Recorded At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-002-party-hire-packages-app",
+      "name": "FL-002 · Party Hire Package Planning",
+      "description": "Party hire and event rental package planner with marquee, table, chair, and lighting component inventory, turnaround-aware sweep-line availability, atomic package confirmation, customer-separated van packing checklists, and missing-component dispatch checks.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-002-party-hire-packages-forms",
+      "name": "FL-002 · Party Hire Package Planning Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-002 · Party Hire Package Planning's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-002-party-hire-packages-app",
+        "linkedSoftnAppId": "@packApp:fl-002-party-hire-packages-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "components",
+          "displayName": "Components",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "kits",
+          "displayName": "Kits",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "kit-items",
+          "displayName": "Kit Items",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "reservations",
+          "displayName": "Reservations",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "reservation-kits",
+          "displayName": "Reservation Kits",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "reservation-components",
+          "displayName": "Reservation Components",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "loads",
+          "displayName": "Loads",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "load-items",
+          "displayName": "Load Items",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "charges",
+          "displayName": "Charges",
+          "sortOrder": 8,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 9,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_components",
+          "kind": "chart",
+          "name": "Total Components",
+          "spec": {
+            "formId": "@pack:components",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_components",
+          "kind": "chart",
+          "name": "Components by Category",
+          "spec": {
+            "formId": "@pack:components",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_kits",
+          "kind": "chart",
+          "name": "Total Kits",
+          "spec": {
+            "formId": "@pack:kits",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_kits",
+          "kind": "chart",
+          "name": "Kits by Status",
+          "spec": {
+            "formId": "@pack:kits",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_kit_items",
+          "kind": "chart",
+          "name": "Total Kit Items",
+          "spec": {
+            "formId": "@pack:kit-items",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_reservations",
+          "kind": "chart",
+          "name": "Total Reservations",
+          "spec": {
+            "formId": "@pack:reservations",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Components",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:components",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Components by Category",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:components",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Kits",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:kits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Kits by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:kits",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Kit Items",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:kit-items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Reservations",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:reservations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "components",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "components",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "kits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "kits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "kit-items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "kit-items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reservations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reservations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reservation-kits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reservation-kits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reservation-components",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reservation-components",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "loads",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "loads",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "load-items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "load-items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "components",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "components",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "kits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "kits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "kit-items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "kit-items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reservations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reservations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reservation-kits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reservation-kits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reservation-components",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reservation-components",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "loads",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "loads",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "load-items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "load-items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

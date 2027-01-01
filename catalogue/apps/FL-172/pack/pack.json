@@ -14,11 +14,11 @@
     "court bookings",
     "social rotation"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-172-tennis-social-rotation.softn",
-  "softnArchiveSha256": "c0b21ce3e7bdb7df82c87192c3524471d70e78eda9525c53e2f3e5cb3c856167",
+  "softnArchiveSha256": "03a59aa3044f62419c6f350d43ea0affde084d8fb99315c59ff83917cfb21f3f",
   "softnPackAppId": "fl-172-tennis-social-rotation-app",
   "formsPackAppId": "fl-172-tennis-social-rotation-forms",
   "priceCents": 0,

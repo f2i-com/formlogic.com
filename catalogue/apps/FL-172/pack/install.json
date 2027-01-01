@@ -1,2266 +1,2266 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-172-tennis-social-rotation",
-        "name": "FL-172 · Tennis Court Bookings & Social Rotation (SoftN + Reports)",
-        "description": "Tennis court reservation grid with strict overlap prevention and fair social doubles rotation generator tracking partner history, rest breaks, late joiners, and match scores. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-172",
-            "FL-172",
-            "racquet club",
-            "doubles roster",
-            "tennis courts",
-            "court bookings",
-            "social rotation",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "courts",
-            "title": "Courts",
-            "icon": "Trophy",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"courts\" in FL-172 · Tennis Court Bookings & Social Rotation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Courts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-172-tennis-social-rotation-app",
-                    "table": "courts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "court_code": "court_code",
-                        "name": "name",
-                        "surface": "surface",
-                        "has_lights": "has_lights",
-                        "hourly_rate_cents": "hourly_rate_cents",
-                        "light_fee_cents": "light_fee_cents",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Courts",
-                    "description": "Read-only reporting view bound to SQLite table \"courts\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "court_code",
-                    "type": "short_text",
-                    "label": "Court Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "surface",
-                    "type": "short_text",
-                    "label": "Surface",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "has_lights",
-                    "type": "number",
-                    "label": "Has Lights",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hourly_rate_cents",
-                    "type": "number",
-                    "label": "Hourly Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "light_fee_cents",
-                    "type": "number",
-                    "label": "Light Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Courts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:courts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Courts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:courts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Courts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:courts",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "players",
-            "title": "Players",
-            "icon": "Trophy",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"players\" in FL-172 · Tennis Court Bookings & Social Rotation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Players",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-172-tennis-social-rotation-app",
-                    "table": "players",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "player_code": "player_code",
-                        "display_name": "display_name",
-                        "skill_band": "skill_band",
-                        "preferred_side": "preferred_side",
-                        "owner_user_id": "owner_user_id",
-                        "contact_phone": "contact_phone",
-                        "contact_email": "contact_email",
-                        "emergency_contact": "emergency_contact",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "grading_points": "grading_points"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Players",
-                    "description": "Read-only reporting view bound to SQLite table \"players\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "player_code",
-                    "type": "short_text",
-                    "label": "Player Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "display_name",
-                    "type": "short_text",
-                    "label": "Display Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "skill_band",
-                    "type": "short_text",
-                    "label": "Skill Band",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_side",
-                    "type": "short_text",
-                    "label": "Preferred Side",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact",
-                    "type": "short_text",
-                    "label": "Emergency Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "grading_points",
-                    "type": "number",
-                    "label": "Grading Points",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Players",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:players",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Players by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:players",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Players",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:players",
-                                "titleField": "player_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "sessions",
-            "title": "Sessions",
-            "icon": "Trophy",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-172 · Tennis Court Bookings & Social Rotation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sessions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-172-tennis-social-rotation-app",
-                    "table": "sessions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "session_code": "session_code",
-                        "title": "title",
-                        "session_date": "session_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "round_length_min": "round_length_min",
-                        "court_ids_json": "court_ids_json",
-                        "venue_map_url": "venue_map_url",
-                        "social_fee_cents": "social_fee_cents",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "cancelled_at": "cancelled_at",
-                        "cancel_reason": "cancel_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sessions",
-                    "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_code",
-                    "type": "short_text",
-                    "label": "Session Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "session_date",
-                    "type": "date",
-                    "label": "Session Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "round_length_min",
-                    "type": "number",
-                    "label": "Round Length Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "court_ids_json",
-                    "type": "long_text",
-                    "label": "Court Ids Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_map_url",
-                    "type": "url",
-                    "label": "Venue Map URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "social_fee_cents",
-                    "type": "number",
-                    "label": "Social Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sessions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sessions",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "bookings",
-            "title": "Bookings",
-            "icon": "Trophy",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-172 · Tennis Court Bookings & Social Rotation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bookings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-172-tennis-social-rotation-app",
-                    "table": "bookings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_code": "booking_code",
-                        "court_id": "court_id",
-                        "player_id": "player_id",
-                        "session_id": "session_id",
-                        "owner_user_id": "owner_user_id",
-                        "booking_type": "booking_type",
-                        "title": "title",
-                        "booking_date": "booking_date",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "court_fee_cents": "court_fee_cents",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "cancelled_at": "cancelled_at",
-                        "cancel_reason": "cancel_reason",
-                        "lights_required": "lights_required",
-                        "ball_cans_issued": "ball_cans_issued"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bookings",
-                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_code",
-                    "type": "short_text",
-                    "label": "Booking Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "court_id",
-                    "type": "linked_record",
-                    "label": "Court",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:courts",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "player_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_type",
-                    "type": "short_text",
-                    "label": "Booking Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_date",
-                    "type": "date",
-                    "label": "Booking Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "court_fee_cents",
-                    "type": "number",
-                    "label": "Court Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lights_required",
-                    "type": "number",
-                    "label": "Lights Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ball_cans_issued",
-                    "type": "number",
-                    "label": "Ball Cans Issued",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Bookings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bookings",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "checkins",
-            "title": "Checkins",
-            "icon": "Trophy",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"checkins\" in FL-172 · Tennis Court Bookings & Social Rotation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Checkins",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-172-tennis-social-rotation-app",
-                    "table": "checkins",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "session_id": "session_id",
-                        "player_id": "player_id",
-                        "owner_user_id": "owner_user_id",
-                        "joined_round": "joined_round",
-                        "left_after_round": "left_after_round",
-                        "status": "status",
-                        "fee_cents": "fee_cents",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Checkins",
-                    "description": "Read-only reporting view bound to SQLite table \"checkins\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "player_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "joined_round",
-                    "type": "number",
-                    "label": "Joined Round",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "left_after_round",
-                    "type": "number",
-                    "label": "Left After Round",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_cents",
-                    "type": "number",
-                    "label": "Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Checkins",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:checkins",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Checkins by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:checkins",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Checkins",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:checkins",
-                                "titleField": "payment_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "rounds",
-            "title": "Rounds",
-            "icon": "Trophy",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"rounds\" in FL-172 · Tennis Court Bookings & Social Rotation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Rounds",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-172-tennis-social-rotation-app",
-                    "table": "rounds",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "round_code": "round_code",
-                        "session_id": "session_id",
-                        "round_number": "round_number",
-                        "court_count": "court_count",
-                        "active_player_count": "active_player_count",
-                        "playing_count": "playing_count",
-                        "sitout_count": "sitout_count",
-                        "duration_min": "duration_min",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Rounds",
-                    "description": "Read-only reporting view bound to SQLite table \"rounds\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "round_code",
-                    "type": "short_text",
-                    "label": "Round Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "round_number",
-                    "type": "number",
-                    "label": "Round Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "court_count",
-                    "type": "number",
-                    "label": "Court Count",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "active_player_count",
-                    "type": "number",
-                    "label": "Active Player Count",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "playing_count",
-                    "type": "number",
-                    "label": "Playing Count",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sitout_count",
-                    "type": "number",
-                    "label": "Sitout Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_min",
-                    "type": "number",
-                    "label": "Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Rounds",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rounds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Rounds by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rounds",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Rounds",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:rounds",
-                                "titleField": "round_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "pairings",
-            "title": "Pairings",
-            "icon": "Trophy",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"pairings\" in FL-172 · Tennis Court Bookings & Social Rotation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Pairings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-172-tennis-social-rotation-app",
-                    "table": "pairings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "match_code": "match_code",
-                        "round_id": "round_id",
-                        "session_id": "session_id",
-                        "court_id": "court_id",
-                        "team_a_p1_id": "team_a_p1_id",
-                        "team_a_p2_id": "team_a_p2_id",
-                        "team_b_p1_id": "team_b_p1_id",
-                        "team_b_p2_id": "team_b_p2_id",
-                        "team_a_games": "team_a_games",
-                        "team_b_games": "team_b_games",
-                        "score_status": "score_status",
-                        "score_notes": "score_notes",
-                        "recorded_by": "recorded_by",
-                        "recorded_at": "recorded_at",
-                        "tiebreak_detail": "tiebreak_detail"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Pairings",
-                    "description": "Read-only reporting view bound to SQLite table \"pairings\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "match_code",
-                    "type": "short_text",
-                    "label": "Match Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "round_id",
-                    "type": "linked_record",
-                    "label": "Round",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rounds",
-                        "displayFieldIds": [
-                            "round_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "court_id",
-                    "type": "linked_record",
-                    "label": "Court",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:courts",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "team_a_p1_id",
-                    "type": "short_text",
-                    "label": "Team A P1",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "team_a_p2_id",
-                    "type": "short_text",
-                    "label": "Team A P2",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "team_b_p1_id",
-                    "type": "short_text",
-                    "label": "Team B P1",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "team_b_p2_id",
-                    "type": "short_text",
-                    "label": "Team B P2",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "team_a_games",
-                    "type": "number",
-                    "label": "Team A Games",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "team_b_games",
-                    "type": "number",
-                    "label": "Team B Games",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "score_status",
-                    "type": "short_text",
-                    "label": "Score Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "score_notes",
-                    "type": "long_text",
-                    "label": "Score Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_at",
-                    "type": "short_text",
-                    "label": "Recorded At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tiebreak_detail",
-                    "type": "short_text",
-                    "label": "Tiebreak Detail",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Pairings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:pairings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Pairings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:pairings",
-                                "titleField": "match_code",
-                                "limit": 10,
-                                "subtitleField": "team_a_games"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "round-assignments",
-            "title": "Round Assignments",
-            "icon": "Trophy",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"round_assignments\" in FL-172 · Tennis Court Bookings & Social Rotation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Round Assignments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-172-tennis-social-rotation-app",
-                    "table": "round_assignments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "round_id": "round_id",
-                        "session_id": "session_id",
-                        "player_id": "player_id",
-                        "owner_user_id": "owner_user_id",
-                        "assignment_type": "assignment_type",
-                        "pairing_id": "pairing_id",
-                        "court_id": "court_id",
-                        "team_side": "team_side"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Round Assignments",
-                    "description": "Read-only reporting view bound to SQLite table \"round_assignments\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "round_id",
-                    "type": "linked_record",
-                    "label": "Round",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rounds",
-                        "displayFieldIds": [
-                            "round_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "player_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assignment_type",
-                    "type": "short_text",
-                    "label": "Assignment Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pairing_id",
-                    "type": "linked_record",
-                    "label": "Pairing",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:pairings",
-                        "displayFieldIds": [
-                            "match_code",
-                            "team_a_games"
-                        ]
-                    }
-                },
-                {
-                    "id": "court_id",
-                    "type": "linked_record",
-                    "label": "Court",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:courts",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "team_side",
-                    "type": "short_text",
-                    "label": "Team Side",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Round Assignments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:round-assignments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Round Assignments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:round-assignments",
-                                "titleField": "assignment_type",
-                                "limit": 10,
-                                "subtitleField": "team_side"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-172-tennis-social-rotation-app",
-            "name": "FL-172 · Tennis Court Bookings & Social Rotation",
-            "description": "Tennis court reservation grid with strict overlap prevention and fair social doubles rotation generator tracking partner history, rest breaks, late joiners, and match scores.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-172-tennis-social-rotation-forms",
-            "name": "FL-172 · Tennis Court Bookings & Social Rotation Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-172 · Tennis Court Bookings & Social Rotation's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-172-tennis-social-rotation-app",
-                "linkedSoftnAppId": "@packApp:fl-172-tennis-social-rotation-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "courts",
-                    "displayName": "Courts",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "players",
-                    "displayName": "Players",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "sessions",
-                    "displayName": "Sessions",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "bookings",
-                    "displayName": "Bookings",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "checkins",
-                    "displayName": "Checkins",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "rounds",
-                    "displayName": "Rounds",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "pairings",
-                    "displayName": "Pairings",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "round-assignments",
-                    "displayName": "Round Assignments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_courts",
-                    "kind": "chart",
-                    "name": "Total Courts",
-                    "spec": {
-                        "formId": "@pack:courts",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_courts",
-                    "kind": "chart",
-                    "name": "Courts by Status",
-                    "spec": {
-                        "formId": "@pack:courts",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_players",
-                    "kind": "chart",
-                    "name": "Total Players",
-                    "spec": {
-                        "formId": "@pack:players",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_players",
-                    "kind": "chart",
-                    "name": "Players by Status",
-                    "spec": {
-                        "formId": "@pack:players",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_sessions",
-                    "kind": "chart",
-                    "name": "Total Sessions",
-                    "spec": {
-                        "formId": "@pack:sessions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_bookings",
-                    "kind": "chart",
-                    "name": "Total Bookings",
-                    "spec": {
-                        "formId": "@pack:bookings",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Courts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:courts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Courts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:courts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Players",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:players",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Players by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:players",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Sessions",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Bookings",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "courts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "courts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "checkins",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "checkins",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "pairings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "pairings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "round-assignments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "round-assignments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "courts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "courts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "checkins",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "checkins",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "pairings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "pairings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "round-assignments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "round-assignments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-172-tennis-social-rotation",
+    "name": "FL-172 · Tennis Court Bookings & Social Rotation (SoftN + Reports)",
+    "description": "Tennis court reservation grid with strict overlap prevention and fair social doubles rotation generator tracking partner history, rest breaks, late joiners, and match scores. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-172",
+      "FL-172",
+      "racquet club",
+      "doubles roster",
+      "tennis courts",
+      "court bookings",
+      "social rotation",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "courts",
+      "title": "Courts",
+      "icon": "Trophy",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"courts\" in FL-172 · Tennis Court Bookings & Social Rotation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Courts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-172-tennis-social-rotation-app",
+          "table": "courts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "court_code": "court_code",
+            "name": "name",
+            "surface": "surface",
+            "has_lights": "has_lights",
+            "hourly_rate_cents": "hourly_rate_cents",
+            "light_fee_cents": "light_fee_cents",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Courts",
+          "description": "Read-only reporting view bound to SQLite table \"courts\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "court_code",
+          "type": "short_text",
+          "label": "Court Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "surface",
+          "type": "short_text",
+          "label": "Surface",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "has_lights",
+          "type": "number",
+          "label": "Has Lights",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hourly_rate_cents",
+          "type": "number",
+          "label": "Hourly Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "light_fee_cents",
+          "type": "number",
+          "label": "Light Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Courts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:courts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Courts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:courts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Courts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:courts",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "players",
+      "title": "Players",
+      "icon": "Trophy",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"players\" in FL-172 · Tennis Court Bookings & Social Rotation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Players",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-172-tennis-social-rotation-app",
+          "table": "players",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "player_code": "player_code",
+            "display_name": "display_name",
+            "skill_band": "skill_band",
+            "preferred_side": "preferred_side",
+            "owner_user_id": "owner_user_id",
+            "contact_phone": "contact_phone",
+            "contact_email": "contact_email",
+            "emergency_contact": "emergency_contact",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "grading_points": "grading_points"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Players",
+          "description": "Read-only reporting view bound to SQLite table \"players\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "player_code",
+          "type": "short_text",
+          "label": "Player Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "display_name",
+          "type": "short_text",
+          "label": "Display Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "skill_band",
+          "type": "short_text",
+          "label": "Skill Band",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preferred_side",
+          "type": "short_text",
+          "label": "Preferred Side",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact",
+          "type": "short_text",
+          "label": "Emergency Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "grading_points",
+          "type": "number",
+          "label": "Grading Points",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Players",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:players",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Players by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:players",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Players",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:players",
+                "titleField": "player_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sessions",
+      "title": "Sessions",
+      "icon": "Trophy",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-172 · Tennis Court Bookings & Social Rotation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sessions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-172-tennis-social-rotation-app",
+          "table": "sessions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "session_code": "session_code",
+            "title": "title",
+            "session_date": "session_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "round_length_min": "round_length_min",
+            "court_ids_json": "court_ids_json",
+            "venue_map_url": "venue_map_url",
+            "social_fee_cents": "social_fee_cents",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "cancelled_at": "cancelled_at",
+            "cancel_reason": "cancel_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sessions",
+          "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_code",
+          "type": "short_text",
+          "label": "Session Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "session_date",
+          "type": "date",
+          "label": "Session Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "round_length_min",
+          "type": "number",
+          "label": "Round Length Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "court_ids_json",
+          "type": "long_text",
+          "label": "Court Ids Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_map_url",
+          "type": "url",
+          "label": "Venue Map URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "social_fee_cents",
+          "type": "number",
+          "label": "Social Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sessions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sessions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sessions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sessions",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bookings",
+      "title": "Bookings",
+      "icon": "Trophy",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-172 · Tennis Court Bookings & Social Rotation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bookings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-172-tennis-social-rotation-app",
+          "table": "bookings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_code": "booking_code",
+            "court_id": "court_id",
+            "player_id": "player_id",
+            "session_id": "session_id",
+            "owner_user_id": "owner_user_id",
+            "booking_type": "booking_type",
+            "title": "title",
+            "booking_date": "booking_date",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "court_fee_cents": "court_fee_cents",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "cancelled_at": "cancelled_at",
+            "cancel_reason": "cancel_reason",
+            "lights_required": "lights_required",
+            "ball_cans_issued": "ball_cans_issued"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bookings",
+          "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_code",
+          "type": "short_text",
+          "label": "Booking Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "court_id",
+          "type": "linked_record",
+          "label": "Court",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:courts",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "player_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_type",
+          "type": "short_text",
+          "label": "Booking Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "booking_date",
+          "type": "date",
+          "label": "Booking Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "court_fee_cents",
+          "type": "number",
+          "label": "Court Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lights_required",
+          "type": "number",
+          "label": "Lights Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ball_cans_issued",
+          "type": "number",
+          "label": "Ball Cans Issued",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bookings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bookings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bookings",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "checkins",
+      "title": "Checkins",
+      "icon": "Trophy",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"checkins\" in FL-172 · Tennis Court Bookings & Social Rotation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Checkins",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-172-tennis-social-rotation-app",
+          "table": "checkins",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "session_id": "session_id",
+            "player_id": "player_id",
+            "owner_user_id": "owner_user_id",
+            "joined_round": "joined_round",
+            "left_after_round": "left_after_round",
+            "status": "status",
+            "fee_cents": "fee_cents",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Checkins",
+          "description": "Read-only reporting view bound to SQLite table \"checkins\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "player_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "joined_round",
+          "type": "number",
+          "label": "Joined Round",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "left_after_round",
+          "type": "number",
+          "label": "Left After Round",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_cents",
+          "type": "number",
+          "label": "Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Checkins",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:checkins",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Checkins by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:checkins",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Checkins",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:checkins",
+                "titleField": "payment_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rounds",
+      "title": "Rounds",
+      "icon": "Trophy",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rounds\" in FL-172 · Tennis Court Bookings & Social Rotation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rounds",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-172-tennis-social-rotation-app",
+          "table": "rounds",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "round_code": "round_code",
+            "session_id": "session_id",
+            "round_number": "round_number",
+            "court_count": "court_count",
+            "active_player_count": "active_player_count",
+            "playing_count": "playing_count",
+            "sitout_count": "sitout_count",
+            "duration_min": "duration_min",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rounds",
+          "description": "Read-only reporting view bound to SQLite table \"rounds\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "round_code",
+          "type": "short_text",
+          "label": "Round Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "round_number",
+          "type": "number",
+          "label": "Round Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "court_count",
+          "type": "number",
+          "label": "Court Count",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "active_player_count",
+          "type": "number",
+          "label": "Active Player Count",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "playing_count",
+          "type": "number",
+          "label": "Playing Count",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sitout_count",
+          "type": "number",
+          "label": "Sitout Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duration_min",
+          "type": "number",
+          "label": "Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rounds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rounds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rounds by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rounds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rounds",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rounds",
+                "titleField": "round_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "pairings",
+      "title": "Pairings",
+      "icon": "Trophy",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"pairings\" in FL-172 · Tennis Court Bookings & Social Rotation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Pairings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-172-tennis-social-rotation-app",
+          "table": "pairings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "match_code": "match_code",
+            "round_id": "round_id",
+            "session_id": "session_id",
+            "court_id": "court_id",
+            "team_a_p1_id": "team_a_p1_id",
+            "team_a_p2_id": "team_a_p2_id",
+            "team_b_p1_id": "team_b_p1_id",
+            "team_b_p2_id": "team_b_p2_id",
+            "team_a_games": "team_a_games",
+            "team_b_games": "team_b_games",
+            "score_status": "score_status",
+            "score_notes": "score_notes",
+            "recorded_by": "recorded_by",
+            "recorded_at": "recorded_at",
+            "tiebreak_detail": "tiebreak_detail"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Pairings",
+          "description": "Read-only reporting view bound to SQLite table \"pairings\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "match_code",
+          "type": "short_text",
+          "label": "Match Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "round_id",
+          "type": "linked_record",
+          "label": "Round",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rounds",
+            "displayFieldIds": [
+              "round_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "court_id",
+          "type": "linked_record",
+          "label": "Court",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:courts",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "team_a_p1_id",
+          "type": "short_text",
+          "label": "Team A P1",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "team_a_p2_id",
+          "type": "short_text",
+          "label": "Team A P2",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "team_b_p1_id",
+          "type": "short_text",
+          "label": "Team B P1",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "team_b_p2_id",
+          "type": "short_text",
+          "label": "Team B P2",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "team_a_games",
+          "type": "number",
+          "label": "Team A Games",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "team_b_games",
+          "type": "number",
+          "label": "Team B Games",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "score_status",
+          "type": "short_text",
+          "label": "Score Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "score_notes",
+          "type": "long_text",
+          "label": "Score Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_at",
+          "type": "short_text",
+          "label": "Recorded At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tiebreak_detail",
+          "type": "short_text",
+          "label": "Tiebreak Detail",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Pairings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:pairings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Pairings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:pairings",
+                "titleField": "match_code",
+                "limit": 10,
+                "subtitleField": "team_a_games"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "round-assignments",
+      "title": "Round Assignments",
+      "icon": "Trophy",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"round_assignments\" in FL-172 · Tennis Court Bookings & Social Rotation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Round Assignments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-172-tennis-social-rotation-app",
+          "table": "round_assignments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "round_id": "round_id",
+            "session_id": "session_id",
+            "player_id": "player_id",
+            "owner_user_id": "owner_user_id",
+            "assignment_type": "assignment_type",
+            "pairing_id": "pairing_id",
+            "court_id": "court_id",
+            "team_side": "team_side"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-172 · Tennis Court Bookings & Social Rotation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Round Assignments",
+          "description": "Read-only reporting view bound to SQLite table \"round_assignments\" in FL-172 · Tennis Court Bookings & Social Rotation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "round_id",
+          "type": "linked_record",
+          "label": "Round",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rounds",
+            "displayFieldIds": [
+              "round_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "player_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assignment_type",
+          "type": "short_text",
+          "label": "Assignment Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pairing_id",
+          "type": "linked_record",
+          "label": "Pairing",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:pairings",
+            "displayFieldIds": [
+              "match_code",
+              "team_a_games"
+            ]
+          }
+        },
+        {
+          "id": "court_id",
+          "type": "linked_record",
+          "label": "Court",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:courts",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "team_side",
+          "type": "short_text",
+          "label": "Team Side",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Round Assignments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:round-assignments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Round Assignments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:round-assignments",
+                "titleField": "assignment_type",
+                "limit": 10,
+                "subtitleField": "team_side"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-172-tennis-social-rotation-app",
+      "name": "FL-172 · Tennis Court Bookings & Social Rotation",
+      "description": "Tennis court reservation grid with strict overlap prevention and fair social doubles rotation generator tracking partner history, rest breaks, late joiners, and match scores.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-172-tennis-social-rotation-forms",
+      "name": "FL-172 · Tennis Court Bookings & Social Rotation Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-172 · Tennis Court Bookings & Social Rotation's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-172-tennis-social-rotation-app",
+        "linkedSoftnAppId": "@packApp:fl-172-tennis-social-rotation-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "courts",
+          "displayName": "Courts",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "players",
+          "displayName": "Players",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sessions",
+          "displayName": "Sessions",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bookings",
+          "displayName": "Bookings",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "checkins",
+          "displayName": "Checkins",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rounds",
+          "displayName": "Rounds",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "pairings",
+          "displayName": "Pairings",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "round-assignments",
+          "displayName": "Round Assignments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_courts",
+          "kind": "chart",
+          "name": "Total Courts",
+          "spec": {
+            "formId": "@pack:courts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_courts",
+          "kind": "chart",
+          "name": "Courts by Status",
+          "spec": {
+            "formId": "@pack:courts",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_players",
+          "kind": "chart",
+          "name": "Total Players",
+          "spec": {
+            "formId": "@pack:players",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_players",
+          "kind": "chart",
+          "name": "Players by Status",
+          "spec": {
+            "formId": "@pack:players",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_sessions",
+          "kind": "chart",
+          "name": "Total Sessions",
+          "spec": {
+            "formId": "@pack:sessions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_bookings",
+          "kind": "chart",
+          "name": "Total Bookings",
+          "spec": {
+            "formId": "@pack:bookings",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Courts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:courts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Courts by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:courts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Players",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:players",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Players by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:players",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Sessions",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "courts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "courts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "checkins",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "checkins",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "pairings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "pairings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "round-assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "round-assignments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "courts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "courts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "checkins",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "checkins",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "pairings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "pairings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "round-assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "round-assignments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
