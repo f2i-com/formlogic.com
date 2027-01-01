@@ -11,11 +11,11 @@
     "tyre hotel",
     "tire storage"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-042-tyre-storage-changeovers.softn",
-  "softnArchiveSha256": "2e475c0201b8e8d04df45a5bbf89aca51a98ffb1f7dd79e35747ca6d5672a7d8",
+  "softnArchiveSha256": "e653640924d04f5ccc481e0065e8c042321463c9f7ebaf61222838a356180198",
   "softnPackAppId": "fl-042-tyre-storage-changeovers-app",
   "formsPackAppId": "fl-042-tyre-storage-changeovers-forms",
   "priceCents": 0,

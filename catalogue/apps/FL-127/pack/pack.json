@@ -11,11 +11,11 @@
     "solar sales",
     "rooftop proposals"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-127-solar-installation-enquiries.softn",
-  "softnArchiveSha256": "b8c25083b59f11554f9730a9879bdda0ce31ecbc62dceaa42c269da50e1969f2",
+  "softnArchiveSha256": "09fe17ec71bd2ca5f8ea39066027ca77f40e0b58039ac7bffdbd8534c103166b",
   "softnPackAppId": "fl-127-solar-installation-enquiries-app",
   "formsPackAppId": "fl-127-solar-installation-enquiries-forms",
   "priceCents": 0,

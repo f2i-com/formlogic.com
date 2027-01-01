@@ -11,11 +11,11 @@
     "managed services",
     "prepaid support"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-211-it-support-retainers.softn",
-  "softnArchiveSha256": "8cb698052096ce914bb113e01dcd2c1168b7705f4893982b16803cfcb4a514c2",
+  "softnArchiveSha256": "7f4ac968df668279b7f1505eeced99c4313d8d4c327a48bf5181c352a1f99f5e",
   "softnPackAppId": "fl-211-it-support-retainers-app",
   "formsPackAppId": "fl-211-it-support-retainers-forms",
   "priceCents": 0,
