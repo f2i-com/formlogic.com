@@ -13,11 +13,11 @@
     "cancellation waitlist",
     "timed offers"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-245-appointment-cancellation-waitlist.softn",
-  "softnArchiveSha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+  "softnArchiveSha256": "d73acf2d296e33fbcc5fdd68b11ae7d322b9d740b3cbf6381d13ba7fcd1f9d1f",
   "softnPackAppId": "fl-245-appointment-cancellation-waitlist-app",
   "formsPackAppId": "fl-245-appointment-cancellation-waitlist-forms",
   "priceCents": 0,

@@ -14,11 +14,11 @@
     "wedding party",
     "cutting sheet"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-160-made-to-measure-suits.softn",
-  "softnArchiveSha256": "ff0abd1e9e24fda4dc0e36594e0068d25169487dbe88bce1617458ca45921273",
+  "softnArchiveSha256": "c92192d6de7dcd0b9ef7132f319fd732617461034f6d075b9f03a001b8071b5e",
   "softnPackAppId": "fl-160-made-to-measure-suits-app",
   "formsPackAppId": "fl-160-made-to-measure-suits-forms",
   "priceCents": 0,

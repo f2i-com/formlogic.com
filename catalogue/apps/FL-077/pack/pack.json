@@ -11,11 +11,11 @@
     "csa shares",
     "produce subscriptions"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-077-csa-box-orders.softn",
-  "softnArchiveSha256": "b6fce287668867b8e887bf1b3144135a85e2dbc80f0f2f7eec9cabaf5a1f117e",
+  "softnArchiveSha256": "5acb9c2ef61b9cb146a9ba7b3024bbe2c9697e079f322825a9b92b9f6e751479",
   "softnPackAppId": "fl-077-csa-box-orders-app",
   "formsPackAppId": "fl-077-csa-box-orders-forms",
   "priceCents": 0,

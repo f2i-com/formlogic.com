@@ -1,2821 +1,2821 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-160-made-to-measure-suits",
-        "name": "FL-160 · Made-to-Measure Suit Orders (SoftN + Reports)",
-        "description": "Suit makers record fabric selections, garment measurements and style details for each commission. A cutting sheet freezes the approved version, and subsequent fitting changes are recorded as adjustments. A wedding party view compares progress against a shared collection date. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-160",
-            "FL-160",
-            "bespoke tailoring",
-            "suit fitting",
-            "made to measure",
-            "wedding party",
-            "cutting sheet",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "fabrics",
-            "title": "Fabrics",
-            "icon": "Scissors",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"fabrics\" in FL-160 · Made-to-Measure Suit Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Fabrics",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-160-made-to-measure-suits-app",
-                    "table": "fabrics",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "fabric_code": "fabric_code",
-                        "name": "name",
-                        "mill_name": "mill_name",
-                        "composition": "composition",
-                        "colour_name": "colour_name",
-                        "weight_gsm": "weight_gsm",
-                        "swatch_hex": "swatch_hex",
-                        "surcharge_cents": "surcharge_cents",
-                        "wholesale_cost_cents": "wholesale_cost_cents",
-                        "metres_in_stock_tenths": "metres_in_stock_tenths",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Fabrics",
-                    "description": "Read-only reporting view bound to SQLite table \"fabrics\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fabric_code",
-                    "type": "short_text",
-                    "label": "Fabric Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "mill_name",
-                    "type": "short_text",
-                    "label": "Mill Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "composition",
-                    "type": "short_text",
-                    "label": "Composition",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "colour_name",
-                    "type": "short_text",
-                    "label": "Colour Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weight_gsm",
-                    "type": "number",
-                    "label": "Weight Gsm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "swatch_hex",
-                    "type": "short_text",
-                    "label": "Swatch Hex",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "surcharge_cents",
-                    "type": "number",
-                    "label": "Surcharge (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wholesale_cost_cents",
-                    "type": "number",
-                    "label": "Wholesale Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "metres_in_stock_tenths",
-                    "type": "number",
-                    "label": "Metres In Stock Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Fabrics",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:fabrics",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Fabrics by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:fabrics",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Fabrics",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:fabrics",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "parties",
-            "title": "Parties",
-            "icon": "Scissors",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"parties\" in FL-160 · Made-to-Measure Suit Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Parties",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-160-made-to-measure-suits-app",
-                    "table": "parties",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "party_code": "party_code",
-                        "name": "name",
-                        "event_type": "event_type",
-                        "event_date": "event_date",
-                        "collection_date": "collection_date",
-                        "default_fabric_id": "default_fabric_id",
-                        "default_lapel_style": "default_lapel_style",
-                        "default_vent_style": "default_vent_style",
-                        "default_canvas_type": "default_canvas_type",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "archived_from_status": "archived_from_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Parties",
-                    "description": "Read-only reporting view bound to SQLite table \"parties\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "party_code",
-                    "type": "short_text",
-                    "label": "Party Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "event_type",
-                    "type": "short_text",
-                    "label": "Event Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "event_date",
-                    "type": "date",
-                    "label": "Event Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "collection_date",
-                    "type": "date",
-                    "label": "Collection Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "default_fabric_id",
-                    "type": "short_text",
-                    "label": "Default Fabric",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_lapel_style",
-                    "type": "short_text",
-                    "label": "Default Lapel Style",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_vent_style",
-                    "type": "short_text",
-                    "label": "Default Vent Style",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_canvas_type",
-                    "type": "short_text",
-                    "label": "Default Canvas Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_from_status",
-                    "type": "short_text",
-                    "label": "Archived From Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Parties",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:parties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Parties by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:parties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Parties",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:parties",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "clients",
-            "title": "Clients",
-            "icon": "Scissors",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"clients\" in FL-160 · Made-to-Measure Suit Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Clients",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-160-made-to-measure-suits-app",
-                    "table": "clients",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "client_code": "client_code",
-                        "name": "name",
-                        "party_role": "party_role",
-                        "posture_notes": "posture_notes",
-                        "phone": "phone",
-                        "email": "email",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Clients",
-                    "description": "Read-only reporting view bound to SQLite table \"clients\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_code",
-                    "type": "short_text",
-                    "label": "Client Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "party_role",
-                    "type": "short_text",
-                    "label": "Party Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "posture_notes",
-                    "type": "long_text",
-                    "label": "Posture Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Clients",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Clients by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Clients",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:clients",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "commissions",
-            "title": "Commissions",
-            "icon": "Scissors",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"commissions\" in FL-160 · Made-to-Measure Suit Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Commissions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-160-made-to-measure-suits-app",
-                    "table": "commissions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "commission_code": "commission_code",
-                        "client_id": "client_id",
-                        "party_id": "party_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "fabric_id": "fabric_id",
-                        "garment_type": "garment_type",
-                        "lapel_style": "lapel_style",
-                        "vent_style": "vent_style",
-                        "canvas_type": "canvas_type",
-                        "lining_colour": "lining_colour",
-                        "monogram_text": "monogram_text",
-                        "reference_url": "reference_url",
-                        "order_date": "order_date",
-                        "target_collection_date": "target_collection_date",
-                        "cutting_sheet_frozen_date": "cutting_sheet_frozen_date",
-                        "frozen_measurement_id": "frozen_measurement_id",
-                        "completed_date": "completed_date",
-                        "collected_date": "collected_date",
-                        "price_cents": "price_cents",
-                        "fabric_surcharge_cents": "fabric_surcharge_cents",
-                        "alteration_fee_cents": "alteration_fee_cents",
-                        "total_price_cents": "total_price_cents",
-                        "cost_cents": "cost_cents",
-                        "deposit_required_cents": "deposit_required_cents",
-                        "currency": "currency",
-                        "status": "status",
-                        "cancel_reason": "cancel_reason",
-                        "style_notes": "style_notes",
-                        "internal_notes": "internal_notes",
-                        "recorded_by": "recorded_by",
-                        "template_id": "template_id",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Commissions",
-                    "description": "Read-only reporting view bound to SQLite table \"commissions\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "commission_code",
-                    "type": "short_text",
-                    "label": "Commission Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "party_id",
-                    "type": "linked_record",
-                    "label": "Party",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:parties",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fabric_id",
-                    "type": "linked_record",
-                    "label": "Fabric",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:fabrics",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "garment_type",
-                    "type": "short_text",
-                    "label": "Garment Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lapel_style",
-                    "type": "short_text",
-                    "label": "Lapel Style",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vent_style",
-                    "type": "short_text",
-                    "label": "Vent Style",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "canvas_type",
-                    "type": "short_text",
-                    "label": "Canvas Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lining_colour",
-                    "type": "short_text",
-                    "label": "Lining Colour",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "monogram_text",
-                    "type": "short_text",
-                    "label": "Monogram Text",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_url",
-                    "type": "url",
-                    "label": "Reference URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_date",
-                    "type": "date",
-                    "label": "Order Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "target_collection_date",
-                    "type": "date",
-                    "label": "Target Collection Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "cutting_sheet_frozen_date",
-                    "type": "date",
-                    "label": "Cutting Sheet Frozen Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "frozen_measurement_id",
-                    "type": "short_text",
-                    "label": "Frozen Measurement",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_date",
-                    "type": "date",
-                    "label": "Collected Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "price_cents",
-                    "type": "number",
-                    "label": "Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fabric_surcharge_cents",
-                    "type": "number",
-                    "label": "Fabric Surcharge (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "alteration_fee_cents",
-                    "type": "number",
-                    "label": "Alteration Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_price_cents",
-                    "type": "number",
-                    "label": "Total Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cost_cents",
-                    "type": "number",
-                    "label": "Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_required_cents",
-                    "type": "number",
-                    "label": "Deposit Required (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "currency",
-                    "type": "short_text",
-                    "label": "Currency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "style_notes",
-                    "type": "long_text",
-                    "label": "Style Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "template_id",
-                    "type": "linked_record",
-                    "label": "Template",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:templates",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Commissions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:commissions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Commissions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:commissions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Commissions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:commissions",
-                                "titleField": "commission_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "measurements",
-            "title": "Measurements",
-            "icon": "Scissors",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"measurements\" in FL-160 · Made-to-Measure Suit Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Measurements",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-160-made-to-measure-suits-app",
-                    "table": "measurements",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "measurement_code": "measurement_code",
-                        "commission_id": "commission_id",
-                        "client_id": "client_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "revision_no": "revision_no",
-                        "measured_date": "measured_date",
-                        "chest_mm": "chest_mm",
-                        "waist_mm": "waist_mm",
-                        "hip_mm": "hip_mm",
-                        "shoulder_mm": "shoulder_mm",
-                        "sleeve_left_mm": "sleeve_left_mm",
-                        "sleeve_right_mm": "sleeve_right_mm",
-                        "jacket_length_mm": "jacket_length_mm",
-                        "trouser_outseam_mm": "trouser_outseam_mm",
-                        "trouser_inseam_mm": "trouser_inseam_mm",
-                        "neck_mm": "neck_mm",
-                        "fit_profile": "fit_profile",
-                        "is_frozen": "is_frozen",
-                        "frozen_at": "frozen_at",
-                        "frozen_by": "frozen_by",
-                        "notes": "notes",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Measurements",
-                    "description": "Read-only reporting view bound to SQLite table \"measurements\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "measurement_code",
-                    "type": "short_text",
-                    "label": "Measurement Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "commission_id",
-                    "type": "linked_record",
-                    "label": "Commission",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:commissions",
-                        "displayFieldIds": [
-                            "commission_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "revision_no",
-                    "type": "number",
-                    "label": "Revision No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "measured_date",
-                    "type": "date",
-                    "label": "Measured Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "chest_mm",
-                    "type": "number",
-                    "label": "Chest Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "waist_mm",
-                    "type": "number",
-                    "label": "Waist Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "hip_mm",
-                    "type": "number",
-                    "label": "Hip Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shoulder_mm",
-                    "type": "number",
-                    "label": "Shoulder Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sleeve_left_mm",
-                    "type": "number",
-                    "label": "Sleeve Left Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sleeve_right_mm",
-                    "type": "number",
-                    "label": "Sleeve Right Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "jacket_length_mm",
-                    "type": "number",
-                    "label": "Jacket Length Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "trouser_outseam_mm",
-                    "type": "number",
-                    "label": "Trouser Outseam Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "trouser_inseam_mm",
-                    "type": "number",
-                    "label": "Trouser Inseam Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "neck_mm",
-                    "type": "number",
-                    "label": "Neck Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "fit_profile",
-                    "type": "short_text",
-                    "label": "Fit Profile",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_frozen",
-                    "type": "number",
-                    "label": "Is Frozen",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "frozen_at",
-                    "type": "short_text",
-                    "label": "Frozen At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "frozen_by",
-                    "type": "short_text",
-                    "label": "Frozen By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Measurements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:measurements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Measurements",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:measurements",
-                                "titleField": "measurement_code",
-                                "limit": 10,
-                                "subtitleField": "owner_user_id_snapshot"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "fittings",
-            "title": "Fittings",
-            "icon": "Scissors",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"fittings\" in FL-160 · Made-to-Measure Suit Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Fittings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-160-made-to-measure-suits-app",
-                    "table": "fittings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "fitting_code": "fitting_code",
-                        "commission_id": "commission_id",
-                        "client_id": "client_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "fitting_stage": "fitting_stage",
-                        "fitting_date": "fitting_date",
-                        "start_time": "start_time",
-                        "duration_min": "duration_min",
-                        "tailor_name": "tailor_name",
-                        "fit_notes": "fit_notes",
-                        "status": "status",
-                        "completed_date": "completed_date",
-                        "cancel_reason": "cancel_reason",
-                        "internal_notes": "internal_notes",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Fittings",
-                    "description": "Read-only reporting view bound to SQLite table \"fittings\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fitting_code",
-                    "type": "short_text",
-                    "label": "Fitting Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "commission_id",
-                    "type": "linked_record",
-                    "label": "Commission",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:commissions",
-                        "displayFieldIds": [
-                            "commission_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fitting_stage",
-                    "type": "short_text",
-                    "label": "Fitting Stage",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fitting_date",
-                    "type": "date",
-                    "label": "Fitting Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_min",
-                    "type": "number",
-                    "label": "Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tailor_name",
-                    "type": "short_text",
-                    "label": "Tailor Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fit_notes",
-                    "type": "long_text",
-                    "label": "Fit Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Fittings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:fittings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Fittings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:fittings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Fittings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:fittings",
-                                "titleField": "fitting_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "changes",
-            "title": "Changes",
-            "icon": "Scissors",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"changes\" in FL-160 · Made-to-Measure Suit Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Changes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-160-made-to-measure-suits-app",
-                    "table": "changes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "change_code": "change_code",
-                        "commission_id": "commission_id",
-                        "client_id": "client_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "fitting_id": "fitting_id",
-                        "measurement_field": "measurement_field",
-                        "before_mm": "before_mm",
-                        "delta_mm": "delta_mm",
-                        "after_mm": "after_mm",
-                        "reason": "reason",
-                        "recorded_date": "recorded_date",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_by": "voided_by",
-                        "voided_at": "voided_at",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Changes",
-                    "description": "Read-only reporting view bound to SQLite table \"changes\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "change_code",
-                    "type": "short_text",
-                    "label": "Change Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "commission_id",
-                    "type": "linked_record",
-                    "label": "Commission",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:commissions",
-                        "displayFieldIds": [
-                            "commission_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fitting_id",
-                    "type": "linked_record",
-                    "label": "Fitting",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:fittings",
-                        "displayFieldIds": [
-                            "fitting_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "measurement_field",
-                    "type": "short_text",
-                    "label": "Measurement Field",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "before_mm",
-                    "type": "number",
-                    "label": "Before Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "delta_mm",
-                    "type": "number",
-                    "label": "Delta Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "after_mm",
-                    "type": "number",
-                    "label": "After Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_date",
-                    "type": "date",
-                    "label": "Recorded Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Changes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:changes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Changes by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:changes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Changes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:changes",
-                                "titleField": "change_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "templates",
-            "title": "Templates",
-            "icon": "Scissors",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"templates\" in FL-160 · Made-to-Measure Suit Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Templates",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-160-made-to-measure-suits-app",
-                    "table": "templates",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "template_code": "template_code",
-                        "name": "name",
-                        "garment_type": "garment_type",
-                        "fit_profile": "fit_profile",
-                        "chest_mm": "chest_mm",
-                        "waist_mm": "waist_mm",
-                        "hip_mm": "hip_mm",
-                        "shoulder_mm": "shoulder_mm",
-                        "sleeve_left_mm": "sleeve_left_mm",
-                        "sleeve_right_mm": "sleeve_right_mm",
-                        "jacket_length_mm": "jacket_length_mm",
-                        "trouser_outseam_mm": "trouser_outseam_mm",
-                        "trouser_inseam_mm": "trouser_inseam_mm",
-                        "neck_mm": "neck_mm",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Templates",
-                    "description": "Read-only reporting view bound to SQLite table \"templates\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "template_code",
-                    "type": "short_text",
-                    "label": "Template Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "garment_type",
-                    "type": "short_text",
-                    "label": "Garment Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fit_profile",
-                    "type": "short_text",
-                    "label": "Fit Profile",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "chest_mm",
-                    "type": "number",
-                    "label": "Chest Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "waist_mm",
-                    "type": "number",
-                    "label": "Waist Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hip_mm",
-                    "type": "number",
-                    "label": "Hip Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shoulder_mm",
-                    "type": "number",
-                    "label": "Shoulder Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sleeve_left_mm",
-                    "type": "number",
-                    "label": "Sleeve Left Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sleeve_right_mm",
-                    "type": "number",
-                    "label": "Sleeve Right Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "jacket_length_mm",
-                    "type": "number",
-                    "label": "Jacket Length Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trouser_outseam_mm",
-                    "type": "number",
-                    "label": "Trouser Outseam Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trouser_inseam_mm",
-                    "type": "number",
-                    "label": "Trouser Inseam Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "neck_mm",
-                    "type": "number",
-                    "label": "Neck Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Templates",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:templates",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Templates by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:templates",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Templates",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:templates",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Scissors",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-160 · Made-to-Measure Suit Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-160-made-to-measure-suits-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payment_code": "payment_code",
-                        "commission_id": "commission_id",
-                        "client_id": "client_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "amount_cents": "amount_cents",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "paid_date": "paid_date",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_by": "voided_by",
-                        "voided_at": "voided_at",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_code",
-                    "type": "short_text",
-                    "label": "Payment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "commission_id",
-                    "type": "linked_record",
-                    "label": "Commission",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:commissions",
-                        "displayFieldIds": [
-                            "commission_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "payment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-160-made-to-measure-suits-app",
-            "name": "FL-160 · Made-to-Measure Suit Orders",
-            "description": "Suit makers record fabric selections, garment measurements and style details for each commission. A cutting sheet freezes the approved version, and subsequent fitting changes are recorded as adjustments. A wedding party view compares progress against a shared collection date.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-160-made-to-measure-suits-forms",
-            "name": "FL-160 · Made-to-Measure Suit Orders Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-160 · Made-to-Measure Suit Orders's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-160-made-to-measure-suits-app",
-                "linkedSoftnAppId": "@packApp:fl-160-made-to-measure-suits-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "fabrics",
-                    "displayName": "Fabrics",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "parties",
-                    "displayName": "Parties",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "clients",
-                    "displayName": "Clients",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "commissions",
-                    "displayName": "Commissions",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "measurements",
-                    "displayName": "Measurements",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "fittings",
-                    "displayName": "Fittings",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "changes",
-                    "displayName": "Changes",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "templates",
-                    "displayName": "Templates",
-                    "sortOrder": 7,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 8,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_fabrics",
-                    "kind": "chart",
-                    "name": "Total Fabrics",
-                    "spec": {
-                        "formId": "@pack:fabrics",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_fabrics",
-                    "kind": "chart",
-                    "name": "Fabrics by Status",
-                    "spec": {
-                        "formId": "@pack:fabrics",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_parties",
-                    "kind": "chart",
-                    "name": "Total Parties",
-                    "spec": {
-                        "formId": "@pack:parties",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_parties",
-                    "kind": "chart",
-                    "name": "Parties by Status",
-                    "spec": {
-                        "formId": "@pack:parties",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_clients",
-                    "kind": "chart",
-                    "name": "Total Clients",
-                    "spec": {
-                        "formId": "@pack:clients",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_commissions",
-                    "kind": "chart",
-                    "name": "Total Commissions",
-                    "spec": {
-                        "formId": "@pack:commissions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Fabrics",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:fabrics",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Fabrics by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:fabrics",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Parties",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:parties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Parties by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:parties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Clients",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Commissions",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:commissions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "fabrics",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "fabrics",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "parties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "parties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "commissions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "commissions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "measurements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "measurements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "fittings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "fittings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "changes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "changes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "templates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "templates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "fabrics",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "fabrics",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "parties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "parties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "commissions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "commissions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "measurements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "measurements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "fittings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "fittings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "changes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "changes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "templates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "templates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-160-made-to-measure-suits",
+    "name": "FL-160 · Made-to-Measure Suit Orders (SoftN + Reports)",
+    "description": "Suit makers record fabric selections, garment measurements and style details for each commission. A cutting sheet freezes the approved version, and subsequent fitting changes are recorded as adjustments. A wedding party view compares progress against a shared collection date. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-160",
+      "FL-160",
+      "bespoke tailoring",
+      "suit fitting",
+      "made to measure",
+      "wedding party",
+      "cutting sheet",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "fabrics",
+      "title": "Fabrics",
+      "icon": "Scissors",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"fabrics\" in FL-160 · Made-to-Measure Suit Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Fabrics",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-160-made-to-measure-suits-app",
+          "table": "fabrics",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "fabric_code": "fabric_code",
+            "name": "name",
+            "mill_name": "mill_name",
+            "composition": "composition",
+            "colour_name": "colour_name",
+            "weight_gsm": "weight_gsm",
+            "swatch_hex": "swatch_hex",
+            "surcharge_cents": "surcharge_cents",
+            "wholesale_cost_cents": "wholesale_cost_cents",
+            "metres_in_stock_tenths": "metres_in_stock_tenths",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Fabrics",
+          "description": "Read-only reporting view bound to SQLite table \"fabrics\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fabric_code",
+          "type": "short_text",
+          "label": "Fabric Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "mill_name",
+          "type": "short_text",
+          "label": "Mill Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "composition",
+          "type": "short_text",
+          "label": "Composition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "colour_name",
+          "type": "short_text",
+          "label": "Colour Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weight_gsm",
+          "type": "number",
+          "label": "Weight Gsm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "swatch_hex",
+          "type": "short_text",
+          "label": "Swatch Hex",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "surcharge_cents",
+          "type": "number",
+          "label": "Surcharge (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wholesale_cost_cents",
+          "type": "number",
+          "label": "Wholesale Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "metres_in_stock_tenths",
+          "type": "number",
+          "label": "Metres In Stock Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Fabrics",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fabrics",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Fabrics by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fabrics",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Fabrics",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:fabrics",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "parties",
+      "title": "Parties",
+      "icon": "Scissors",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"parties\" in FL-160 · Made-to-Measure Suit Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Parties",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-160-made-to-measure-suits-app",
+          "table": "parties",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "party_code": "party_code",
+            "name": "name",
+            "event_type": "event_type",
+            "event_date": "event_date",
+            "collection_date": "collection_date",
+            "default_fabric_id": "default_fabric_id",
+            "default_lapel_style": "default_lapel_style",
+            "default_vent_style": "default_vent_style",
+            "default_canvas_type": "default_canvas_type",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "archived_from_status": "archived_from_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Parties",
+          "description": "Read-only reporting view bound to SQLite table \"parties\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "party_code",
+          "type": "short_text",
+          "label": "Party Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "event_type",
+          "type": "short_text",
+          "label": "Event Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "event_date",
+          "type": "date",
+          "label": "Event Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "collection_date",
+          "type": "date",
+          "label": "Collection Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "default_fabric_id",
+          "type": "short_text",
+          "label": "Default Fabric",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_lapel_style",
+          "type": "short_text",
+          "label": "Default Lapel Style",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_vent_style",
+          "type": "short_text",
+          "label": "Default Vent Style",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_canvas_type",
+          "type": "short_text",
+          "label": "Default Canvas Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_from_status",
+          "type": "short_text",
+          "label": "Archived From Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Parties",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:parties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Parties by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:parties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Parties",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:parties",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "clients",
+      "title": "Clients",
+      "icon": "Scissors",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"clients\" in FL-160 · Made-to-Measure Suit Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Clients",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-160-made-to-measure-suits-app",
+          "table": "clients",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "client_code": "client_code",
+            "name": "name",
+            "party_role": "party_role",
+            "posture_notes": "posture_notes",
+            "phone": "phone",
+            "email": "email",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Clients",
+          "description": "Read-only reporting view bound to SQLite table \"clients\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_code",
+          "type": "short_text",
+          "label": "Client Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "party_role",
+          "type": "short_text",
+          "label": "Party Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "posture_notes",
+          "type": "long_text",
+          "label": "Posture Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Clients",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Clients by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Clients",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:clients",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "commissions",
+      "title": "Commissions",
+      "icon": "Scissors",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"commissions\" in FL-160 · Made-to-Measure Suit Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Commissions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-160-made-to-measure-suits-app",
+          "table": "commissions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "commission_code": "commission_code",
+            "client_id": "client_id",
+            "party_id": "party_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "fabric_id": "fabric_id",
+            "garment_type": "garment_type",
+            "lapel_style": "lapel_style",
+            "vent_style": "vent_style",
+            "canvas_type": "canvas_type",
+            "lining_colour": "lining_colour",
+            "monogram_text": "monogram_text",
+            "reference_url": "reference_url",
+            "order_date": "order_date",
+            "target_collection_date": "target_collection_date",
+            "cutting_sheet_frozen_date": "cutting_sheet_frozen_date",
+            "frozen_measurement_id": "frozen_measurement_id",
+            "completed_date": "completed_date",
+            "collected_date": "collected_date",
+            "price_cents": "price_cents",
+            "fabric_surcharge_cents": "fabric_surcharge_cents",
+            "alteration_fee_cents": "alteration_fee_cents",
+            "total_price_cents": "total_price_cents",
+            "cost_cents": "cost_cents",
+            "deposit_required_cents": "deposit_required_cents",
+            "currency": "currency",
+            "status": "status",
+            "cancel_reason": "cancel_reason",
+            "style_notes": "style_notes",
+            "internal_notes": "internal_notes",
+            "recorded_by": "recorded_by",
+            "template_id": "template_id",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Commissions",
+          "description": "Read-only reporting view bound to SQLite table \"commissions\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "commission_code",
+          "type": "short_text",
+          "label": "Commission Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "party_id",
+          "type": "linked_record",
+          "label": "Party",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:parties",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fabric_id",
+          "type": "linked_record",
+          "label": "Fabric",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:fabrics",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "garment_type",
+          "type": "short_text",
+          "label": "Garment Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lapel_style",
+          "type": "short_text",
+          "label": "Lapel Style",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vent_style",
+          "type": "short_text",
+          "label": "Vent Style",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "canvas_type",
+          "type": "short_text",
+          "label": "Canvas Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lining_colour",
+          "type": "short_text",
+          "label": "Lining Colour",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "monogram_text",
+          "type": "short_text",
+          "label": "Monogram Text",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_url",
+          "type": "url",
+          "label": "Reference URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_date",
+          "type": "date",
+          "label": "Order Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "target_collection_date",
+          "type": "date",
+          "label": "Target Collection Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cutting_sheet_frozen_date",
+          "type": "date",
+          "label": "Cutting Sheet Frozen Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "frozen_measurement_id",
+          "type": "short_text",
+          "label": "Frozen Measurement",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_date",
+          "type": "date",
+          "label": "Collected Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "price_cents",
+          "type": "number",
+          "label": "Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fabric_surcharge_cents",
+          "type": "number",
+          "label": "Fabric Surcharge (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "alteration_fee_cents",
+          "type": "number",
+          "label": "Alteration Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_price_cents",
+          "type": "number",
+          "label": "Total Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cost_cents",
+          "type": "number",
+          "label": "Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_required_cents",
+          "type": "number",
+          "label": "Deposit Required (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "currency",
+          "type": "short_text",
+          "label": "Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "style_notes",
+          "type": "long_text",
+          "label": "Style Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "template_id",
+          "type": "linked_record",
+          "label": "Template",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:templates",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Commissions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:commissions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Commissions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:commissions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Commissions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:commissions",
+                "titleField": "commission_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "measurements",
+      "title": "Measurements",
+      "icon": "Scissors",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"measurements\" in FL-160 · Made-to-Measure Suit Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Measurements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-160-made-to-measure-suits-app",
+          "table": "measurements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "measurement_code": "measurement_code",
+            "commission_id": "commission_id",
+            "client_id": "client_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "revision_no": "revision_no",
+            "measured_date": "measured_date",
+            "chest_mm": "chest_mm",
+            "waist_mm": "waist_mm",
+            "hip_mm": "hip_mm",
+            "shoulder_mm": "shoulder_mm",
+            "sleeve_left_mm": "sleeve_left_mm",
+            "sleeve_right_mm": "sleeve_right_mm",
+            "jacket_length_mm": "jacket_length_mm",
+            "trouser_outseam_mm": "trouser_outseam_mm",
+            "trouser_inseam_mm": "trouser_inseam_mm",
+            "neck_mm": "neck_mm",
+            "fit_profile": "fit_profile",
+            "is_frozen": "is_frozen",
+            "frozen_at": "frozen_at",
+            "frozen_by": "frozen_by",
+            "notes": "notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Measurements",
+          "description": "Read-only reporting view bound to SQLite table \"measurements\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "measurement_code",
+          "type": "short_text",
+          "label": "Measurement Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "commission_id",
+          "type": "linked_record",
+          "label": "Commission",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:commissions",
+            "displayFieldIds": [
+              "commission_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revision_no",
+          "type": "number",
+          "label": "Revision No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "measured_date",
+          "type": "date",
+          "label": "Measured Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "chest_mm",
+          "type": "number",
+          "label": "Chest Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "waist_mm",
+          "type": "number",
+          "label": "Waist Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "hip_mm",
+          "type": "number",
+          "label": "Hip Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shoulder_mm",
+          "type": "number",
+          "label": "Shoulder Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sleeve_left_mm",
+          "type": "number",
+          "label": "Sleeve Left Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sleeve_right_mm",
+          "type": "number",
+          "label": "Sleeve Right Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "jacket_length_mm",
+          "type": "number",
+          "label": "Jacket Length Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trouser_outseam_mm",
+          "type": "number",
+          "label": "Trouser Outseam Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trouser_inseam_mm",
+          "type": "number",
+          "label": "Trouser Inseam Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "neck_mm",
+          "type": "number",
+          "label": "Neck Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fit_profile",
+          "type": "short_text",
+          "label": "Fit Profile",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_frozen",
+          "type": "number",
+          "label": "Is Frozen",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "frozen_at",
+          "type": "short_text",
+          "label": "Frozen At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "frozen_by",
+          "type": "short_text",
+          "label": "Frozen By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Measurements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:measurements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Measurements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:measurements",
+                "titleField": "measurement_code",
+                "limit": 10,
+                "subtitleField": "owner_user_id_snapshot"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "fittings",
+      "title": "Fittings",
+      "icon": "Scissors",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"fittings\" in FL-160 · Made-to-Measure Suit Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Fittings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-160-made-to-measure-suits-app",
+          "table": "fittings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "fitting_code": "fitting_code",
+            "commission_id": "commission_id",
+            "client_id": "client_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "fitting_stage": "fitting_stage",
+            "fitting_date": "fitting_date",
+            "start_time": "start_time",
+            "duration_min": "duration_min",
+            "tailor_name": "tailor_name",
+            "fit_notes": "fit_notes",
+            "status": "status",
+            "completed_date": "completed_date",
+            "cancel_reason": "cancel_reason",
+            "internal_notes": "internal_notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Fittings",
+          "description": "Read-only reporting view bound to SQLite table \"fittings\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fitting_code",
+          "type": "short_text",
+          "label": "Fitting Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "commission_id",
+          "type": "linked_record",
+          "label": "Commission",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:commissions",
+            "displayFieldIds": [
+              "commission_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fitting_stage",
+          "type": "short_text",
+          "label": "Fitting Stage",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fitting_date",
+          "type": "date",
+          "label": "Fitting Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duration_min",
+          "type": "number",
+          "label": "Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tailor_name",
+          "type": "short_text",
+          "label": "Tailor Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fit_notes",
+          "type": "long_text",
+          "label": "Fit Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Fittings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fittings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Fittings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fittings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Fittings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:fittings",
+                "titleField": "fitting_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "changes",
+      "title": "Changes",
+      "icon": "Scissors",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"changes\" in FL-160 · Made-to-Measure Suit Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Changes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-160-made-to-measure-suits-app",
+          "table": "changes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "change_code": "change_code",
+            "commission_id": "commission_id",
+            "client_id": "client_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "fitting_id": "fitting_id",
+            "measurement_field": "measurement_field",
+            "before_mm": "before_mm",
+            "delta_mm": "delta_mm",
+            "after_mm": "after_mm",
+            "reason": "reason",
+            "recorded_date": "recorded_date",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_by": "voided_by",
+            "voided_at": "voided_at",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Changes",
+          "description": "Read-only reporting view bound to SQLite table \"changes\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "change_code",
+          "type": "short_text",
+          "label": "Change Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "commission_id",
+          "type": "linked_record",
+          "label": "Commission",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:commissions",
+            "displayFieldIds": [
+              "commission_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fitting_id",
+          "type": "linked_record",
+          "label": "Fitting",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:fittings",
+            "displayFieldIds": [
+              "fitting_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "measurement_field",
+          "type": "short_text",
+          "label": "Measurement Field",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "before_mm",
+          "type": "number",
+          "label": "Before Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "delta_mm",
+          "type": "number",
+          "label": "Delta Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "after_mm",
+          "type": "number",
+          "label": "After Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recorded_date",
+          "type": "date",
+          "label": "Recorded Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Changes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:changes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Changes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:changes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Changes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:changes",
+                "titleField": "change_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "templates",
+      "title": "Templates",
+      "icon": "Scissors",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"templates\" in FL-160 · Made-to-Measure Suit Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Templates",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-160-made-to-measure-suits-app",
+          "table": "templates",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "template_code": "template_code",
+            "name": "name",
+            "garment_type": "garment_type",
+            "fit_profile": "fit_profile",
+            "chest_mm": "chest_mm",
+            "waist_mm": "waist_mm",
+            "hip_mm": "hip_mm",
+            "shoulder_mm": "shoulder_mm",
+            "sleeve_left_mm": "sleeve_left_mm",
+            "sleeve_right_mm": "sleeve_right_mm",
+            "jacket_length_mm": "jacket_length_mm",
+            "trouser_outseam_mm": "trouser_outseam_mm",
+            "trouser_inseam_mm": "trouser_inseam_mm",
+            "neck_mm": "neck_mm",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Templates",
+          "description": "Read-only reporting view bound to SQLite table \"templates\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "template_code",
+          "type": "short_text",
+          "label": "Template Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "garment_type",
+          "type": "short_text",
+          "label": "Garment Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fit_profile",
+          "type": "short_text",
+          "label": "Fit Profile",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "chest_mm",
+          "type": "number",
+          "label": "Chest Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waist_mm",
+          "type": "number",
+          "label": "Waist Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hip_mm",
+          "type": "number",
+          "label": "Hip Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shoulder_mm",
+          "type": "number",
+          "label": "Shoulder Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sleeve_left_mm",
+          "type": "number",
+          "label": "Sleeve Left Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sleeve_right_mm",
+          "type": "number",
+          "label": "Sleeve Right Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "jacket_length_mm",
+          "type": "number",
+          "label": "Jacket Length Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trouser_outseam_mm",
+          "type": "number",
+          "label": "Trouser Outseam Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trouser_inseam_mm",
+          "type": "number",
+          "label": "Trouser Inseam Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "neck_mm",
+          "type": "number",
+          "label": "Neck Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Templates",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:templates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Templates by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:templates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Templates",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:templates",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Scissors",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-160 · Made-to-Measure Suit Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-160-made-to-measure-suits-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payment_code": "payment_code",
+            "commission_id": "commission_id",
+            "client_id": "client_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "amount_cents": "amount_cents",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "paid_date": "paid_date",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_by": "voided_by",
+            "voided_at": "voided_at",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-160 · Made-to-Measure Suit Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-160 · Made-to-Measure Suit Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_code",
+          "type": "short_text",
+          "label": "Payment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "commission_id",
+          "type": "linked_record",
+          "label": "Commission",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:commissions",
+            "displayFieldIds": [
+              "commission_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "payment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-160-made-to-measure-suits-app",
+      "name": "FL-160 · Made-to-Measure Suit Orders",
+      "description": "Suit makers record fabric selections, garment measurements and style details for each commission. A cutting sheet freezes the approved version, and subsequent fitting changes are recorded as adjustments. A wedding party view compares progress against a shared collection date.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-160-made-to-measure-suits-forms",
+      "name": "FL-160 · Made-to-Measure Suit Orders Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-160 · Made-to-Measure Suit Orders's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-160-made-to-measure-suits-app",
+        "linkedSoftnAppId": "@packApp:fl-160-made-to-measure-suits-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "fabrics",
+          "displayName": "Fabrics",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "parties",
+          "displayName": "Parties",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "clients",
+          "displayName": "Clients",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "commissions",
+          "displayName": "Commissions",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "measurements",
+          "displayName": "Measurements",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "fittings",
+          "displayName": "Fittings",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "changes",
+          "displayName": "Changes",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "templates",
+          "displayName": "Templates",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 8,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_fabrics",
+          "kind": "chart",
+          "name": "Total Fabrics",
+          "spec": {
+            "formId": "@pack:fabrics",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_fabrics",
+          "kind": "chart",
+          "name": "Fabrics by Status",
+          "spec": {
+            "formId": "@pack:fabrics",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_parties",
+          "kind": "chart",
+          "name": "Total Parties",
+          "spec": {
+            "formId": "@pack:parties",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_parties",
+          "kind": "chart",
+          "name": "Parties by Status",
+          "spec": {
+            "formId": "@pack:parties",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_clients",
+          "kind": "chart",
+          "name": "Total Clients",
+          "spec": {
+            "formId": "@pack:clients",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_commissions",
+          "kind": "chart",
+          "name": "Total Commissions",
+          "spec": {
+            "formId": "@pack:commissions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Fabrics",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:fabrics",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Fabrics by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:fabrics",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Parties",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:parties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Parties by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:parties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Clients",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Commissions",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:commissions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "fabrics",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fabrics",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "parties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "parties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "commissions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "commissions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "measurements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "measurements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "fittings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fittings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "changes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "changes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "templates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "templates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "fabrics",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fabrics",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "parties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "parties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "commissions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "commissions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "measurements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "measurements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "fittings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fittings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "changes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "changes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "templates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "templates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
