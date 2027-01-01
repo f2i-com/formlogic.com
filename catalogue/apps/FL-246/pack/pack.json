@@ -15,11 +15,11 @@
     "term comparison",
     "recurring services"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-246-service-contract-renewals.softn",
-  "softnArchiveSha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
+  "softnArchiveSha256": "7b94f7fb663965fb4461ab97e5b93ac4a440515e4b24bd5a6f262b66c6a1608e",
   "softnPackAppId": "fl-246-service-contract-renewals-app",
   "formsPackAppId": "fl-246-service-contract-renewals-forms",
   "priceCents": 0,

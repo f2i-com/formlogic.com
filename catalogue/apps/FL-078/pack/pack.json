@@ -11,11 +11,11 @@
     "group dining",
     "function meals"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-078-restaurant-set-menu-preorders.softn",
-  "softnArchiveSha256": "994817783918e43a0ba83fa39d7b9236c6d2d5b32843b2bbf777399270f6f1ac",
+  "softnArchiveSha256": "ffbbc46ac02bccdcd225780c668aec9769e4872e176a59807b6207c41c88e893",
   "softnPackAppId": "fl-078-restaurant-set-menu-preorders-app",
   "formsPackAppId": "fl-078-restaurant-set-menu-preorders-forms",
   "priceCents": 0,

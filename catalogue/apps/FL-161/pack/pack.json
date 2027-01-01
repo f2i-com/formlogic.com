@@ -13,11 +13,11 @@
     "costumes",
     "enrolments"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-161-dance-school-costumes.softn",
-  "softnArchiveSha256": "3d61f03a712b09da86028ec5fc6916b19452c0286494b030d8078fbfa7118461",
+  "softnArchiveSha256": "13197324cb1ee19413a74d92618314205d850e40757aee53aaa8b42c4644286e",
   "softnPackAppId": "fl-161-dance-school-costumes-app",
   "formsPackAppId": "fl-161-dance-school-costumes-forms",
   "priceCents": 0,
