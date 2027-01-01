@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-097-machine-maintenance-spares.softn",
-  "softnArchiveSha256": "2fef08fe2f1be3858a6067eb41c6b5b7639bde11cfc16cf6235d93016f369ca7",
+  "softnArchiveSha256": "ee11862e96c156d82e064c5b3e757de0d1e924c938e0ff4a7832fbb527980a78",
   "softnPackAppId": "fl-097-machine-maintenance-spares-app",
   "formsPackAppId": "fl-097-machine-maintenance-spares-forms",
   "priceCents": 0,

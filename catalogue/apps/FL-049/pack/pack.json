@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-049-vehicle-auction-intake.softn",
-  "softnArchiveSha256": "61c2e2a072d106225663129f4cac6b400f7c85c7431b347fdf8d744ab396203e",
+  "softnArchiveSha256": "278521165a66af380b268958d757fb27c26762066a4bd7ec14c011964af65686",
   "softnPackAppId": "fl-049-vehicle-auction-intake-app",
   "formsPackAppId": "fl-049-vehicle-auction-intake-forms",
   "priceCents": 0,
