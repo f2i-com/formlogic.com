@@ -1,2374 +1,2374 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-003-camera-lens-rental",
-        "name": "FL-003 · Camera & Lens Rental Checkout (SoftN + Reports)",
-        "description": "Camera and lens rental house checkout with serialised gear scanning, mount and sensor compatibility checks, side-by-side handover vs return kit comparisons, mid-hire lens substitution preserving per-unit custody history, separate damage and missing-accessory charges, and manual payment tracking. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-003",
-            "FL-003",
-            "film gear",
-            "lens hire",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "gear",
-            "title": "Gear",
-            "icon": "Camera",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"gear\" in FL-003 · Camera & Lens Rental Checkout.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Gear",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-003-camera-lens-rental-app",
-                    "table": "gear",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "asset_tag": "asset_tag",
-                        "serial_number": "serial_number",
-                        "external_ref_id": "external_ref_id",
-                        "name": "name",
-                        "gear_type": "gear_type",
-                        "mount_type": "mount_type",
-                        "sensor_coverage": "sensor_coverage",
-                        "focal_spec": "focal_spec",
-                        "daily_rate_cents": "daily_rate_cents",
-                        "replacement_value_cents": "replacement_value_cents",
-                        "status": "status",
-                        "condition_grade": "condition_grade",
-                        "default_accessories_json": "default_accessories_json",
-                        "notes": "notes",
-                        "last_optical_check_at": "last_optical_check_at",
-                        "sensor_clean_due_date": "sensor_clean_due_date",
-                        "calibration_notes": "calibration_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Gear",
-                    "description": "Read-only reporting view bound to SQLite table \"gear\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "asset_tag",
-                    "type": "short_text",
-                    "label": "Asset Tag",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "serial_number",
-                    "type": "short_text",
-                    "label": "Serial Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "gear_type",
-                    "type": "short_text",
-                    "label": "Gear Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "mount_type",
-                    "type": "short_text",
-                    "label": "Mount Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sensor_coverage",
-                    "type": "short_text",
-                    "label": "Sensor Coverage",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "focal_spec",
-                    "type": "short_text",
-                    "label": "Focal Spec",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "daily_rate_cents",
-                    "type": "number",
-                    "label": "Daily Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replacement_value_cents",
-                    "type": "number",
-                    "label": "Replacement Value (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_grade",
-                    "type": "short_text",
-                    "label": "Condition Grade",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_accessories_json",
-                    "type": "long_text",
-                    "label": "Default Accessories Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_optical_check_at",
-                    "type": "short_text",
-                    "label": "Last Optical Check At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sensor_clean_due_date",
-                    "type": "date",
-                    "label": "Sensor Clean Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "calibration_notes",
-                    "type": "long_text",
-                    "label": "Calibration Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Gear",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:gear",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Gear by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:gear",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Gear",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:gear",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "serial_number"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "productions",
-            "title": "Productions",
-            "icon": "Camera",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"productions\" in FL-003 · Camera & Lens Rental Checkout.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Productions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-003-camera-lens-rental-app",
-                    "table": "productions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "production_code": "production_code",
-                        "title": "title",
-                        "client_company": "client_company",
-                        "contact_name": "contact_name",
-                        "contact_phone": "contact_phone",
-                        "shoot_start_date": "shoot_start_date",
-                        "shoot_end_date": "shoot_end_date",
-                        "owner_user_id": "owner_user_id",
-                        "status": "status",
-                        "notes": "notes",
-                        "po_reference": "po_reference",
-                        "insurance_cert_ref": "insurance_cert_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Productions",
-                    "description": "Read-only reporting view bound to SQLite table \"productions\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "production_code",
-                    "type": "short_text",
-                    "label": "Production Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "client_company",
-                    "type": "short_text",
-                    "label": "Client Company",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shoot_start_date",
-                    "type": "date",
-                    "label": "Shoot Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shoot_end_date",
-                    "type": "date",
-                    "label": "Shoot End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "po_reference",
-                    "type": "short_text",
-                    "label": "PO Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "insurance_cert_ref",
-                    "type": "short_text",
-                    "label": "Insurance Cert Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Productions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:productions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Productions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:productions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Productions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:productions",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "kits",
-            "title": "Kits",
-            "icon": "Camera",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"kits\" in FL-003 · Camera & Lens Rental Checkout.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Kits",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-003-camera-lens-rental-app",
-                    "table": "kits",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "kit_ref": "kit_ref",
-                        "production_id": "production_id",
-                        "kit_name": "kit_name",
-                        "prep_tech_name": "prep_tech_name",
-                        "camera_assistant_name": "camera_assistant_name",
-                        "owner_user_id": "owner_user_id",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "status": "status",
-                        "hire_rate_override_cents": "hire_rate_override_cents",
-                        "notes": "notes",
-                        "deposit_cents": "deposit_cents",
-                        "deposit_status": "deposit_status",
-                        "bay_number": "bay_number"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Kits",
-                    "description": "Read-only reporting view bound to SQLite table \"kits\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "kit_ref",
-                    "type": "short_text",
-                    "label": "Kit Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "production_id",
-                    "type": "linked_record",
-                    "label": "Production",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:productions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "kit_name",
-                    "type": "short_text",
-                    "label": "Kit Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "prep_tech_name",
-                    "type": "short_text",
-                    "label": "Prep Tech Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "camera_assistant_name",
-                    "type": "short_text",
-                    "label": "Camera Assistant Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_date",
-                    "type": "date",
-                    "label": "End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hire_rate_override_cents",
-                    "type": "number",
-                    "label": "Hire Rate Override (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_cents",
-                    "type": "number",
-                    "label": "Deposit (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_status",
-                    "type": "short_text",
-                    "label": "Deposit Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bay_number",
-                    "type": "short_text",
-                    "label": "Bay Number",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Kits",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:kits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Kits by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:kits",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Kits",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:kits",
-                                "titleField": "kit_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "kit-members",
-            "title": "Kit Members",
-            "icon": "Camera",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"kit_members\" in FL-003 · Camera & Lens Rental Checkout.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Kit Members",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-003-camera-lens-rental-app",
-                    "table": "kit_members",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "kit_id": "kit_id",
-                        "gear_id": "gear_id",
-                        "slot_role": "slot_role",
-                        "member_status": "member_status",
-                        "daily_rate_cents": "daily_rate_cents",
-                        "issued_at": "issued_at",
-                        "issued_condition": "issued_condition",
-                        "issued_notes": "issued_notes",
-                        "returned_at": "returned_at",
-                        "returned_condition": "returned_condition",
-                        "returned_notes": "returned_notes",
-                        "substituted_by_member_id": "substituted_by_member_id",
-                        "replaces_member_id": "replaces_member_id",
-                        "substitution_reason": "substitution_reason",
-                        "placed_in_service": "placed_in_service",
-                        "optical_check_out_json": "optical_check_out_json",
-                        "optical_check_in_json": "optical_check_in_json"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Kit Members",
-                    "description": "Read-only reporting view bound to SQLite table \"kit_members\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "kit_id",
-                    "type": "linked_record",
-                    "label": "Kit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:kits",
-                        "displayFieldIds": [
-                            "kit_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "gear_id",
-                    "type": "linked_record",
-                    "label": "Gear",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:gear",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "slot_role",
-                    "type": "short_text",
-                    "label": "Slot Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "member_status",
-                    "type": "short_text",
-                    "label": "Member Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "daily_rate_cents",
-                    "type": "number",
-                    "label": "Daily Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_at",
-                    "type": "short_text",
-                    "label": "Issued At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_condition",
-                    "type": "short_text",
-                    "label": "Issued Condition",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_notes",
-                    "type": "long_text",
-                    "label": "Issued Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "returned_at",
-                    "type": "short_text",
-                    "label": "Returned At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "returned_condition",
-                    "type": "short_text",
-                    "label": "Returned Condition",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "returned_notes",
-                    "type": "long_text",
-                    "label": "Returned Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "substituted_by_member_id",
-                    "type": "short_text",
-                    "label": "Substituted By Member",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replaces_member_id",
-                    "type": "short_text",
-                    "label": "Replaces Member",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "substitution_reason",
-                    "type": "long_text",
-                    "label": "Substitution Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "placed_in_service",
-                    "type": "number",
-                    "label": "Placed In Service",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "optical_check_out_json",
-                    "type": "long_text",
-                    "label": "Optical Check Out Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "optical_check_in_json",
-                    "type": "long_text",
-                    "label": "Optical Check In Json",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Kit Members",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:kit-members",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Kit Members",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:kit-members",
-                                "titleField": "slot_role",
-                                "limit": 10,
-                                "subtitleField": "member_status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "kit-accessories",
-            "title": "Kit Accessories",
-            "icon": "Camera",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"kit_accessories\" in FL-003 · Camera & Lens Rental Checkout.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Kit Accessories",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-003-camera-lens-rental-app",
-                    "table": "kit_accessories",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "kit_id": "kit_id",
-                        "item_name": "item_name",
-                        "category": "category",
-                        "unit_label": "unit_label",
-                        "qty_expected": "qty_expected",
-                        "qty_issued": "qty_issued",
-                        "qty_returned": "qty_returned",
-                        "replacement_cost_cents": "replacement_cost_cents",
-                        "checkout_note": "checkout_note",
-                        "return_note": "return_note"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Kit Accessories",
-                    "description": "Read-only reporting view bound to SQLite table \"kit_accessories\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "kit_id",
-                    "type": "linked_record",
-                    "label": "Kit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:kits",
-                        "displayFieldIds": [
-                            "kit_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "item_name",
-                    "type": "short_text",
-                    "label": "Item Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_expected",
-                    "type": "number",
-                    "label": "Qty Expected",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_issued",
-                    "type": "number",
-                    "label": "Qty Issued",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_returned",
-                    "type": "number",
-                    "label": "Qty Returned",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replacement_cost_cents",
-                    "type": "number",
-                    "label": "Replacement Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checkout_note",
-                    "type": "short_text",
-                    "label": "Checkout Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_note",
-                    "type": "short_text",
-                    "label": "Return Note",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Kit Accessories",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:kit-accessories",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Kit Accessories by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:kit-accessories",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Kit Accessories",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:kit-accessories",
-                                "titleField": "item_name",
-                                "limit": 10,
-                                "subtitleField": "category"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "handovers",
-            "title": "Handovers",
-            "icon": "Camera",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"handovers\" in FL-003 · Camera & Lens Rental Checkout.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Handovers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-003-camera-lens-rental-app",
-                    "table": "handovers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "kit_id": "kit_id",
-                        "handover_type": "handover_type",
-                        "technician_name": "technician_name",
-                        "counterparty_name": "counterparty_name",
-                        "actor_id": "actor_id",
-                        "summary": "summary",
-                        "checklist_snapshot_json": "checklist_snapshot_json",
-                        "notes": "notes",
-                        "bay_location": "bay_location",
-                        "evidence_photo_meta": "evidence_photo_meta"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Handovers",
-                    "description": "Read-only reporting view bound to SQLite table \"handovers\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "kit_id",
-                    "type": "linked_record",
-                    "label": "Kit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:kits",
-                        "displayFieldIds": [
-                            "kit_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "handover_type",
-                    "type": "short_text",
-                    "label": "Handover Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "technician_name",
-                    "type": "short_text",
-                    "label": "Technician Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "counterparty_name",
-                    "type": "short_text",
-                    "label": "Counterparty Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "actor_id",
-                    "type": "short_text",
-                    "label": "Actor",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "summary",
-                    "type": "long_text",
-                    "label": "Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checklist_snapshot_json",
-                    "type": "long_text",
-                    "label": "Checklist Snapshot Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bay_location",
-                    "type": "short_text",
-                    "label": "Bay Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "evidence_photo_meta",
-                    "type": "long_text",
-                    "label": "Evidence Photo Meta",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Handovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:handovers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Handovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:handovers",
-                                "titleField": "handover_type",
-                                "limit": 10,
-                                "subtitleField": "technician_name"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "gear-custody-events",
-            "title": "Gear Custody Events",
-            "icon": "Camera",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"gear_custody_events\" in FL-003 · Camera & Lens Rental Checkout.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Gear Custody Events",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-003-camera-lens-rental-app",
-                    "table": "gear_custody_events",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "gear_id": "gear_id",
-                        "kit_id": "kit_id",
-                        "kit_member_id": "kit_member_id",
-                        "production_id": "production_id",
-                        "handover_id": "handover_id",
-                        "event_type": "event_type",
-                        "related_gear_id": "related_gear_id",
-                        "condition_grade": "condition_grade",
-                        "optical_check_json": "optical_check_json",
-                        "technician_name": "technician_name",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Gear Custody Events",
-                    "description": "Read-only reporting view bound to SQLite table \"gear_custody_events\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gear_id",
-                    "type": "linked_record",
-                    "label": "Gear",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:gear",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "kit_id",
-                    "type": "linked_record",
-                    "label": "Kit",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:kits",
-                        "displayFieldIds": [
-                            "kit_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "kit_member_id",
-                    "type": "linked_record",
-                    "label": "Kit Member",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:kit-members",
-                        "displayFieldIds": [
-                            "slot_role",
-                            "member_status"
-                        ]
-                    }
-                },
-                {
-                    "id": "production_id",
-                    "type": "linked_record",
-                    "label": "Production",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:productions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "handover_id",
-                    "type": "linked_record",
-                    "label": "Handover",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:handovers",
-                        "displayFieldIds": [
-                            "handover_type",
-                            "technician_name"
-                        ]
-                    }
-                },
-                {
-                    "id": "event_type",
-                    "type": "short_text",
-                    "label": "Event Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "related_gear_id",
-                    "type": "short_text",
-                    "label": "Related Gear",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_grade",
-                    "type": "short_text",
-                    "label": "Condition Grade",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "optical_check_json",
-                    "type": "long_text",
-                    "label": "Optical Check Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "technician_name",
-                    "type": "short_text",
-                    "label": "Technician Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Gear Custody Events",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:gear-custody-events",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Gear Custody Events",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:gear-custody-events",
-                                "titleField": "event_type",
-                                "limit": 10,
-                                "subtitleField": "condition_grade"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "charges",
-            "title": "Charges",
-            "icon": "Camera",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-003 · Camera & Lens Rental Checkout.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Charges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-003-camera-lens-rental-app",
-                    "table": "charges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "kit_id": "kit_id",
-                        "gear_id": "gear_id",
-                        "charge_type": "charge_type",
-                        "description": "description",
-                        "quantity": "quantity",
-                        "unit_label": "unit_label",
-                        "unit_amount_cents": "unit_amount_cents",
-                        "total_cents": "total_cents",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Charges",
-                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "kit_id",
-                    "type": "linked_record",
-                    "label": "Kit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:kits",
-                        "displayFieldIds": [
-                            "kit_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "gear_id",
-                    "type": "linked_record",
-                    "label": "Gear",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:gear",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "charge_type",
-                    "type": "short_text",
-                    "label": "Charge Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_amount_cents",
-                    "type": "number",
-                    "label": "Unit Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Charges by Charge Type",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "charge_type",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:charges",
-                                "titleField": "unit_label",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Camera",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-003 · Camera & Lens Rental Checkout.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-003-camera-lens-rental-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "kit_id": "kit_id",
-                        "allocation": "allocation",
-                        "method": "method",
-                        "amount_cents": "amount_cents",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "kit_id",
-                    "type": "linked_record",
-                    "label": "Kit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:kits",
-                        "displayFieldIds": [
-                            "kit_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "allocation",
-                    "type": "short_text",
-                    "label": "Allocation",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-003-camera-lens-rental-app",
-            "name": "FL-003 · Camera & Lens Rental Checkout",
-            "description": "Camera and lens rental house checkout with serialised gear scanning, mount and sensor compatibility checks, side-by-side handover vs return kit comparisons, mid-hire lens substitution preserving per-unit custody history, separate damage and missing-accessory charges, and manual payment tracking.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-003-camera-lens-rental-forms",
-            "name": "FL-003 · Camera & Lens Rental Checkout Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-003 · Camera & Lens Rental Checkout's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-003-camera-lens-rental-app",
-                "linkedSoftnAppId": "@packApp:fl-003-camera-lens-rental-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "gear",
-                    "displayName": "Gear",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "productions",
-                    "displayName": "Productions",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "kits",
-                    "displayName": "Kits",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "kit-members",
-                    "displayName": "Kit Members",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "kit-accessories",
-                    "displayName": "Kit Accessories",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "handovers",
-                    "displayName": "Handovers",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "gear-custody-events",
-                    "displayName": "Gear Custody Events",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "charges",
-                    "displayName": "Charges",
-                    "sortOrder": 7,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 8,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_gear",
-                    "kind": "chart",
-                    "name": "Total Gear",
-                    "spec": {
-                        "formId": "@pack:gear",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_gear",
-                    "kind": "chart",
-                    "name": "Gear by Status",
-                    "spec": {
-                        "formId": "@pack:gear",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_productions",
-                    "kind": "chart",
-                    "name": "Total Productions",
-                    "spec": {
-                        "formId": "@pack:productions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_productions",
-                    "kind": "chart",
-                    "name": "Productions by Status",
-                    "spec": {
-                        "formId": "@pack:productions",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_kits",
-                    "kind": "chart",
-                    "name": "Total Kits",
-                    "spec": {
-                        "formId": "@pack:kits",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_kit_members",
-                    "kind": "chart",
-                    "name": "Total Kit Members",
-                    "spec": {
-                        "formId": "@pack:kit-members",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Gear",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:gear",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Gear by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:gear",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Productions",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:productions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Productions by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:productions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Kits",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:kits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Kit Members",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:kit-members",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "gear",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "gear",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "productions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "productions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "kits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "kits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "kit-members",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "kit-members",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "kit-accessories",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "kit-accessories",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "gear-custody-events",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "gear-custody-events",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "gear",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "gear",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "productions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "productions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "kits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "kits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "kit-members",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "kit-members",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "kit-accessories",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "kit-accessories",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "gear-custody-events",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "gear-custody-events",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-003-camera-lens-rental",
+    "name": "FL-003 · Camera & Lens Rental Checkout (SoftN + Reports)",
+    "description": "Camera and lens rental house checkout with serialised gear scanning, mount and sensor compatibility checks, side-by-side handover vs return kit comparisons, mid-hire lens substitution preserving per-unit custody history, separate damage and missing-accessory charges, and manual payment tracking. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-003",
+      "FL-003",
+      "film gear",
+      "lens hire",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "gear",
+      "title": "Gear",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"gear\" in FL-003 · Camera & Lens Rental Checkout.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Gear",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-003-camera-lens-rental-app",
+          "table": "gear",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "asset_tag": "asset_tag",
+            "serial_number": "serial_number",
+            "external_ref_id": "external_ref_id",
+            "name": "name",
+            "gear_type": "gear_type",
+            "mount_type": "mount_type",
+            "sensor_coverage": "sensor_coverage",
+            "focal_spec": "focal_spec",
+            "daily_rate_cents": "daily_rate_cents",
+            "replacement_value_cents": "replacement_value_cents",
+            "status": "status",
+            "condition_grade": "condition_grade",
+            "default_accessories_json": "default_accessories_json",
+            "notes": "notes",
+            "last_optical_check_at": "last_optical_check_at",
+            "sensor_clean_due_date": "sensor_clean_due_date",
+            "calibration_notes": "calibration_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Gear",
+          "description": "Read-only reporting view bound to SQLite table \"gear\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "asset_tag",
+          "type": "short_text",
+          "label": "Asset Tag",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "serial_number",
+          "type": "short_text",
+          "label": "Serial Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gear_type",
+          "type": "short_text",
+          "label": "Gear Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "mount_type",
+          "type": "short_text",
+          "label": "Mount Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sensor_coverage",
+          "type": "short_text",
+          "label": "Sensor Coverage",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "focal_spec",
+          "type": "short_text",
+          "label": "Focal Spec",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "daily_rate_cents",
+          "type": "number",
+          "label": "Daily Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_value_cents",
+          "type": "number",
+          "label": "Replacement Value (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_grade",
+          "type": "short_text",
+          "label": "Condition Grade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_accessories_json",
+          "type": "long_text",
+          "label": "Default Accessories Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_optical_check_at",
+          "type": "short_text",
+          "label": "Last Optical Check At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sensor_clean_due_date",
+          "type": "date",
+          "label": "Sensor Clean Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "calibration_notes",
+          "type": "long_text",
+          "label": "Calibration Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Gear",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:gear",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Gear by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:gear",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Gear",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:gear",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "serial_number"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "productions",
+      "title": "Productions",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"productions\" in FL-003 · Camera & Lens Rental Checkout.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Productions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-003-camera-lens-rental-app",
+          "table": "productions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "production_code": "production_code",
+            "title": "title",
+            "client_company": "client_company",
+            "contact_name": "contact_name",
+            "contact_phone": "contact_phone",
+            "shoot_start_date": "shoot_start_date",
+            "shoot_end_date": "shoot_end_date",
+            "owner_user_id": "owner_user_id",
+            "status": "status",
+            "notes": "notes",
+            "po_reference": "po_reference",
+            "insurance_cert_ref": "insurance_cert_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Productions",
+          "description": "Read-only reporting view bound to SQLite table \"productions\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "production_code",
+          "type": "short_text",
+          "label": "Production Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_company",
+          "type": "short_text",
+          "label": "Client Company",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shoot_start_date",
+          "type": "date",
+          "label": "Shoot Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shoot_end_date",
+          "type": "date",
+          "label": "Shoot End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "po_reference",
+          "type": "short_text",
+          "label": "PO Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "insurance_cert_ref",
+          "type": "short_text",
+          "label": "Insurance Cert Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Productions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:productions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Productions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:productions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Productions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:productions",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "kits",
+      "title": "Kits",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"kits\" in FL-003 · Camera & Lens Rental Checkout.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Kits",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-003-camera-lens-rental-app",
+          "table": "kits",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "kit_ref": "kit_ref",
+            "production_id": "production_id",
+            "kit_name": "kit_name",
+            "prep_tech_name": "prep_tech_name",
+            "camera_assistant_name": "camera_assistant_name",
+            "owner_user_id": "owner_user_id",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "status": "status",
+            "hire_rate_override_cents": "hire_rate_override_cents",
+            "notes": "notes",
+            "deposit_cents": "deposit_cents",
+            "deposit_status": "deposit_status",
+            "bay_number": "bay_number"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Kits",
+          "description": "Read-only reporting view bound to SQLite table \"kits\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "kit_ref",
+          "type": "short_text",
+          "label": "Kit Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "production_id",
+          "type": "linked_record",
+          "label": "Production",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:productions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "kit_name",
+          "type": "short_text",
+          "label": "Kit Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "prep_tech_name",
+          "type": "short_text",
+          "label": "Prep Tech Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "camera_assistant_name",
+          "type": "short_text",
+          "label": "Camera Assistant Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hire_rate_override_cents",
+          "type": "number",
+          "label": "Hire Rate Override (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_cents",
+          "type": "number",
+          "label": "Deposit (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_status",
+          "type": "short_text",
+          "label": "Deposit Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bay_number",
+          "type": "short_text",
+          "label": "Bay Number",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Kits",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:kits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Kits by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:kits",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Kits",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:kits",
+                "titleField": "kit_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "kit-members",
+      "title": "Kit Members",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"kit_members\" in FL-003 · Camera & Lens Rental Checkout.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Kit Members",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-003-camera-lens-rental-app",
+          "table": "kit_members",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "kit_id": "kit_id",
+            "gear_id": "gear_id",
+            "slot_role": "slot_role",
+            "member_status": "member_status",
+            "daily_rate_cents": "daily_rate_cents",
+            "issued_at": "issued_at",
+            "issued_condition": "issued_condition",
+            "issued_notes": "issued_notes",
+            "returned_at": "returned_at",
+            "returned_condition": "returned_condition",
+            "returned_notes": "returned_notes",
+            "substituted_by_member_id": "substituted_by_member_id",
+            "replaces_member_id": "replaces_member_id",
+            "substitution_reason": "substitution_reason",
+            "placed_in_service": "placed_in_service",
+            "optical_check_out_json": "optical_check_out_json",
+            "optical_check_in_json": "optical_check_in_json"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Kit Members",
+          "description": "Read-only reporting view bound to SQLite table \"kit_members\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "kit_id",
+          "type": "linked_record",
+          "label": "Kit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:kits",
+            "displayFieldIds": [
+              "kit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "gear_id",
+          "type": "linked_record",
+          "label": "Gear",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:gear",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "slot_role",
+          "type": "short_text",
+          "label": "Slot Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "member_status",
+          "type": "short_text",
+          "label": "Member Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "daily_rate_cents",
+          "type": "number",
+          "label": "Daily Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_at",
+          "type": "short_text",
+          "label": "Issued At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_condition",
+          "type": "short_text",
+          "label": "Issued Condition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_notes",
+          "type": "long_text",
+          "label": "Issued Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_at",
+          "type": "short_text",
+          "label": "Returned At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_condition",
+          "type": "short_text",
+          "label": "Returned Condition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_notes",
+          "type": "long_text",
+          "label": "Returned Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "substituted_by_member_id",
+          "type": "short_text",
+          "label": "Substituted By Member",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replaces_member_id",
+          "type": "short_text",
+          "label": "Replaces Member",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "substitution_reason",
+          "type": "long_text",
+          "label": "Substitution Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "placed_in_service",
+          "type": "number",
+          "label": "Placed In Service",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "optical_check_out_json",
+          "type": "long_text",
+          "label": "Optical Check Out Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "optical_check_in_json",
+          "type": "long_text",
+          "label": "Optical Check In Json",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Kit Members",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:kit-members",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Kit Members",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:kit-members",
+                "titleField": "slot_role",
+                "limit": 10,
+                "subtitleField": "member_status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "kit-accessories",
+      "title": "Kit Accessories",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"kit_accessories\" in FL-003 · Camera & Lens Rental Checkout.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Kit Accessories",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-003-camera-lens-rental-app",
+          "table": "kit_accessories",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "kit_id": "kit_id",
+            "item_name": "item_name",
+            "category": "category",
+            "unit_label": "unit_label",
+            "qty_expected": "qty_expected",
+            "qty_issued": "qty_issued",
+            "qty_returned": "qty_returned",
+            "replacement_cost_cents": "replacement_cost_cents",
+            "checkout_note": "checkout_note",
+            "return_note": "return_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Kit Accessories",
+          "description": "Read-only reporting view bound to SQLite table \"kit_accessories\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "kit_id",
+          "type": "linked_record",
+          "label": "Kit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:kits",
+            "displayFieldIds": [
+              "kit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "item_name",
+          "type": "short_text",
+          "label": "Item Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_expected",
+          "type": "number",
+          "label": "Qty Expected",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_issued",
+          "type": "number",
+          "label": "Qty Issued",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_returned",
+          "type": "number",
+          "label": "Qty Returned",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_cost_cents",
+          "type": "number",
+          "label": "Replacement Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checkout_note",
+          "type": "short_text",
+          "label": "Checkout Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_note",
+          "type": "short_text",
+          "label": "Return Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Kit Accessories",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:kit-accessories",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Kit Accessories by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:kit-accessories",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Kit Accessories",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:kit-accessories",
+                "titleField": "item_name",
+                "limit": 10,
+                "subtitleField": "category"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "handovers",
+      "title": "Handovers",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"handovers\" in FL-003 · Camera & Lens Rental Checkout.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Handovers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-003-camera-lens-rental-app",
+          "table": "handovers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "kit_id": "kit_id",
+            "handover_type": "handover_type",
+            "technician_name": "technician_name",
+            "counterparty_name": "counterparty_name",
+            "actor_id": "actor_id",
+            "summary": "summary",
+            "checklist_snapshot_json": "checklist_snapshot_json",
+            "notes": "notes",
+            "bay_location": "bay_location",
+            "evidence_photo_meta": "evidence_photo_meta"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Handovers",
+          "description": "Read-only reporting view bound to SQLite table \"handovers\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "kit_id",
+          "type": "linked_record",
+          "label": "Kit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:kits",
+            "displayFieldIds": [
+              "kit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "handover_type",
+          "type": "short_text",
+          "label": "Handover Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "technician_name",
+          "type": "short_text",
+          "label": "Technician Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "counterparty_name",
+          "type": "short_text",
+          "label": "Counterparty Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "actor_id",
+          "type": "short_text",
+          "label": "Actor",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "summary",
+          "type": "long_text",
+          "label": "Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checklist_snapshot_json",
+          "type": "long_text",
+          "label": "Checklist Snapshot Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bay_location",
+          "type": "short_text",
+          "label": "Bay Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_photo_meta",
+          "type": "long_text",
+          "label": "Evidence Photo Meta",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Handovers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:handovers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Handovers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:handovers",
+                "titleField": "handover_type",
+                "limit": 10,
+                "subtitleField": "technician_name"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "gear-custody-events",
+      "title": "Gear Custody Events",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"gear_custody_events\" in FL-003 · Camera & Lens Rental Checkout.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Gear Custody Events",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-003-camera-lens-rental-app",
+          "table": "gear_custody_events",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "gear_id": "gear_id",
+            "kit_id": "kit_id",
+            "kit_member_id": "kit_member_id",
+            "production_id": "production_id",
+            "handover_id": "handover_id",
+            "event_type": "event_type",
+            "related_gear_id": "related_gear_id",
+            "condition_grade": "condition_grade",
+            "optical_check_json": "optical_check_json",
+            "technician_name": "technician_name",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Gear Custody Events",
+          "description": "Read-only reporting view bound to SQLite table \"gear_custody_events\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gear_id",
+          "type": "linked_record",
+          "label": "Gear",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:gear",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "kit_id",
+          "type": "linked_record",
+          "label": "Kit",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:kits",
+            "displayFieldIds": [
+              "kit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "kit_member_id",
+          "type": "linked_record",
+          "label": "Kit Member",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:kit-members",
+            "displayFieldIds": [
+              "slot_role",
+              "member_status"
+            ]
+          }
+        },
+        {
+          "id": "production_id",
+          "type": "linked_record",
+          "label": "Production",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:productions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "handover_id",
+          "type": "linked_record",
+          "label": "Handover",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:handovers",
+            "displayFieldIds": [
+              "handover_type",
+              "technician_name"
+            ]
+          }
+        },
+        {
+          "id": "event_type",
+          "type": "short_text",
+          "label": "Event Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "related_gear_id",
+          "type": "short_text",
+          "label": "Related Gear",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_grade",
+          "type": "short_text",
+          "label": "Condition Grade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "optical_check_json",
+          "type": "long_text",
+          "label": "Optical Check Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "technician_name",
+          "type": "short_text",
+          "label": "Technician Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Gear Custody Events",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:gear-custody-events",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Gear Custody Events",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:gear-custody-events",
+                "titleField": "event_type",
+                "limit": 10,
+                "subtitleField": "condition_grade"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "charges",
+      "title": "Charges",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-003 · Camera & Lens Rental Checkout.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-003-camera-lens-rental-app",
+          "table": "charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "kit_id": "kit_id",
+            "gear_id": "gear_id",
+            "charge_type": "charge_type",
+            "description": "description",
+            "quantity": "quantity",
+            "unit_label": "unit_label",
+            "unit_amount_cents": "unit_amount_cents",
+            "total_cents": "total_cents",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Charges",
+          "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "kit_id",
+          "type": "linked_record",
+          "label": "Kit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:kits",
+            "displayFieldIds": [
+              "kit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "gear_id",
+          "type": "linked_record",
+          "label": "Gear",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:gear",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "charge_type",
+          "type": "short_text",
+          "label": "Charge Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_amount_cents",
+          "type": "number",
+          "label": "Unit Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Charges by Charge Type",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "charge_type",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:charges",
+                "titleField": "unit_label",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-003 · Camera & Lens Rental Checkout.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-003-camera-lens-rental-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "kit_id": "kit_id",
+            "allocation": "allocation",
+            "method": "method",
+            "amount_cents": "amount_cents",
+            "reference": "reference",
+            "notes": "notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-003 · Camera & Lens Rental Checkout application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-003 · Camera & Lens Rental Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "kit_id",
+          "type": "linked_record",
+          "label": "Kit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:kits",
+            "displayFieldIds": [
+              "kit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "allocation",
+          "type": "short_text",
+          "label": "Allocation",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-003-camera-lens-rental-app",
+      "name": "FL-003 · Camera & Lens Rental Checkout",
+      "description": "Camera and lens rental house checkout with serialised gear scanning, mount and sensor compatibility checks, side-by-side handover vs return kit comparisons, mid-hire lens substitution preserving per-unit custody history, separate damage and missing-accessory charges, and manual payment tracking.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-003-camera-lens-rental-forms",
+      "name": "FL-003 · Camera & Lens Rental Checkout Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-003 · Camera & Lens Rental Checkout's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-003-camera-lens-rental-app",
+        "linkedSoftnAppId": "@packApp:fl-003-camera-lens-rental-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "gear",
+          "displayName": "Gear",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "productions",
+          "displayName": "Productions",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "kits",
+          "displayName": "Kits",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "kit-members",
+          "displayName": "Kit Members",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "kit-accessories",
+          "displayName": "Kit Accessories",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "handovers",
+          "displayName": "Handovers",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "gear-custody-events",
+          "displayName": "Gear Custody Events",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "charges",
+          "displayName": "Charges",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 8,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_gear",
+          "kind": "chart",
+          "name": "Total Gear",
+          "spec": {
+            "formId": "@pack:gear",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_gear",
+          "kind": "chart",
+          "name": "Gear by Status",
+          "spec": {
+            "formId": "@pack:gear",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_productions",
+          "kind": "chart",
+          "name": "Total Productions",
+          "spec": {
+            "formId": "@pack:productions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_productions",
+          "kind": "chart",
+          "name": "Productions by Status",
+          "spec": {
+            "formId": "@pack:productions",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_kits",
+          "kind": "chart",
+          "name": "Total Kits",
+          "spec": {
+            "formId": "@pack:kits",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_kit_members",
+          "kind": "chart",
+          "name": "Total Kit Members",
+          "spec": {
+            "formId": "@pack:kit-members",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Gear",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:gear",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Gear by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:gear",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Productions",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:productions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Productions by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:productions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Kits",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:kits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Kit Members",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:kit-members",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "gear",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "gear",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "productions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "productions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "kits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "kits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "kit-members",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "kit-members",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "kit-accessories",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "kit-accessories",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "gear-custody-events",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "gear-custody-events",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "gear",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "gear",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "productions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "productions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "kits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "kits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "kit-members",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "kit-members",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "kit-accessories",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "kit-accessories",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "gear-custody-events",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "gear-custody-events",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

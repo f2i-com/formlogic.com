@@ -11,11 +11,11 @@
     "wedding gowns",
     "bridal appointments"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-089-bridal-boutique-fittings.softn",
-  "softnArchiveSha256": "b30f030fa06e6b1e1aefd7c95cf2c5c7cde21284060d7a257ec76648417619aa",
+  "softnArchiveSha256": "1a3d94265feaed01ee1b6f8587baccc72973f527144bb40a8309a87ad268fd38",
   "softnPackAppId": "fl-089-bridal-boutique-fittings-app",
   "formsPackAppId": "fl-089-bridal-boutique-fittings-forms",
   "priceCents": 0,

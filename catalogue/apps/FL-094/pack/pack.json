@@ -13,11 +13,11 @@
     "batch traceability",
     "recall"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-094-product-batch-traceability.softn",
-  "softnArchiveSha256": "4c93ad0306b3144141d65bbc52bd9e2b903ddaabbbd1e529fa3f5627ebca6a04",
+  "softnArchiveSha256": "42fffe5e2501b8132350949fdb5f6b8951bba32ba5ddf8ef39a07cb41c91430d",
   "softnPackAppId": "fl-094-product-batch-traceability-app",
   "formsPackAppId": "fl-094-product-batch-traceability-forms",
   "priceCents": 0,

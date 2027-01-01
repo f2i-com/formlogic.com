@@ -1,2024 +1,2024 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-089-bridal-boutique-fittings",
-        "name": "FL-089 · Bridal Boutique Orders & Dress Fittings (SoftN + Reports)",
-        "description": "Bridal boutique atelier workbench comparing studio sample gowns with made-to-order gown orders, backward wedding-date timelines, late supplier alerts, dress fittings (moving the wedding date flags impossible fittings without silently rebooking them), and manual payments. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-089",
-            "FL-089",
-            "wedding gowns",
-            "bridal appointments",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "gowns",
-            "title": "Gowns",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"gowns\" in FL-089 · Bridal Boutique Orders & Dress Fittings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Gowns",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-089-bridal-boutique-fittings-app",
-                    "table": "gowns",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "style_code": "style_code",
-                        "designer_name": "designer_name",
-                        "gown_name": "gown_name",
-                        "silhouette": "silhouette",
-                        "available_fabrics": "available_fabrics",
-                        "available_colours": "available_colours",
-                        "supplier_lead_weeks": "supplier_lead_weeks",
-                        "retail_price_cents": "retail_price_cents",
-                        "wholesale_cost_cents": "wholesale_cost_cents",
-                        "internal_supplier_notes": "internal_supplier_notes",
-                        "lookbook_url": "lookbook_url",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-089 · Bridal Boutique Orders & Dress Fittings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Gowns",
-                    "description": "Read-only reporting view bound to SQLite table \"gowns\" in FL-089 · Bridal Boutique Orders & Dress Fittings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "style_code",
-                    "type": "short_text",
-                    "label": "Style Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "designer_name",
-                    "type": "short_text",
-                    "label": "Designer Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "gown_name",
-                    "type": "short_text",
-                    "label": "Gown Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "silhouette",
-                    "type": "short_text",
-                    "label": "Silhouette",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "available_fabrics",
-                    "type": "short_text",
-                    "label": "Available Fabrics",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "available_colours",
-                    "type": "short_text",
-                    "label": "Available Colours",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_lead_weeks",
-                    "type": "number",
-                    "label": "Supplier Lead Weeks",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retail_price_cents",
-                    "type": "number",
-                    "label": "Retail Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wholesale_cost_cents",
-                    "type": "number",
-                    "label": "Wholesale Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_supplier_notes",
-                    "type": "long_text",
-                    "label": "Internal Supplier Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lookbook_url",
-                    "type": "url",
-                    "label": "Lookbook URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Gowns",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:gowns",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Gowns by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:gowns",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Gowns",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:gowns",
-                                "titleField": "style_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "samples",
-            "title": "Samples",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"samples\" in FL-089 · Bridal Boutique Orders & Dress Fittings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Samples",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-089-bridal-boutique-fittings-app",
-                    "table": "samples",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "sample_code": "sample_code",
-                        "gown_id": "gown_id",
-                        "sample_size_au": "sample_size_au",
-                        "fabric": "fabric",
-                        "colour": "colour",
-                        "condition_status": "condition_status",
-                        "rack_location": "rack_location",
-                        "internal_care_notes": "internal_care_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-089 · Bridal Boutique Orders & Dress Fittings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Samples",
-                    "description": "Read-only reporting view bound to SQLite table \"samples\" in FL-089 · Bridal Boutique Orders & Dress Fittings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sample_code",
-                    "type": "short_text",
-                    "label": "Sample Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "gown_id",
-                    "type": "linked_record",
-                    "label": "Gown",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:gowns",
-                        "displayFieldIds": [
-                            "style_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "sample_size_au",
-                    "type": "short_text",
-                    "label": "Sample Size Au",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fabric",
-                    "type": "short_text",
-                    "label": "Fabric",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "colour",
-                    "type": "short_text",
-                    "label": "Colour",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_status",
-                    "type": "short_text",
-                    "label": "Condition Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rack_location",
-                    "type": "short_text",
-                    "label": "Rack Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_care_notes",
-                    "type": "long_text",
-                    "label": "Internal Care Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Samples",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:samples",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Samples",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:samples",
-                                "titleField": "sample_code",
-                                "limit": 10,
-                                "subtitleField": "sample_size_au"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "clients",
-            "title": "Clients",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"clients\" in FL-089 · Bridal Boutique Orders & Dress Fittings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Clients",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-089-bridal-boutique-fittings-app",
-                    "table": "clients",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "client_code": "client_code",
-                        "bride_name": "bride_name",
-                        "partner_name": "partner_name",
-                        "email": "email",
-                        "phone": "phone",
-                        "wedding_date": "wedding_date",
-                        "venue_name": "venue_name",
-                        "bust_mm_x10": "bust_mm_x10",
-                        "waist_mm_x10": "waist_mm_x10",
-                        "hip_mm_x10": "hip_mm_x10",
-                        "hollow_to_hem_mm_x10": "hollow_to_hem_mm_x10",
-                        "owner_user_id": "owner_user_id",
-                        "internal_consultant_notes": "internal_consultant_notes",
-                        "status": "status",
-                        "billing_email": "billing_email"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-089 · Bridal Boutique Orders & Dress Fittings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Clients",
-                    "description": "Read-only reporting view bound to SQLite table \"clients\" in FL-089 · Bridal Boutique Orders & Dress Fittings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_code",
-                    "type": "short_text",
-                    "label": "Client Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bride_name",
-                    "type": "short_text",
-                    "label": "Bride Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "partner_name",
-                    "type": "short_text",
-                    "label": "Partner Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wedding_date",
-                    "type": "date",
-                    "label": "Wedding Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_name",
-                    "type": "short_text",
-                    "label": "Venue Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bust_mm_x10",
-                    "type": "number",
-                    "label": "Bust Mm X10",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "waist_mm_x10",
-                    "type": "number",
-                    "label": "Waist Mm X10",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hip_mm_x10",
-                    "type": "number",
-                    "label": "Hip Mm X10",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hollow_to_hem_mm_x10",
-                    "type": "number",
-                    "label": "Hollow To Hem Mm X10",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_consultant_notes",
-                    "type": "long_text",
-                    "label": "Internal Consultant Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_email",
-                    "type": "email",
-                    "label": "Billing Email",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Clients",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Clients by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Clients",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:clients",
-                                "titleField": "client_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "orders",
-            "title": "Orders",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-089 · Bridal Boutique Orders & Dress Fittings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Orders",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-089-bridal-boutique-fittings-app",
-                    "table": "orders",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_ref": "order_ref",
-                        "client_id": "client_id",
-                        "gown_id": "gown_id",
-                        "compared_sample_id": "compared_sample_id",
-                        "owner_user_id": "owner_user_id",
-                        "order_date": "order_date",
-                        "wedding_date": "wedding_date",
-                        "order_type": "order_type",
-                        "ordered_size_au": "ordered_size_au",
-                        "chosen_fabric": "chosen_fabric",
-                        "chosen_colour": "chosen_colour",
-                        "supplier_po_ref": "supplier_po_ref",
-                        "supplier_delivery_date": "supplier_delivery_date",
-                        "gown_arrived_date": "gown_arrived_date",
-                        "locked_retail_price_cents": "locked_retail_price_cents",
-                        "locked_wholesale_cost_cents": "locked_wholesale_cost_cents",
-                        "rush_fee_cents": "rush_fee_cents",
-                        "alterations_allowance_cents": "alterations_allowance_cents",
-                        "subtotal_cents": "subtotal_cents",
-                        "gst_cents": "gst_cents",
-                        "total_inc_gst_cents": "total_inc_gst_cents",
-                        "status": "status",
-                        "client_notes": "client_notes",
-                        "internal_notes": "internal_notes",
-                        "cancellation_reason": "cancellation_reason",
-                        "cancelled_at": "cancelled_at",
-                        "collected_at": "collected_at",
-                        "supplier_tracking_url": "supplier_tracking_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-089 · Bridal Boutique Orders & Dress Fittings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Orders",
-                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-089 · Bridal Boutique Orders & Dress Fittings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_ref",
-                    "type": "short_text",
-                    "label": "Order Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "client_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "gown_id",
-                    "type": "linked_record",
-                    "label": "Gown",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:gowns",
-                        "displayFieldIds": [
-                            "style_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "compared_sample_id",
-                    "type": "short_text",
-                    "label": "Compared Sample",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_date",
-                    "type": "date",
-                    "label": "Order Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "wedding_date",
-                    "type": "date",
-                    "label": "Wedding Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "order_type",
-                    "type": "short_text",
-                    "label": "Order Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ordered_size_au",
-                    "type": "short_text",
-                    "label": "Ordered Size Au",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "chosen_fabric",
-                    "type": "short_text",
-                    "label": "Chosen Fabric",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "chosen_colour",
-                    "type": "short_text",
-                    "label": "Chosen Colour",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_po_ref",
-                    "type": "short_text",
-                    "label": "Supplier PO Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_delivery_date",
-                    "type": "date",
-                    "label": "Supplier Delivery Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "gown_arrived_date",
-                    "type": "date",
-                    "label": "Gown Arrived Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_retail_price_cents",
-                    "type": "number",
-                    "label": "Locked Retail Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_wholesale_cost_cents",
-                    "type": "number",
-                    "label": "Locked Wholesale Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rush_fee_cents",
-                    "type": "number",
-                    "label": "Rush Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "alterations_allowance_cents",
-                    "type": "number",
-                    "label": "Alterations Allowance (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_cents",
-                    "type": "number",
-                    "label": "Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_inc_gst_cents",
-                    "type": "number",
-                    "label": "Total Inc GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_notes",
-                    "type": "long_text",
-                    "label": "Client Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancellation_reason",
-                    "type": "long_text",
-                    "label": "Cancellation Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_at",
-                    "type": "short_text",
-                    "label": "Collected At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_tracking_url",
-                    "type": "url",
-                    "label": "Supplier Tracking URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Orders by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:orders",
-                                "titleField": "order_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "fittings",
-            "title": "Fittings",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"fittings\" in FL-089 · Bridal Boutique Orders & Dress Fittings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Fittings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-089-bridal-boutique-fittings-app",
-                    "table": "fittings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "fitting_code": "fitting_code",
-                        "order_id": "order_id",
-                        "client_id": "client_id",
-                        "owner_user_id": "owner_user_id",
-                        "fitting_stage": "fitting_stage",
-                        "fitting_date": "fitting_date",
-                        "fitting_time": "fitting_time",
-                        "consultant_name": "consultant_name",
-                        "seamstress_name": "seamstress_name",
-                        "status": "status",
-                        "is_impossible": "is_impossible",
-                        "conflict_reason": "conflict_reason",
-                        "rescheduled_from_date": "rescheduled_from_date",
-                        "client_notes": "client_notes",
-                        "internal_fitting_notes": "internal_fitting_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-089 · Bridal Boutique Orders & Dress Fittings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Fittings",
-                    "description": "Read-only reporting view bound to SQLite table \"fittings\" in FL-089 · Bridal Boutique Orders & Dress Fittings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fitting_code",
-                    "type": "short_text",
-                    "label": "Fitting Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "order_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "client_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fitting_stage",
-                    "type": "short_text",
-                    "label": "Fitting Stage",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fitting_date",
-                    "type": "date",
-                    "label": "Fitting Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "fitting_time",
-                    "type": "time",
-                    "label": "Fitting Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "consultant_name",
-                    "type": "short_text",
-                    "label": "Consultant Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seamstress_name",
-                    "type": "short_text",
-                    "label": "Seamstress Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_impossible",
-                    "type": "number",
-                    "label": "Is Impossible",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "conflict_reason",
-                    "type": "long_text",
-                    "label": "Conflict Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rescheduled_from_date",
-                    "type": "date",
-                    "label": "Rescheduled From Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_notes",
-                    "type": "long_text",
-                    "label": "Client Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_fitting_notes",
-                    "type": "long_text",
-                    "label": "Internal Fitting Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Fittings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:fittings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Fittings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:fittings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Fittings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:fittings",
-                                "titleField": "fitting_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "deadlines",
-            "title": "Deadlines",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"deadlines\" in FL-089 · Bridal Boutique Orders & Dress Fittings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Deadlines",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-089-bridal-boutique-fittings-app",
-                    "table": "deadlines",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_id": "order_id",
-                        "client_id": "client_id",
-                        "owner_user_id": "owner_user_id",
-                        "milestone_key": "milestone_key",
-                        "milestone_label": "milestone_label",
-                        "target_date": "target_date",
-                        "days_before_wedding": "days_before_wedding",
-                        "status": "status",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-089 · Bridal Boutique Orders & Dress Fittings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Deadlines",
-                    "description": "Read-only reporting view bound to SQLite table \"deadlines\" in FL-089 · Bridal Boutique Orders & Dress Fittings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "order_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "client_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "milestone_key",
-                    "type": "short_text",
-                    "label": "Milestone Key",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "milestone_label",
-                    "type": "short_text",
-                    "label": "Milestone Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "target_date",
-                    "type": "date",
-                    "label": "Target Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "days_before_wedding",
-                    "type": "number",
-                    "label": "Days Before Wedding",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Deadlines",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:deadlines",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Deadlines by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:deadlines",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Deadlines",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:deadlines",
-                                "titleField": "milestone_label",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-089 · Bridal Boutique Orders & Dress Fittings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-089-bridal-boutique-fittings-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_id": "order_id",
-                        "client_id": "client_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference_no": "reference_no",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-089 · Bridal Boutique Orders & Dress Fittings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-089 · Bridal Boutique Orders & Dress Fittings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "order_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "client_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_no",
-                    "type": "short_text",
-                    "label": "Reference No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference_no",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-089-bridal-boutique-fittings-app",
-            "name": "FL-089 · Bridal Boutique Orders & Dress Fittings",
-            "description": "Bridal boutique atelier workbench comparing studio sample gowns with made-to-order gown orders, backward wedding-date timelines, late supplier alerts, dress fittings (moving the wedding date flags impossible fittings without silently rebooking them), and manual payments.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-089-bridal-boutique-fittings-forms",
-            "name": "FL-089 · Bridal Boutique Orders & Dress Fittings Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-089 · Bridal Boutique Orders & Dress Fittings's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-089-bridal-boutique-fittings-app",
-                "linkedSoftnAppId": "@packApp:fl-089-bridal-boutique-fittings-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "gowns",
-                    "displayName": "Gowns",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "samples",
-                    "displayName": "Samples",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "clients",
-                    "displayName": "Clients",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "orders",
-                    "displayName": "Orders",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "fittings",
-                    "displayName": "Fittings",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "deadlines",
-                    "displayName": "Deadlines",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_gowns",
-                    "kind": "chart",
-                    "name": "Total Gowns",
-                    "spec": {
-                        "formId": "@pack:gowns",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_gowns",
-                    "kind": "chart",
-                    "name": "Gowns by Status",
-                    "spec": {
-                        "formId": "@pack:gowns",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_samples",
-                    "kind": "chart",
-                    "name": "Total Samples",
-                    "spec": {
-                        "formId": "@pack:samples",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "kpi_clients",
-                    "kind": "chart",
-                    "name": "Total Clients",
-                    "spec": {
-                        "formId": "@pack:clients",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_orders",
-                    "kind": "chart",
-                    "name": "Total Orders",
-                    "spec": {
-                        "formId": "@pack:orders",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Gowns",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:gowns",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Gowns by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:gowns",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Samples",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:samples",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Clients",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Orders",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "gowns",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "gowns",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "samples",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "samples",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "fittings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "fittings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "deadlines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "deadlines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "gowns",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "gowns",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "samples",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "samples",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "fittings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "fittings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "deadlines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "deadlines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-089-bridal-boutique-fittings",
+    "name": "FL-089 · Bridal Boutique Orders & Dress Fittings (SoftN + Reports)",
+    "description": "Bridal boutique atelier workbench comparing studio sample gowns with made-to-order gown orders, backward wedding-date timelines, late supplier alerts, dress fittings (moving the wedding date flags impossible fittings without silently rebooking them), and manual payments. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-089",
+      "FL-089",
+      "wedding gowns",
+      "bridal appointments",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "gowns",
+      "title": "Gowns",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"gowns\" in FL-089 · Bridal Boutique Orders & Dress Fittings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Gowns",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-089-bridal-boutique-fittings-app",
+          "table": "gowns",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "style_code": "style_code",
+            "designer_name": "designer_name",
+            "gown_name": "gown_name",
+            "silhouette": "silhouette",
+            "available_fabrics": "available_fabrics",
+            "available_colours": "available_colours",
+            "supplier_lead_weeks": "supplier_lead_weeks",
+            "retail_price_cents": "retail_price_cents",
+            "wholesale_cost_cents": "wholesale_cost_cents",
+            "internal_supplier_notes": "internal_supplier_notes",
+            "lookbook_url": "lookbook_url",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-089 · Bridal Boutique Orders & Dress Fittings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Gowns",
+          "description": "Read-only reporting view bound to SQLite table \"gowns\" in FL-089 · Bridal Boutique Orders & Dress Fittings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "style_code",
+          "type": "short_text",
+          "label": "Style Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "designer_name",
+          "type": "short_text",
+          "label": "Designer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gown_name",
+          "type": "short_text",
+          "label": "Gown Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "silhouette",
+          "type": "short_text",
+          "label": "Silhouette",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "available_fabrics",
+          "type": "short_text",
+          "label": "Available Fabrics",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "available_colours",
+          "type": "short_text",
+          "label": "Available Colours",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_lead_weeks",
+          "type": "number",
+          "label": "Supplier Lead Weeks",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retail_price_cents",
+          "type": "number",
+          "label": "Retail Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wholesale_cost_cents",
+          "type": "number",
+          "label": "Wholesale Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_supplier_notes",
+          "type": "long_text",
+          "label": "Internal Supplier Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lookbook_url",
+          "type": "url",
+          "label": "Lookbook URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Gowns",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:gowns",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Gowns by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:gowns",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Gowns",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:gowns",
+                "titleField": "style_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "samples",
+      "title": "Samples",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"samples\" in FL-089 · Bridal Boutique Orders & Dress Fittings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Samples",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-089-bridal-boutique-fittings-app",
+          "table": "samples",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "sample_code": "sample_code",
+            "gown_id": "gown_id",
+            "sample_size_au": "sample_size_au",
+            "fabric": "fabric",
+            "colour": "colour",
+            "condition_status": "condition_status",
+            "rack_location": "rack_location",
+            "internal_care_notes": "internal_care_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-089 · Bridal Boutique Orders & Dress Fittings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Samples",
+          "description": "Read-only reporting view bound to SQLite table \"samples\" in FL-089 · Bridal Boutique Orders & Dress Fittings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sample_code",
+          "type": "short_text",
+          "label": "Sample Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gown_id",
+          "type": "linked_record",
+          "label": "Gown",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:gowns",
+            "displayFieldIds": [
+              "style_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "sample_size_au",
+          "type": "short_text",
+          "label": "Sample Size Au",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fabric",
+          "type": "short_text",
+          "label": "Fabric",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "colour",
+          "type": "short_text",
+          "label": "Colour",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_status",
+          "type": "short_text",
+          "label": "Condition Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rack_location",
+          "type": "short_text",
+          "label": "Rack Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_care_notes",
+          "type": "long_text",
+          "label": "Internal Care Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Samples",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:samples",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Samples",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:samples",
+                "titleField": "sample_code",
+                "limit": 10,
+                "subtitleField": "sample_size_au"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "clients",
+      "title": "Clients",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"clients\" in FL-089 · Bridal Boutique Orders & Dress Fittings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Clients",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-089-bridal-boutique-fittings-app",
+          "table": "clients",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "client_code": "client_code",
+            "bride_name": "bride_name",
+            "partner_name": "partner_name",
+            "email": "email",
+            "phone": "phone",
+            "wedding_date": "wedding_date",
+            "venue_name": "venue_name",
+            "bust_mm_x10": "bust_mm_x10",
+            "waist_mm_x10": "waist_mm_x10",
+            "hip_mm_x10": "hip_mm_x10",
+            "hollow_to_hem_mm_x10": "hollow_to_hem_mm_x10",
+            "owner_user_id": "owner_user_id",
+            "internal_consultant_notes": "internal_consultant_notes",
+            "status": "status",
+            "billing_email": "billing_email"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-089 · Bridal Boutique Orders & Dress Fittings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Clients",
+          "description": "Read-only reporting view bound to SQLite table \"clients\" in FL-089 · Bridal Boutique Orders & Dress Fittings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_code",
+          "type": "short_text",
+          "label": "Client Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bride_name",
+          "type": "short_text",
+          "label": "Bride Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "partner_name",
+          "type": "short_text",
+          "label": "Partner Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wedding_date",
+          "type": "date",
+          "label": "Wedding Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "venue_name",
+          "type": "short_text",
+          "label": "Venue Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bust_mm_x10",
+          "type": "number",
+          "label": "Bust Mm X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waist_mm_x10",
+          "type": "number",
+          "label": "Waist Mm X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hip_mm_x10",
+          "type": "number",
+          "label": "Hip Mm X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hollow_to_hem_mm_x10",
+          "type": "number",
+          "label": "Hollow To Hem Mm X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_consultant_notes",
+          "type": "long_text",
+          "label": "Internal Consultant Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_email",
+          "type": "email",
+          "label": "Billing Email",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Clients",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Clients by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Clients",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:clients",
+                "titleField": "client_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "orders",
+      "title": "Orders",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-089 · Bridal Boutique Orders & Dress Fittings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Orders",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-089-bridal-boutique-fittings-app",
+          "table": "orders",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_ref": "order_ref",
+            "client_id": "client_id",
+            "gown_id": "gown_id",
+            "compared_sample_id": "compared_sample_id",
+            "owner_user_id": "owner_user_id",
+            "order_date": "order_date",
+            "wedding_date": "wedding_date",
+            "order_type": "order_type",
+            "ordered_size_au": "ordered_size_au",
+            "chosen_fabric": "chosen_fabric",
+            "chosen_colour": "chosen_colour",
+            "supplier_po_ref": "supplier_po_ref",
+            "supplier_delivery_date": "supplier_delivery_date",
+            "gown_arrived_date": "gown_arrived_date",
+            "locked_retail_price_cents": "locked_retail_price_cents",
+            "locked_wholesale_cost_cents": "locked_wholesale_cost_cents",
+            "rush_fee_cents": "rush_fee_cents",
+            "alterations_allowance_cents": "alterations_allowance_cents",
+            "subtotal_cents": "subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_inc_gst_cents": "total_inc_gst_cents",
+            "status": "status",
+            "client_notes": "client_notes",
+            "internal_notes": "internal_notes",
+            "cancellation_reason": "cancellation_reason",
+            "cancelled_at": "cancelled_at",
+            "collected_at": "collected_at",
+            "supplier_tracking_url": "supplier_tracking_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-089 · Bridal Boutique Orders & Dress Fittings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Orders",
+          "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-089 · Bridal Boutique Orders & Dress Fittings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_ref",
+          "type": "short_text",
+          "label": "Order Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "gown_id",
+          "type": "linked_record",
+          "label": "Gown",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:gowns",
+            "displayFieldIds": [
+              "style_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "compared_sample_id",
+          "type": "short_text",
+          "label": "Compared Sample",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_date",
+          "type": "date",
+          "label": "Order Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "wedding_date",
+          "type": "date",
+          "label": "Wedding Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "order_type",
+          "type": "short_text",
+          "label": "Order Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ordered_size_au",
+          "type": "short_text",
+          "label": "Ordered Size Au",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "chosen_fabric",
+          "type": "short_text",
+          "label": "Chosen Fabric",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "chosen_colour",
+          "type": "short_text",
+          "label": "Chosen Colour",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_po_ref",
+          "type": "short_text",
+          "label": "Supplier PO Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_delivery_date",
+          "type": "date",
+          "label": "Supplier Delivery Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gown_arrived_date",
+          "type": "date",
+          "label": "Gown Arrived Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_retail_price_cents",
+          "type": "number",
+          "label": "Locked Retail Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_wholesale_cost_cents",
+          "type": "number",
+          "label": "Locked Wholesale Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rush_fee_cents",
+          "type": "number",
+          "label": "Rush Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "alterations_allowance_cents",
+          "type": "number",
+          "label": "Alterations Allowance (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_inc_gst_cents",
+          "type": "number",
+          "label": "Total Inc GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_notes",
+          "type": "long_text",
+          "label": "Client Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancellation_reason",
+          "type": "long_text",
+          "label": "Cancellation Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_at",
+          "type": "short_text",
+          "label": "Collected At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_tracking_url",
+          "type": "url",
+          "label": "Supplier Tracking URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Orders",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Orders by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Orders",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:orders",
+                "titleField": "order_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "fittings",
+      "title": "Fittings",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"fittings\" in FL-089 · Bridal Boutique Orders & Dress Fittings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Fittings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-089-bridal-boutique-fittings-app",
+          "table": "fittings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "fitting_code": "fitting_code",
+            "order_id": "order_id",
+            "client_id": "client_id",
+            "owner_user_id": "owner_user_id",
+            "fitting_stage": "fitting_stage",
+            "fitting_date": "fitting_date",
+            "fitting_time": "fitting_time",
+            "consultant_name": "consultant_name",
+            "seamstress_name": "seamstress_name",
+            "status": "status",
+            "is_impossible": "is_impossible",
+            "conflict_reason": "conflict_reason",
+            "rescheduled_from_date": "rescheduled_from_date",
+            "client_notes": "client_notes",
+            "internal_fitting_notes": "internal_fitting_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-089 · Bridal Boutique Orders & Dress Fittings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Fittings",
+          "description": "Read-only reporting view bound to SQLite table \"fittings\" in FL-089 · Bridal Boutique Orders & Dress Fittings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fitting_code",
+          "type": "short_text",
+          "label": "Fitting Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "order_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fitting_stage",
+          "type": "short_text",
+          "label": "Fitting Stage",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fitting_date",
+          "type": "date",
+          "label": "Fitting Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fitting_time",
+          "type": "time",
+          "label": "Fitting Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "consultant_name",
+          "type": "short_text",
+          "label": "Consultant Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seamstress_name",
+          "type": "short_text",
+          "label": "Seamstress Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_impossible",
+          "type": "number",
+          "label": "Is Impossible",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "conflict_reason",
+          "type": "long_text",
+          "label": "Conflict Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rescheduled_from_date",
+          "type": "date",
+          "label": "Rescheduled From Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_notes",
+          "type": "long_text",
+          "label": "Client Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_fitting_notes",
+          "type": "long_text",
+          "label": "Internal Fitting Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Fittings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fittings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Fittings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fittings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Fittings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:fittings",
+                "titleField": "fitting_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "deadlines",
+      "title": "Deadlines",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"deadlines\" in FL-089 · Bridal Boutique Orders & Dress Fittings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Deadlines",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-089-bridal-boutique-fittings-app",
+          "table": "deadlines",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_id": "order_id",
+            "client_id": "client_id",
+            "owner_user_id": "owner_user_id",
+            "milestone_key": "milestone_key",
+            "milestone_label": "milestone_label",
+            "target_date": "target_date",
+            "days_before_wedding": "days_before_wedding",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": null,
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-089 · Bridal Boutique Orders & Dress Fittings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Deadlines",
+          "description": "Read-only reporting view bound to SQLite table \"deadlines\" in FL-089 · Bridal Boutique Orders & Dress Fittings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "order_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "milestone_key",
+          "type": "short_text",
+          "label": "Milestone Key",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "milestone_label",
+          "type": "short_text",
+          "label": "Milestone Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "target_date",
+          "type": "date",
+          "label": "Target Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "days_before_wedding",
+          "type": "number",
+          "label": "Days Before Wedding",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Deadlines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:deadlines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Deadlines by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:deadlines",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Deadlines",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:deadlines",
+                "titleField": "milestone_label",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-089 · Bridal Boutique Orders & Dress Fittings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-089-bridal-boutique-fittings-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_id": "order_id",
+            "client_id": "client_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference_no": "reference_no",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-089 · Bridal Boutique Orders & Dress Fittings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-089 · Bridal Boutique Orders & Dress Fittings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "order_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_no",
+          "type": "short_text",
+          "label": "Reference No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference_no",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-089-bridal-boutique-fittings-app",
+      "name": "FL-089 · Bridal Boutique Orders & Dress Fittings",
+      "description": "Bridal boutique atelier workbench comparing studio sample gowns with made-to-order gown orders, backward wedding-date timelines, late supplier alerts, dress fittings (moving the wedding date flags impossible fittings without silently rebooking them), and manual payments.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-089-bridal-boutique-fittings-forms",
+      "name": "FL-089 · Bridal Boutique Orders & Dress Fittings Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-089 · Bridal Boutique Orders & Dress Fittings's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-089-bridal-boutique-fittings-app",
+        "linkedSoftnAppId": "@packApp:fl-089-bridal-boutique-fittings-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "gowns",
+          "displayName": "Gowns",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "samples",
+          "displayName": "Samples",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "clients",
+          "displayName": "Clients",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "orders",
+          "displayName": "Orders",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "fittings",
+          "displayName": "Fittings",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "deadlines",
+          "displayName": "Deadlines",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_gowns",
+          "kind": "chart",
+          "name": "Total Gowns",
+          "spec": {
+            "formId": "@pack:gowns",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_gowns",
+          "kind": "chart",
+          "name": "Gowns by Status",
+          "spec": {
+            "formId": "@pack:gowns",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_samples",
+          "kind": "chart",
+          "name": "Total Samples",
+          "spec": {
+            "formId": "@pack:samples",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "kpi_clients",
+          "kind": "chart",
+          "name": "Total Clients",
+          "spec": {
+            "formId": "@pack:clients",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_orders",
+          "kind": "chart",
+          "name": "Total Orders",
+          "spec": {
+            "formId": "@pack:orders",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Gowns",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:gowns",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Gowns by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:gowns",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Samples",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:samples",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Clients",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Orders",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "gowns",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "gowns",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "samples",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "samples",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "fittings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fittings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "deadlines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "deadlines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "gowns",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "gowns",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "samples",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "samples",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "fittings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fittings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "deadlines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "deadlines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -11,11 +11,11 @@
     "demountables",
     "temporary buildings"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-009-portable-building-hire.softn",
-  "softnArchiveSha256": "6809c195c2064252b9bf8d22deedfc9ac8760ca2faa7dbfe89b632a3b452ad28",
+  "softnArchiveSha256": "c6df0a9357cf817bca14ad6a7ed54b0b058c936c9d1115a950747f20d891a27e",
   "softnPackAppId": "fl-009-portable-building-hire-app",
   "formsPackAppId": "fl-009-portable-building-hire-forms",
   "priceCents": 0,

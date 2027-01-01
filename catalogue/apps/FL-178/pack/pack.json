@@ -13,11 +13,11 @@
     "standings",
     "handicap"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-178-bowling-league-standings.softn",
-  "softnArchiveSha256": "91876234ac8fd4b8fef4bf59beb898a2f39ed030f4485ecfa7723171465cb995",
+  "softnArchiveSha256": "007331c1c9e800faa14394289c7835c17f177d49ead857b34aca9b61726b27a8",
   "softnPackAppId": "fl-178-bowling-league-standings-app",
   "formsPackAppId": "fl-178-bowling-league-standings-forms",
   "priceCents": 0,

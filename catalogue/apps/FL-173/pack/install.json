@@ -1,2482 +1,2482 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-173-golf-competition-tee-sheets",
-        "name": "FL-173 · Golf Competition Tee Sheets & Results (SoftN + Reports)",
-        "description": "Golf club competition tee sheet, group allocation, and hole-by-hole scorecard manager enforcing strictly blank (NULL) unentered holes so missing holes never improve a player's gross, net, or Stableford total, blocking incomplete card finalisation and publication, tracking preferred partners, withdrawals, score corrections, manual entry payments, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-173",
-            "FL-173",
-            "golf day",
-            "tee time bookings",
-            "tee sheets",
-            "scorecard",
-            "stableford",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "competitions",
-            "title": "Competitions",
-            "icon": "Flag",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"competitions\" in FL-173 · Golf Competition Tee Sheets & Results.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Competitions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
-                    "table": "competitions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "competition_code": "competition_code",
-                        "name": "name",
-                        "comp_date": "comp_date",
-                        "format_1": "format",
-                        "holes_count": "holes_count",
-                        "course_name": "course_name",
-                        "tee_marker": "tee_marker",
-                        "entry_fee_cents": "entry_fee_cents",
-                        "prize_pool_cents": "prize_pool_cents",
-                        "published_at": "published_at",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Competitions",
-                    "description": "Read-only reporting view bound to SQLite table \"competitions\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "competition_code",
-                    "type": "short_text",
-                    "label": "Competition Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "comp_date",
-                    "type": "date",
-                    "label": "Comp Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "format_1",
-                    "type": "short_text",
-                    "label": "Format",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "holes_count",
-                    "type": "number",
-                    "label": "Holes Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "course_name",
-                    "type": "short_text",
-                    "label": "Course Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tee_marker",
-                    "type": "short_text",
-                    "label": "Tee Marker",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_fee_cents",
-                    "type": "number",
-                    "label": "Entry Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "prize_pool_cents",
-                    "type": "number",
-                    "label": "Prize Pool (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "published_at",
-                    "type": "short_text",
-                    "label": "Published At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Competitions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:competitions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Competitions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:competitions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Competitions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:competitions",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "course-holes",
-            "title": "Course Holes",
-            "icon": "Flag",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"course_holes\" in FL-173 · Golf Competition Tee Sheets & Results.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Course Holes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
-                    "table": "course_holes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "competition_id": "competition_id",
-                        "hole_number": "hole_number",
-                        "par": "par",
-                        "stroke_index": "stroke_index",
-                        "length_metres": "length_metres"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Course Holes",
-                    "description": "Read-only reporting view bound to SQLite table \"course_holes\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "competition_id",
-                    "type": "linked_record",
-                    "label": "Competition",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:competitions",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "hole_number",
-                    "type": "number",
-                    "label": "Hole Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "par",
-                    "type": "number",
-                    "label": "Par",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "stroke_index",
-                    "type": "number",
-                    "label": "Stroke Index",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "length_metres",
-                    "type": "number",
-                    "label": "Length Metres",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Course Holes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:course-holes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Course Holes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:course-holes",
-                                "titleField": "hole_number",
-                                "limit": 10,
-                                "subtitleField": "par"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "players",
-            "title": "Players",
-            "icon": "Flag",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"players\" in FL-173 · Golf Competition Tee Sheets & Results.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Players",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
-                    "table": "players",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "player_code": "player_code",
-                        "full_name": "full_name",
-                        "golflink_number": "golflink_number",
-                        "home_club": "home_club",
-                        "handicap_tenths": "handicap_tenths",
-                        "daily_handicap": "daily_handicap",
-                        "preferred_partner_notes": "preferred_partner_notes",
-                        "owner_user_id": "owner_user_id",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "profile_url": "profile_url",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Players",
-                    "description": "Read-only reporting view bound to SQLite table \"players\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "player_code",
-                    "type": "short_text",
-                    "label": "Player Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "golflink_number",
-                    "type": "short_text",
-                    "label": "Golflink Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "home_club",
-                    "type": "short_text",
-                    "label": "Home Club",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handicap_tenths",
-                    "type": "number",
-                    "label": "Handicap Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "daily_handicap",
-                    "type": "number",
-                    "label": "Daily Handicap",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_partner_notes",
-                    "type": "long_text",
-                    "label": "Preferred Partner Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "profile_url",
-                    "type": "url",
-                    "label": "Profile URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Players",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:players",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Players by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:players",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Players",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:players",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "tee-groups",
-            "title": "Tee Groups",
-            "icon": "Flag",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"tee_groups\" in FL-173 · Golf Competition Tee Sheets & Results.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Tee Groups",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
-                    "table": "tee_groups",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "group_code": "group_code",
-                        "competition_id": "competition_id",
-                        "tee_time": "tee_time",
-                        "tee_min": "tee_min",
-                        "starting_tee": "starting_tee",
-                        "max_players": "max_players",
-                        "marshal_notes": "marshal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Tee Groups",
-                    "description": "Read-only reporting view bound to SQLite table \"tee_groups\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "group_code",
-                    "type": "short_text",
-                    "label": "Group Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "competition_id",
-                    "type": "linked_record",
-                    "label": "Competition",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:competitions",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "tee_time",
-                    "type": "time",
-                    "label": "Tee Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "tee_min",
-                    "type": "number",
-                    "label": "Tee Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "starting_tee",
-                    "type": "short_text",
-                    "label": "Starting Tee",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_players",
-                    "type": "number",
-                    "label": "Max Players",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "marshal_notes",
-                    "type": "long_text",
-                    "label": "Marshal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Tee Groups",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tee-groups",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Tee Groups by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tee-groups",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Tee Groups",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:tee-groups",
-                                "titleField": "group_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "starts",
-            "title": "Starts",
-            "icon": "Flag",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"starts\" in FL-173 · Golf Competition Tee Sheets & Results.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Starts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
-                    "table": "starts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "start_code": "start_code",
-                        "competition_id": "competition_id",
-                        "tee_group_id": "tee_group_id",
-                        "player_id": "player_id",
-                        "owner_user_id": "owner_user_id",
-                        "preferred_partner_name": "preferred_partner_name",
-                        "preferred_partner_player_id": "preferred_partner_player_id",
-                        "cart_requested": "cart_requested",
-                        "entry_fee_cents": "entry_fee_cents",
-                        "withdraw_reason": "withdraw_reason",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Starts",
-                    "description": "Read-only reporting view bound to SQLite table \"starts\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_code",
-                    "type": "short_text",
-                    "label": "Start Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "competition_id",
-                    "type": "linked_record",
-                    "label": "Competition",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:competitions",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "tee_group_id",
-                    "type": "linked_record",
-                    "label": "Tee Group",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:tee-groups",
-                        "displayFieldIds": [
-                            "group_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_partner_name",
-                    "type": "short_text",
-                    "label": "Preferred Partner Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_partner_player_id",
-                    "type": "short_text",
-                    "label": "Preferred Partner Player",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cart_requested",
-                    "type": "number",
-                    "label": "Cart Requested",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_fee_cents",
-                    "type": "number",
-                    "label": "Entry Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "withdraw_reason",
-                    "type": "long_text",
-                    "label": "Withdraw Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Starts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:starts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Starts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:starts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Starts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:starts",
-                                "titleField": "start_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "cards",
-            "title": "Cards",
-            "icon": "Flag",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"cards\" in FL-173 · Golf Competition Tee Sheets & Results.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Cards",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
-                    "table": "cards",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "card_code": "card_code",
-                        "competition_id": "competition_id",
-                        "start_id": "start_id",
-                        "player_id": "player_id",
-                        "owner_user_id": "owner_user_id",
-                        "daily_handicap": "daily_handicap",
-                        "holes_completed": "holes_completed",
-                        "completed_par": "completed_par",
-                        "gross_total": "gross_total",
-                        "gross_to_par": "gross_to_par",
-                        "net_total": "net_total",
-                        "net_to_par": "net_to_par",
-                        "stableford_total": "stableford_total",
-                        "marker_name": "marker_name",
-                        "submitted_at": "submitted_at",
-                        "verified_at": "verified_at",
-                        "dq_reason": "dq_reason",
-                        "notes": "notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "correction_count": "correction_count"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Cards",
-                    "description": "Read-only reporting view bound to SQLite table \"cards\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "card_code",
-                    "type": "short_text",
-                    "label": "Card Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "competition_id",
-                    "type": "linked_record",
-                    "label": "Competition",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:competitions",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "start_id",
-                    "type": "linked_record",
-                    "label": "Start",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:starts",
-                        "displayFieldIds": [
-                            "start_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "daily_handicap",
-                    "type": "number",
-                    "label": "Daily Handicap",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "holes_completed",
-                    "type": "number",
-                    "label": "Holes Completed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_par",
-                    "type": "number",
-                    "label": "Completed Par",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gross_total",
-                    "type": "number",
-                    "label": "Gross Total",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gross_to_par",
-                    "type": "number",
-                    "label": "Gross To Par",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "net_total",
-                    "type": "number",
-                    "label": "Net Total",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "net_to_par",
-                    "type": "number",
-                    "label": "Net To Par",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stableford_total",
-                    "type": "number",
-                    "label": "Stableford Total",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "marker_name",
-                    "type": "short_text",
-                    "label": "Marker Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "submitted_at",
-                    "type": "short_text",
-                    "label": "Submitted At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "verified_at",
-                    "type": "short_text",
-                    "label": "Verified At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dq_reason",
-                    "type": "long_text",
-                    "label": "Dq Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "correction_count",
-                    "type": "number",
-                    "label": "Correction Count",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Cards",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:cards",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Cards by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:cards",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Cards",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:cards",
-                                "titleField": "card_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "scores",
-            "title": "Scores",
-            "icon": "Flag",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"scores\" in FL-173 · Golf Competition Tee Sheets & Results.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Scores",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
-                    "table": "scores",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "card_id": "card_id",
-                        "competition_id": "competition_id",
-                        "player_id": "player_id",
-                        "owner_user_id": "owner_user_id",
-                        "hole_number": "hole_number",
-                        "strokes": "strokes",
-                        "par": "par",
-                        "stroke_index": "stroke_index",
-                        "handicap_strokes": "handicap_strokes",
-                        "net_strokes": "net_strokes",
-                        "stableford_points": "stableford_points",
-                        "updated_by": "updated_by"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Scores",
-                    "description": "Read-only reporting view bound to SQLite table \"scores\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "card_id",
-                    "type": "linked_record",
-                    "label": "Card",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:cards",
-                        "displayFieldIds": [
-                            "card_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "competition_id",
-                    "type": "linked_record",
-                    "label": "Competition",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:competitions",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hole_number",
-                    "type": "number",
-                    "label": "Hole Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "strokes",
-                    "type": "number",
-                    "label": "Strokes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "par",
-                    "type": "number",
-                    "label": "Par",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "stroke_index",
-                    "type": "number",
-                    "label": "Stroke Index",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "handicap_strokes",
-                    "type": "number",
-                    "label": "Handicap Strokes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "net_strokes",
-                    "type": "number",
-                    "label": "Net Strokes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stableford_points",
-                    "type": "number",
-                    "label": "Stableford Points",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "updated_by",
-                    "type": "short_text",
-                    "label": "Updated By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Scores",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:scores",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Scores",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:scores",
-                                "titleField": "hole_number",
-                                "limit": 10,
-                                "subtitleField": "strokes"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "score-corrections",
-            "title": "Score Corrections",
-            "icon": "Flag",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"score_corrections\" in FL-173 · Golf Competition Tee Sheets & Results.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Score Corrections",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
-                    "table": "score_corrections",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "correction_code": "correction_code",
-                        "card_id": "card_id",
-                        "competition_id": "competition_id",
-                        "player_id": "player_id",
-                        "owner_user_id": "owner_user_id",
-                        "hole_number": "hole_number",
-                        "previous_strokes": "previous_strokes",
-                        "new_strokes": "new_strokes",
-                        "reason": "reason",
-                        "corrected_by": "corrected_by",
-                        "correction_date": "correction_date",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Score Corrections",
-                    "description": "Read-only reporting view bound to SQLite table \"score_corrections\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "correction_code",
-                    "type": "short_text",
-                    "label": "Correction Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "card_id",
-                    "type": "linked_record",
-                    "label": "Card",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:cards",
-                        "displayFieldIds": [
-                            "card_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "competition_id",
-                    "type": "linked_record",
-                    "label": "Competition",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:competitions",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hole_number",
-                    "type": "number",
-                    "label": "Hole Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "previous_strokes",
-                    "type": "number",
-                    "label": "Previous Strokes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "new_strokes",
-                    "type": "number",
-                    "label": "New Strokes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "corrected_by",
-                    "type": "short_text",
-                    "label": "Corrected By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "correction_date",
-                    "type": "date",
-                    "label": "Correction Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Score Corrections",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:score-corrections",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Score Corrections by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:score-corrections",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Score Corrections",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:score-corrections",
-                                "titleField": "correction_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "entry-payments",
-            "title": "Entry Payments",
-            "icon": "Flag",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"entry_payments\" in FL-173 · Golf Competition Tee Sheets & Results.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Entry Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
-                    "table": "entry_payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payment_code": "payment_code",
-                        "competition_id": "competition_id",
-                        "start_id": "start_id",
-                        "player_id": "player_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "prize_payout_cents": "prize_payout_cents",
-                        "bank_remittance_notes": "bank_remittance_notes",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "void_reason": "void_reason",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Entry Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"entry_payments\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_code",
-                    "type": "short_text",
-                    "label": "Payment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "competition_id",
-                    "type": "linked_record",
-                    "label": "Competition",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:competitions",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "start_id",
-                    "type": "linked_record",
-                    "label": "Start",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:starts",
-                        "displayFieldIds": [
-                            "start_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "prize_payout_cents",
-                    "type": "number",
-                    "label": "Prize Payout (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_remittance_notes",
-                    "type": "long_text",
-                    "label": "Bank Remittance Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Entry Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:entry-payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Entry Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:entry-payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Entry Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:entry-payments",
-                                "titleField": "payment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-173-golf-competition-tee-sheets-app",
-            "name": "FL-173 · Golf Competition Tee Sheets & Results",
-            "description": "Golf club competition tee sheet, group allocation, and hole-by-hole scorecard manager enforcing strictly blank (NULL) unentered holes so missing holes never improve a player's gross, net, or Stableford total, blocking incomplete card finalisation and publication, tracking preferred partners, withdrawals, score corrections, manual entry payments, and formula-safe CSV exports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-173-golf-competition-tee-sheets-forms",
-            "name": "FL-173 · Golf Competition Tee Sheets & Results Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-173 · Golf Competition Tee Sheets & Results's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-173-golf-competition-tee-sheets-app",
-                "linkedSoftnAppId": "@packApp:fl-173-golf-competition-tee-sheets-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "competitions",
-                    "displayName": "Competitions",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "course-holes",
-                    "displayName": "Course Holes",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "players",
-                    "displayName": "Players",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "tee-groups",
-                    "displayName": "Tee Groups",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "starts",
-                    "displayName": "Starts",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "cards",
-                    "displayName": "Cards",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "scores",
-                    "displayName": "Scores",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "score-corrections",
-                    "displayName": "Score Corrections",
-                    "sortOrder": 7,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "entry-payments",
-                    "displayName": "Entry Payments",
-                    "sortOrder": 8,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_competitions",
-                    "kind": "chart",
-                    "name": "Total Competitions",
-                    "spec": {
-                        "formId": "@pack:competitions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_competitions",
-                    "kind": "chart",
-                    "name": "Competitions by Status",
-                    "spec": {
-                        "formId": "@pack:competitions",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_course_holes",
-                    "kind": "chart",
-                    "name": "Total Course Holes",
-                    "spec": {
-                        "formId": "@pack:course-holes",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "kpi_players",
-                    "kind": "chart",
-                    "name": "Total Players",
-                    "spec": {
-                        "formId": "@pack:players",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_tee_groups",
-                    "kind": "chart",
-                    "name": "Total Tee Groups",
-                    "spec": {
-                        "formId": "@pack:tee-groups",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Competitions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:competitions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Competitions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:competitions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Course Holes",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:course-holes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Players",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:players",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Tee Groups",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:tee-groups",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "competitions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "competitions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "course-holes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "course-holes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tee-groups",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tee-groups",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "starts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "starts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cards",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cards",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "scores",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "scores",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "score-corrections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "score-corrections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "entry-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "entry-payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "competitions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "competitions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "course-holes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "course-holes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tee-groups",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tee-groups",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "starts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "starts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cards",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cards",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "scores",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "scores",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "score-corrections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "score-corrections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "entry-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "entry-payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-173-golf-competition-tee-sheets",
+    "name": "FL-173 · Golf Competition Tee Sheets & Results (SoftN + Reports)",
+    "description": "Golf club competition tee sheet, group allocation, and hole-by-hole scorecard manager enforcing strictly blank (NULL) unentered holes so missing holes never improve a player's gross, net, or Stableford total, blocking incomplete card finalisation and publication, tracking preferred partners, withdrawals, score corrections, manual entry payments, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-173",
+      "FL-173",
+      "golf day",
+      "tee time bookings",
+      "tee sheets",
+      "scorecard",
+      "stableford",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "competitions",
+      "title": "Competitions",
+      "icon": "Flag",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"competitions\" in FL-173 · Golf Competition Tee Sheets & Results.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Competitions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
+          "table": "competitions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "competition_code": "competition_code",
+            "name": "name",
+            "comp_date": "comp_date",
+            "format_1": "format",
+            "holes_count": "holes_count",
+            "course_name": "course_name",
+            "tee_marker": "tee_marker",
+            "entry_fee_cents": "entry_fee_cents",
+            "prize_pool_cents": "prize_pool_cents",
+            "published_at": "published_at",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Competitions",
+          "description": "Read-only reporting view bound to SQLite table \"competitions\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "competition_code",
+          "type": "short_text",
+          "label": "Competition Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "comp_date",
+          "type": "date",
+          "label": "Comp Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "format_1",
+          "type": "short_text",
+          "label": "Format",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "holes_count",
+          "type": "number",
+          "label": "Holes Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "course_name",
+          "type": "short_text",
+          "label": "Course Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tee_marker",
+          "type": "short_text",
+          "label": "Tee Marker",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entry_fee_cents",
+          "type": "number",
+          "label": "Entry Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "prize_pool_cents",
+          "type": "number",
+          "label": "Prize Pool (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "published_at",
+          "type": "short_text",
+          "label": "Published At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Competitions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:competitions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Competitions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:competitions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Competitions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:competitions",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "course-holes",
+      "title": "Course Holes",
+      "icon": "Flag",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"course_holes\" in FL-173 · Golf Competition Tee Sheets & Results.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Course Holes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
+          "table": "course_holes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "competition_id": "competition_id",
+            "hole_number": "hole_number",
+            "par": "par",
+            "stroke_index": "stroke_index",
+            "length_metres": "length_metres"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Course Holes",
+          "description": "Read-only reporting view bound to SQLite table \"course_holes\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "competition_id",
+          "type": "linked_record",
+          "label": "Competition",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:competitions",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "hole_number",
+          "type": "number",
+          "label": "Hole Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "par",
+          "type": "number",
+          "label": "Par",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stroke_index",
+          "type": "number",
+          "label": "Stroke Index",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "length_metres",
+          "type": "number",
+          "label": "Length Metres",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Course Holes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:course-holes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Course Holes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:course-holes",
+                "titleField": "hole_number",
+                "limit": 10,
+                "subtitleField": "par"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "players",
+      "title": "Players",
+      "icon": "Flag",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"players\" in FL-173 · Golf Competition Tee Sheets & Results.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Players",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
+          "table": "players",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "player_code": "player_code",
+            "full_name": "full_name",
+            "golflink_number": "golflink_number",
+            "home_club": "home_club",
+            "handicap_tenths": "handicap_tenths",
+            "daily_handicap": "daily_handicap",
+            "preferred_partner_notes": "preferred_partner_notes",
+            "owner_user_id": "owner_user_id",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "profile_url": "profile_url",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Players",
+          "description": "Read-only reporting view bound to SQLite table \"players\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "player_code",
+          "type": "short_text",
+          "label": "Player Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "golflink_number",
+          "type": "short_text",
+          "label": "Golflink Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "home_club",
+          "type": "short_text",
+          "label": "Home Club",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handicap_tenths",
+          "type": "number",
+          "label": "Handicap Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "daily_handicap",
+          "type": "number",
+          "label": "Daily Handicap",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preferred_partner_notes",
+          "type": "long_text",
+          "label": "Preferred Partner Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "profile_url",
+          "type": "url",
+          "label": "Profile URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Players",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:players",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Players by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:players",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Players",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:players",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "tee-groups",
+      "title": "Tee Groups",
+      "icon": "Flag",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"tee_groups\" in FL-173 · Golf Competition Tee Sheets & Results.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Tee Groups",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
+          "table": "tee_groups",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "group_code": "group_code",
+            "competition_id": "competition_id",
+            "tee_time": "tee_time",
+            "tee_min": "tee_min",
+            "starting_tee": "starting_tee",
+            "max_players": "max_players",
+            "marshal_notes": "marshal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Tee Groups",
+          "description": "Read-only reporting view bound to SQLite table \"tee_groups\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "group_code",
+          "type": "short_text",
+          "label": "Group Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "competition_id",
+          "type": "linked_record",
+          "label": "Competition",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:competitions",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "tee_time",
+          "type": "time",
+          "label": "Tee Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "tee_min",
+          "type": "number",
+          "label": "Tee Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "starting_tee",
+          "type": "short_text",
+          "label": "Starting Tee",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_players",
+          "type": "number",
+          "label": "Max Players",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "marshal_notes",
+          "type": "long_text",
+          "label": "Marshal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Tee Groups",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tee-groups",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Tee Groups by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tee-groups",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Tee Groups",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:tee-groups",
+                "titleField": "group_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "starts",
+      "title": "Starts",
+      "icon": "Flag",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"starts\" in FL-173 · Golf Competition Tee Sheets & Results.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Starts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
+          "table": "starts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "start_code": "start_code",
+            "competition_id": "competition_id",
+            "tee_group_id": "tee_group_id",
+            "player_id": "player_id",
+            "owner_user_id": "owner_user_id",
+            "preferred_partner_name": "preferred_partner_name",
+            "preferred_partner_player_id": "preferred_partner_player_id",
+            "cart_requested": "cart_requested",
+            "entry_fee_cents": "entry_fee_cents",
+            "withdraw_reason": "withdraw_reason",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Starts",
+          "description": "Read-only reporting view bound to SQLite table \"starts\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_code",
+          "type": "short_text",
+          "label": "Start Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "competition_id",
+          "type": "linked_record",
+          "label": "Competition",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:competitions",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "tee_group_id",
+          "type": "linked_record",
+          "label": "Tee Group",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tee-groups",
+            "displayFieldIds": [
+              "group_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preferred_partner_name",
+          "type": "short_text",
+          "label": "Preferred Partner Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preferred_partner_player_id",
+          "type": "short_text",
+          "label": "Preferred Partner Player",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cart_requested",
+          "type": "number",
+          "label": "Cart Requested",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entry_fee_cents",
+          "type": "number",
+          "label": "Entry Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "withdraw_reason",
+          "type": "long_text",
+          "label": "Withdraw Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Starts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:starts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Starts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:starts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Starts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:starts",
+                "titleField": "start_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "cards",
+      "title": "Cards",
+      "icon": "Flag",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"cards\" in FL-173 · Golf Competition Tee Sheets & Results.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Cards",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
+          "table": "cards",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "card_code": "card_code",
+            "competition_id": "competition_id",
+            "start_id": "start_id",
+            "player_id": "player_id",
+            "owner_user_id": "owner_user_id",
+            "daily_handicap": "daily_handicap",
+            "holes_completed": "holes_completed",
+            "completed_par": "completed_par",
+            "gross_total": "gross_total",
+            "gross_to_par": "gross_to_par",
+            "net_total": "net_total",
+            "net_to_par": "net_to_par",
+            "stableford_total": "stableford_total",
+            "marker_name": "marker_name",
+            "submitted_at": "submitted_at",
+            "verified_at": "verified_at",
+            "dq_reason": "dq_reason",
+            "notes": "notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "correction_count": "correction_count"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Cards",
+          "description": "Read-only reporting view bound to SQLite table \"cards\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "card_code",
+          "type": "short_text",
+          "label": "Card Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "competition_id",
+          "type": "linked_record",
+          "label": "Competition",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:competitions",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "start_id",
+          "type": "linked_record",
+          "label": "Start",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:starts",
+            "displayFieldIds": [
+              "start_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "daily_handicap",
+          "type": "number",
+          "label": "Daily Handicap",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "holes_completed",
+          "type": "number",
+          "label": "Holes Completed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_par",
+          "type": "number",
+          "label": "Completed Par",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gross_total",
+          "type": "number",
+          "label": "Gross Total",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gross_to_par",
+          "type": "number",
+          "label": "Gross To Par",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "net_total",
+          "type": "number",
+          "label": "Net Total",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "net_to_par",
+          "type": "number",
+          "label": "Net To Par",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stableford_total",
+          "type": "number",
+          "label": "Stableford Total",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "marker_name",
+          "type": "short_text",
+          "label": "Marker Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_at",
+          "type": "short_text",
+          "label": "Submitted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "verified_at",
+          "type": "short_text",
+          "label": "Verified At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dq_reason",
+          "type": "long_text",
+          "label": "Dq Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "correction_count",
+          "type": "number",
+          "label": "Correction Count",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Cards",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cards",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Cards by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cards",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Cards",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:cards",
+                "titleField": "card_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "scores",
+      "title": "Scores",
+      "icon": "Flag",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"scores\" in FL-173 · Golf Competition Tee Sheets & Results.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Scores",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
+          "table": "scores",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "card_id": "card_id",
+            "competition_id": "competition_id",
+            "player_id": "player_id",
+            "owner_user_id": "owner_user_id",
+            "hole_number": "hole_number",
+            "strokes": "strokes",
+            "par": "par",
+            "stroke_index": "stroke_index",
+            "handicap_strokes": "handicap_strokes",
+            "net_strokes": "net_strokes",
+            "stableford_points": "stableford_points",
+            "updated_by": "updated_by"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Scores",
+          "description": "Read-only reporting view bound to SQLite table \"scores\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "card_id",
+          "type": "linked_record",
+          "label": "Card",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cards",
+            "displayFieldIds": [
+              "card_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "competition_id",
+          "type": "linked_record",
+          "label": "Competition",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:competitions",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hole_number",
+          "type": "number",
+          "label": "Hole Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "strokes",
+          "type": "number",
+          "label": "Strokes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "par",
+          "type": "number",
+          "label": "Par",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stroke_index",
+          "type": "number",
+          "label": "Stroke Index",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "handicap_strokes",
+          "type": "number",
+          "label": "Handicap Strokes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "net_strokes",
+          "type": "number",
+          "label": "Net Strokes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stableford_points",
+          "type": "number",
+          "label": "Stableford Points",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "updated_by",
+          "type": "short_text",
+          "label": "Updated By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Scores",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:scores",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Scores",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:scores",
+                "titleField": "hole_number",
+                "limit": 10,
+                "subtitleField": "strokes"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "score-corrections",
+      "title": "Score Corrections",
+      "icon": "Flag",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"score_corrections\" in FL-173 · Golf Competition Tee Sheets & Results.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Score Corrections",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
+          "table": "score_corrections",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "correction_code": "correction_code",
+            "card_id": "card_id",
+            "competition_id": "competition_id",
+            "player_id": "player_id",
+            "owner_user_id": "owner_user_id",
+            "hole_number": "hole_number",
+            "previous_strokes": "previous_strokes",
+            "new_strokes": "new_strokes",
+            "reason": "reason",
+            "corrected_by": "corrected_by",
+            "correction_date": "correction_date",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Score Corrections",
+          "description": "Read-only reporting view bound to SQLite table \"score_corrections\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "correction_code",
+          "type": "short_text",
+          "label": "Correction Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "card_id",
+          "type": "linked_record",
+          "label": "Card",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cards",
+            "displayFieldIds": [
+              "card_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "competition_id",
+          "type": "linked_record",
+          "label": "Competition",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:competitions",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hole_number",
+          "type": "number",
+          "label": "Hole Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "previous_strokes",
+          "type": "number",
+          "label": "Previous Strokes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "new_strokes",
+          "type": "number",
+          "label": "New Strokes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "corrected_by",
+          "type": "short_text",
+          "label": "Corrected By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "correction_date",
+          "type": "date",
+          "label": "Correction Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Score Corrections",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:score-corrections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Score Corrections by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:score-corrections",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Score Corrections",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:score-corrections",
+                "titleField": "correction_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "entry-payments",
+      "title": "Entry Payments",
+      "icon": "Flag",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"entry_payments\" in FL-173 · Golf Competition Tee Sheets & Results.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Entry Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-173-golf-competition-tee-sheets-app",
+          "table": "entry_payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payment_code": "payment_code",
+            "competition_id": "competition_id",
+            "start_id": "start_id",
+            "player_id": "player_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "prize_payout_cents": "prize_payout_cents",
+            "bank_remittance_notes": "bank_remittance_notes",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "void_reason": "void_reason",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-173 · Golf Competition Tee Sheets & Results application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Entry Payments",
+          "description": "Read-only reporting view bound to SQLite table \"entry_payments\" in FL-173 · Golf Competition Tee Sheets & Results. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_code",
+          "type": "short_text",
+          "label": "Payment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "competition_id",
+          "type": "linked_record",
+          "label": "Competition",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:competitions",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "start_id",
+          "type": "linked_record",
+          "label": "Start",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:starts",
+            "displayFieldIds": [
+              "start_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "prize_payout_cents",
+          "type": "number",
+          "label": "Prize Payout (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_remittance_notes",
+          "type": "long_text",
+          "label": "Bank Remittance Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Entry Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:entry-payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Entry Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:entry-payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Entry Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:entry-payments",
+                "titleField": "payment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-173-golf-competition-tee-sheets-app",
+      "name": "FL-173 · Golf Competition Tee Sheets & Results",
+      "description": "Golf club competition tee sheet, group allocation, and hole-by-hole scorecard manager enforcing strictly blank (NULL) unentered holes so missing holes never improve a player's gross, net, or Stableford total, blocking incomplete card finalisation and publication, tracking preferred partners, withdrawals, score corrections, manual entry payments, and formula-safe CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-173-golf-competition-tee-sheets-forms",
+      "name": "FL-173 · Golf Competition Tee Sheets & Results Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-173 · Golf Competition Tee Sheets & Results's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-173-golf-competition-tee-sheets-app",
+        "linkedSoftnAppId": "@packApp:fl-173-golf-competition-tee-sheets-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "competitions",
+          "displayName": "Competitions",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "course-holes",
+          "displayName": "Course Holes",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "players",
+          "displayName": "Players",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "tee-groups",
+          "displayName": "Tee Groups",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "starts",
+          "displayName": "Starts",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "cards",
+          "displayName": "Cards",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "scores",
+          "displayName": "Scores",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "score-corrections",
+          "displayName": "Score Corrections",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "entry-payments",
+          "displayName": "Entry Payments",
+          "sortOrder": 8,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_competitions",
+          "kind": "chart",
+          "name": "Total Competitions",
+          "spec": {
+            "formId": "@pack:competitions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_competitions",
+          "kind": "chart",
+          "name": "Competitions by Status",
+          "spec": {
+            "formId": "@pack:competitions",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_course_holes",
+          "kind": "chart",
+          "name": "Total Course Holes",
+          "spec": {
+            "formId": "@pack:course-holes",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "kpi_players",
+          "kind": "chart",
+          "name": "Total Players",
+          "spec": {
+            "formId": "@pack:players",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_tee_groups",
+          "kind": "chart",
+          "name": "Total Tee Groups",
+          "spec": {
+            "formId": "@pack:tee-groups",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Competitions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:competitions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Competitions by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:competitions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Course Holes",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:course-holes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Players",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:players",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Tee Groups",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:tee-groups",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "competitions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "competitions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "course-holes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "course-holes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tee-groups",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tee-groups",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "starts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "starts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cards",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cards",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "scores",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "scores",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "score-corrections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "score-corrections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "entry-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "entry-payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "competitions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "competitions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "course-holes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "course-holes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tee-groups",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tee-groups",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "starts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "starts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cards",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cards",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "scores",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "scores",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "score-corrections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "score-corrections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "entry-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "entry-payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
