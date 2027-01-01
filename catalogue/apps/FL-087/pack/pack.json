@@ -14,11 +14,11 @@
     "special orders",
     "isbn"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-087-bookshop-special-orders.softn",
-  "softnArchiveSha256": "7886a7f8f6a41bbb557ce54689a9710b0f110cf727ad2aadba883b97a8275692",
+  "softnArchiveSha256": "0849a855d4faf54b9bfedd817bd78f930bbb0531a73f9614d306a481a75b8516",
   "softnPackAppId": "fl-087-bookshop-special-orders-app",
   "formsPackAppId": "fl-087-bookshop-special-orders-forms",
   "priceCents": 0,

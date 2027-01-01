@@ -11,11 +11,11 @@
     "portable restroom",
     "site amenities"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-006-portable-toilet-hire.softn",
-  "softnArchiveSha256": "3f0366f4eb8eb4b80e69bf5f034a811f208fa5e1d7c9e42d86e1990509e2bac8",
+  "softnArchiveSha256": "dfe8a0ebe6d681c9190bec8c1e846f5208cae10ff1ffd2ea7c7c7a1b6ba85d31",
   "softnPackAppId": "fl-006-portable-toilet-hire-app",
   "formsPackAppId": "fl-006-portable-toilet-hire-forms",
   "priceCents": 0,

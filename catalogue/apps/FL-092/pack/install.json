@@ -1,1884 +1,1884 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-092-bill-of-materials-costing",
-        "name": "FL-092 · Bill of Materials & Product Costing (SoftN + Reports)",
-        "description": "Multi-level bill of materials editor with transitive cycle rejection, live material/packaging/labour/overhead cost roll-ups vs saved quote snapshots, where-used supplier price impact analysis, and substitution sandbox. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-092",
-            "FL-092",
-            "BOM",
-            "assembly costing",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "products",
-            "title": "Products",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"products\" in FL-092 · Bill of Materials & Product Costing.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Products",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-092-bill-of-materials-costing-app",
-                    "table": "products",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "product_code": "product_code",
-                        "name": "name",
-                        "product_type": "product_type",
-                        "category": "category",
-                        "output_unit": "output_unit",
-                        "batch_size_milli": "batch_size_milli",
-                        "target_sell_price_cents": "target_sell_price_cents",
-                        "spec_url": "spec_url",
-                        "owner_user_id": "owner_user_id",
-                        "internal_costing_notes": "internal_costing_notes",
-                        "status": "status",
-                        "external_ref_id": "external_ref_id"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-092 · Bill of Materials & Product Costing application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Products",
-                    "description": "Read-only reporting view bound to SQLite table \"products\" in FL-092 · Bill of Materials & Product Costing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "product_code",
-                    "type": "short_text",
-                    "label": "Product Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "product_type",
-                    "type": "short_text",
-                    "label": "Product Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "output_unit",
-                    "type": "short_text",
-                    "label": "Output Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "batch_size_milli",
-                    "type": "number",
-                    "label": "Batch Size Milli",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_sell_price_cents",
-                    "type": "number",
-                    "label": "Target Sell Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "spec_url",
-                    "type": "url",
-                    "label": "Spec URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_costing_notes",
-                    "type": "long_text",
-                    "label": "Internal Costing Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Products",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:products",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Products by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:products",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Products",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:products",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "revisions",
-            "title": "Revisions",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"revisions\" in FL-092 · Bill of Materials & Product Costing.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Revisions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-092-bill-of-materials-costing-app",
-                    "table": "revisions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "product_id": "product_id",
-                        "owner_user_id": "owner_user_id",
-                        "revision_code": "revision_code",
-                        "label": "label",
-                        "status": "status",
-                        "overhead_pct_override": "overhead_pct_override",
-                        "notes": "notes",
-                        "released_at": "released_at",
-                        "released_by": "released_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-092 · Bill of Materials & Product Costing application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Revisions",
-                    "description": "Read-only reporting view bound to SQLite table \"revisions\" in FL-092 · Bill of Materials & Product Costing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "product_id",
-                    "type": "linked_record",
-                    "label": "Product",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:products",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "revision_code",
-                    "type": "short_text",
-                    "label": "Revision Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "label",
-                    "type": "short_text",
-                    "label": "Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "overhead_pct_override",
-                    "type": "number",
-                    "label": "Overhead Pct Override",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_at",
-                    "type": "short_text",
-                    "label": "Released At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_by",
-                    "type": "short_text",
-                    "label": "Released By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Revisions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:revisions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Revisions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:revisions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Revisions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:revisions",
-                                "titleField": "revision_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "components",
-            "title": "Components",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"components\" in FL-092 · Bill of Materials & Product Costing.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Components",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-092-bill-of-materials-costing-app",
-                    "table": "components",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "component_code": "component_code",
-                        "name": "name",
-                        "component_type": "component_type",
-                        "unit": "unit",
-                        "unit_cost_cents": "unit_cost_cents",
-                        "supplier_name": "supplier_name",
-                        "supplier_sku": "supplier_sku",
-                        "lead_time_days": "lead_time_days",
-                        "spec_url": "spec_url",
-                        "internal_supplier_notes": "internal_supplier_notes",
-                        "price_updated_at": "price_updated_at",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-092 · Bill of Materials & Product Costing application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Components",
-                    "description": "Read-only reporting view bound to SQLite table \"components\" in FL-092 · Bill of Materials & Product Costing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "component_code",
-                    "type": "short_text",
-                    "label": "Component Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "component_type",
-                    "type": "short_text",
-                    "label": "Component Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit",
-                    "type": "short_text",
-                    "label": "Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_cost_cents",
-                    "type": "number",
-                    "label": "Unit Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_name",
-                    "type": "short_text",
-                    "label": "Supplier Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_sku",
-                    "type": "short_text",
-                    "label": "Supplier SKU",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lead_time_days",
-                    "type": "number",
-                    "label": "Lead Time Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "spec_url",
-                    "type": "url",
-                    "label": "Spec URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_supplier_notes",
-                    "type": "long_text",
-                    "label": "Internal Supplier Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "price_updated_at",
-                    "type": "short_text",
-                    "label": "Price Updated At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Components",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:components",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Components by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:components",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Components",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:components",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "rates",
-            "title": "Rates",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"rates\" in FL-092 · Bill of Materials & Product Costing.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Rates",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-092-bill-of-materials-costing-app",
-                    "table": "rates",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "rate_code": "rate_code",
-                        "name": "name",
-                        "work_centre": "work_centre",
-                        "unit": "unit",
-                        "rate_cents_per_hour": "rate_cents_per_hour",
-                        "overhead_pct": "overhead_pct",
-                        "internal_rate_notes": "internal_rate_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-092 · Bill of Materials & Product Costing application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Rates",
-                    "description": "Read-only reporting view bound to SQLite table \"rates\" in FL-092 · Bill of Materials & Product Costing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rate_code",
-                    "type": "short_text",
-                    "label": "Rate Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "work_centre",
-                    "type": "short_text",
-                    "label": "Work Centre",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit",
-                    "type": "short_text",
-                    "label": "Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rate_cents_per_hour",
-                    "type": "number",
-                    "label": "Rate (Cents) Per Hour",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "overhead_pct",
-                    "type": "number",
-                    "label": "Overhead Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_rate_notes",
-                    "type": "long_text",
-                    "label": "Internal Rate Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Rates",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rates",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Rates by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rates",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Rates",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:rates",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "bom-lines",
-            "title": "Bom Lines",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bom_lines\" in FL-092 · Bill of Materials & Product Costing.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bom Lines",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-092-bill-of-materials-costing-app",
-                    "table": "bom_lines",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "product_id": "product_id",
-                        "revision_id": "revision_id",
-                        "owner_user_id": "owner_user_id",
-                        "line_type": "line_type",
-                        "component_id": "component_id",
-                        "child_product_id": "child_product_id",
-                        "child_revision_id": "child_revision_id",
-                        "rate_id": "rate_id",
-                        "qty_milli": "qty_milli",
-                        "unit": "unit",
-                        "waste_pct": "waste_pct",
-                        "sort_order": "sort_order",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-092 · Bill of Materials & Product Costing application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bom Lines",
-                    "description": "Read-only reporting view bound to SQLite table \"bom_lines\" in FL-092 · Bill of Materials & Product Costing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "product_id",
-                    "type": "linked_record",
-                    "label": "Product",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:products",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "revision_id",
-                    "type": "linked_record",
-                    "label": "Revision",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:revisions",
-                        "displayFieldIds": [
-                            "revision_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "line_type",
-                    "type": "short_text",
-                    "label": "Line Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "component_id",
-                    "type": "linked_record",
-                    "label": "Component",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:components",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "child_product_id",
-                    "type": "short_text",
-                    "label": "Child Product",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "child_revision_id",
-                    "type": "short_text",
-                    "label": "Child Revision",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rate_id",
-                    "type": "linked_record",
-                    "label": "Rate",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:rates",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "qty_milli",
-                    "type": "number",
-                    "label": "Qty Milli",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "unit",
-                    "type": "short_text",
-                    "label": "Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "waste_pct",
-                    "type": "number",
-                    "label": "Waste Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bom Lines",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bom-lines",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bom Lines",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bom-lines",
-                                "titleField": "line_type",
-                                "limit": 10,
-                                "subtitleField": "qty_milli"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "snapshots",
-            "title": "Snapshots",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"snapshots\" in FL-092 · Bill of Materials & Product Costing.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Snapshots",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-092-bill-of-materials-costing-app",
-                    "table": "snapshots",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "snapshot_code": "snapshot_code",
-                        "product_id": "product_id",
-                        "revision_id": "revision_id",
-                        "owner_user_id": "owner_user_id",
-                        "quote_label": "quote_label",
-                        "snapshot_date": "snapshot_date",
-                        "material_cost_cents": "material_cost_cents",
-                        "packaging_cost_cents": "packaging_cost_cents",
-                        "labour_cost_cents": "labour_cost_cents",
-                        "overhead_cost_cents": "overhead_cost_cents",
-                        "total_unit_cost_cents": "total_unit_cost_cents",
-                        "quoted_sell_price_cents": "quoted_sell_price_cents",
-                        "margin_cents": "margin_cents",
-                        "margin_bps": "margin_bps",
-                        "breakdown_json": "breakdown_json",
-                        "notes": "notes",
-                        "created_by": "created_by",
-                        "quote_reference": "quote_reference",
-                        "approved_by": "approved_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-092 · Bill of Materials & Product Costing application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Snapshots",
-                    "description": "Read-only reporting view bound to SQLite table \"snapshots\" in FL-092 · Bill of Materials & Product Costing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "snapshot_code",
-                    "type": "short_text",
-                    "label": "Snapshot Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "product_id",
-                    "type": "linked_record",
-                    "label": "Product",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:products",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "revision_id",
-                    "type": "linked_record",
-                    "label": "Revision",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:revisions",
-                        "displayFieldIds": [
-                            "revision_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quote_label",
-                    "type": "short_text",
-                    "label": "Quote Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "snapshot_date",
-                    "type": "date",
-                    "label": "Snapshot Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "material_cost_cents",
-                    "type": "number",
-                    "label": "Material Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "packaging_cost_cents",
-                    "type": "number",
-                    "label": "Packaging Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "labour_cost_cents",
-                    "type": "number",
-                    "label": "Labour Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "overhead_cost_cents",
-                    "type": "number",
-                    "label": "Overhead Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_unit_cost_cents",
-                    "type": "number",
-                    "label": "Total Unit Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quoted_sell_price_cents",
-                    "type": "number",
-                    "label": "Quoted Sell Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "margin_cents",
-                    "type": "number",
-                    "label": "Margin (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "margin_bps",
-                    "type": "number",
-                    "label": "Margin Bps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "breakdown_json",
-                    "type": "long_text",
-                    "label": "Breakdown Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "created_by",
-                    "type": "short_text",
-                    "label": "Created By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quote_reference",
-                    "type": "short_text",
-                    "label": "Quote Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_by",
-                    "type": "short_text",
-                    "label": "Approved By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Snapshots",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:snapshots",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Snapshots",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:snapshots",
-                                "titleField": "snapshot_code",
-                                "limit": 10,
-                                "subtitleField": "quote_label"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "substitution-runs",
-            "title": "Substitution Runs",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"substitution_runs\" in FL-092 · Bill of Materials & Product Costing.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Substitution Runs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-092-bill-of-materials-costing-app",
-                    "table": "substitution_runs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "run_code": "run_code",
-                        "from_component_id": "from_component_id",
-                        "to_component_id": "to_component_id",
-                        "conversion_ratio_milli": "conversion_ratio_milli",
-                        "affected_revisions_count": "affected_revisions_count",
-                        "affected_lines_count": "affected_lines_count",
-                        "total_cost_delta_cents": "total_cost_delta_cents",
-                        "applied_by": "applied_by",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-092 · Bill of Materials & Product Costing application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Substitution Runs",
-                    "description": "Read-only reporting view bound to SQLite table \"substitution_runs\" in FL-092 · Bill of Materials & Product Costing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "run_code",
-                    "type": "short_text",
-                    "label": "Run Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "from_component_id",
-                    "type": "short_text",
-                    "label": "From Component",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "to_component_id",
-                    "type": "short_text",
-                    "label": "To Component",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "conversion_ratio_milli",
-                    "type": "number",
-                    "label": "Conversion Ratio Milli",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "affected_revisions_count",
-                    "type": "number",
-                    "label": "Affected Revisions Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "affected_lines_count",
-                    "type": "number",
-                    "label": "Affected Lines Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cost_delta_cents",
-                    "type": "number",
-                    "label": "Total Cost Delta (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "applied_by",
-                    "type": "short_text",
-                    "label": "Applied By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Substitution Runs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:substitution-runs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Substitution Runs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:substitution-runs",
-                                "titleField": "run_code",
-                                "limit": 10,
-                                "subtitleField": "conversion_ratio_milli"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-092-bill-of-materials-costing-app",
-            "name": "FL-092 · Bill of Materials & Product Costing",
-            "description": "Multi-level bill of materials editor with transitive cycle rejection, live material/packaging/labour/overhead cost roll-ups vs saved quote snapshots, where-used supplier price impact analysis, and substitution sandbox.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-092-bill-of-materials-costing-forms",
-            "name": "FL-092 · Bill of Materials & Product Costing Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-092 · Bill of Materials & Product Costing's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-092-bill-of-materials-costing-app",
-                "linkedSoftnAppId": "@packApp:fl-092-bill-of-materials-costing-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "products",
-                    "displayName": "Products",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "revisions",
-                    "displayName": "Revisions",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "components",
-                    "displayName": "Components",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "rates",
-                    "displayName": "Rates",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "bom-lines",
-                    "displayName": "Bom Lines",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "snapshots",
-                    "displayName": "Snapshots",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "substitution-runs",
-                    "displayName": "Substitution Runs",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_products",
-                    "kind": "chart",
-                    "name": "Total Products",
-                    "spec": {
-                        "formId": "@pack:products",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_products",
-                    "kind": "chart",
-                    "name": "Products by Category",
-                    "spec": {
-                        "formId": "@pack:products",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_revisions",
-                    "kind": "chart",
-                    "name": "Total Revisions",
-                    "spec": {
-                        "formId": "@pack:revisions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_revisions",
-                    "kind": "chart",
-                    "name": "Revisions by Status",
-                    "spec": {
-                        "formId": "@pack:revisions",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_components",
-                    "kind": "chart",
-                    "name": "Total Components",
-                    "spec": {
-                        "formId": "@pack:components",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_rates",
-                    "kind": "chart",
-                    "name": "Total Rates",
-                    "spec": {
-                        "formId": "@pack:rates",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Products",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:products",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Products by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:products",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Revisions",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:revisions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Revisions by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:revisions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Components",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:components",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Rates",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:rates",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "products",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "products",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "revisions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "revisions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "components",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "components",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bom-lines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bom-lines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "snapshots",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "snapshots",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "substitution-runs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "substitution-runs",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "products",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "products",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "revisions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "revisions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "components",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "components",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bom-lines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bom-lines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "snapshots",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "snapshots",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "substitution-runs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "substitution-runs",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-092-bill-of-materials-costing",
+    "name": "FL-092 · Bill of Materials & Product Costing (SoftN + Reports)",
+    "description": "Multi-level bill of materials editor with transitive cycle rejection, live material/packaging/labour/overhead cost roll-ups vs saved quote snapshots, where-used supplier price impact analysis, and substitution sandbox. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-092",
+      "FL-092",
+      "BOM",
+      "assembly costing",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "products",
+      "title": "Products",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"products\" in FL-092 · Bill of Materials & Product Costing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Products",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-092-bill-of-materials-costing-app",
+          "table": "products",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "product_code": "product_code",
+            "name": "name",
+            "product_type": "product_type",
+            "category": "category",
+            "output_unit": "output_unit",
+            "batch_size_milli": "batch_size_milli",
+            "target_sell_price_cents": "target_sell_price_cents",
+            "spec_url": "spec_url",
+            "owner_user_id": "owner_user_id",
+            "internal_costing_notes": "internal_costing_notes",
+            "status": "status",
+            "external_ref_id": "external_ref_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-092 · Bill of Materials & Product Costing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Products",
+          "description": "Read-only reporting view bound to SQLite table \"products\" in FL-092 · Bill of Materials & Product Costing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "product_code",
+          "type": "short_text",
+          "label": "Product Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "product_type",
+          "type": "short_text",
+          "label": "Product Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "output_unit",
+          "type": "short_text",
+          "label": "Output Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "batch_size_milli",
+          "type": "number",
+          "label": "Batch Size Milli",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_sell_price_cents",
+          "type": "number",
+          "label": "Target Sell Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "spec_url",
+          "type": "url",
+          "label": "Spec URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_costing_notes",
+          "type": "long_text",
+          "label": "Internal Costing Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Products",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:products",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Products by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:products",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Products",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:products",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "revisions",
+      "title": "Revisions",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"revisions\" in FL-092 · Bill of Materials & Product Costing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Revisions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-092-bill-of-materials-costing-app",
+          "table": "revisions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "product_id": "product_id",
+            "owner_user_id": "owner_user_id",
+            "revision_code": "revision_code",
+            "label": "label",
+            "status": "status",
+            "overhead_pct_override": "overhead_pct_override",
+            "notes": "notes",
+            "released_at": "released_at",
+            "released_by": "released_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-092 · Bill of Materials & Product Costing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Revisions",
+          "description": "Read-only reporting view bound to SQLite table \"revisions\" in FL-092 · Bill of Materials & Product Costing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "product_id",
+          "type": "linked_record",
+          "label": "Product",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:products",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revision_code",
+          "type": "short_text",
+          "label": "Revision Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "label",
+          "type": "short_text",
+          "label": "Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overhead_pct_override",
+          "type": "number",
+          "label": "Overhead Pct Override",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_at",
+          "type": "short_text",
+          "label": "Released At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_by",
+          "type": "short_text",
+          "label": "Released By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Revisions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:revisions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Revisions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:revisions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Revisions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:revisions",
+                "titleField": "revision_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "components",
+      "title": "Components",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"components\" in FL-092 · Bill of Materials & Product Costing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Components",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-092-bill-of-materials-costing-app",
+          "table": "components",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "component_code": "component_code",
+            "name": "name",
+            "component_type": "component_type",
+            "unit": "unit",
+            "unit_cost_cents": "unit_cost_cents",
+            "supplier_name": "supplier_name",
+            "supplier_sku": "supplier_sku",
+            "lead_time_days": "lead_time_days",
+            "spec_url": "spec_url",
+            "internal_supplier_notes": "internal_supplier_notes",
+            "price_updated_at": "price_updated_at",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-092 · Bill of Materials & Product Costing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Components",
+          "description": "Read-only reporting view bound to SQLite table \"components\" in FL-092 · Bill of Materials & Product Costing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "component_code",
+          "type": "short_text",
+          "label": "Component Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "component_type",
+          "type": "short_text",
+          "label": "Component Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_cost_cents",
+          "type": "number",
+          "label": "Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_name",
+          "type": "short_text",
+          "label": "Supplier Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_sku",
+          "type": "short_text",
+          "label": "Supplier SKU",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lead_time_days",
+          "type": "number",
+          "label": "Lead Time Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "spec_url",
+          "type": "url",
+          "label": "Spec URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_supplier_notes",
+          "type": "long_text",
+          "label": "Internal Supplier Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "price_updated_at",
+          "type": "short_text",
+          "label": "Price Updated At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Components",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:components",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Components by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:components",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Components",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:components",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rates",
+      "title": "Rates",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rates\" in FL-092 · Bill of Materials & Product Costing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rates",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-092-bill-of-materials-costing-app",
+          "table": "rates",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "rate_code": "rate_code",
+            "name": "name",
+            "work_centre": "work_centre",
+            "unit": "unit",
+            "rate_cents_per_hour": "rate_cents_per_hour",
+            "overhead_pct": "overhead_pct",
+            "internal_rate_notes": "internal_rate_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-092 · Bill of Materials & Product Costing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rates",
+          "description": "Read-only reporting view bound to SQLite table \"rates\" in FL-092 · Bill of Materials & Product Costing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rate_code",
+          "type": "short_text",
+          "label": "Rate Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "work_centre",
+          "type": "short_text",
+          "label": "Work Centre",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rate_cents_per_hour",
+          "type": "number",
+          "label": "Rate (Cents) Per Hour",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overhead_pct",
+          "type": "number",
+          "label": "Overhead Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_rate_notes",
+          "type": "long_text",
+          "label": "Internal Rate Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rates",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rates by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rates",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rates",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bom-lines",
+      "title": "Bom Lines",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bom_lines\" in FL-092 · Bill of Materials & Product Costing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bom Lines",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-092-bill-of-materials-costing-app",
+          "table": "bom_lines",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "product_id": "product_id",
+            "revision_id": "revision_id",
+            "owner_user_id": "owner_user_id",
+            "line_type": "line_type",
+            "component_id": "component_id",
+            "child_product_id": "child_product_id",
+            "child_revision_id": "child_revision_id",
+            "rate_id": "rate_id",
+            "qty_milli": "qty_milli",
+            "unit": "unit",
+            "waste_pct": "waste_pct",
+            "sort_order": "sort_order",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-092 · Bill of Materials & Product Costing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bom Lines",
+          "description": "Read-only reporting view bound to SQLite table \"bom_lines\" in FL-092 · Bill of Materials & Product Costing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "product_id",
+          "type": "linked_record",
+          "label": "Product",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:products",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "revision_id",
+          "type": "linked_record",
+          "label": "Revision",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:revisions",
+            "displayFieldIds": [
+              "revision_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_type",
+          "type": "short_text",
+          "label": "Line Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "component_id",
+          "type": "linked_record",
+          "label": "Component",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:components",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "child_product_id",
+          "type": "short_text",
+          "label": "Child Product",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "child_revision_id",
+          "type": "short_text",
+          "label": "Child Revision",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rate_id",
+          "type": "linked_record",
+          "label": "Rate",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:rates",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "qty_milli",
+          "type": "number",
+          "label": "Qty Milli",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waste_pct",
+          "type": "number",
+          "label": "Waste Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bom Lines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bom-lines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bom Lines",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bom-lines",
+                "titleField": "line_type",
+                "limit": 10,
+                "subtitleField": "qty_milli"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "snapshots",
+      "title": "Snapshots",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"snapshots\" in FL-092 · Bill of Materials & Product Costing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Snapshots",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-092-bill-of-materials-costing-app",
+          "table": "snapshots",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "snapshot_code": "snapshot_code",
+            "product_id": "product_id",
+            "revision_id": "revision_id",
+            "owner_user_id": "owner_user_id",
+            "quote_label": "quote_label",
+            "snapshot_date": "snapshot_date",
+            "material_cost_cents": "material_cost_cents",
+            "packaging_cost_cents": "packaging_cost_cents",
+            "labour_cost_cents": "labour_cost_cents",
+            "overhead_cost_cents": "overhead_cost_cents",
+            "total_unit_cost_cents": "total_unit_cost_cents",
+            "quoted_sell_price_cents": "quoted_sell_price_cents",
+            "margin_cents": "margin_cents",
+            "margin_bps": "margin_bps",
+            "breakdown_json": "breakdown_json",
+            "notes": "notes",
+            "created_by": "created_by",
+            "quote_reference": "quote_reference",
+            "approved_by": "approved_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-092 · Bill of Materials & Product Costing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Snapshots",
+          "description": "Read-only reporting view bound to SQLite table \"snapshots\" in FL-092 · Bill of Materials & Product Costing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_code",
+          "type": "short_text",
+          "label": "Snapshot Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "product_id",
+          "type": "linked_record",
+          "label": "Product",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:products",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "revision_id",
+          "type": "linked_record",
+          "label": "Revision",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:revisions",
+            "displayFieldIds": [
+              "revision_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_label",
+          "type": "short_text",
+          "label": "Quote Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_date",
+          "type": "date",
+          "label": "Snapshot Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "material_cost_cents",
+          "type": "number",
+          "label": "Material Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "packaging_cost_cents",
+          "type": "number",
+          "label": "Packaging Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "labour_cost_cents",
+          "type": "number",
+          "label": "Labour Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overhead_cost_cents",
+          "type": "number",
+          "label": "Overhead Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_unit_cost_cents",
+          "type": "number",
+          "label": "Total Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quoted_sell_price_cents",
+          "type": "number",
+          "label": "Quoted Sell Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "margin_cents",
+          "type": "number",
+          "label": "Margin (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "margin_bps",
+          "type": "number",
+          "label": "Margin Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "breakdown_json",
+          "type": "long_text",
+          "label": "Breakdown Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_reference",
+          "type": "short_text",
+          "label": "Quote Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_by",
+          "type": "short_text",
+          "label": "Approved By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Snapshots",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:snapshots",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Snapshots",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:snapshots",
+                "titleField": "snapshot_code",
+                "limit": 10,
+                "subtitleField": "quote_label"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "substitution-runs",
+      "title": "Substitution Runs",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"substitution_runs\" in FL-092 · Bill of Materials & Product Costing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Substitution Runs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-092-bill-of-materials-costing-app",
+          "table": "substitution_runs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "run_code": "run_code",
+            "from_component_id": "from_component_id",
+            "to_component_id": "to_component_id",
+            "conversion_ratio_milli": "conversion_ratio_milli",
+            "affected_revisions_count": "affected_revisions_count",
+            "affected_lines_count": "affected_lines_count",
+            "total_cost_delta_cents": "total_cost_delta_cents",
+            "applied_by": "applied_by",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-092 · Bill of Materials & Product Costing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Substitution Runs",
+          "description": "Read-only reporting view bound to SQLite table \"substitution_runs\" in FL-092 · Bill of Materials & Product Costing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "run_code",
+          "type": "short_text",
+          "label": "Run Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "from_component_id",
+          "type": "short_text",
+          "label": "From Component",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "to_component_id",
+          "type": "short_text",
+          "label": "To Component",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "conversion_ratio_milli",
+          "type": "number",
+          "label": "Conversion Ratio Milli",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "affected_revisions_count",
+          "type": "number",
+          "label": "Affected Revisions Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "affected_lines_count",
+          "type": "number",
+          "label": "Affected Lines Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cost_delta_cents",
+          "type": "number",
+          "label": "Total Cost Delta (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "applied_by",
+          "type": "short_text",
+          "label": "Applied By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Substitution Runs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:substitution-runs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Substitution Runs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:substitution-runs",
+                "titleField": "run_code",
+                "limit": 10,
+                "subtitleField": "conversion_ratio_milli"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-092-bill-of-materials-costing-app",
+      "name": "FL-092 · Bill of Materials & Product Costing",
+      "description": "Multi-level bill of materials editor with transitive cycle rejection, live material/packaging/labour/overhead cost roll-ups vs saved quote snapshots, where-used supplier price impact analysis, and substitution sandbox.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-092-bill-of-materials-costing-forms",
+      "name": "FL-092 · Bill of Materials & Product Costing Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-092 · Bill of Materials & Product Costing's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-092-bill-of-materials-costing-app",
+        "linkedSoftnAppId": "@packApp:fl-092-bill-of-materials-costing-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "products",
+          "displayName": "Products",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "revisions",
+          "displayName": "Revisions",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "components",
+          "displayName": "Components",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rates",
+          "displayName": "Rates",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bom-lines",
+          "displayName": "Bom Lines",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "snapshots",
+          "displayName": "Snapshots",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "substitution-runs",
+          "displayName": "Substitution Runs",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_products",
+          "kind": "chart",
+          "name": "Total Products",
+          "spec": {
+            "formId": "@pack:products",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_products",
+          "kind": "chart",
+          "name": "Products by Category",
+          "spec": {
+            "formId": "@pack:products",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_revisions",
+          "kind": "chart",
+          "name": "Total Revisions",
+          "spec": {
+            "formId": "@pack:revisions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_revisions",
+          "kind": "chart",
+          "name": "Revisions by Status",
+          "spec": {
+            "formId": "@pack:revisions",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_components",
+          "kind": "chart",
+          "name": "Total Components",
+          "spec": {
+            "formId": "@pack:components",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_rates",
+          "kind": "chart",
+          "name": "Total Rates",
+          "spec": {
+            "formId": "@pack:rates",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Products",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:products",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Products by Category",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:products",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Revisions",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:revisions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Revisions by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:revisions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Components",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:components",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Rates",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:rates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "products",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "products",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "components",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "components",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bom-lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bom-lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "snapshots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "snapshots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "substitution-runs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "substitution-runs",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "products",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "products",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "components",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "components",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bom-lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bom-lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "snapshots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "snapshots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "substitution-runs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "substitution-runs",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

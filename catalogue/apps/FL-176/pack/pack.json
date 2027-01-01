@@ -11,11 +11,11 @@
     "fun run",
     "race results"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-176-community-race-timing.softn",
-  "softnArchiveSha256": "abda40420d0f14286d054baf3d87a722d43b3ee9df09920a6542691d43591122",
+  "softnArchiveSha256": "6ba9dd954aaab5e8b2cf134b822fdcfc0e77f12cc6848ce7485523cbfdf91ecc",
   "softnPackAppId": "fl-176-community-race-timing-app",
   "formsPackAppId": "fl-176-community-race-timing-forms",
   "priceCents": 0,

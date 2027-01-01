@@ -1,2034 +1,2034 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-171-sports-team-fixtures",
-        "name": "FL-171 · Sports Team Fixtures & Player Availability (SoftN + Reports)",
-        "description": "Sports team fixture calendar, player availability matrix, positional lineup board with automatic late-withdrawal vacancy tracking, reserve promotion, and duty volunteer sheets. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-171",
-            "FL-171",
-            "team roster",
-            "sports scheduling",
-            "fixtures",
-            "player availability",
-            "lineup board",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "teams",
-            "title": "Teams",
-            "icon": "Trophy",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"teams\" in FL-171 · Sports Team Fixtures & Player Availability.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Teams",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-171-sports-team-fixtures-app",
-                    "table": "teams",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "team_code": "team_code",
-                        "name": "name",
-                        "sport_code": "sport_code",
-                        "division": "division",
-                        "home_ground": "home_ground",
-                        "starting_slots": "starting_slots",
-                        "reserve_slots": "reserve_slots",
-                        "position_counts_json": "position_counts_json",
-                        "coach_name": "coach_name",
-                        "kit_colours": "kit_colours",
-                        "default_match_fee_cents": "default_match_fee_cents",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-171 · Sports Team Fixtures & Player Availability application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Teams",
-                    "description": "Read-only reporting view bound to SQLite table \"teams\" in FL-171 · Sports Team Fixtures & Player Availability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "team_code",
-                    "type": "short_text",
-                    "label": "Team Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sport_code",
-                    "type": "short_text",
-                    "label": "Sport Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "division",
-                    "type": "short_text",
-                    "label": "Division",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "home_ground",
-                    "type": "short_text",
-                    "label": "Home Ground",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "starting_slots",
-                    "type": "number",
-                    "label": "Starting Slots",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reserve_slots",
-                    "type": "number",
-                    "label": "Reserve Slots",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "position_counts_json",
-                    "type": "long_text",
-                    "label": "Position Counts Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "coach_name",
-                    "type": "short_text",
-                    "label": "Coach Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "kit_colours",
-                    "type": "short_text",
-                    "label": "Kit Colours",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_match_fee_cents",
-                    "type": "number",
-                    "label": "Default Match Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Teams",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:teams",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Teams by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:teams",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Teams",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:teams",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "players",
-            "title": "Players",
-            "icon": "Trophy",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"players\" in FL-171 · Sports Team Fixtures & Player Availability.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Players",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-171-sports-team-fixtures-app",
-                    "table": "players",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "player_code": "player_code",
-                        "team_id": "team_id",
-                        "display_name": "display_name",
-                        "jersey_number": "jersey_number",
-                        "primary_position": "primary_position",
-                        "secondary_position": "secondary_position",
-                        "owner_user_id": "owner_user_id",
-                        "contact_phone": "contact_phone",
-                        "contact_email": "contact_email",
-                        "emergency_contact": "emergency_contact",
-                        "medical_notes": "medical_notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "kit_size": "kit_size"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-171 · Sports Team Fixtures & Player Availability application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Players",
-                    "description": "Read-only reporting view bound to SQLite table \"players\" in FL-171 · Sports Team Fixtures & Player Availability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "player_code",
-                    "type": "short_text",
-                    "label": "Player Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "team_id",
-                    "type": "linked_record",
-                    "label": "Team",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:teams",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "display_name",
-                    "type": "short_text",
-                    "label": "Display Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "jersey_number",
-                    "type": "short_text",
-                    "label": "Jersey Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "primary_position",
-                    "type": "short_text",
-                    "label": "Primary Position",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "secondary_position",
-                    "type": "short_text",
-                    "label": "Secondary Position",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact",
-                    "type": "short_text",
-                    "label": "Emergency Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "medical_notes",
-                    "type": "long_text",
-                    "label": "Medical Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "kit_size",
-                    "type": "short_text",
-                    "label": "Kit Size",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Players",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:players",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Players by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:players",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Players",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:players",
-                                "titleField": "player_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "fixtures",
-            "title": "Fixtures",
-            "icon": "Trophy",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"fixtures\" in FL-171 · Sports Team Fixtures & Player Availability.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Fixtures",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-171-sports-team-fixtures-app",
-                    "table": "fixtures",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "fixture_code": "fixture_code",
-                        "team_id": "team_id",
-                        "round_label": "round_label",
-                        "opponent": "opponent",
-                        "fixture_date": "fixture_date",
-                        "kickoff_time": "kickoff_time",
-                        "meet_time": "meet_time",
-                        "venue_name": "venue_name",
-                        "venue_address": "venue_address",
-                        "venue_map_url": "venue_map_url",
-                        "is_home": "is_home",
-                        "starting_slots": "starting_slots",
-                        "reserve_slots": "reserve_slots",
-                        "position_counts_json": "position_counts_json",
-                        "transport_notes": "transport_notes",
-                        "match_notes": "match_notes",
-                        "internal_notes": "internal_notes",
-                        "referee_fee_cents": "referee_fee_cents",
-                        "ground_hire_cents": "ground_hire_cents",
-                        "status": "status",
-                        "result_summary": "result_summary",
-                        "cancelled_at": "cancelled_at",
-                        "cancel_reason": "cancel_reason",
-                        "travel_distance_km": "travel_distance_km",
-                        "weather_contingency": "weather_contingency"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-171 · Sports Team Fixtures & Player Availability application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Fixtures",
-                    "description": "Read-only reporting view bound to SQLite table \"fixtures\" in FL-171 · Sports Team Fixtures & Player Availability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fixture_code",
-                    "type": "short_text",
-                    "label": "Fixture Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "team_id",
-                    "type": "linked_record",
-                    "label": "Team",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:teams",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "round_label",
-                    "type": "short_text",
-                    "label": "Round Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "opponent",
-                    "type": "short_text",
-                    "label": "Opponent",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "fixture_date",
-                    "type": "date",
-                    "label": "Fixture Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "kickoff_time",
-                    "type": "time",
-                    "label": "Kickoff Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meet_time",
-                    "type": "time",
-                    "label": "Meet Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_name",
-                    "type": "short_text",
-                    "label": "Venue Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_address",
-                    "type": "long_text",
-                    "label": "Venue Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_map_url",
-                    "type": "url",
-                    "label": "Venue Map URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_home",
-                    "type": "number",
-                    "label": "Is Home",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "starting_slots",
-                    "type": "number",
-                    "label": "Starting Slots",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reserve_slots",
-                    "type": "number",
-                    "label": "Reserve Slots",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "position_counts_json",
-                    "type": "long_text",
-                    "label": "Position Counts Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transport_notes",
-                    "type": "long_text",
-                    "label": "Transport Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "match_notes",
-                    "type": "long_text",
-                    "label": "Match Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "referee_fee_cents",
-                    "type": "number",
-                    "label": "Referee Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ground_hire_cents",
-                    "type": "number",
-                    "label": "Ground Hire (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "result_summary",
-                    "type": "long_text",
-                    "label": "Result Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "travel_distance_km",
-                    "type": "number",
-                    "label": "Travel Distance Km",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weather_contingency",
-                    "type": "short_text",
-                    "label": "Weather Contingency",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Fixtures",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:fixtures",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Fixtures by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:fixtures",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Fixtures",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:fixtures",
-                                "titleField": "fixture_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "responses",
-            "title": "Responses",
-            "icon": "Trophy",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"responses\" in FL-171 · Sports Team Fixtures & Player Availability.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Responses",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-171-sports-team-fixtures-app",
-                    "table": "responses",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "fixture_id": "fixture_id",
-                        "player_id": "player_id",
-                        "owner_user_id": "owner_user_id",
-                        "availability": "availability",
-                        "note": "note",
-                        "transport_offer": "transport_offer",
-                        "responded_by": "responded_by",
-                        "responded_at": "responded_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-171 · Sports Team Fixtures & Player Availability application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Responses",
-                    "description": "Read-only reporting view bound to SQLite table \"responses\" in FL-171 · Sports Team Fixtures & Player Availability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fixture_id",
-                    "type": "linked_record",
-                    "label": "Fixture",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:fixtures",
-                        "displayFieldIds": [
-                            "fixture_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "player_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "availability",
-                    "type": "short_text",
-                    "label": "Availability",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "note",
-                    "type": "short_text",
-                    "label": "Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transport_offer",
-                    "type": "short_text",
-                    "label": "Transport Offer",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "responded_by",
-                    "type": "short_text",
-                    "label": "Responded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "responded_at",
-                    "type": "short_text",
-                    "label": "Responded At",
-                    "required": true,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Responses",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:responses",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Responses",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:responses",
-                                "titleField": "availability",
-                                "limit": 10,
-                                "subtitleField": "note"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "selections",
-            "title": "Selections",
-            "icon": "Trophy",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"selections\" in FL-171 · Sports Team Fixtures & Player Availability.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Selections",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-171-sports-team-fixtures-app",
-                    "table": "selections",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "selection_code": "selection_code",
-                        "fixture_id": "fixture_id",
-                        "player_id": "player_id",
-                        "owner_user_id": "owner_user_id",
-                        "squad_role": "squad_role",
-                        "position_code": "position_code",
-                        "slot_label": "slot_label",
-                        "status": "status",
-                        "vacancy_open": "vacancy_open",
-                        "declined_at": "declined_at",
-                        "decline_reason": "decline_reason",
-                        "replaced_by_selection_id": "replaced_by_selection_id",
-                        "vacancy_resolved_at": "vacancy_resolved_at",
-                        "selected_by": "selected_by",
-                        "match_day_note": "match_day_note"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-171 · Sports Team Fixtures & Player Availability application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Selections",
-                    "description": "Read-only reporting view bound to SQLite table \"selections\" in FL-171 · Sports Team Fixtures & Player Availability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "selection_code",
-                    "type": "short_text",
-                    "label": "Selection Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "fixture_id",
-                    "type": "linked_record",
-                    "label": "Fixture",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:fixtures",
-                        "displayFieldIds": [
-                            "fixture_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "player_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "squad_role",
-                    "type": "short_text",
-                    "label": "Squad Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "position_code",
-                    "type": "short_text",
-                    "label": "Position Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "slot_label",
-                    "type": "short_text",
-                    "label": "Slot Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vacancy_open",
-                    "type": "number",
-                    "label": "Vacancy Open",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "declined_at",
-                    "type": "short_text",
-                    "label": "Declined At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decline_reason",
-                    "type": "long_text",
-                    "label": "Decline Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replaced_by_selection_id",
-                    "type": "short_text",
-                    "label": "Replaced By Selection",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vacancy_resolved_at",
-                    "type": "short_text",
-                    "label": "Vacancy Resolved At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "selected_by",
-                    "type": "short_text",
-                    "label": "Selected By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "match_day_note",
-                    "type": "short_text",
-                    "label": "Match Day Note",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Selections",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:selections",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Selections by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:selections",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Selections",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:selections",
-                                "titleField": "selection_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "duties",
-            "title": "Duties",
-            "icon": "Trophy",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"duties\" in FL-171 · Sports Team Fixtures & Player Availability.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Duties",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-171-sports-team-fixtures-app",
-                    "table": "duties",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "duty_code": "duty_code",
-                        "fixture_id": "fixture_id",
-                        "player_id": "player_id",
-                        "owner_user_id": "owner_user_id",
-                        "duty_type": "duty_type",
-                        "volunteer_name": "volunteer_name",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-171 · Sports Team Fixtures & Player Availability application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Duties",
-                    "description": "Read-only reporting view bound to SQLite table \"duties\" in FL-171 · Sports Team Fixtures & Player Availability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duty_code",
-                    "type": "short_text",
-                    "label": "Duty Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "fixture_id",
-                    "type": "linked_record",
-                    "label": "Fixture",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:fixtures",
-                        "displayFieldIds": [
-                            "fixture_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "player_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duty_type",
-                    "type": "short_text",
-                    "label": "Duty Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "volunteer_name",
-                    "type": "short_text",
-                    "label": "Volunteer Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Duties",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:duties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Duties by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:duties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Duties",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:duties",
-                                "titleField": "duty_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "match-fees",
-            "title": "Match Fees",
-            "icon": "Trophy",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"match_fees\" in FL-171 · Sports Team Fixtures & Player Availability.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Match Fees",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-171-sports-team-fixtures-app",
-                    "table": "match_fees",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "fee_code": "fee_code",
-                        "fixture_id": "fixture_id",
-                        "player_id": "player_id",
-                        "owner_user_id": "owner_user_id",
-                        "due_date": "due_date",
-                        "amount_cents": "amount_cents",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-171 · Sports Team Fixtures & Player Availability application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Match Fees",
-                    "description": "Read-only reporting view bound to SQLite table \"match_fees\" in FL-171 · Sports Team Fixtures & Player Availability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_code",
-                    "type": "short_text",
-                    "label": "Fee Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "fixture_id",
-                    "type": "linked_record",
-                    "label": "Fixture",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:fixtures",
-                        "displayFieldIds": [
-                            "fixture_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "player_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Match Fees",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:match-fees",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Match Fees",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:match-fees",
-                                "titleField": "fee_code",
-                                "limit": 10,
-                                "subtitleField": "due_date"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-171-sports-team-fixtures-app",
-            "name": "FL-171 · Sports Team Fixtures & Player Availability",
-            "description": "Sports team fixture calendar, player availability matrix, positional lineup board with automatic late-withdrawal vacancy tracking, reserve promotion, and duty volunteer sheets.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-171-sports-team-fixtures-forms",
-            "name": "FL-171 · Sports Team Fixtures & Player Availability Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-171 · Sports Team Fixtures & Player Availability's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-171-sports-team-fixtures-app",
-                "linkedSoftnAppId": "@packApp:fl-171-sports-team-fixtures-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "teams",
-                    "displayName": "Teams",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "players",
-                    "displayName": "Players",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "fixtures",
-                    "displayName": "Fixtures",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "responses",
-                    "displayName": "Responses",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "selections",
-                    "displayName": "Selections",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "duties",
-                    "displayName": "Duties",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "match-fees",
-                    "displayName": "Match Fees",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_teams",
-                    "kind": "chart",
-                    "name": "Total Teams",
-                    "spec": {
-                        "formId": "@pack:teams",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_teams",
-                    "kind": "chart",
-                    "name": "Teams by Status",
-                    "spec": {
-                        "formId": "@pack:teams",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_players",
-                    "kind": "chart",
-                    "name": "Total Players",
-                    "spec": {
-                        "formId": "@pack:players",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_players",
-                    "kind": "chart",
-                    "name": "Players by Status",
-                    "spec": {
-                        "formId": "@pack:players",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_fixtures",
-                    "kind": "chart",
-                    "name": "Total Fixtures",
-                    "spec": {
-                        "formId": "@pack:fixtures",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_responses",
-                    "kind": "chart",
-                    "name": "Total Responses",
-                    "spec": {
-                        "formId": "@pack:responses",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Teams",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:teams",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Teams by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:teams",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Players",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:players",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Players by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:players",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Fixtures",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:fixtures",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Responses",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:responses",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "teams",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "teams",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "fixtures",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "fixtures",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "responses",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "responses",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "selections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "selections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "duties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "duties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "match-fees",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "match-fees",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "teams",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "teams",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "fixtures",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "fixtures",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "responses",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "responses",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "selections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "selections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "duties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "duties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "match-fees",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "match-fees",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-171-sports-team-fixtures",
+    "name": "FL-171 · Sports Team Fixtures & Player Availability (SoftN + Reports)",
+    "description": "Sports team fixture calendar, player availability matrix, positional lineup board with automatic late-withdrawal vacancy tracking, reserve promotion, and duty volunteer sheets. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-171",
+      "FL-171",
+      "team roster",
+      "sports scheduling",
+      "fixtures",
+      "player availability",
+      "lineup board",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "teams",
+      "title": "Teams",
+      "icon": "Trophy",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"teams\" in FL-171 · Sports Team Fixtures & Player Availability.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Teams",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-171-sports-team-fixtures-app",
+          "table": "teams",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "team_code": "team_code",
+            "name": "name",
+            "sport_code": "sport_code",
+            "division": "division",
+            "home_ground": "home_ground",
+            "starting_slots": "starting_slots",
+            "reserve_slots": "reserve_slots",
+            "position_counts_json": "position_counts_json",
+            "coach_name": "coach_name",
+            "kit_colours": "kit_colours",
+            "default_match_fee_cents": "default_match_fee_cents",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-171 · Sports Team Fixtures & Player Availability application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Teams",
+          "description": "Read-only reporting view bound to SQLite table \"teams\" in FL-171 · Sports Team Fixtures & Player Availability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "team_code",
+          "type": "short_text",
+          "label": "Team Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sport_code",
+          "type": "short_text",
+          "label": "Sport Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "division",
+          "type": "short_text",
+          "label": "Division",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "home_ground",
+          "type": "short_text",
+          "label": "Home Ground",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "starting_slots",
+          "type": "number",
+          "label": "Starting Slots",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reserve_slots",
+          "type": "number",
+          "label": "Reserve Slots",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "position_counts_json",
+          "type": "long_text",
+          "label": "Position Counts Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "coach_name",
+          "type": "short_text",
+          "label": "Coach Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "kit_colours",
+          "type": "short_text",
+          "label": "Kit Colours",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_match_fee_cents",
+          "type": "number",
+          "label": "Default Match Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Teams",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:teams",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Teams by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:teams",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Teams",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:teams",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "players",
+      "title": "Players",
+      "icon": "Trophy",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"players\" in FL-171 · Sports Team Fixtures & Player Availability.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Players",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-171-sports-team-fixtures-app",
+          "table": "players",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "player_code": "player_code",
+            "team_id": "team_id",
+            "display_name": "display_name",
+            "jersey_number": "jersey_number",
+            "primary_position": "primary_position",
+            "secondary_position": "secondary_position",
+            "owner_user_id": "owner_user_id",
+            "contact_phone": "contact_phone",
+            "contact_email": "contact_email",
+            "emergency_contact": "emergency_contact",
+            "medical_notes": "medical_notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "kit_size": "kit_size"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-171 · Sports Team Fixtures & Player Availability application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Players",
+          "description": "Read-only reporting view bound to SQLite table \"players\" in FL-171 · Sports Team Fixtures & Player Availability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "player_code",
+          "type": "short_text",
+          "label": "Player Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "team_id",
+          "type": "linked_record",
+          "label": "Team",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:teams",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "display_name",
+          "type": "short_text",
+          "label": "Display Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "jersey_number",
+          "type": "short_text",
+          "label": "Jersey Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "primary_position",
+          "type": "short_text",
+          "label": "Primary Position",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "secondary_position",
+          "type": "short_text",
+          "label": "Secondary Position",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact",
+          "type": "short_text",
+          "label": "Emergency Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "medical_notes",
+          "type": "long_text",
+          "label": "Medical Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "kit_size",
+          "type": "short_text",
+          "label": "Kit Size",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Players",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:players",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Players by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:players",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Players",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:players",
+                "titleField": "player_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "fixtures",
+      "title": "Fixtures",
+      "icon": "Trophy",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"fixtures\" in FL-171 · Sports Team Fixtures & Player Availability.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Fixtures",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-171-sports-team-fixtures-app",
+          "table": "fixtures",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "fixture_code": "fixture_code",
+            "team_id": "team_id",
+            "round_label": "round_label",
+            "opponent": "opponent",
+            "fixture_date": "fixture_date",
+            "kickoff_time": "kickoff_time",
+            "meet_time": "meet_time",
+            "venue_name": "venue_name",
+            "venue_address": "venue_address",
+            "venue_map_url": "venue_map_url",
+            "is_home": "is_home",
+            "starting_slots": "starting_slots",
+            "reserve_slots": "reserve_slots",
+            "position_counts_json": "position_counts_json",
+            "transport_notes": "transport_notes",
+            "match_notes": "match_notes",
+            "internal_notes": "internal_notes",
+            "referee_fee_cents": "referee_fee_cents",
+            "ground_hire_cents": "ground_hire_cents",
+            "status": "status",
+            "result_summary": "result_summary",
+            "cancelled_at": "cancelled_at",
+            "cancel_reason": "cancel_reason",
+            "travel_distance_km": "travel_distance_km",
+            "weather_contingency": "weather_contingency"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-171 · Sports Team Fixtures & Player Availability application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Fixtures",
+          "description": "Read-only reporting view bound to SQLite table \"fixtures\" in FL-171 · Sports Team Fixtures & Player Availability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fixture_code",
+          "type": "short_text",
+          "label": "Fixture Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "team_id",
+          "type": "linked_record",
+          "label": "Team",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:teams",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "round_label",
+          "type": "short_text",
+          "label": "Round Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "opponent",
+          "type": "short_text",
+          "label": "Opponent",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fixture_date",
+          "type": "date",
+          "label": "Fixture Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "kickoff_time",
+          "type": "time",
+          "label": "Kickoff Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meet_time",
+          "type": "time",
+          "label": "Meet Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_name",
+          "type": "short_text",
+          "label": "Venue Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_address",
+          "type": "long_text",
+          "label": "Venue Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_map_url",
+          "type": "url",
+          "label": "Venue Map URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_home",
+          "type": "number",
+          "label": "Is Home",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "starting_slots",
+          "type": "number",
+          "label": "Starting Slots",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reserve_slots",
+          "type": "number",
+          "label": "Reserve Slots",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "position_counts_json",
+          "type": "long_text",
+          "label": "Position Counts Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transport_notes",
+          "type": "long_text",
+          "label": "Transport Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "match_notes",
+          "type": "long_text",
+          "label": "Match Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "referee_fee_cents",
+          "type": "number",
+          "label": "Referee Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ground_hire_cents",
+          "type": "number",
+          "label": "Ground Hire (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "result_summary",
+          "type": "long_text",
+          "label": "Result Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "travel_distance_km",
+          "type": "number",
+          "label": "Travel Distance Km",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weather_contingency",
+          "type": "short_text",
+          "label": "Weather Contingency",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Fixtures",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fixtures",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Fixtures by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fixtures",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Fixtures",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:fixtures",
+                "titleField": "fixture_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "responses",
+      "title": "Responses",
+      "icon": "Trophy",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"responses\" in FL-171 · Sports Team Fixtures & Player Availability.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Responses",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-171-sports-team-fixtures-app",
+          "table": "responses",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "fixture_id": "fixture_id",
+            "player_id": "player_id",
+            "owner_user_id": "owner_user_id",
+            "availability": "availability",
+            "note": "note",
+            "transport_offer": "transport_offer",
+            "responded_by": "responded_by",
+            "responded_at": "responded_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-171 · Sports Team Fixtures & Player Availability application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Responses",
+          "description": "Read-only reporting view bound to SQLite table \"responses\" in FL-171 · Sports Team Fixtures & Player Availability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fixture_id",
+          "type": "linked_record",
+          "label": "Fixture",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:fixtures",
+            "displayFieldIds": [
+              "fixture_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "player_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "availability",
+          "type": "short_text",
+          "label": "Availability",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "note",
+          "type": "short_text",
+          "label": "Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transport_offer",
+          "type": "short_text",
+          "label": "Transport Offer",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "responded_by",
+          "type": "short_text",
+          "label": "Responded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "responded_at",
+          "type": "short_text",
+          "label": "Responded At",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Responses",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:responses",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Responses",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:responses",
+                "titleField": "availability",
+                "limit": 10,
+                "subtitleField": "note"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "selections",
+      "title": "Selections",
+      "icon": "Trophy",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"selections\" in FL-171 · Sports Team Fixtures & Player Availability.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Selections",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-171-sports-team-fixtures-app",
+          "table": "selections",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "selection_code": "selection_code",
+            "fixture_id": "fixture_id",
+            "player_id": "player_id",
+            "owner_user_id": "owner_user_id",
+            "squad_role": "squad_role",
+            "position_code": "position_code",
+            "slot_label": "slot_label",
+            "status": "status",
+            "vacancy_open": "vacancy_open",
+            "declined_at": "declined_at",
+            "decline_reason": "decline_reason",
+            "replaced_by_selection_id": "replaced_by_selection_id",
+            "vacancy_resolved_at": "vacancy_resolved_at",
+            "selected_by": "selected_by",
+            "match_day_note": "match_day_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-171 · Sports Team Fixtures & Player Availability application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Selections",
+          "description": "Read-only reporting view bound to SQLite table \"selections\" in FL-171 · Sports Team Fixtures & Player Availability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "selection_code",
+          "type": "short_text",
+          "label": "Selection Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fixture_id",
+          "type": "linked_record",
+          "label": "Fixture",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:fixtures",
+            "displayFieldIds": [
+              "fixture_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "player_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "squad_role",
+          "type": "short_text",
+          "label": "Squad Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "position_code",
+          "type": "short_text",
+          "label": "Position Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "slot_label",
+          "type": "short_text",
+          "label": "Slot Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vacancy_open",
+          "type": "number",
+          "label": "Vacancy Open",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "declined_at",
+          "type": "short_text",
+          "label": "Declined At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decline_reason",
+          "type": "long_text",
+          "label": "Decline Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replaced_by_selection_id",
+          "type": "short_text",
+          "label": "Replaced By Selection",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vacancy_resolved_at",
+          "type": "short_text",
+          "label": "Vacancy Resolved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "selected_by",
+          "type": "short_text",
+          "label": "Selected By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "match_day_note",
+          "type": "short_text",
+          "label": "Match Day Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Selections",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:selections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Selections by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:selections",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Selections",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:selections",
+                "titleField": "selection_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "duties",
+      "title": "Duties",
+      "icon": "Trophy",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"duties\" in FL-171 · Sports Team Fixtures & Player Availability.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Duties",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-171-sports-team-fixtures-app",
+          "table": "duties",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "duty_code": "duty_code",
+            "fixture_id": "fixture_id",
+            "player_id": "player_id",
+            "owner_user_id": "owner_user_id",
+            "duty_type": "duty_type",
+            "volunteer_name": "volunteer_name",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-171 · Sports Team Fixtures & Player Availability application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Duties",
+          "description": "Read-only reporting view bound to SQLite table \"duties\" in FL-171 · Sports Team Fixtures & Player Availability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duty_code",
+          "type": "short_text",
+          "label": "Duty Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fixture_id",
+          "type": "linked_record",
+          "label": "Fixture",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:fixtures",
+            "displayFieldIds": [
+              "fixture_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "player_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duty_type",
+          "type": "short_text",
+          "label": "Duty Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "volunteer_name",
+          "type": "short_text",
+          "label": "Volunteer Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Duties",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:duties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Duties by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:duties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Duties",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:duties",
+                "titleField": "duty_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "match-fees",
+      "title": "Match Fees",
+      "icon": "Trophy",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"match_fees\" in FL-171 · Sports Team Fixtures & Player Availability.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Match Fees",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-171-sports-team-fixtures-app",
+          "table": "match_fees",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "fee_code": "fee_code",
+            "fixture_id": "fixture_id",
+            "player_id": "player_id",
+            "owner_user_id": "owner_user_id",
+            "due_date": "due_date",
+            "amount_cents": "amount_cents",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-171 · Sports Team Fixtures & Player Availability application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Match Fees",
+          "description": "Read-only reporting view bound to SQLite table \"match_fees\" in FL-171 · Sports Team Fixtures & Player Availability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_code",
+          "type": "short_text",
+          "label": "Fee Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fixture_id",
+          "type": "linked_record",
+          "label": "Fixture",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:fixtures",
+            "displayFieldIds": [
+              "fixture_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "player_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Match Fees",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:match-fees",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Match Fees",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:match-fees",
+                "titleField": "fee_code",
+                "limit": 10,
+                "subtitleField": "due_date"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-171-sports-team-fixtures-app",
+      "name": "FL-171 · Sports Team Fixtures & Player Availability",
+      "description": "Sports team fixture calendar, player availability matrix, positional lineup board with automatic late-withdrawal vacancy tracking, reserve promotion, and duty volunteer sheets.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-171-sports-team-fixtures-forms",
+      "name": "FL-171 · Sports Team Fixtures & Player Availability Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-171 · Sports Team Fixtures & Player Availability's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-171-sports-team-fixtures-app",
+        "linkedSoftnAppId": "@packApp:fl-171-sports-team-fixtures-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "teams",
+          "displayName": "Teams",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "players",
+          "displayName": "Players",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "fixtures",
+          "displayName": "Fixtures",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "responses",
+          "displayName": "Responses",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "selections",
+          "displayName": "Selections",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "duties",
+          "displayName": "Duties",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "match-fees",
+          "displayName": "Match Fees",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_teams",
+          "kind": "chart",
+          "name": "Total Teams",
+          "spec": {
+            "formId": "@pack:teams",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_teams",
+          "kind": "chart",
+          "name": "Teams by Status",
+          "spec": {
+            "formId": "@pack:teams",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_players",
+          "kind": "chart",
+          "name": "Total Players",
+          "spec": {
+            "formId": "@pack:players",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_players",
+          "kind": "chart",
+          "name": "Players by Status",
+          "spec": {
+            "formId": "@pack:players",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_fixtures",
+          "kind": "chart",
+          "name": "Total Fixtures",
+          "spec": {
+            "formId": "@pack:fixtures",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_responses",
+          "kind": "chart",
+          "name": "Total Responses",
+          "spec": {
+            "formId": "@pack:responses",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Teams",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:teams",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Teams by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:teams",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Players",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:players",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Players by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:players",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Fixtures",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:fixtures",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Responses",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:responses",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "teams",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "teams",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "fixtures",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fixtures",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "selections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "selections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "duties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "duties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "match-fees",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "match-fees",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "teams",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "teams",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "fixtures",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fixtures",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "selections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "selections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "duties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "duties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "match-fees",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "match-fees",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

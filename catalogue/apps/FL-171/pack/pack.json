@@ -14,11 +14,11 @@
     "player availability",
     "lineup board"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-171-sports-team-fixtures.softn",
-  "softnArchiveSha256": "ff3afda1b293e000cdd7b8f7354232f3c93d8a6c885dd01f9f34983ce4a56c98",
+  "softnArchiveSha256": "130f91b43ec6ce068e77506ae32891d9754b7e4732b249958f7471b3ec5ce9c6",
   "softnPackAppId": "fl-171-sports-team-fixtures-app",
   "formsPackAppId": "fl-171-sports-team-fixtures-forms",
   "priceCents": 0,

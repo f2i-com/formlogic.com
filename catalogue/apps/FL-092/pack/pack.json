@@ -11,11 +11,11 @@
     "bom",
     "assembly costing"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-092-bill-of-materials-costing.softn",
-  "softnArchiveSha256": "13c35f1f9e8839206111d98061174ea18ad8352cff60f769d5bf856f930ed878",
+  "softnArchiveSha256": "77c67f72c0611c7f52ed41c9470c9ba1fb5098778078de353080990f0489134e",
   "softnPackAppId": "fl-092-bill-of-materials-costing-app",
   "formsPackAppId": "fl-092-bill-of-materials-costing-forms",
   "priceCents": 0,

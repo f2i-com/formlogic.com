@@ -4,7 +4,7 @@
     "id": "fl-001-equipment-hire",
     "name": "FL-001 · Equipment Hire & Rental Management (SoftN + Reports)",
     "description": "Equipment hire, tool rental, and plant hire management with period availability grid, bulk and serialised asset tracking, accessory checkout, return inspection photo comparison, separate damage charges, and manual payment tracking. Includes the standalone SoftN v2 application plus 10 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "author": "FormLogic",
     "tags": [
       "fl-001",
