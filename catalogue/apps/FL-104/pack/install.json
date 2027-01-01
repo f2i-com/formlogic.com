@@ -1,2095 +1,2095 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-104-farm-machinery-scheduling",
-        "name": "FL-104 · Farm Machinery Contractor Scheduling (SoftN + Reports)",
-        "description": "Agricultural contracting scheduler grouping farm bookings by district, crop window, and machinery requirements. Operators log worked hectares, travel time, and weather delays separately on field dockets; the office compares agreed rates against field dockets and tracks where late jobs cascade into the next property. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-104",
-            "FL-104",
-            "harvest contractor",
-            "agricultural contracting",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "machines",
-            "title": "Machines",
-            "icon": "Tractor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"machines\" in FL-104 · Farm Machinery Contractor Scheduling.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Machines",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-104-farm-machinery-scheduling-app",
-                    "table": "machines",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "machine_code": "machine_code",
-                        "name": "name",
-                        "machine_type": "machine_type",
-                        "charge_unit": "charge_unit",
-                        "default_rate_cents": "default_rate_cents",
-                        "default_travel_rate_cents": "default_travel_rate_cents",
-                        "default_standby_rate_cents": "default_standby_rate_cents",
-                        "fuel_cost_cents_per_hour": "fuel_cost_cents_per_hour",
-                        "operator_cost_cents_per_hour": "operator_cost_cents_per_hour",
-                        "machine_overhead_cents_per_hour": "machine_overhead_cents_per_hour",
-                        "spec_sheet_url": "spec_sheet_url",
-                        "internal_maintenance_notes": "internal_maintenance_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-104 · Farm Machinery Contractor Scheduling application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Machines",
-                    "description": "Read-only reporting view bound to SQLite table \"machines\" in FL-104 · Farm Machinery Contractor Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "machine_code",
-                    "type": "short_text",
-                    "label": "Machine Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "machine_type",
-                    "type": "short_text",
-                    "label": "Machine Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_unit",
-                    "type": "short_text",
-                    "label": "Charge Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_rate_cents",
-                    "type": "number",
-                    "label": "Default Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_travel_rate_cents",
-                    "type": "number",
-                    "label": "Default Travel Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_standby_rate_cents",
-                    "type": "number",
-                    "label": "Default Standby Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fuel_cost_cents_per_hour",
-                    "type": "number",
-                    "label": "Fuel Cost (Cents) Per Hour",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "operator_cost_cents_per_hour",
-                    "type": "number",
-                    "label": "Operator Cost (Cents) Per Hour",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "machine_overhead_cents_per_hour",
-                    "type": "number",
-                    "label": "Machine Overhead (Cents) Per Hour",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "spec_sheet_url",
-                    "type": "url",
-                    "label": "Spec Sheet URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_maintenance_notes",
-                    "type": "long_text",
-                    "label": "Internal Maintenance Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Machines",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:machines",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Machines by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:machines",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Machines",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:machines",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "farms",
-            "title": "Farms",
-            "icon": "Tractor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"farms\" in FL-104 · Farm Machinery Contractor Scheduling.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Farms",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-104-farm-machinery-scheduling-app",
-                    "table": "farms",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "farm_code": "farm_code",
-                        "name": "name",
-                        "district": "district",
-                        "contact_name": "contact_name",
-                        "contact_phone": "contact_phone",
-                        "contact_email": "contact_email",
-                        "property_address": "property_address",
-                        "pic_code": "pic_code",
-                        "owner_user_id": "owner_user_id",
-                        "internal_credit_notes": "internal_credit_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-104 · Farm Machinery Contractor Scheduling application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Farms",
-                    "description": "Read-only reporting view bound to SQLite table \"farms\" in FL-104 · Farm Machinery Contractor Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "farm_code",
-                    "type": "short_text",
-                    "label": "Farm Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "district",
-                    "type": "short_text",
-                    "label": "District",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_address",
-                    "type": "long_text",
-                    "label": "Property Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pic_code",
-                    "type": "short_text",
-                    "label": "Pic Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_credit_notes",
-                    "type": "long_text",
-                    "label": "Internal Credit Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Farms",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:farms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Farms by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:farms",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Farms",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:farms",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "fields",
-            "title": "Fields",
-            "icon": "Tractor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"fields\" in FL-104 · Farm Machinery Contractor Scheduling.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Fields",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-104-farm-machinery-scheduling-app",
-                    "table": "fields",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "farm_id": "farm_id",
-                        "owner_user_id": "owner_user_id",
-                        "field_code": "field_code",
-                        "name": "name",
-                        "area_hectares_x100": "area_hectares_x100",
-                        "crop_type": "crop_type",
-                        "access_notes": "access_notes",
-                        "map_url": "map_url",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-104 · Farm Machinery Contractor Scheduling application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Fields",
-                    "description": "Read-only reporting view bound to SQLite table \"fields\" in FL-104 · Farm Machinery Contractor Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "farm_id",
-                    "type": "linked_record",
-                    "label": "Farm",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:farms",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "field_code",
-                    "type": "short_text",
-                    "label": "Field Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "area_hectares_x100",
-                    "type": "number",
-                    "label": "Area Hectares X100",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "crop_type",
-                    "type": "short_text",
-                    "label": "Crop Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "access_notes",
-                    "type": "long_text",
-                    "label": "Access Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "map_url",
-                    "type": "url",
-                    "label": "Map URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Fields",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:fields",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Fields by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:fields",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Fields",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:fields",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "bookings",
-            "title": "Bookings",
-            "icon": "Tractor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-104 · Farm Machinery Contractor Scheduling.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bookings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-104-farm-machinery-scheduling-app",
-                    "table": "bookings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_ref": "booking_ref",
-                        "farm_id": "farm_id",
-                        "field_id": "field_id",
-                        "machine_id": "machine_id",
-                        "owner_user_id": "owner_user_id",
-                        "district": "district",
-                        "crop_window": "crop_window",
-                        "operation_name": "operation_name",
-                        "scheduled_start_date": "scheduled_start_date",
-                        "scheduled_end_date": "scheduled_end_date",
-                        "planned_hectares_x100": "planned_hectares_x100",
-                        "charge_unit_snapshot": "charge_unit_snapshot",
-                        "agreed_rate_cents": "agreed_rate_cents",
-                        "agreed_travel_rate_cents": "agreed_travel_rate_cents",
-                        "agreed_standby_rate_cents": "agreed_standby_rate_cents",
-                        "gst_percent_snapshot": "gst_percent_snapshot",
-                        "fuel_cost_cents_per_hour_snapshot": "fuel_cost_cents_per_hour_snapshot",
-                        "operator_cost_cents_per_hour_snapshot": "operator_cost_cents_per_hour_snapshot",
-                        "machine_overhead_cents_per_hour_snapshot": "machine_overhead_cents_per_hour_snapshot",
-                        "assigned_operator": "assigned_operator",
-                        "job_notes": "job_notes",
-                        "internal_margin_notes": "internal_margin_notes",
-                        "status": "status",
-                        "completed_date": "completed_date",
-                        "cancelled_reason": "cancelled_reason",
-                        "external_dispatch_ref": "external_dispatch_ref",
-                        "actual_delay_days_override": "actual_delay_days_override"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-104 · Farm Machinery Contractor Scheduling application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bookings",
-                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-104 · Farm Machinery Contractor Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_ref",
-                    "type": "short_text",
-                    "label": "Booking Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "farm_id",
-                    "type": "linked_record",
-                    "label": "Farm",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:farms",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "field_id",
-                    "type": "linked_record",
-                    "label": "Field",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:fields",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "machine_id",
-                    "type": "linked_record",
-                    "label": "Machine",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:machines",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "district",
-                    "type": "short_text",
-                    "label": "District",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "crop_window",
-                    "type": "short_text",
-                    "label": "Crop Window",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "operation_name",
-                    "type": "short_text",
-                    "label": "Operation Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scheduled_start_date",
-                    "type": "date",
-                    "label": "Scheduled Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "scheduled_end_date",
-                    "type": "date",
-                    "label": "Scheduled End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "planned_hectares_x100",
-                    "type": "number",
-                    "label": "Planned Hectares X100",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_unit_snapshot",
-                    "type": "short_text",
-                    "label": "Charge Unit Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agreed_rate_cents",
-                    "type": "number",
-                    "label": "Agreed Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agreed_travel_rate_cents",
-                    "type": "number",
-                    "label": "Agreed Travel Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agreed_standby_rate_cents",
-                    "type": "number",
-                    "label": "Agreed Standby Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_percent_snapshot",
-                    "type": "number",
-                    "label": "GST Percent Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fuel_cost_cents_per_hour_snapshot",
-                    "type": "number",
-                    "label": "Fuel Cost (Cents) Per Hour Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "operator_cost_cents_per_hour_snapshot",
-                    "type": "number",
-                    "label": "Operator Cost (Cents) Per Hour Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "machine_overhead_cents_per_hour_snapshot",
-                    "type": "number",
-                    "label": "Machine Overhead (Cents) Per Hour Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_operator",
-                    "type": "short_text",
-                    "label": "Assigned Operator",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "job_notes",
-                    "type": "long_text",
-                    "label": "Job Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_margin_notes",
-                    "type": "long_text",
-                    "label": "Internal Margin Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_reason",
-                    "type": "long_text",
-                    "label": "Cancelled Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_dispatch_ref",
-                    "type": "short_text",
-                    "label": "External Dispatch Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "actual_delay_days_override",
-                    "type": "number",
-                    "label": "Actual Delay Days Override",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Bookings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bookings",
-                                "titleField": "booking_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "logs",
-            "title": "Logs",
-            "icon": "Tractor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"logs\" in FL-104 · Farm Machinery Contractor Scheduling.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Logs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-104-farm-machinery-scheduling-app",
-                    "table": "logs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "docket_ref": "docket_ref",
-                        "booking_id": "booking_id",
-                        "owner_user_id": "owner_user_id",
-                        "log_date": "log_date",
-                        "entry_type": "entry_type",
-                        "hectares_x100": "hectares_x100",
-                        "work_minutes": "work_minutes",
-                        "travel_minutes": "travel_minutes",
-                        "weather_delay_minutes": "weather_delay_minutes",
-                        "weather_condition": "weather_condition",
-                        "operator_name": "operator_name",
-                        "notes": "notes",
-                        "evidence_url": "evidence_url",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-104 · Farm Machinery Contractor Scheduling application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Logs",
-                    "description": "Read-only reporting view bound to SQLite table \"logs\" in FL-104 · Farm Machinery Contractor Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "docket_ref",
-                    "type": "short_text",
-                    "label": "Docket Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "log_date",
-                    "type": "date",
-                    "label": "Log Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_type",
-                    "type": "short_text",
-                    "label": "Entry Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "hectares_x100",
-                    "type": "number",
-                    "label": "Hectares X100",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "work_minutes",
-                    "type": "number",
-                    "label": "Work Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "travel_minutes",
-                    "type": "number",
-                    "label": "Travel Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weather_delay_minutes",
-                    "type": "number",
-                    "label": "Weather Delay Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weather_condition",
-                    "type": "short_text",
-                    "label": "Weather Condition",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "operator_name",
-                    "type": "short_text",
-                    "label": "Operator Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "evidence_url",
-                    "type": "url",
-                    "label": "Evidence URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Logs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:logs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Logs by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:logs",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Logs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:logs",
-                                "titleField": "docket_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "charges",
-            "title": "Charges",
-            "icon": "Tractor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-104 · Farm Machinery Contractor Scheduling.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Charges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-104-farm-machinery-scheduling-app",
-                    "table": "charges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "charge_ref": "charge_ref",
-                        "booking_id": "booking_id",
-                        "owner_user_id": "owner_user_id",
-                        "charge_type": "charge_type",
-                        "description": "description",
-                        "quantity_x100": "quantity_x100",
-                        "unit_label": "unit_label",
-                        "unit_rate_cents": "unit_rate_cents",
-                        "subtotal_cents": "subtotal_cents",
-                        "gst_cents": "gst_cents",
-                        "total_cents": "total_cents",
-                        "charge_date": "charge_date",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-104 · Farm Machinery Contractor Scheduling application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Charges",
-                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-104 · Farm Machinery Contractor Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_ref",
-                    "type": "short_text",
-                    "label": "Charge Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_type",
-                    "type": "short_text",
-                    "label": "Charge Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity_x100",
-                    "type": "number",
-                    "label": "Quantity X100",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_rate_cents",
-                    "type": "number",
-                    "label": "Unit Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_cents",
-                    "type": "number",
-                    "label": "Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_date",
-                    "type": "date",
-                    "label": "Charge Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Charges by Charge Type",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "charge_type",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:charges",
-                                "titleField": "charge_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Tractor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-104 · Farm Machinery Contractor Scheduling.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-104-farm-machinery-scheduling-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payment_ref": "payment_ref",
-                        "booking_id": "booking_id",
-                        "owner_user_id": "owner_user_id",
-                        "paid_date": "paid_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "notes": "notes",
-                        "recorded_by": "recorded_by",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-104 · Farm Machinery Contractor Scheduling application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-104 · Farm Machinery Contractor Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "payment_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-104-farm-machinery-scheduling-app",
-            "name": "FL-104 · Farm Machinery Contractor Scheduling",
-            "description": "Agricultural contracting scheduler grouping farm bookings by district, crop window, and machinery requirements. Operators log worked hectares, travel time, and weather delays separately on field dockets; the office compares agreed rates against field dockets and tracks where late jobs cascade into the next property.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-104-farm-machinery-scheduling-forms",
-            "name": "FL-104 · Farm Machinery Contractor Scheduling Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-104 · Farm Machinery Contractor Scheduling's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-104-farm-machinery-scheduling-app",
-                "linkedSoftnAppId": "@packApp:fl-104-farm-machinery-scheduling-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "machines",
-                    "displayName": "Machines",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "farms",
-                    "displayName": "Farms",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "fields",
-                    "displayName": "Fields",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "bookings",
-                    "displayName": "Bookings",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "logs",
-                    "displayName": "Logs",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "charges",
-                    "displayName": "Charges",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_machines",
-                    "kind": "chart",
-                    "name": "Total Machines",
-                    "spec": {
-                        "formId": "@pack:machines",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_machines",
-                    "kind": "chart",
-                    "name": "Machines by Status",
-                    "spec": {
-                        "formId": "@pack:machines",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_farms",
-                    "kind": "chart",
-                    "name": "Total Farms",
-                    "spec": {
-                        "formId": "@pack:farms",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_farms",
-                    "kind": "chart",
-                    "name": "Farms by Status",
-                    "spec": {
-                        "formId": "@pack:farms",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_fields",
-                    "kind": "chart",
-                    "name": "Total Fields",
-                    "spec": {
-                        "formId": "@pack:fields",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_bookings",
-                    "kind": "chart",
-                    "name": "Total Bookings",
-                    "spec": {
-                        "formId": "@pack:bookings",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Machines",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:machines",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Machines by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:machines",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Farms",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:farms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Farms by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:farms",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Fields",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:fields",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Bookings",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "machines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "machines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "farms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "farms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "fields",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "fields",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "logs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "logs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "machines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "machines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "farms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "farms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "fields",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "fields",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "logs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "logs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-104-farm-machinery-scheduling",
+    "name": "FL-104 · Farm Machinery Contractor Scheduling (SoftN + Reports)",
+    "description": "Agricultural contracting scheduler grouping farm bookings by district, crop window, and machinery requirements. Operators log worked hectares, travel time, and weather delays separately on field dockets; the office compares agreed rates against field dockets and tracks where late jobs cascade into the next property. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-104",
+      "FL-104",
+      "harvest contractor",
+      "agricultural contracting",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "machines",
+      "title": "Machines",
+      "icon": "Tractor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"machines\" in FL-104 · Farm Machinery Contractor Scheduling.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Machines",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-104-farm-machinery-scheduling-app",
+          "table": "machines",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "machine_code": "machine_code",
+            "name": "name",
+            "machine_type": "machine_type",
+            "charge_unit": "charge_unit",
+            "default_rate_cents": "default_rate_cents",
+            "default_travel_rate_cents": "default_travel_rate_cents",
+            "default_standby_rate_cents": "default_standby_rate_cents",
+            "fuel_cost_cents_per_hour": "fuel_cost_cents_per_hour",
+            "operator_cost_cents_per_hour": "operator_cost_cents_per_hour",
+            "machine_overhead_cents_per_hour": "machine_overhead_cents_per_hour",
+            "spec_sheet_url": "spec_sheet_url",
+            "internal_maintenance_notes": "internal_maintenance_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-104 · Farm Machinery Contractor Scheduling application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Machines",
+          "description": "Read-only reporting view bound to SQLite table \"machines\" in FL-104 · Farm Machinery Contractor Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "machine_code",
+          "type": "short_text",
+          "label": "Machine Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "machine_type",
+          "type": "short_text",
+          "label": "Machine Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_unit",
+          "type": "short_text",
+          "label": "Charge Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_rate_cents",
+          "type": "number",
+          "label": "Default Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_travel_rate_cents",
+          "type": "number",
+          "label": "Default Travel Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_standby_rate_cents",
+          "type": "number",
+          "label": "Default Standby Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fuel_cost_cents_per_hour",
+          "type": "number",
+          "label": "Fuel Cost (Cents) Per Hour",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "operator_cost_cents_per_hour",
+          "type": "number",
+          "label": "Operator Cost (Cents) Per Hour",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "machine_overhead_cents_per_hour",
+          "type": "number",
+          "label": "Machine Overhead (Cents) Per Hour",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "spec_sheet_url",
+          "type": "url",
+          "label": "Spec Sheet URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_maintenance_notes",
+          "type": "long_text",
+          "label": "Internal Maintenance Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Machines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:machines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Machines by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:machines",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Machines",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:machines",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "farms",
+      "title": "Farms",
+      "icon": "Tractor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"farms\" in FL-104 · Farm Machinery Contractor Scheduling.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Farms",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-104-farm-machinery-scheduling-app",
+          "table": "farms",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "farm_code": "farm_code",
+            "name": "name",
+            "district": "district",
+            "contact_name": "contact_name",
+            "contact_phone": "contact_phone",
+            "contact_email": "contact_email",
+            "property_address": "property_address",
+            "pic_code": "pic_code",
+            "owner_user_id": "owner_user_id",
+            "internal_credit_notes": "internal_credit_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-104 · Farm Machinery Contractor Scheduling application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Farms",
+          "description": "Read-only reporting view bound to SQLite table \"farms\" in FL-104 · Farm Machinery Contractor Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "farm_code",
+          "type": "short_text",
+          "label": "Farm Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "district",
+          "type": "short_text",
+          "label": "District",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_address",
+          "type": "long_text",
+          "label": "Property Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pic_code",
+          "type": "short_text",
+          "label": "Pic Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_credit_notes",
+          "type": "long_text",
+          "label": "Internal Credit Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Farms",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:farms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Farms by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:farms",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Farms",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:farms",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "fields",
+      "title": "Fields",
+      "icon": "Tractor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"fields\" in FL-104 · Farm Machinery Contractor Scheduling.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Fields",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-104-farm-machinery-scheduling-app",
+          "table": "fields",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "farm_id": "farm_id",
+            "owner_user_id": "owner_user_id",
+            "field_code": "field_code",
+            "name": "name",
+            "area_hectares_x100": "area_hectares_x100",
+            "crop_type": "crop_type",
+            "access_notes": "access_notes",
+            "map_url": "map_url",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-104 · Farm Machinery Contractor Scheduling application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Fields",
+          "description": "Read-only reporting view bound to SQLite table \"fields\" in FL-104 · Farm Machinery Contractor Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "farm_id",
+          "type": "linked_record",
+          "label": "Farm",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:farms",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "field_code",
+          "type": "short_text",
+          "label": "Field Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "area_hectares_x100",
+          "type": "number",
+          "label": "Area Hectares X100",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "crop_type",
+          "type": "short_text",
+          "label": "Crop Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "access_notes",
+          "type": "long_text",
+          "label": "Access Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "map_url",
+          "type": "url",
+          "label": "Map URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Fields",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fields",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Fields by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fields",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Fields",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:fields",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bookings",
+      "title": "Bookings",
+      "icon": "Tractor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-104 · Farm Machinery Contractor Scheduling.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bookings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-104-farm-machinery-scheduling-app",
+          "table": "bookings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_ref": "booking_ref",
+            "farm_id": "farm_id",
+            "field_id": "field_id",
+            "machine_id": "machine_id",
+            "owner_user_id": "owner_user_id",
+            "district": "district",
+            "crop_window": "crop_window",
+            "operation_name": "operation_name",
+            "scheduled_start_date": "scheduled_start_date",
+            "scheduled_end_date": "scheduled_end_date",
+            "planned_hectares_x100": "planned_hectares_x100",
+            "charge_unit_snapshot": "charge_unit_snapshot",
+            "agreed_rate_cents": "agreed_rate_cents",
+            "agreed_travel_rate_cents": "agreed_travel_rate_cents",
+            "agreed_standby_rate_cents": "agreed_standby_rate_cents",
+            "gst_percent_snapshot": "gst_percent_snapshot",
+            "fuel_cost_cents_per_hour_snapshot": "fuel_cost_cents_per_hour_snapshot",
+            "operator_cost_cents_per_hour_snapshot": "operator_cost_cents_per_hour_snapshot",
+            "machine_overhead_cents_per_hour_snapshot": "machine_overhead_cents_per_hour_snapshot",
+            "assigned_operator": "assigned_operator",
+            "job_notes": "job_notes",
+            "internal_margin_notes": "internal_margin_notes",
+            "status": "status",
+            "completed_date": "completed_date",
+            "cancelled_reason": "cancelled_reason",
+            "external_dispatch_ref": "external_dispatch_ref",
+            "actual_delay_days_override": "actual_delay_days_override"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-104 · Farm Machinery Contractor Scheduling application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bookings",
+          "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-104 · Farm Machinery Contractor Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_ref",
+          "type": "short_text",
+          "label": "Booking Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "farm_id",
+          "type": "linked_record",
+          "label": "Farm",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:farms",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "field_id",
+          "type": "linked_record",
+          "label": "Field",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:fields",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "machine_id",
+          "type": "linked_record",
+          "label": "Machine",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:machines",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "district",
+          "type": "short_text",
+          "label": "District",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "crop_window",
+          "type": "short_text",
+          "label": "Crop Window",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "operation_name",
+          "type": "short_text",
+          "label": "Operation Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_start_date",
+          "type": "date",
+          "label": "Scheduled Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_end_date",
+          "type": "date",
+          "label": "Scheduled End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "planned_hectares_x100",
+          "type": "number",
+          "label": "Planned Hectares X100",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_unit_snapshot",
+          "type": "short_text",
+          "label": "Charge Unit Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agreed_rate_cents",
+          "type": "number",
+          "label": "Agreed Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agreed_travel_rate_cents",
+          "type": "number",
+          "label": "Agreed Travel Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agreed_standby_rate_cents",
+          "type": "number",
+          "label": "Agreed Standby Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_percent_snapshot",
+          "type": "number",
+          "label": "GST Percent Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fuel_cost_cents_per_hour_snapshot",
+          "type": "number",
+          "label": "Fuel Cost (Cents) Per Hour Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "operator_cost_cents_per_hour_snapshot",
+          "type": "number",
+          "label": "Operator Cost (Cents) Per Hour Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "machine_overhead_cents_per_hour_snapshot",
+          "type": "number",
+          "label": "Machine Overhead (Cents) Per Hour Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_operator",
+          "type": "short_text",
+          "label": "Assigned Operator",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "job_notes",
+          "type": "long_text",
+          "label": "Job Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_margin_notes",
+          "type": "long_text",
+          "label": "Internal Margin Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_reason",
+          "type": "long_text",
+          "label": "Cancelled Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_dispatch_ref",
+          "type": "short_text",
+          "label": "External Dispatch Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "actual_delay_days_override",
+          "type": "number",
+          "label": "Actual Delay Days Override",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bookings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bookings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bookings",
+                "titleField": "booking_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "logs",
+      "title": "Logs",
+      "icon": "Tractor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"logs\" in FL-104 · Farm Machinery Contractor Scheduling.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Logs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-104-farm-machinery-scheduling-app",
+          "table": "logs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "docket_ref": "docket_ref",
+            "booking_id": "booking_id",
+            "owner_user_id": "owner_user_id",
+            "log_date": "log_date",
+            "entry_type": "entry_type",
+            "hectares_x100": "hectares_x100",
+            "work_minutes": "work_minutes",
+            "travel_minutes": "travel_minutes",
+            "weather_delay_minutes": "weather_delay_minutes",
+            "weather_condition": "weather_condition",
+            "operator_name": "operator_name",
+            "notes": "notes",
+            "evidence_url": "evidence_url",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-104 · Farm Machinery Contractor Scheduling application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Logs",
+          "description": "Read-only reporting view bound to SQLite table \"logs\" in FL-104 · Farm Machinery Contractor Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "docket_ref",
+          "type": "short_text",
+          "label": "Docket Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "log_date",
+          "type": "date",
+          "label": "Log Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "entry_type",
+          "type": "short_text",
+          "label": "Entry Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "hectares_x100",
+          "type": "number",
+          "label": "Hectares X100",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_minutes",
+          "type": "number",
+          "label": "Work Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "travel_minutes",
+          "type": "number",
+          "label": "Travel Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weather_delay_minutes",
+          "type": "number",
+          "label": "Weather Delay Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weather_condition",
+          "type": "short_text",
+          "label": "Weather Condition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "operator_name",
+          "type": "short_text",
+          "label": "Operator Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_url",
+          "type": "url",
+          "label": "Evidence URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Logs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:logs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Logs by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:logs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Logs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:logs",
+                "titleField": "docket_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "charges",
+      "title": "Charges",
+      "icon": "Tractor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-104 · Farm Machinery Contractor Scheduling.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-104-farm-machinery-scheduling-app",
+          "table": "charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "charge_ref": "charge_ref",
+            "booking_id": "booking_id",
+            "owner_user_id": "owner_user_id",
+            "charge_type": "charge_type",
+            "description": "description",
+            "quantity_x100": "quantity_x100",
+            "unit_label": "unit_label",
+            "unit_rate_cents": "unit_rate_cents",
+            "subtotal_cents": "subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_cents": "total_cents",
+            "charge_date": "charge_date",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-104 · Farm Machinery Contractor Scheduling application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Charges",
+          "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-104 · Farm Machinery Contractor Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_ref",
+          "type": "short_text",
+          "label": "Charge Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_type",
+          "type": "short_text",
+          "label": "Charge Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity_x100",
+          "type": "number",
+          "label": "Quantity X100",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_rate_cents",
+          "type": "number",
+          "label": "Unit Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_date",
+          "type": "date",
+          "label": "Charge Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Charges by Charge Type",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "charge_type",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:charges",
+                "titleField": "charge_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Tractor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-104 · Farm Machinery Contractor Scheduling.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-104-farm-machinery-scheduling-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payment_ref": "payment_ref",
+            "booking_id": "booking_id",
+            "owner_user_id": "owner_user_id",
+            "paid_date": "paid_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "notes": "notes",
+            "recorded_by": "recorded_by",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-104 · Farm Machinery Contractor Scheduling application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-104 · Farm Machinery Contractor Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "payment_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-104-farm-machinery-scheduling-app",
+      "name": "FL-104 · Farm Machinery Contractor Scheduling",
+      "description": "Agricultural contracting scheduler grouping farm bookings by district, crop window, and machinery requirements. Operators log worked hectares, travel time, and weather delays separately on field dockets; the office compares agreed rates against field dockets and tracks where late jobs cascade into the next property.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-104-farm-machinery-scheduling-forms",
+      "name": "FL-104 · Farm Machinery Contractor Scheduling Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-104 · Farm Machinery Contractor Scheduling's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-104-farm-machinery-scheduling-app",
+        "linkedSoftnAppId": "@packApp:fl-104-farm-machinery-scheduling-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "machines",
+          "displayName": "Machines",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "farms",
+          "displayName": "Farms",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "fields",
+          "displayName": "Fields",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bookings",
+          "displayName": "Bookings",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "logs",
+          "displayName": "Logs",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "charges",
+          "displayName": "Charges",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_machines",
+          "kind": "chart",
+          "name": "Total Machines",
+          "spec": {
+            "formId": "@pack:machines",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_machines",
+          "kind": "chart",
+          "name": "Machines by Status",
+          "spec": {
+            "formId": "@pack:machines",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_farms",
+          "kind": "chart",
+          "name": "Total Farms",
+          "spec": {
+            "formId": "@pack:farms",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_farms",
+          "kind": "chart",
+          "name": "Farms by Status",
+          "spec": {
+            "formId": "@pack:farms",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_fields",
+          "kind": "chart",
+          "name": "Total Fields",
+          "spec": {
+            "formId": "@pack:fields",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_bookings",
+          "kind": "chart",
+          "name": "Total Bookings",
+          "spec": {
+            "formId": "@pack:bookings",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Machines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:machines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Machines by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:machines",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Farms",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:farms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Farms by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:farms",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Fields",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:fields",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "machines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "machines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "farms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "farms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "fields",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fields",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "logs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "logs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "machines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "machines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "farms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "farms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "fields",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fields",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "logs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "logs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

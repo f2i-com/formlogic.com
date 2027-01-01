@@ -1,1839 +1,1839 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-188-community-hall-bookings",
-        "name": "FL-188 · Community Hall Recurring User Administration (SoftN + Reports)",
-        "description": "Manage regular weekly community hall user groups, term recurring bookings, single-date exceptions, whole-hall closures, replacement proposals, and session credits so a single cancelled Tuesday leaves all other weekly bookings intact. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.1.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-188",
-            "FL-188",
-            "community centre",
-            "regular hirers",
-            "community hall",
-            "recurring bookings",
-            "closure calendar",
-            "session credits",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "spaces",
-            "title": "Spaces",
-            "icon": "Building2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"spaces\" in FL-188 · Community Hall Recurring User Administration.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Spaces",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-188-community-hall-bookings-app",
-                    "table": "spaces",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "space_code": "space_code",
-                        "name": "name",
-                        "capacity_people": "capacity_people",
-                        "has_kitchen": "has_kitchen",
-                        "has_av": "has_av",
-                        "access_instructions": "access_instructions",
-                        "caretaker_name": "caretaker_name",
-                        "hourly_rate_cents": "hourly_rate_cents",
-                        "bond_cents": "bond_cents",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "key_set_code": "key_set_code"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-188 · Community Hall Recurring User Administration application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Spaces",
-                    "description": "Read-only reporting view bound to SQLite table \"spaces\" in FL-188 · Community Hall Recurring User Administration. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "space_code",
-                    "type": "short_text",
-                    "label": "Space Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity_people",
-                    "type": "number",
-                    "label": "Capacity People",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "has_kitchen",
-                    "type": "number",
-                    "label": "Has Kitchen",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "has_av",
-                    "type": "number",
-                    "label": "Has Av",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "access_instructions",
-                    "type": "short_text",
-                    "label": "Access Instructions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "caretaker_name",
-                    "type": "short_text",
-                    "label": "Caretaker Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hourly_rate_cents",
-                    "type": "number",
-                    "label": "Hourly Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bond_cents",
-                    "type": "number",
-                    "label": "Bond (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "key_set_code",
-                    "type": "short_text",
-                    "label": "Key Set Code",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Spaces",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Spaces by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Spaces",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:spaces",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "groups",
-            "title": "Groups",
-            "icon": "Building2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"groups\" in FL-188 · Community Hall Recurring User Administration.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Groups",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-188-community-hall-bookings-app",
-                    "table": "groups",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "group_code": "group_code",
-                        "name": "name",
-                        "category": "category",
-                        "owner_user_id": "owner_user_id",
-                        "contact_name": "contact_name",
-                        "contact_phone": "contact_phone",
-                        "contact_email": "contact_email",
-                        "access_notes": "access_notes",
-                        "hall_rules_url": "hall_rules_url",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "public_liability_expiry": "public_liability_expiry"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-188 · Community Hall Recurring User Administration application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Groups",
-                    "description": "Read-only reporting view bound to SQLite table \"groups\" in FL-188 · Community Hall Recurring User Administration. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "group_code",
-                    "type": "short_text",
-                    "label": "Group Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "access_notes",
-                    "type": "long_text",
-                    "label": "Access Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hall_rules_url",
-                    "type": "url",
-                    "label": "Hall Rules URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "public_liability_expiry",
-                    "type": "date",
-                    "label": "Public Liability Expiry",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Groups",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:groups",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Groups by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:groups",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Groups",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:groups",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "series",
-            "title": "Series",
-            "icon": "Building2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"series\" in FL-188 · Community Hall Recurring User Administration.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Series",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-188-community-hall-bookings-app",
-                    "table": "series",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "series_code": "series_code",
-                        "group_id": "group_id",
-                        "space_id": "space_id",
-                        "owner_user_id": "owner_user_id",
-                        "title": "title",
-                        "day_of_week": "day_of_week",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "week_count": "week_count",
-                        "term_label": "term_label",
-                        "caretaker_notes": "caretaker_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-188 · Community Hall Recurring User Administration application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Series",
-                    "description": "Read-only reporting view bound to SQLite table \"series\" in FL-188 · Community Hall Recurring User Administration. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "series_code",
-                    "type": "short_text",
-                    "label": "Series Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "group_id",
-                    "type": "linked_record",
-                    "label": "Group",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:groups",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "space_id",
-                    "type": "linked_record",
-                    "label": "Space",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:spaces",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "day_of_week",
-                    "type": "number",
-                    "label": "Day Of Week",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_date",
-                    "type": "date",
-                    "label": "End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "week_count",
-                    "type": "number",
-                    "label": "Week Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "term_label",
-                    "type": "short_text",
-                    "label": "Term Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "caretaker_notes",
-                    "type": "long_text",
-                    "label": "Caretaker Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Series",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:series",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Series by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:series",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Series",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:series",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "closures",
-            "title": "Closures",
-            "icon": "Building2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"closures\" in FL-188 · Community Hall Recurring User Administration.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Closures",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-188-community-hall-bookings-app",
-                    "table": "closures",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "closure_code": "closure_code",
-                        "space_id": "space_id",
-                        "title": "title",
-                        "closure_date": "closure_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "reason": "reason",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-188 · Community Hall Recurring User Administration application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Closures",
-                    "description": "Read-only reporting view bound to SQLite table \"closures\" in FL-188 · Community Hall Recurring User Administration. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "closure_code",
-                    "type": "short_text",
-                    "label": "Closure Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "space_id",
-                    "type": "linked_record",
-                    "label": "Space",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:spaces",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "closure_date",
-                    "type": "date",
-                    "label": "Closure Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Closures",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:closures",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Closures by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:closures",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Closures",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:closures",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "sessions",
-            "title": "Sessions",
-            "icon": "Building2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-188 · Community Hall Recurring User Administration.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sessions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-188-community-hall-bookings-app",
-                    "table": "sessions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "session_code": "session_code",
-                        "series_id": "series_id",
-                        "group_id": "group_id",
-                        "space_id": "space_id",
-                        "owner_user_id": "owner_user_id",
-                        "closure_id": "closure_id",
-                        "replaced_session_id": "replaced_session_id",
-                        "occurrence_index": "occurrence_index",
-                        "title": "title",
-                        "session_date": "session_date",
-                        "day_of_week": "day_of_week",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "caretaker_notes": "caretaker_notes",
-                        "cancellation_reason": "cancellation_reason",
-                        "status": "status",
-                        "replacement_date": "replacement_date",
-                        "caretaker_checklist": "caretaker_checklist"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-188 · Community Hall Recurring User Administration application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sessions",
-                    "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-188 · Community Hall Recurring User Administration. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_code",
-                    "type": "short_text",
-                    "label": "Session Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "series_id",
-                    "type": "linked_record",
-                    "label": "Series",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:series",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "group_id",
-                    "type": "linked_record",
-                    "label": "Group",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:groups",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "space_id",
-                    "type": "linked_record",
-                    "label": "Space",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:spaces",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "closure_id",
-                    "type": "linked_record",
-                    "label": "Closure",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:closures",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "replaced_session_id",
-                    "type": "short_text",
-                    "label": "Replaced Session",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "occurrence_index",
-                    "type": "number",
-                    "label": "Occurrence Index",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "session_date",
-                    "type": "date",
-                    "label": "Session Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "day_of_week",
-                    "type": "number",
-                    "label": "Day Of Week",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "caretaker_notes",
-                    "type": "long_text",
-                    "label": "Caretaker Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancellation_reason",
-                    "type": "long_text",
-                    "label": "Cancellation Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replacement_date",
-                    "type": "date",
-                    "label": "Replacement Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "caretaker_checklist",
-                    "type": "long_text",
-                    "label": "Caretaker Checklist",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sessions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sessions",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "credits",
-            "title": "Credits",
-            "icon": "Building2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"credits\" in FL-188 · Community Hall Recurring User Administration.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Credits",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-188-community-hall-bookings-app",
-                    "table": "credits",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "credit_code": "credit_code",
-                        "group_id": "group_id",
-                        "session_id": "session_id",
-                        "owner_user_id": "owner_user_id",
-                        "amount_cents": "amount_cents",
-                        "applied_cents": "applied_cents",
-                        "reason": "reason",
-                        "status": "status",
-                        "applied_date": "applied_date",
-                        "payment_method": "payment_method",
-                        "void_reason": "void_reason",
-                        "applied_invoice_ref": "applied_invoice_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-188 · Community Hall Recurring User Administration application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Credits",
-                    "description": "Read-only reporting view bound to SQLite table \"credits\" in FL-188 · Community Hall Recurring User Administration. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "credit_code",
-                    "type": "short_text",
-                    "label": "Credit Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "group_id",
-                    "type": "linked_record",
-                    "label": "Group",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:groups",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "applied_cents",
-                    "type": "number",
-                    "label": "Applied (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "applied_date",
-                    "type": "date",
-                    "label": "Applied Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "applied_invoice_ref",
-                    "type": "short_text",
-                    "label": "Applied Invoice Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Credits",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:credits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Credits by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:credits",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Credits",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:credits",
-                                "titleField": "credit_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-188-community-hall-bookings-app",
-            "name": "FL-188 · Community Hall Recurring User Administration",
-            "description": "Manage regular weekly community hall user groups, term recurring bookings, single-date exceptions, whole-hall closures, replacement proposals, and session credits so a single cancelled Tuesday leaves all other weekly bookings intact.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-188-community-hall-bookings-forms",
-            "name": "FL-188 · Community Hall Recurring User Administration Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-188 · Community Hall Recurring User Administration's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-188-community-hall-bookings-app",
-                "linkedSoftnAppId": "@packApp:fl-188-community-hall-bookings-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "spaces",
-                    "displayName": "Spaces",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "groups",
-                    "displayName": "Groups",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "series",
-                    "displayName": "Series",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "closures",
-                    "displayName": "Closures",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "sessions",
-                    "displayName": "Sessions",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "credits",
-                    "displayName": "Credits",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_spaces",
-                    "kind": "chart",
-                    "name": "Total Spaces",
-                    "spec": {
-                        "formId": "@pack:spaces",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_spaces",
-                    "kind": "chart",
-                    "name": "Spaces by Status",
-                    "spec": {
-                        "formId": "@pack:spaces",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_groups",
-                    "kind": "chart",
-                    "name": "Total Groups",
-                    "spec": {
-                        "formId": "@pack:groups",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_groups",
-                    "kind": "chart",
-                    "name": "Groups by Category",
-                    "spec": {
-                        "formId": "@pack:groups",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_series",
-                    "kind": "chart",
-                    "name": "Total Series",
-                    "spec": {
-                        "formId": "@pack:series",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_closures",
-                    "kind": "chart",
-                    "name": "Total Closures",
-                    "spec": {
-                        "formId": "@pack:closures",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Spaces",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Spaces by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Groups",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:groups",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Groups by Category",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:groups",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Series",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:series",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Closures",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:closures",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "groups",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "groups",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "series",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "series",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "closures",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "closures",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "credits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "credits",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "groups",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "groups",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "series",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "series",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "closures",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "closures",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "credits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "credits",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-188-community-hall-bookings",
+    "name": "FL-188 · Community Hall Recurring User Administration (SoftN + Reports)",
+    "description": "Manage regular weekly community hall user groups, term recurring bookings, single-date exceptions, whole-hall closures, replacement proposals, and session credits so a single cancelled Tuesday leaves all other weekly bookings intact. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.2.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-188",
+      "FL-188",
+      "community centre",
+      "regular hirers",
+      "community hall",
+      "recurring bookings",
+      "closure calendar",
+      "session credits",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "spaces",
+      "title": "Spaces",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"spaces\" in FL-188 · Community Hall Recurring User Administration.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Spaces",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-188-community-hall-bookings-app",
+          "table": "spaces",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "space_code": "space_code",
+            "name": "name",
+            "capacity_people": "capacity_people",
+            "has_kitchen": "has_kitchen",
+            "has_av": "has_av",
+            "access_instructions": "access_instructions",
+            "caretaker_name": "caretaker_name",
+            "hourly_rate_cents": "hourly_rate_cents",
+            "bond_cents": "bond_cents",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "key_set_code": "key_set_code"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-188 · Community Hall Recurring User Administration application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Spaces",
+          "description": "Read-only reporting view bound to SQLite table \"spaces\" in FL-188 · Community Hall Recurring User Administration. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "space_code",
+          "type": "short_text",
+          "label": "Space Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "capacity_people",
+          "type": "number",
+          "label": "Capacity People",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "has_kitchen",
+          "type": "number",
+          "label": "Has Kitchen",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "has_av",
+          "type": "number",
+          "label": "Has Av",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "access_instructions",
+          "type": "short_text",
+          "label": "Access Instructions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "caretaker_name",
+          "type": "short_text",
+          "label": "Caretaker Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hourly_rate_cents",
+          "type": "number",
+          "label": "Hourly Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bond_cents",
+          "type": "number",
+          "label": "Bond (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "key_set_code",
+          "type": "short_text",
+          "label": "Key Set Code",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Spaces",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Spaces by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Spaces",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:spaces",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "groups",
+      "title": "Groups",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"groups\" in FL-188 · Community Hall Recurring User Administration.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Groups",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-188-community-hall-bookings-app",
+          "table": "groups",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "group_code": "group_code",
+            "name": "name",
+            "category": "category",
+            "owner_user_id": "owner_user_id",
+            "contact_name": "contact_name",
+            "contact_phone": "contact_phone",
+            "contact_email": "contact_email",
+            "access_notes": "access_notes",
+            "hall_rules_url": "hall_rules_url",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "public_liability_expiry": "public_liability_expiry"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-188 · Community Hall Recurring User Administration application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Groups",
+          "description": "Read-only reporting view bound to SQLite table \"groups\" in FL-188 · Community Hall Recurring User Administration. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "group_code",
+          "type": "short_text",
+          "label": "Group Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "access_notes",
+          "type": "long_text",
+          "label": "Access Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hall_rules_url",
+          "type": "url",
+          "label": "Hall Rules URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "public_liability_expiry",
+          "type": "date",
+          "label": "Public Liability Expiry",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Groups",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:groups",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Groups by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:groups",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Groups",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:groups",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "series",
+      "title": "Series",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"series\" in FL-188 · Community Hall Recurring User Administration.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Series",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-188-community-hall-bookings-app",
+          "table": "series",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "series_code": "series_code",
+            "group_id": "group_id",
+            "space_id": "space_id",
+            "owner_user_id": "owner_user_id",
+            "title": "title",
+            "day_of_week": "day_of_week",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "week_count": "week_count",
+            "term_label": "term_label",
+            "caretaker_notes": "caretaker_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-188 · Community Hall Recurring User Administration application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Series",
+          "description": "Read-only reporting view bound to SQLite table \"series\" in FL-188 · Community Hall Recurring User Administration. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "series_code",
+          "type": "short_text",
+          "label": "Series Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "group_id",
+          "type": "linked_record",
+          "label": "Group",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:groups",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "space_id",
+          "type": "linked_record",
+          "label": "Space",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:spaces",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "day_of_week",
+          "type": "number",
+          "label": "Day Of Week",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "week_count",
+          "type": "number",
+          "label": "Week Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "term_label",
+          "type": "short_text",
+          "label": "Term Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "caretaker_notes",
+          "type": "long_text",
+          "label": "Caretaker Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Series",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:series",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Series by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:series",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Series",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:series",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "closures",
+      "title": "Closures",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"closures\" in FL-188 · Community Hall Recurring User Administration.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Closures",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-188-community-hall-bookings-app",
+          "table": "closures",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "closure_code": "closure_code",
+            "space_id": "space_id",
+            "title": "title",
+            "closure_date": "closure_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "reason": "reason",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-188 · Community Hall Recurring User Administration application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Closures",
+          "description": "Read-only reporting view bound to SQLite table \"closures\" in FL-188 · Community Hall Recurring User Administration. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closure_code",
+          "type": "short_text",
+          "label": "Closure Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "space_id",
+          "type": "linked_record",
+          "label": "Space",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:spaces",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "closure_date",
+          "type": "date",
+          "label": "Closure Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Closures",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:closures",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Closures by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:closures",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Closures",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:closures",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sessions",
+      "title": "Sessions",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-188 · Community Hall Recurring User Administration.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sessions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-188-community-hall-bookings-app",
+          "table": "sessions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "session_code": "session_code",
+            "series_id": "series_id",
+            "group_id": "group_id",
+            "space_id": "space_id",
+            "owner_user_id": "owner_user_id",
+            "closure_id": "closure_id",
+            "replaced_session_id": "replaced_session_id",
+            "occurrence_index": "occurrence_index",
+            "title": "title",
+            "session_date": "session_date",
+            "day_of_week": "day_of_week",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "caretaker_notes": "caretaker_notes",
+            "cancellation_reason": "cancellation_reason",
+            "status": "status",
+            "replacement_date": "replacement_date",
+            "caretaker_checklist": "caretaker_checklist"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-188 · Community Hall Recurring User Administration application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sessions",
+          "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-188 · Community Hall Recurring User Administration. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_code",
+          "type": "short_text",
+          "label": "Session Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "series_id",
+          "type": "linked_record",
+          "label": "Series",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:series",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "group_id",
+          "type": "linked_record",
+          "label": "Group",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:groups",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "space_id",
+          "type": "linked_record",
+          "label": "Space",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:spaces",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closure_id",
+          "type": "linked_record",
+          "label": "Closure",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:closures",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "replaced_session_id",
+          "type": "short_text",
+          "label": "Replaced Session",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "occurrence_index",
+          "type": "number",
+          "label": "Occurrence Index",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "session_date",
+          "type": "date",
+          "label": "Session Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "day_of_week",
+          "type": "number",
+          "label": "Day Of Week",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "caretaker_notes",
+          "type": "long_text",
+          "label": "Caretaker Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancellation_reason",
+          "type": "long_text",
+          "label": "Cancellation Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_date",
+          "type": "date",
+          "label": "Replacement Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "caretaker_checklist",
+          "type": "long_text",
+          "label": "Caretaker Checklist",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sessions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sessions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sessions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sessions",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "credits",
+      "title": "Credits",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"credits\" in FL-188 · Community Hall Recurring User Administration.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Credits",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-188-community-hall-bookings-app",
+          "table": "credits",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "credit_code": "credit_code",
+            "group_id": "group_id",
+            "session_id": "session_id",
+            "owner_user_id": "owner_user_id",
+            "amount_cents": "amount_cents",
+            "applied_cents": "applied_cents",
+            "reason": "reason",
+            "status": "status",
+            "applied_date": "applied_date",
+            "payment_method": "payment_method",
+            "void_reason": "void_reason",
+            "applied_invoice_ref": "applied_invoice_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-188 · Community Hall Recurring User Administration application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Credits",
+          "description": "Read-only reporting view bound to SQLite table \"credits\" in FL-188 · Community Hall Recurring User Administration. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "credit_code",
+          "type": "short_text",
+          "label": "Credit Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "group_id",
+          "type": "linked_record",
+          "label": "Group",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:groups",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "applied_cents",
+          "type": "number",
+          "label": "Applied (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "applied_date",
+          "type": "date",
+          "label": "Applied Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "applied_invoice_ref",
+          "type": "short_text",
+          "label": "Applied Invoice Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Credits",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:credits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Credits by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:credits",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Credits",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:credits",
+                "titleField": "credit_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-188-community-hall-bookings-app",
+      "name": "FL-188 · Community Hall Recurring User Administration",
+      "description": "Manage regular weekly community hall user groups, term recurring bookings, single-date exceptions, whole-hall closures, replacement proposals, and session credits so a single cancelled Tuesday leaves all other weekly bookings intact.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-188-community-hall-bookings-forms",
+      "name": "FL-188 · Community Hall Recurring User Administration Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-188 · Community Hall Recurring User Administration's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-188-community-hall-bookings-app",
+        "linkedSoftnAppId": "@packApp:fl-188-community-hall-bookings-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "spaces",
+          "displayName": "Spaces",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "groups",
+          "displayName": "Groups",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "series",
+          "displayName": "Series",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "closures",
+          "displayName": "Closures",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sessions",
+          "displayName": "Sessions",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "credits",
+          "displayName": "Credits",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_spaces",
+          "kind": "chart",
+          "name": "Total Spaces",
+          "spec": {
+            "formId": "@pack:spaces",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_spaces",
+          "kind": "chart",
+          "name": "Spaces by Status",
+          "spec": {
+            "formId": "@pack:spaces",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_groups",
+          "kind": "chart",
+          "name": "Total Groups",
+          "spec": {
+            "formId": "@pack:groups",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_groups",
+          "kind": "chart",
+          "name": "Groups by Category",
+          "spec": {
+            "formId": "@pack:groups",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_series",
+          "kind": "chart",
+          "name": "Total Series",
+          "spec": {
+            "formId": "@pack:series",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_closures",
+          "kind": "chart",
+          "name": "Total Closures",
+          "spec": {
+            "formId": "@pack:closures",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Spaces",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Spaces by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Groups",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:groups",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Groups by Category",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:groups",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Series",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:series",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Closures",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:closures",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "groups",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "groups",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "series",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "series",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "closures",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "closures",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "credits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "credits",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "groups",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "groups",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "series",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "series",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "closures",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "closures",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "credits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "credits",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

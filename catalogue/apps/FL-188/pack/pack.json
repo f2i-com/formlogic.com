@@ -15,11 +15,11 @@
     "closure calendar",
     "session credits"
   ],
-  "version": "1.1.0",
+  "version": "1.2.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-188-community-hall-bookings.softn",
-  "softnArchiveSha256": "74c6135426fe5b39c7073e16c28fbe427d7a5d3a8d888fe7b0251df6e857228a",
+  "softnArchiveSha256": "ec60eb1a5e42011b373eaa96e536aac7c086738f6d1382736f96bd636eedc197",
   "softnPackAppId": "fl-188-community-hall-bookings-app",
   "formsPackAppId": "fl-188-community-hall-bookings-forms",
   "priceCents": 0,

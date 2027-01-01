@@ -4,7 +4,7 @@
     "id": "fl-019-solar-panel-cleaning",
     "name": "FL-019 · Solar Panel Cleaning & Site Portfolio (SoftN + Reports)",
     "description": "Australian solar panel cleaning and multi-site portfolio manager with roof-section array registers, per-array cleaning intervals and price bands, array checklists and portfolio due calendars where cleaning one array leaves uncleaned arrays due, access-delay photo evidence, parts and wash charges with manual payments, and printable portfolio due reports and CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-019",

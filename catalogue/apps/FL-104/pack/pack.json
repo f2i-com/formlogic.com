@@ -11,11 +11,11 @@
     "harvest contractor",
     "agricultural contracting"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-104-farm-machinery-scheduling.softn",
-  "softnArchiveSha256": "d95f0571e2b3d266d401ddbf1fd6c4484855f696e13026caeda903466aedcaa0",
+  "softnArchiveSha256": "6f08a43f5d609735ee6a580310d1c8115ab8819039049a41847632e47a7fd18c",
   "softnPackAppId": "fl-104-farm-machinery-scheduling-app",
   "formsPackAppId": "fl-104-farm-machinery-scheduling-forms",
   "priceCents": 0,

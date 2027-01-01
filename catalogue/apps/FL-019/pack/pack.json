@@ -11,11 +11,11 @@
     "solar washing",
     "panel maintenance"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-019-solar-panel-cleaning.softn",
-  "softnArchiveSha256": "6499bc2c9896ccd441054feb55c9cc2805ea3ebdb3492a6c5ae5c4558c59f1bf",
+  "softnArchiveSha256": "5174ab2911891e4b50a60b9d36718a6376ad722ccb58c6f87a467e748ce773da",
   "softnPackAppId": "fl-019-solar-panel-cleaning-app",
   "formsPackAppId": "fl-019-solar-panel-cleaning-forms",
   "priceCents": 0,
