@@ -11,11 +11,11 @@
     "moving company",
     "furniture removals"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-031-removalist-quotes.softn",
-  "softnArchiveSha256": "9cd1cfcace3b1ee265a0638d70c5b30b0adb16812ce40e8edddf0096a902572f",
+  "softnArchiveSha256": "ad7d046a2b56eb557f95069a0266cec38b1c6062093b2ebdd4ea6a66d05afe91",
   "softnPackAppId": "fl-031-removalist-quotes-app",
   "formsPackAppId": "fl-031-removalist-quotes-forms",
   "priceCents": 0,

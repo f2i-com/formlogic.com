@@ -14,11 +14,11 @@
     "puzzle reset",
     "walk-in"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-200-escape-room-sessions.softn",
-  "softnArchiveSha256": "4b256293621dc9ef89ce33a546083c8991edac769b52829d1f86e13c247b611f",
+  "softnArchiveSha256": "d83f0266aaf57a0f4bef9408253658fd642196a7bf533c41771f56ef29c14e2d",
   "softnPackAppId": "fl-200-escape-room-sessions-app",
   "formsPackAppId": "fl-200-escape-room-sessions-forms",
   "priceCents": 0,
