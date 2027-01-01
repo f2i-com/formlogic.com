@@ -13,11 +13,11 @@
     "work orders",
     "production routing"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-091-factory-work-orders-routing.softn",
-  "softnArchiveSha256": "42ec2ea38f824089075f82ee8af09164330d6bfc4b149df6784220c3d9df6eaa",
+  "softnArchiveSha256": "08e714b920410109714978b1279edc35f2b7d2dd3ceb5e41c497af755504e2e3",
   "softnPackAppId": "fl-091-factory-work-orders-routing-app",
   "formsPackAppId": "fl-091-factory-work-orders-routing-forms",
   "priceCents": 0,

@@ -11,11 +11,11 @@
     "sheet metal",
     "welding estimate"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-093-metal-fabrication-quoting.softn",
-  "softnArchiveSha256": "0f77d609e472669f011f7b501826461eb8cb707637f2757cdec647beb8b9fc24",
+  "softnArchiveSha256": "7c69739db0434b54ed2d1277f26b646a3007d4fc8ee0851073c732553a6c4b99",
   "softnPackAppId": "fl-093-metal-fabrication-quoting-app",
   "formsPackAppId": "fl-093-metal-fabrication-quoting-forms",
   "priceCents": 0,

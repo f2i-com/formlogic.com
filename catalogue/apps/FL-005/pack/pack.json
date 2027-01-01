@@ -11,11 +11,11 @@
     "trailer rental",
     "one-way hire"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-005-trailer-hire.softn",
-  "softnArchiveSha256": "39b735d063fab0ba7d758a73167dfde97d9ba03eca5f73d228150049f7cbd004",
+  "softnArchiveSha256": "bce295d17e7dfaba24f98f0db930c700a7e419370aa1afa1c013badf61917892",
   "softnPackAppId": "fl-005-trailer-hire-app",
   "formsPackAppId": "fl-005-trailer-hire-forms",
   "priceCents": 0,

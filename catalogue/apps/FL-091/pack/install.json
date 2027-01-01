@@ -4,7 +4,7 @@
     "id": "fl-091-factory-work-orders-routing",
     "name": "FL-091 · Small Factory Work Orders & Production Routing (SoftN + Reports)",
     "description": "Production planners define operation routing sequences and work centres, operators log completed, rejected and rework quantities, and supervisors trace bottlenecks and print job traveller sheets while strictly excluding rejected units from finished stock. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-091",

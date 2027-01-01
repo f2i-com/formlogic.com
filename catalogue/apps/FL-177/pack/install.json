@@ -1,2342 +1,2342 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-177-indoor-climbing-routes",
-        "name": "FL-177 · Indoor Climbing Route Setting (SoftN + Reports)",
-        "description": "Climbing gyms divide walls into named sections and schedule route changes. Setters record intended grades and hold colours, then gather climber feedback. Managers see how long each route has been live and plan replacements to balance difficulty across the venue. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-177",
-            "FL-177",
-            "bouldering gym",
-            "route setter",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "walls",
-            "title": "Walls",
-            "icon": "Mountain",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"walls\" in FL-177 · Indoor Climbing Route Setting.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Walls",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-177-indoor-climbing-routes-app",
-                    "table": "walls",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "wall_code": "wall_code",
-                        "name": "name",
-                        "climb_style": "climb_style",
-                        "height_cm": "height_cm",
-                        "angle_deg": "angle_deg",
-                        "display_order": "display_order",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Walls",
-                    "description": "Read-only reporting view bound to SQLite table \"walls\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wall_code",
-                    "type": "short_text",
-                    "label": "Wall Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "climb_style",
-                    "type": "short_text",
-                    "label": "Climb Style",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "height_cm",
-                    "type": "number",
-                    "label": "Height Cm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "angle_deg",
-                    "type": "number",
-                    "label": "Angle Deg",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "display_order",
-                    "type": "number",
-                    "label": "Display Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Walls",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:walls",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Walls by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:walls",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Walls",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:walls",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "sections",
-            "title": "Sections",
-            "icon": "Mountain",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sections\" in FL-177 · Indoor Climbing Route Setting.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sections",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-177-indoor-climbing-routes-app",
-                    "table": "sections",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "section_code": "section_code",
-                        "wall_id": "wall_id",
-                        "name": "name",
-                        "bay_label": "bay_label",
-                        "angle_profile": "angle_profile",
-                        "route_capacity": "route_capacity",
-                        "reset_cycle_days": "reset_cycle_days",
-                        "last_reset_date": "last_reset_date",
-                        "next_reset_date": "next_reset_date",
-                        "diagram_x": "diagram_x",
-                        "diagram_y": "diagram_y",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sections",
-                    "description": "Read-only reporting view bound to SQLite table \"sections\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "section_code",
-                    "type": "short_text",
-                    "label": "Section Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "wall_id",
-                    "type": "linked_record",
-                    "label": "Wall",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:walls",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bay_label",
-                    "type": "short_text",
-                    "label": "Bay Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "angle_profile",
-                    "type": "short_text",
-                    "label": "Angle Profile",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "route_capacity",
-                    "type": "number",
-                    "label": "Route Capacity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reset_cycle_days",
-                    "type": "number",
-                    "label": "Reset Cycle Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_reset_date",
-                    "type": "date",
-                    "label": "Last Reset Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "next_reset_date",
-                    "type": "date",
-                    "label": "Next Reset Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "diagram_x",
-                    "type": "number",
-                    "label": "Diagram X",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "diagram_y",
-                    "type": "number",
-                    "label": "Diagram Y",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sections",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sections",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sections by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sections",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sections",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sections",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "setters",
-            "title": "Setters",
-            "icon": "Mountain",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"setters\" in FL-177 · Indoor Climbing Route Setting.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Setters",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-177-indoor-climbing-routes-app",
-                    "table": "setters",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "setter_code": "setter_code",
-                        "full_name": "full_name",
-                        "nickname": "nickname",
-                        "specialty": "specialty",
-                        "certification_level": "certification_level",
-                        "day_rate_cents": "day_rate_cents",
-                        "phone": "phone",
-                        "email": "email",
-                        "emergency_contact": "emergency_contact",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Setters",
-                    "description": "Read-only reporting view bound to SQLite table \"setters\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "setter_code",
-                    "type": "short_text",
-                    "label": "Setter Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "nickname",
-                    "type": "short_text",
-                    "label": "Nickname",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "specialty",
-                    "type": "short_text",
-                    "label": "Specialty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "certification_level",
-                    "type": "short_text",
-                    "label": "Certification Level",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "day_rate_cents",
-                    "type": "number",
-                    "label": "Day Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact",
-                    "type": "short_text",
-                    "label": "Emergency Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Setters",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:setters",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Setters by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:setters",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Setters",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:setters",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "climbers",
-            "title": "Climbers",
-            "icon": "Mountain",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"climbers\" in FL-177 · Indoor Climbing Route Setting.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Climbers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-177-indoor-climbing-routes-app",
-                    "table": "climbers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "climber_code": "climber_code",
-                        "full_name": "full_name",
-                        "preferred_discipline": "preferred_discipline",
-                        "typical_grade": "typical_grade",
-                        "phone": "phone",
-                        "email": "email",
-                        "membership_no": "membership_no",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Climbers",
-                    "description": "Read-only reporting view bound to SQLite table \"climbers\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "climber_code",
-                    "type": "short_text",
-                    "label": "Climber Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_discipline",
-                    "type": "short_text",
-                    "label": "Preferred Discipline",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "typical_grade",
-                    "type": "short_text",
-                    "label": "Typical Grade",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "membership_no",
-                    "type": "short_text",
-                    "label": "Membership No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Climbers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:climbers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Climbers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:climbers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Climbers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:climbers",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "routes",
-            "title": "Routes",
-            "icon": "Mountain",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"routes\" in FL-177 · Indoor Climbing Route Setting.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Routes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-177-indoor-climbing-routes-app",
-                    "table": "routes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "route_code": "route_code",
-                        "wall_id": "wall_id",
-                        "section_id": "section_id",
-                        "setter_id": "setter_id",
-                        "name": "name",
-                        "line_slot": "line_slot",
-                        "intended_grade": "intended_grade",
-                        "grade_rank": "grade_rank",
-                        "hold_colour": "hold_colour",
-                        "climb_style": "climb_style",
-                        "hold_count": "hold_count",
-                        "set_date": "set_date",
-                        "strip_date": "strip_date",
-                        "replaces_route_id": "replaces_route_id",
-                        "replaced_by_route_id": "replaced_by_route_id",
-                        "reference_url": "reference_url",
-                        "setter_notes": "setter_notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "reset_id": "reset_id",
-                        "replacement_reason": "replacement_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Routes",
-                    "description": "Read-only reporting view bound to SQLite table \"routes\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "route_code",
-                    "type": "short_text",
-                    "label": "Route Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "wall_id",
-                    "type": "linked_record",
-                    "label": "Wall",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:walls",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "section_id",
-                    "type": "linked_record",
-                    "label": "Section",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sections",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "setter_id",
-                    "type": "linked_record",
-                    "label": "Setter",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:setters",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "line_slot",
-                    "type": "short_text",
-                    "label": "Line Slot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "intended_grade",
-                    "type": "short_text",
-                    "label": "Intended Grade",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "grade_rank",
-                    "type": "number",
-                    "label": "Grade Rank",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hold_colour",
-                    "type": "short_text",
-                    "label": "Hold Colour",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "climb_style",
-                    "type": "short_text",
-                    "label": "Climb Style",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hold_count",
-                    "type": "number",
-                    "label": "Hold Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "set_date",
-                    "type": "date",
-                    "label": "Set Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "strip_date",
-                    "type": "date",
-                    "label": "Strip Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replaces_route_id",
-                    "type": "short_text",
-                    "label": "Replaces Route",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replaced_by_route_id",
-                    "type": "short_text",
-                    "label": "Replaced By Route",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_url",
-                    "type": "url",
-                    "label": "Reference URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "setter_notes",
-                    "type": "long_text",
-                    "label": "Setter Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reset_id",
-                    "type": "linked_record",
-                    "label": "Reset",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:resets",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "replacement_reason",
-                    "type": "long_text",
-                    "label": "Replacement Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Routes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:routes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Routes by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:routes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Routes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:routes",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "feedback",
-            "title": "Feedback",
-            "icon": "Mountain",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"feedback\" in FL-177 · Indoor Climbing Route Setting.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Feedback",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-177-indoor-climbing-routes-app",
-                    "table": "feedback",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "feedback_code": "feedback_code",
-                        "route_id": "route_id",
-                        "climber_id": "climber_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "climber_display_name": "climber_display_name",
-                        "feedback_date": "feedback_date",
-                        "quality_rating": "quality_rating",
-                        "perceived_grade": "perceived_grade",
-                        "grade_feel": "grade_feel",
-                        "ascent_type": "ascent_type",
-                        "comment": "comment",
-                        "is_archived_with_route": "is_archived_with_route",
-                        "archived_at": "archived_at",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Feedback",
-                    "description": "Read-only reporting view bound to SQLite table \"feedback\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "feedback_code",
-                    "type": "short_text",
-                    "label": "Feedback Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "route_id",
-                    "type": "linked_record",
-                    "label": "Route",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:routes",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "climber_id",
-                    "type": "linked_record",
-                    "label": "Climber",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:climbers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "climber_display_name",
-                    "type": "short_text",
-                    "label": "Climber Display Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "feedback_date",
-                    "type": "date",
-                    "label": "Feedback Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quality_rating",
-                    "type": "number",
-                    "label": "Quality Rating",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "perceived_grade",
-                    "type": "short_text",
-                    "label": "Perceived Grade",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "grade_feel",
-                    "type": "short_text",
-                    "label": "Grade Feel",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ascent_type",
-                    "type": "short_text",
-                    "label": "Ascent Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "comment",
-                    "type": "short_text",
-                    "label": "Comment",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_archived_with_route",
-                    "type": "number",
-                    "label": "Is Archived With Route",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_at",
-                    "type": "short_text",
-                    "label": "Archived At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Feedback",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:feedback",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Feedback",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:feedback",
-                                "titleField": "feedback_code",
-                                "limit": 10,
-                                "subtitleField": "owner_user_id_snapshot"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "resets",
-            "title": "Resets",
-            "icon": "Mountain",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"resets\" in FL-177 · Indoor Climbing Route Setting.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Resets",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-177-indoor-climbing-routes-app",
-                    "table": "resets",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "reset_code": "reset_code",
-                        "wall_id": "wall_id",
-                        "section_id": "section_id",
-                        "lead_setter_id": "lead_setter_id",
-                        "title": "title",
-                        "scheduled_date": "scheduled_date",
-                        "completed_date": "completed_date",
-                        "target_route_count": "target_route_count",
-                        "routes_replaced_count": "routes_replaced_count",
-                        "grade_mix_notes": "grade_mix_notes",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "budget_cents": "budget_cents",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Resets",
-                    "description": "Read-only reporting view bound to SQLite table \"resets\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reset_code",
-                    "type": "short_text",
-                    "label": "Reset Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "wall_id",
-                    "type": "linked_record",
-                    "label": "Wall",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:walls",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "section_id",
-                    "type": "linked_record",
-                    "label": "Section",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sections",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "lead_setter_id",
-                    "type": "short_text",
-                    "label": "Lead Setter",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "scheduled_date",
-                    "type": "date",
-                    "label": "Scheduled Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_route_count",
-                    "type": "number",
-                    "label": "Target Route Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "routes_replaced_count",
-                    "type": "number",
-                    "label": "Routes Replaced Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "grade_mix_notes",
-                    "type": "long_text",
-                    "label": "Grade Mix Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "budget_cents",
-                    "type": "number",
-                    "label": "Budget (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Resets",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:resets",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Resets by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:resets",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Resets",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:resets",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "setter-payouts",
-            "title": "Setter Payouts",
-            "icon": "Mountain",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"setter_payouts\" in FL-177 · Indoor Climbing Route Setting.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Setter Payouts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-177-indoor-climbing-routes-app",
-                    "table": "setter_payouts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payout_code": "payout_code",
-                        "reset_id": "reset_id",
-                        "setter_id": "setter_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "amount_cents": "amount_cents",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "paid_date": "paid_date",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_by": "voided_by",
-                        "voided_at": "voided_at",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Setter Payouts",
-                    "description": "Read-only reporting view bound to SQLite table \"setter_payouts\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payout_code",
-                    "type": "short_text",
-                    "label": "Payout Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reset_id",
-                    "type": "linked_record",
-                    "label": "Reset",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:resets",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "setter_id",
-                    "type": "linked_record",
-                    "label": "Setter",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:setters",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Setter Payouts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:setter-payouts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Setter Payouts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:setter-payouts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Setter Payouts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:setter-payouts",
-                                "titleField": "payout_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-177-indoor-climbing-routes-app",
-            "name": "FL-177 · Indoor Climbing Route Setting",
-            "description": "Climbing gyms divide walls into named sections and schedule route changes. Setters record intended grades and hold colours, then gather climber feedback. Managers see how long each route has been live and plan replacements to balance difficulty across the venue.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-177-indoor-climbing-routes-forms",
-            "name": "FL-177 · Indoor Climbing Route Setting Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-177 · Indoor Climbing Route Setting's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-177-indoor-climbing-routes-app",
-                "linkedSoftnAppId": "@packApp:fl-177-indoor-climbing-routes-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "walls",
-                    "displayName": "Walls",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "sections",
-                    "displayName": "Sections",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "setters",
-                    "displayName": "Setters",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "climbers",
-                    "displayName": "Climbers",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "routes",
-                    "displayName": "Routes",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "feedback",
-                    "displayName": "Feedback",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "resets",
-                    "displayName": "Resets",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "setter-payouts",
-                    "displayName": "Setter Payouts",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_walls",
-                    "kind": "chart",
-                    "name": "Total Walls",
-                    "spec": {
-                        "formId": "@pack:walls",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_walls",
-                    "kind": "chart",
-                    "name": "Walls by Status",
-                    "spec": {
-                        "formId": "@pack:walls",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_sections",
-                    "kind": "chart",
-                    "name": "Total Sections",
-                    "spec": {
-                        "formId": "@pack:sections",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_sections",
-                    "kind": "chart",
-                    "name": "Sections by Status",
-                    "spec": {
-                        "formId": "@pack:sections",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_setters",
-                    "kind": "chart",
-                    "name": "Total Setters",
-                    "spec": {
-                        "formId": "@pack:setters",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_climbers",
-                    "kind": "chart",
-                    "name": "Total Climbers",
-                    "spec": {
-                        "formId": "@pack:climbers",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Walls",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:walls",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Walls by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:walls",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Sections",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:sections",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Sections by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:sections",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Setters",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:setters",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Climbers",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:climbers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "walls",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "walls",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "setters",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "setters",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "climbers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "climbers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "routes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "routes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "feedback",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "feedback",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "resets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "resets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "setter-payouts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "setter-payouts",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "walls",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "walls",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "setters",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "setters",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "climbers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "climbers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "routes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "routes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "feedback",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "feedback",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "resets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "resets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "setter-payouts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "setter-payouts",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-177-indoor-climbing-routes",
+    "name": "FL-177 · Indoor Climbing Route Setting (SoftN + Reports)",
+    "description": "Climbing gyms divide walls into named sections and schedule route changes. Setters record intended grades and hold colours, then gather climber feedback. Managers see how long each route has been live and plan replacements to balance difficulty across the venue. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-177",
+      "FL-177",
+      "bouldering gym",
+      "route setter",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "walls",
+      "title": "Walls",
+      "icon": "Mountain",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"walls\" in FL-177 · Indoor Climbing Route Setting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Walls",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-177-indoor-climbing-routes-app",
+          "table": "walls",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "wall_code": "wall_code",
+            "name": "name",
+            "climb_style": "climb_style",
+            "height_cm": "height_cm",
+            "angle_deg": "angle_deg",
+            "display_order": "display_order",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Walls",
+          "description": "Read-only reporting view bound to SQLite table \"walls\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wall_code",
+          "type": "short_text",
+          "label": "Wall Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "climb_style",
+          "type": "short_text",
+          "label": "Climb Style",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "height_cm",
+          "type": "number",
+          "label": "Height Cm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "angle_deg",
+          "type": "number",
+          "label": "Angle Deg",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "display_order",
+          "type": "number",
+          "label": "Display Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Walls",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:walls",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Walls by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:walls",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Walls",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:walls",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sections",
+      "title": "Sections",
+      "icon": "Mountain",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sections\" in FL-177 · Indoor Climbing Route Setting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sections",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-177-indoor-climbing-routes-app",
+          "table": "sections",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "section_code": "section_code",
+            "wall_id": "wall_id",
+            "name": "name",
+            "bay_label": "bay_label",
+            "angle_profile": "angle_profile",
+            "route_capacity": "route_capacity",
+            "reset_cycle_days": "reset_cycle_days",
+            "last_reset_date": "last_reset_date",
+            "next_reset_date": "next_reset_date",
+            "diagram_x": "diagram_x",
+            "diagram_y": "diagram_y",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sections",
+          "description": "Read-only reporting view bound to SQLite table \"sections\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "section_code",
+          "type": "short_text",
+          "label": "Section Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "wall_id",
+          "type": "linked_record",
+          "label": "Wall",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:walls",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bay_label",
+          "type": "short_text",
+          "label": "Bay Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "angle_profile",
+          "type": "short_text",
+          "label": "Angle Profile",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "route_capacity",
+          "type": "number",
+          "label": "Route Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reset_cycle_days",
+          "type": "number",
+          "label": "Reset Cycle Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_reset_date",
+          "type": "date",
+          "label": "Last Reset Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "next_reset_date",
+          "type": "date",
+          "label": "Next Reset Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "diagram_x",
+          "type": "number",
+          "label": "Diagram X",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "diagram_y",
+          "type": "number",
+          "label": "Diagram Y",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sections",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sections by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sections",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sections",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sections",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "setters",
+      "title": "Setters",
+      "icon": "Mountain",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"setters\" in FL-177 · Indoor Climbing Route Setting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Setters",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-177-indoor-climbing-routes-app",
+          "table": "setters",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "setter_code": "setter_code",
+            "full_name": "full_name",
+            "nickname": "nickname",
+            "specialty": "specialty",
+            "certification_level": "certification_level",
+            "day_rate_cents": "day_rate_cents",
+            "phone": "phone",
+            "email": "email",
+            "emergency_contact": "emergency_contact",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Setters",
+          "description": "Read-only reporting view bound to SQLite table \"setters\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "setter_code",
+          "type": "short_text",
+          "label": "Setter Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "nickname",
+          "type": "short_text",
+          "label": "Nickname",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "specialty",
+          "type": "short_text",
+          "label": "Specialty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "certification_level",
+          "type": "short_text",
+          "label": "Certification Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "day_rate_cents",
+          "type": "number",
+          "label": "Day Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact",
+          "type": "short_text",
+          "label": "Emergency Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Setters",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:setters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Setters by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:setters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Setters",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:setters",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "climbers",
+      "title": "Climbers",
+      "icon": "Mountain",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"climbers\" in FL-177 · Indoor Climbing Route Setting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Climbers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-177-indoor-climbing-routes-app",
+          "table": "climbers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "climber_code": "climber_code",
+            "full_name": "full_name",
+            "preferred_discipline": "preferred_discipline",
+            "typical_grade": "typical_grade",
+            "phone": "phone",
+            "email": "email",
+            "membership_no": "membership_no",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Climbers",
+          "description": "Read-only reporting view bound to SQLite table \"climbers\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "climber_code",
+          "type": "short_text",
+          "label": "Climber Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "preferred_discipline",
+          "type": "short_text",
+          "label": "Preferred Discipline",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "typical_grade",
+          "type": "short_text",
+          "label": "Typical Grade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "membership_no",
+          "type": "short_text",
+          "label": "Membership No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Climbers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:climbers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Climbers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:climbers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Climbers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:climbers",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "routes",
+      "title": "Routes",
+      "icon": "Mountain",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"routes\" in FL-177 · Indoor Climbing Route Setting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Routes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-177-indoor-climbing-routes-app",
+          "table": "routes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "route_code": "route_code",
+            "wall_id": "wall_id",
+            "section_id": "section_id",
+            "setter_id": "setter_id",
+            "name": "name",
+            "line_slot": "line_slot",
+            "intended_grade": "intended_grade",
+            "grade_rank": "grade_rank",
+            "hold_colour": "hold_colour",
+            "climb_style": "climb_style",
+            "hold_count": "hold_count",
+            "set_date": "set_date",
+            "strip_date": "strip_date",
+            "replaces_route_id": "replaces_route_id",
+            "replaced_by_route_id": "replaced_by_route_id",
+            "reference_url": "reference_url",
+            "setter_notes": "setter_notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "reset_id": "reset_id",
+            "replacement_reason": "replacement_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Routes",
+          "description": "Read-only reporting view bound to SQLite table \"routes\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "route_code",
+          "type": "short_text",
+          "label": "Route Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "wall_id",
+          "type": "linked_record",
+          "label": "Wall",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:walls",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "section_id",
+          "type": "linked_record",
+          "label": "Section",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sections",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "setter_id",
+          "type": "linked_record",
+          "label": "Setter",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:setters",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "line_slot",
+          "type": "short_text",
+          "label": "Line Slot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "intended_grade",
+          "type": "short_text",
+          "label": "Intended Grade",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "grade_rank",
+          "type": "number",
+          "label": "Grade Rank",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hold_colour",
+          "type": "short_text",
+          "label": "Hold Colour",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "climb_style",
+          "type": "short_text",
+          "label": "Climb Style",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hold_count",
+          "type": "number",
+          "label": "Hold Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "set_date",
+          "type": "date",
+          "label": "Set Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "strip_date",
+          "type": "date",
+          "label": "Strip Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replaces_route_id",
+          "type": "short_text",
+          "label": "Replaces Route",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replaced_by_route_id",
+          "type": "short_text",
+          "label": "Replaced By Route",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_url",
+          "type": "url",
+          "label": "Reference URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "setter_notes",
+          "type": "long_text",
+          "label": "Setter Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reset_id",
+          "type": "linked_record",
+          "label": "Reset",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:resets",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "replacement_reason",
+          "type": "long_text",
+          "label": "Replacement Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Routes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:routes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Routes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:routes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Routes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:routes",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "feedback",
+      "title": "Feedback",
+      "icon": "Mountain",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"feedback\" in FL-177 · Indoor Climbing Route Setting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Feedback",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-177-indoor-climbing-routes-app",
+          "table": "feedback",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "feedback_code": "feedback_code",
+            "route_id": "route_id",
+            "climber_id": "climber_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "climber_display_name": "climber_display_name",
+            "feedback_date": "feedback_date",
+            "quality_rating": "quality_rating",
+            "perceived_grade": "perceived_grade",
+            "grade_feel": "grade_feel",
+            "ascent_type": "ascent_type",
+            "comment": "comment",
+            "is_archived_with_route": "is_archived_with_route",
+            "archived_at": "archived_at",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Feedback",
+          "description": "Read-only reporting view bound to SQLite table \"feedback\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "feedback_code",
+          "type": "short_text",
+          "label": "Feedback Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "route_id",
+          "type": "linked_record",
+          "label": "Route",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:routes",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "climber_id",
+          "type": "linked_record",
+          "label": "Climber",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:climbers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "climber_display_name",
+          "type": "short_text",
+          "label": "Climber Display Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "feedback_date",
+          "type": "date",
+          "label": "Feedback Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quality_rating",
+          "type": "number",
+          "label": "Quality Rating",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "perceived_grade",
+          "type": "short_text",
+          "label": "Perceived Grade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "grade_feel",
+          "type": "short_text",
+          "label": "Grade Feel",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ascent_type",
+          "type": "short_text",
+          "label": "Ascent Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "comment",
+          "type": "short_text",
+          "label": "Comment",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_archived_with_route",
+          "type": "number",
+          "label": "Is Archived With Route",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_at",
+          "type": "short_text",
+          "label": "Archived At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Feedback",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:feedback",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Feedback",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:feedback",
+                "titleField": "feedback_code",
+                "limit": 10,
+                "subtitleField": "owner_user_id_snapshot"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "resets",
+      "title": "Resets",
+      "icon": "Mountain",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"resets\" in FL-177 · Indoor Climbing Route Setting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Resets",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-177-indoor-climbing-routes-app",
+          "table": "resets",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "reset_code": "reset_code",
+            "wall_id": "wall_id",
+            "section_id": "section_id",
+            "lead_setter_id": "lead_setter_id",
+            "title": "title",
+            "scheduled_date": "scheduled_date",
+            "completed_date": "completed_date",
+            "target_route_count": "target_route_count",
+            "routes_replaced_count": "routes_replaced_count",
+            "grade_mix_notes": "grade_mix_notes",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "budget_cents": "budget_cents",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Resets",
+          "description": "Read-only reporting view bound to SQLite table \"resets\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reset_code",
+          "type": "short_text",
+          "label": "Reset Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "wall_id",
+          "type": "linked_record",
+          "label": "Wall",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:walls",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "section_id",
+          "type": "linked_record",
+          "label": "Section",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sections",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "lead_setter_id",
+          "type": "short_text",
+          "label": "Lead Setter",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_date",
+          "type": "date",
+          "label": "Scheduled Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_route_count",
+          "type": "number",
+          "label": "Target Route Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "routes_replaced_count",
+          "type": "number",
+          "label": "Routes Replaced Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "grade_mix_notes",
+          "type": "long_text",
+          "label": "Grade Mix Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "budget_cents",
+          "type": "number",
+          "label": "Budget (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Resets",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:resets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Resets by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:resets",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Resets",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:resets",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "setter-payouts",
+      "title": "Setter Payouts",
+      "icon": "Mountain",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"setter_payouts\" in FL-177 · Indoor Climbing Route Setting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Setter Payouts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-177-indoor-climbing-routes-app",
+          "table": "setter_payouts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payout_code": "payout_code",
+            "reset_id": "reset_id",
+            "setter_id": "setter_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "amount_cents": "amount_cents",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "paid_date": "paid_date",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_by": "voided_by",
+            "voided_at": "voided_at",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-177 · Indoor Climbing Route Setting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Setter Payouts",
+          "description": "Read-only reporting view bound to SQLite table \"setter_payouts\" in FL-177 · Indoor Climbing Route Setting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payout_code",
+          "type": "short_text",
+          "label": "Payout Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reset_id",
+          "type": "linked_record",
+          "label": "Reset",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:resets",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "setter_id",
+          "type": "linked_record",
+          "label": "Setter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:setters",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Setter Payouts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:setter-payouts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Setter Payouts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:setter-payouts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Setter Payouts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:setter-payouts",
+                "titleField": "payout_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-177-indoor-climbing-routes-app",
+      "name": "FL-177 · Indoor Climbing Route Setting",
+      "description": "Climbing gyms divide walls into named sections and schedule route changes. Setters record intended grades and hold colours, then gather climber feedback. Managers see how long each route has been live and plan replacements to balance difficulty across the venue.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-177-indoor-climbing-routes-forms",
+      "name": "FL-177 · Indoor Climbing Route Setting Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-177 · Indoor Climbing Route Setting's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-177-indoor-climbing-routes-app",
+        "linkedSoftnAppId": "@packApp:fl-177-indoor-climbing-routes-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "walls",
+          "displayName": "Walls",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sections",
+          "displayName": "Sections",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "setters",
+          "displayName": "Setters",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "climbers",
+          "displayName": "Climbers",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "routes",
+          "displayName": "Routes",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "feedback",
+          "displayName": "Feedback",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "resets",
+          "displayName": "Resets",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "setter-payouts",
+          "displayName": "Setter Payouts",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_walls",
+          "kind": "chart",
+          "name": "Total Walls",
+          "spec": {
+            "formId": "@pack:walls",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_walls",
+          "kind": "chart",
+          "name": "Walls by Status",
+          "spec": {
+            "formId": "@pack:walls",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_sections",
+          "kind": "chart",
+          "name": "Total Sections",
+          "spec": {
+            "formId": "@pack:sections",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_sections",
+          "kind": "chart",
+          "name": "Sections by Status",
+          "spec": {
+            "formId": "@pack:sections",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_setters",
+          "kind": "chart",
+          "name": "Total Setters",
+          "spec": {
+            "formId": "@pack:setters",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_climbers",
+          "kind": "chart",
+          "name": "Total Climbers",
+          "spec": {
+            "formId": "@pack:climbers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Walls",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:walls",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Walls by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:walls",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Sections",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Sections by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:sections",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Setters",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:setters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Climbers",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:climbers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "walls",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "walls",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "setters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "setters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "climbers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "climbers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "routes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "routes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "feedback",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "feedback",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "resets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "resets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "setter-payouts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "setter-payouts",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "walls",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "walls",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "setters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "setters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "climbers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "climbers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "routes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "routes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "feedback",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "feedback",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "resets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "resets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "setter-payouts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "setter-payouts",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

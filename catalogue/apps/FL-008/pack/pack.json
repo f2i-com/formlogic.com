@@ -11,11 +11,11 @@
     "toy lending",
     "board game loans"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-008-community-toy-library.softn",
-  "softnArchiveSha256": "7334a0e50c21d2cac40621a64f500dd4f3b9576b450be89eee830883fc938c3a",
+  "softnArchiveSha256": "fbad55d7635c320dbc4094133c8b1f0e05b596eaaf1f0bac3306afda554e7c5a",
   "softnPackAppId": "fl-008-community-toy-library-app",
   "formsPackAppId": "fl-008-community-toy-library-forms",
   "priceCents": 0,
