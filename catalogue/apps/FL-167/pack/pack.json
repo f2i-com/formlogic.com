@@ -13,11 +13,11 @@
     "supervisor sign-off",
     "workplace hours"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-167-apprenticeship-work-log.softn",
-  "softnArchiveSha256": "c96ec814f466b77a0d93e8d006cf6a2c3135fa70f0f9a102ed525a7406f2adf9",
+  "softnArchiveSha256": "d1d9d5632d0825bb1b60e988fcbe9a6b1420321175b59c0a1a2ad00562a0377e",
   "softnPackAppId": "fl-167-apprenticeship-work-log-app",
   "formsPackAppId": "fl-167-apprenticeship-work-log-forms",
   "priceCents": 0,

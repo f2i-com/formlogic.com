@@ -14,11 +14,11 @@
     "aokie",
     "food orders"
   ],
-  "version": "1.2.1",
+  "version": "1.3.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "food-orders.softn",
-  "softnArchiveSha256": "64a7518dd09b0133ae9e2218bc5f3a804d6f468b72ec82d7b0d63f4d994e8a9f",
+  "softnArchiveSha256": "b7c54f1597520ec3791d971868ae69f19fdd0e5dfa2691308ef81f5141b05125",
   "softnPackAppId": "food-orders-app",
   "formsPackAppId": "food-orders-forms",
   "priceCents": 0,

@@ -4,7 +4,7 @@
     "id": "fl-167-apprenticeship-work-log",
     "name": "FL-167 · Apprenticeship Work Log & Supervisor Sign-Off (SoftN + Reports)",
     "description": "Apprentices enter work activities, hours and evidence against learning areas. Workplace supervisors return incomplete entries with comments or approve a dated copy. The training coordinator sees approved experience by category alongside entries still awaiting review. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-167",
