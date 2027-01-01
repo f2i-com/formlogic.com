@@ -1,2098 +1,2098 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-248-branch-opening-checklists",
-        "name": "FL-248 · Multi-Branch Opening & Closing Checklists (SoftN + Reports)",
-        "description": "Define required opening and closing checklist templates by branch, capture shift-lead completion and follow-up exceptions, and track regional overdue branches and repeated problems while keeping historical completed checklists permanently unchanged. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-248",
-            "FL-248",
-            "store operations",
-            "daily checklist",
-            "opening checklist",
-            "closing checklist",
-            "multi-branch",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "branches",
-            "title": "Branches",
-            "icon": "CheckSquare",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"branches\" in FL-248 · Multi-Branch Opening & Closing Checklists.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Branches",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-248-branch-opening-checklists-app",
-                    "table": "branches",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "branch_code": "branch_code",
-                        "branch_name": "branch_name",
-                        "region": "region",
-                        "address": "address",
-                        "open_time": "open_time",
-                        "close_time": "close_time",
-                        "overdue_grace_mins": "overdue_grace_mins",
-                        "manager_name": "manager_name",
-                        "manager_email": "manager_email",
-                        "manager_phone": "manager_phone",
-                        "till_float_cents": "till_float_cents",
-                        "alarm_code_hint": "alarm_code_hint",
-                        "policy_url": "policy_url",
-                        "owner_user_id": "owner_user_id",
-                        "is_internal": "is_internal",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "timezone_label": "timezone_label"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-248 · Multi-Branch Opening & Closing Checklists application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Branches",
-                    "description": "Read-only reporting view bound to SQLite table \"branches\" in FL-248 · Multi-Branch Opening & Closing Checklists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "branch_code",
-                    "type": "short_text",
-                    "label": "Branch Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "branch_name",
-                    "type": "short_text",
-                    "label": "Branch Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "region",
-                    "type": "short_text",
-                    "label": "Region",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "address",
-                    "type": "long_text",
-                    "label": "Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "open_time",
-                    "type": "time",
-                    "label": "Open Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "close_time",
-                    "type": "time",
-                    "label": "Close Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "overdue_grace_mins",
-                    "type": "number",
-                    "label": "Overdue Grace Mins",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "manager_name",
-                    "type": "short_text",
-                    "label": "Manager Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "manager_email",
-                    "type": "email",
-                    "label": "Manager Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "manager_phone",
-                    "type": "phone",
-                    "label": "Manager Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "till_float_cents",
-                    "type": "number",
-                    "label": "Till Float (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "alarm_code_hint",
-                    "type": "short_text",
-                    "label": "Alarm Code Hint",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "policy_url",
-                    "type": "url",
-                    "label": "Policy URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "timezone_label",
-                    "type": "short_text",
-                    "label": "Timezone Label",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Branches",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:branches",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Branches by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:branches",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Branches",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:branches",
-                                "titleField": "branch_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "templates",
-            "title": "Templates",
-            "icon": "CheckSquare",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"templates\" in FL-248 · Multi-Branch Opening & Closing Checklists.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Templates",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-248-branch-opening-checklists-app",
-                    "table": "templates",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "template_code": "template_code",
-                        "title": "title",
-                        "checklist_type": "checklist_type",
-                        "branch_id": "branch_id",
-                        "active_version_id": "active_version_id",
-                        "current_version_no": "current_version_no",
-                        "description": "description",
-                        "policy_url": "policy_url",
-                        "is_internal": "is_internal",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "compliance_standard": "compliance_standard"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-248 · Multi-Branch Opening & Closing Checklists application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Templates",
-                    "description": "Read-only reporting view bound to SQLite table \"templates\" in FL-248 · Multi-Branch Opening & Closing Checklists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "template_code",
-                    "type": "short_text",
-                    "label": "Template Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "checklist_type",
-                    "type": "long_text",
-                    "label": "Checklist Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "branch_id",
-                    "type": "linked_record",
-                    "label": "Branch",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:branches",
-                        "displayFieldIds": [
-                            "branch_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "active_version_id",
-                    "type": "short_text",
-                    "label": "Active Version",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "current_version_no",
-                    "type": "number",
-                    "label": "Current Version No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "policy_url",
-                    "type": "url",
-                    "label": "Policy URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "compliance_standard",
-                    "type": "short_text",
-                    "label": "Compliance Standard",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Templates",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:templates",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Templates by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:templates",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Templates",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:templates",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "versions",
-            "title": "Versions",
-            "icon": "CheckSquare",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"versions\" in FL-248 · Multi-Branch Opening & Closing Checklists.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Versions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-248-branch-opening-checklists-app",
-                    "table": "versions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "version_code": "version_code",
-                        "template_id": "template_id",
-                        "version_no": "version_no",
-                        "effective_from": "effective_from",
-                        "change_summary": "change_summary",
-                        "items_json": "items_json",
-                        "item_count": "item_count",
-                        "mandatory_count": "mandatory_count",
-                        "is_locked": "is_locked",
-                        "is_internal": "is_internal",
-                        "status": "status",
-                        "approved_by": "approved_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-248 · Multi-Branch Opening & Closing Checklists application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Versions",
-                    "description": "Read-only reporting view bound to SQLite table \"versions\" in FL-248 · Multi-Branch Opening & Closing Checklists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "version_code",
-                    "type": "short_text",
-                    "label": "Version Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "template_id",
-                    "type": "linked_record",
-                    "label": "Template",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:templates",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "version_no",
-                    "type": "number",
-                    "label": "Version No",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "effective_from",
-                    "type": "short_text",
-                    "label": "Effective From",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "change_summary",
-                    "type": "long_text",
-                    "label": "Change Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "items_json",
-                    "type": "long_text",
-                    "label": "Items Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "item_count",
-                    "type": "number",
-                    "label": "Item Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "mandatory_count",
-                    "type": "number",
-                    "label": "Mandatory Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_locked",
-                    "type": "number",
-                    "label": "Is Locked",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_by",
-                    "type": "short_text",
-                    "label": "Approved By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Versions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:versions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Versions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:versions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Versions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:versions",
-                                "titleField": "version_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "runs",
-            "title": "Runs",
-            "icon": "CheckSquare",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"runs\" in FL-248 · Multi-Branch Opening & Closing Checklists.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Runs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-248-branch-opening-checklists-app",
-                    "table": "runs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "run_code": "run_code",
-                        "branch_id": "branch_id",
-                        "template_id": "template_id",
-                        "version_id": "version_id",
-                        "owner_user_id": "owner_user_id",
-                        "checklist_type": "checklist_type",
-                        "run_date": "run_date",
-                        "due_time": "due_time",
-                        "template_version_no": "template_version_no",
-                        "template_title_snapshot": "template_title_snapshot",
-                        "shift_lead_name": "shift_lead_name",
-                        "started_at": "started_at",
-                        "completed_at": "completed_at",
-                        "completed_by": "completed_by",
-                        "total_items_count": "total_items_count",
-                        "mandatory_items_count": "mandatory_items_count",
-                        "completed_items_count": "completed_items_count",
-                        "failed_items_count": "failed_items_count",
-                        "open_exceptions_count": "open_exceptions_count",
-                        "till_counted_cents": "till_counted_cents",
-                        "cash_variance_cents": "cash_variance_cents",
-                        "is_internal": "is_internal",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "handover_notes": "handover_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-248 · Multi-Branch Opening & Closing Checklists application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Runs",
-                    "description": "Read-only reporting view bound to SQLite table \"runs\" in FL-248 · Multi-Branch Opening & Closing Checklists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "run_code",
-                    "type": "short_text",
-                    "label": "Run Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "branch_id",
-                    "type": "linked_record",
-                    "label": "Branch",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:branches",
-                        "displayFieldIds": [
-                            "branch_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "template_id",
-                    "type": "linked_record",
-                    "label": "Template",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:templates",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "version_id",
-                    "type": "linked_record",
-                    "label": "Version",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:versions",
-                        "displayFieldIds": [
-                            "version_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checklist_type",
-                    "type": "long_text",
-                    "label": "Checklist Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "run_date",
-                    "type": "date",
-                    "label": "Run Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_time",
-                    "type": "time",
-                    "label": "Due Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "template_version_no",
-                    "type": "number",
-                    "label": "Template Version No",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "template_title_snapshot",
-                    "type": "short_text",
-                    "label": "Template Title Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_lead_name",
-                    "type": "short_text",
-                    "label": "Shift Lead Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "started_at",
-                    "type": "short_text",
-                    "label": "Started At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_by",
-                    "type": "short_text",
-                    "label": "Completed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_items_count",
-                    "type": "number",
-                    "label": "Total Items Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "mandatory_items_count",
-                    "type": "number",
-                    "label": "Mandatory Items Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_items_count",
-                    "type": "number",
-                    "label": "Completed Items Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "failed_items_count",
-                    "type": "number",
-                    "label": "Failed Items Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "open_exceptions_count",
-                    "type": "number",
-                    "label": "Open Exceptions Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "till_counted_cents",
-                    "type": "number",
-                    "label": "Till Counted (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cash_variance_cents",
-                    "type": "number",
-                    "label": "Cash Variance (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_notes",
-                    "type": "long_text",
-                    "label": "Handover Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Runs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:runs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Runs by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:runs",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Runs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:runs",
-                                "titleField": "run_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "answers",
-            "title": "Answers",
-            "icon": "CheckSquare",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"answers\" in FL-248 · Multi-Branch Opening & Closing Checklists.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Answers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-248-branch-opening-checklists-app",
-                    "table": "answers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "answer_code": "answer_code",
-                        "run_id": "run_id",
-                        "branch_id": "branch_id",
-                        "version_id": "version_id",
-                        "owner_user_id": "owner_user_id",
-                        "item_key": "item_key",
-                        "task_title": "task_title",
-                        "task_category": "task_category",
-                        "is_mandatory": "is_mandatory",
-                        "requires_evidence": "requires_evidence",
-                        "expected_target": "expected_target",
-                        "sort_order": "sort_order",
-                        "template_version_no": "template_version_no",
-                        "answer_status": "answer_status",
-                        "response_note": "response_note",
-                        "evidence_url": "evidence_url",
-                        "answered_by": "answered_by",
-                        "answered_at": "answered_at",
-                        "is_internal": "is_internal",
-                        "status": "status",
-                        "measured_reading": "measured_reading"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-248 · Multi-Branch Opening & Closing Checklists application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Answers",
-                    "description": "Read-only reporting view bound to SQLite table \"answers\" in FL-248 · Multi-Branch Opening & Closing Checklists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "answer_code",
-                    "type": "short_text",
-                    "label": "Answer Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "run_id",
-                    "type": "linked_record",
-                    "label": "Run",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:runs",
-                        "displayFieldIds": [
-                            "run_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "branch_id",
-                    "type": "linked_record",
-                    "label": "Branch",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:branches",
-                        "displayFieldIds": [
-                            "branch_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "version_id",
-                    "type": "linked_record",
-                    "label": "Version",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:versions",
-                        "displayFieldIds": [
-                            "version_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "item_key",
-                    "type": "short_text",
-                    "label": "Item Key",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "task_title",
-                    "type": "short_text",
-                    "label": "Task Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "task_category",
-                    "type": "short_text",
-                    "label": "Task Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_mandatory",
-                    "type": "number",
-                    "label": "Is Mandatory",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requires_evidence",
-                    "type": "number",
-                    "label": "Requires Evidence",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "expected_target",
-                    "type": "short_text",
-                    "label": "Expected Target",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "template_version_no",
-                    "type": "number",
-                    "label": "Template Version No",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "answer_status",
-                    "type": "short_text",
-                    "label": "Answer Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "response_note",
-                    "type": "short_text",
-                    "label": "Response Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "evidence_url",
-                    "type": "url",
-                    "label": "Evidence URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "answered_by",
-                    "type": "short_text",
-                    "label": "Answered By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "answered_at",
-                    "type": "short_text",
-                    "label": "Answered At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "measured_reading",
-                    "type": "short_text",
-                    "label": "Measured Reading",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Answers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:answers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Answers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:answers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Answers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:answers",
-                                "titleField": "answer_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "exceptions",
-            "title": "Exceptions",
-            "icon": "CheckSquare",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"exceptions\" in FL-248 · Multi-Branch Opening & Closing Checklists.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Exceptions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-248-branch-opening-checklists-app",
-                    "table": "exceptions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "exception_code": "exception_code",
-                        "run_id": "run_id",
-                        "answer_id": "answer_id",
-                        "branch_id": "branch_id",
-                        "owner_user_id": "owner_user_id",
-                        "title": "title",
-                        "category": "category",
-                        "severity": "severity",
-                        "assigned_to": "assigned_to",
-                        "due_date": "due_date",
-                        "evidence_url": "evidence_url",
-                        "resolution_note": "resolution_note",
-                        "resolved_at": "resolved_at",
-                        "resolved_by": "resolved_by",
-                        "remediation_cost_cents": "remediation_cost_cents",
-                        "settlement_status": "settlement_status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "is_internal": "is_internal",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "follow_up_ref": "follow_up_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-248 · Multi-Branch Opening & Closing Checklists application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Exceptions",
-                    "description": "Read-only reporting view bound to SQLite table \"exceptions\" in FL-248 · Multi-Branch Opening & Closing Checklists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exception_code",
-                    "type": "short_text",
-                    "label": "Exception Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "run_id",
-                    "type": "linked_record",
-                    "label": "Run",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:runs",
-                        "displayFieldIds": [
-                            "run_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "answer_id",
-                    "type": "linked_record",
-                    "label": "Answer",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:answers",
-                        "displayFieldIds": [
-                            "answer_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "branch_id",
-                    "type": "linked_record",
-                    "label": "Branch",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:branches",
-                        "displayFieldIds": [
-                            "branch_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "severity",
-                    "type": "short_text",
-                    "label": "Severity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_to",
-                    "type": "short_text",
-                    "label": "Assigned To",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "evidence_url",
-                    "type": "url",
-                    "label": "Evidence URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolution_note",
-                    "type": "short_text",
-                    "label": "Resolution Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolved_at",
-                    "type": "short_text",
-                    "label": "Resolved At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolved_by",
-                    "type": "short_text",
-                    "label": "Resolved By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "remediation_cost_cents",
-                    "type": "number",
-                    "label": "Remediation Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "settlement_status",
-                    "type": "short_text",
-                    "label": "Settlement Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "follow_up_ref",
-                    "type": "short_text",
-                    "label": "Follow Up Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Exceptions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:exceptions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Exceptions by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:exceptions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Exceptions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:exceptions",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-248-branch-opening-checklists-app",
-            "name": "FL-248 · Multi-Branch Opening & Closing Checklists",
-            "description": "Define required opening and closing checklist templates by branch, capture shift-lead completion and follow-up exceptions, and track regional overdue branches and repeated problems while keeping historical completed checklists permanently unchanged.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-248-branch-opening-checklists-forms",
-            "name": "FL-248 · Multi-Branch Opening & Closing Checklists Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-248 · Multi-Branch Opening & Closing Checklists's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-248-branch-opening-checklists-app",
-                "linkedSoftnAppId": "@packApp:fl-248-branch-opening-checklists-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "branches",
-                    "displayName": "Branches",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "templates",
-                    "displayName": "Templates",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "versions",
-                    "displayName": "Versions",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "runs",
-                    "displayName": "Runs",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "answers",
-                    "displayName": "Answers",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "exceptions",
-                    "displayName": "Exceptions",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_branches",
-                    "kind": "chart",
-                    "name": "Total Branches",
-                    "spec": {
-                        "formId": "@pack:branches",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_branches",
-                    "kind": "chart",
-                    "name": "Branches by Status",
-                    "spec": {
-                        "formId": "@pack:branches",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_templates",
-                    "kind": "chart",
-                    "name": "Total Templates",
-                    "spec": {
-                        "formId": "@pack:templates",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_templates",
-                    "kind": "chart",
-                    "name": "Templates by Status",
-                    "spec": {
-                        "formId": "@pack:templates",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_versions",
-                    "kind": "chart",
-                    "name": "Total Versions",
-                    "spec": {
-                        "formId": "@pack:versions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_runs",
-                    "kind": "chart",
-                    "name": "Total Runs",
-                    "spec": {
-                        "formId": "@pack:runs",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Branches",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:branches",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Branches by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:branches",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Templates",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:templates",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Templates by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:templates",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Versions",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:versions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Runs",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:runs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "branches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "branches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "templates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "templates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "versions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "versions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "runs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "runs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "answers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "answers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "exceptions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "exceptions",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "branches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "branches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "templates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "templates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "versions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "versions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "runs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "runs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "answers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "answers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "exceptions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "exceptions",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-248-branch-opening-checklists",
+    "name": "FL-248 · Multi-Branch Opening & Closing Checklists (SoftN + Reports)",
+    "description": "Define required opening and closing checklist templates by branch, capture shift-lead completion and follow-up exceptions, and track regional overdue branches and repeated problems while keeping historical completed checklists permanently unchanged. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-248",
+      "FL-248",
+      "store operations",
+      "daily checklist",
+      "opening checklist",
+      "closing checklist",
+      "multi-branch",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "branches",
+      "title": "Branches",
+      "icon": "CheckSquare",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"branches\" in FL-248 · Multi-Branch Opening & Closing Checklists.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Branches",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-248-branch-opening-checklists-app",
+          "table": "branches",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "branch_code": "branch_code",
+            "branch_name": "branch_name",
+            "region": "region",
+            "address": "address",
+            "open_time": "open_time",
+            "close_time": "close_time",
+            "overdue_grace_mins": "overdue_grace_mins",
+            "manager_name": "manager_name",
+            "manager_email": "manager_email",
+            "manager_phone": "manager_phone",
+            "till_float_cents": "till_float_cents",
+            "alarm_code_hint": "alarm_code_hint",
+            "policy_url": "policy_url",
+            "owner_user_id": "owner_user_id",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "timezone_label": "timezone_label"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-248 · Multi-Branch Opening & Closing Checklists application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Branches",
+          "description": "Read-only reporting view bound to SQLite table \"branches\" in FL-248 · Multi-Branch Opening & Closing Checklists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "branch_code",
+          "type": "short_text",
+          "label": "Branch Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "branch_name",
+          "type": "short_text",
+          "label": "Branch Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "region",
+          "type": "short_text",
+          "label": "Region",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "address",
+          "type": "long_text",
+          "label": "Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "open_time",
+          "type": "time",
+          "label": "Open Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "close_time",
+          "type": "time",
+          "label": "Close Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overdue_grace_mins",
+          "type": "number",
+          "label": "Overdue Grace Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manager_name",
+          "type": "short_text",
+          "label": "Manager Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manager_email",
+          "type": "email",
+          "label": "Manager Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manager_phone",
+          "type": "phone",
+          "label": "Manager Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "till_float_cents",
+          "type": "number",
+          "label": "Till Float (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "alarm_code_hint",
+          "type": "short_text",
+          "label": "Alarm Code Hint",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "policy_url",
+          "type": "url",
+          "label": "Policy URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "timezone_label",
+          "type": "short_text",
+          "label": "Timezone Label",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Branches",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:branches",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Branches by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:branches",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Branches",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:branches",
+                "titleField": "branch_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "templates",
+      "title": "Templates",
+      "icon": "CheckSquare",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"templates\" in FL-248 · Multi-Branch Opening & Closing Checklists.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Templates",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-248-branch-opening-checklists-app",
+          "table": "templates",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "template_code": "template_code",
+            "title": "title",
+            "checklist_type": "checklist_type",
+            "branch_id": "branch_id",
+            "active_version_id": "active_version_id",
+            "current_version_no": "current_version_no",
+            "description": "description",
+            "policy_url": "policy_url",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "compliance_standard": "compliance_standard"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-248 · Multi-Branch Opening & Closing Checklists application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Templates",
+          "description": "Read-only reporting view bound to SQLite table \"templates\" in FL-248 · Multi-Branch Opening & Closing Checklists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "template_code",
+          "type": "short_text",
+          "label": "Template Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "checklist_type",
+          "type": "long_text",
+          "label": "Checklist Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "branch_id",
+          "type": "linked_record",
+          "label": "Branch",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:branches",
+            "displayFieldIds": [
+              "branch_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "active_version_id",
+          "type": "short_text",
+          "label": "Active Version",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_version_no",
+          "type": "number",
+          "label": "Current Version No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "policy_url",
+          "type": "url",
+          "label": "Policy URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "compliance_standard",
+          "type": "short_text",
+          "label": "Compliance Standard",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Templates",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:templates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Templates by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:templates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Templates",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:templates",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "versions",
+      "title": "Versions",
+      "icon": "CheckSquare",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"versions\" in FL-248 · Multi-Branch Opening & Closing Checklists.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Versions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-248-branch-opening-checklists-app",
+          "table": "versions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "version_code": "version_code",
+            "template_id": "template_id",
+            "version_no": "version_no",
+            "effective_from": "effective_from",
+            "change_summary": "change_summary",
+            "items_json": "items_json",
+            "item_count": "item_count",
+            "mandatory_count": "mandatory_count",
+            "is_locked": "is_locked",
+            "is_internal": "is_internal",
+            "status": "status",
+            "approved_by": "approved_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-248 · Multi-Branch Opening & Closing Checklists application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Versions",
+          "description": "Read-only reporting view bound to SQLite table \"versions\" in FL-248 · Multi-Branch Opening & Closing Checklists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "version_code",
+          "type": "short_text",
+          "label": "Version Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "template_id",
+          "type": "linked_record",
+          "label": "Template",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:templates",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "version_no",
+          "type": "number",
+          "label": "Version No",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "effective_from",
+          "type": "short_text",
+          "label": "Effective From",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "change_summary",
+          "type": "long_text",
+          "label": "Change Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "items_json",
+          "type": "long_text",
+          "label": "Items Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_count",
+          "type": "number",
+          "label": "Item Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mandatory_count",
+          "type": "number",
+          "label": "Mandatory Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_locked",
+          "type": "number",
+          "label": "Is Locked",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_by",
+          "type": "short_text",
+          "label": "Approved By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Versions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:versions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Versions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:versions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Versions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:versions",
+                "titleField": "version_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "runs",
+      "title": "Runs",
+      "icon": "CheckSquare",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"runs\" in FL-248 · Multi-Branch Opening & Closing Checklists.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Runs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-248-branch-opening-checklists-app",
+          "table": "runs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "run_code": "run_code",
+            "branch_id": "branch_id",
+            "template_id": "template_id",
+            "version_id": "version_id",
+            "owner_user_id": "owner_user_id",
+            "checklist_type": "checklist_type",
+            "run_date": "run_date",
+            "due_time": "due_time",
+            "template_version_no": "template_version_no",
+            "template_title_snapshot": "template_title_snapshot",
+            "shift_lead_name": "shift_lead_name",
+            "started_at": "started_at",
+            "completed_at": "completed_at",
+            "completed_by": "completed_by",
+            "total_items_count": "total_items_count",
+            "mandatory_items_count": "mandatory_items_count",
+            "completed_items_count": "completed_items_count",
+            "failed_items_count": "failed_items_count",
+            "open_exceptions_count": "open_exceptions_count",
+            "till_counted_cents": "till_counted_cents",
+            "cash_variance_cents": "cash_variance_cents",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "handover_notes": "handover_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-248 · Multi-Branch Opening & Closing Checklists application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Runs",
+          "description": "Read-only reporting view bound to SQLite table \"runs\" in FL-248 · Multi-Branch Opening & Closing Checklists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "run_code",
+          "type": "short_text",
+          "label": "Run Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "branch_id",
+          "type": "linked_record",
+          "label": "Branch",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:branches",
+            "displayFieldIds": [
+              "branch_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "template_id",
+          "type": "linked_record",
+          "label": "Template",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:templates",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "version_id",
+          "type": "linked_record",
+          "label": "Version",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:versions",
+            "displayFieldIds": [
+              "version_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checklist_type",
+          "type": "long_text",
+          "label": "Checklist Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "run_date",
+          "type": "date",
+          "label": "Run Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_time",
+          "type": "time",
+          "label": "Due Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "template_version_no",
+          "type": "number",
+          "label": "Template Version No",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "template_title_snapshot",
+          "type": "short_text",
+          "label": "Template Title Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shift_lead_name",
+          "type": "short_text",
+          "label": "Shift Lead Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "started_at",
+          "type": "short_text",
+          "label": "Started At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_by",
+          "type": "short_text",
+          "label": "Completed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_items_count",
+          "type": "number",
+          "label": "Total Items Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mandatory_items_count",
+          "type": "number",
+          "label": "Mandatory Items Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_items_count",
+          "type": "number",
+          "label": "Completed Items Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "failed_items_count",
+          "type": "number",
+          "label": "Failed Items Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "open_exceptions_count",
+          "type": "number",
+          "label": "Open Exceptions Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "till_counted_cents",
+          "type": "number",
+          "label": "Till Counted (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cash_variance_cents",
+          "type": "number",
+          "label": "Cash Variance (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_notes",
+          "type": "long_text",
+          "label": "Handover Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Runs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:runs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Runs by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:runs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Runs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:runs",
+                "titleField": "run_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "answers",
+      "title": "Answers",
+      "icon": "CheckSquare",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"answers\" in FL-248 · Multi-Branch Opening & Closing Checklists.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Answers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-248-branch-opening-checklists-app",
+          "table": "answers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "answer_code": "answer_code",
+            "run_id": "run_id",
+            "branch_id": "branch_id",
+            "version_id": "version_id",
+            "owner_user_id": "owner_user_id",
+            "item_key": "item_key",
+            "task_title": "task_title",
+            "task_category": "task_category",
+            "is_mandatory": "is_mandatory",
+            "requires_evidence": "requires_evidence",
+            "expected_target": "expected_target",
+            "sort_order": "sort_order",
+            "template_version_no": "template_version_no",
+            "answer_status": "answer_status",
+            "response_note": "response_note",
+            "evidence_url": "evidence_url",
+            "answered_by": "answered_by",
+            "answered_at": "answered_at",
+            "is_internal": "is_internal",
+            "status": "status",
+            "measured_reading": "measured_reading"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-248 · Multi-Branch Opening & Closing Checklists application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Answers",
+          "description": "Read-only reporting view bound to SQLite table \"answers\" in FL-248 · Multi-Branch Opening & Closing Checklists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "answer_code",
+          "type": "short_text",
+          "label": "Answer Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "run_id",
+          "type": "linked_record",
+          "label": "Run",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:runs",
+            "displayFieldIds": [
+              "run_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "branch_id",
+          "type": "linked_record",
+          "label": "Branch",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:branches",
+            "displayFieldIds": [
+              "branch_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "version_id",
+          "type": "linked_record",
+          "label": "Version",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:versions",
+            "displayFieldIds": [
+              "version_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_key",
+          "type": "short_text",
+          "label": "Item Key",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "task_title",
+          "type": "short_text",
+          "label": "Task Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "task_category",
+          "type": "short_text",
+          "label": "Task Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_mandatory",
+          "type": "number",
+          "label": "Is Mandatory",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requires_evidence",
+          "type": "number",
+          "label": "Requires Evidence",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "expected_target",
+          "type": "short_text",
+          "label": "Expected Target",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "template_version_no",
+          "type": "number",
+          "label": "Template Version No",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "answer_status",
+          "type": "short_text",
+          "label": "Answer Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "response_note",
+          "type": "short_text",
+          "label": "Response Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_url",
+          "type": "url",
+          "label": "Evidence URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "answered_by",
+          "type": "short_text",
+          "label": "Answered By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "answered_at",
+          "type": "short_text",
+          "label": "Answered At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "measured_reading",
+          "type": "short_text",
+          "label": "Measured Reading",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Answers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:answers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Answers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:answers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Answers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:answers",
+                "titleField": "answer_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "exceptions",
+      "title": "Exceptions",
+      "icon": "CheckSquare",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"exceptions\" in FL-248 · Multi-Branch Opening & Closing Checklists.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Exceptions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-248-branch-opening-checklists-app",
+          "table": "exceptions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "exception_code": "exception_code",
+            "run_id": "run_id",
+            "answer_id": "answer_id",
+            "branch_id": "branch_id",
+            "owner_user_id": "owner_user_id",
+            "title": "title",
+            "category": "category",
+            "severity": "severity",
+            "assigned_to": "assigned_to",
+            "due_date": "due_date",
+            "evidence_url": "evidence_url",
+            "resolution_note": "resolution_note",
+            "resolved_at": "resolved_at",
+            "resolved_by": "resolved_by",
+            "remediation_cost_cents": "remediation_cost_cents",
+            "settlement_status": "settlement_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "follow_up_ref": "follow_up_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-248 · Multi-Branch Opening & Closing Checklists application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Exceptions",
+          "description": "Read-only reporting view bound to SQLite table \"exceptions\" in FL-248 · Multi-Branch Opening & Closing Checklists. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exception_code",
+          "type": "short_text",
+          "label": "Exception Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "run_id",
+          "type": "linked_record",
+          "label": "Run",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:runs",
+            "displayFieldIds": [
+              "run_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "answer_id",
+          "type": "linked_record",
+          "label": "Answer",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:answers",
+            "displayFieldIds": [
+              "answer_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "branch_id",
+          "type": "linked_record",
+          "label": "Branch",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:branches",
+            "displayFieldIds": [
+              "branch_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "severity",
+          "type": "short_text",
+          "label": "Severity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_to",
+          "type": "short_text",
+          "label": "Assigned To",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_url",
+          "type": "url",
+          "label": "Evidence URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_note",
+          "type": "short_text",
+          "label": "Resolution Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_at",
+          "type": "short_text",
+          "label": "Resolved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_by",
+          "type": "short_text",
+          "label": "Resolved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "remediation_cost_cents",
+          "type": "number",
+          "label": "Remediation Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "settlement_status",
+          "type": "short_text",
+          "label": "Settlement Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "follow_up_ref",
+          "type": "short_text",
+          "label": "Follow Up Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Exceptions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:exceptions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Exceptions by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:exceptions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Exceptions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:exceptions",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-248-branch-opening-checklists-app",
+      "name": "FL-248 · Multi-Branch Opening & Closing Checklists",
+      "description": "Define required opening and closing checklist templates by branch, capture shift-lead completion and follow-up exceptions, and track regional overdue branches and repeated problems while keeping historical completed checklists permanently unchanged.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-248-branch-opening-checklists-forms",
+      "name": "FL-248 · Multi-Branch Opening & Closing Checklists Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-248 · Multi-Branch Opening & Closing Checklists's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-248-branch-opening-checklists-app",
+        "linkedSoftnAppId": "@packApp:fl-248-branch-opening-checklists-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "branches",
+          "displayName": "Branches",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "templates",
+          "displayName": "Templates",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "versions",
+          "displayName": "Versions",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "runs",
+          "displayName": "Runs",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "answers",
+          "displayName": "Answers",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "exceptions",
+          "displayName": "Exceptions",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_branches",
+          "kind": "chart",
+          "name": "Total Branches",
+          "spec": {
+            "formId": "@pack:branches",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_branches",
+          "kind": "chart",
+          "name": "Branches by Status",
+          "spec": {
+            "formId": "@pack:branches",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_templates",
+          "kind": "chart",
+          "name": "Total Templates",
+          "spec": {
+            "formId": "@pack:templates",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_templates",
+          "kind": "chart",
+          "name": "Templates by Status",
+          "spec": {
+            "formId": "@pack:templates",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_versions",
+          "kind": "chart",
+          "name": "Total Versions",
+          "spec": {
+            "formId": "@pack:versions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_runs",
+          "kind": "chart",
+          "name": "Total Runs",
+          "spec": {
+            "formId": "@pack:runs",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Branches",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:branches",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Branches by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:branches",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Templates",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:templates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Templates by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:templates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Versions",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:versions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Runs",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:runs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "branches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "branches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "templates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "templates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "versions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "versions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "runs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "runs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "answers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "answers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "branches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "branches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "templates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "templates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "versions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "versions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "runs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "runs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "answers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "answers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

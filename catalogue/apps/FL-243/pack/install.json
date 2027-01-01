@@ -1,2339 +1,2339 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-243-business-asset-register",
-        "name": "FL-243 · Business Asset Register & QR Labels (SoftN + Reports)",
-        "description": "Business equipment register, local printable SVG QR labels, custody and location assignments, deduplicated stocktake scanning, and owner reconciliation for missing assets, unexpected locations, and custody changes. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-243",
-            "FL-243",
-            "asset tracking",
-            "equipment inventory",
-            "qr labels",
-            "stocktake",
-            "custody register",
-            "reconciliation",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "locations",
-            "title": "Locations",
-            "icon": "QrCode",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"locations\" in FL-243 · Business Asset Register & QR Labels.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Locations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-243-business-asset-register-app",
-                    "table": "locations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "location_code": "location_code",
-                        "name": "name",
-                        "site_name": "site_name",
-                        "floor_zone": "floor_zone",
-                        "address_line": "address_line",
-                        "site_url": "site_url",
-                        "capacity_units": "capacity_units",
-                        "is_internal": "is_internal",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-243 · Business Asset Register & QR Labels application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Locations",
-                    "description": "Read-only reporting view bound to SQLite table \"locations\" in FL-243 · Business Asset Register & QR Labels. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "location_code",
-                    "type": "short_text",
-                    "label": "Location Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_name",
-                    "type": "short_text",
-                    "label": "Site Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "floor_zone",
-                    "type": "short_text",
-                    "label": "Floor Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "address_line",
-                    "type": "long_text",
-                    "label": "Address Line",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_url",
-                    "type": "url",
-                    "label": "Site URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity_units",
-                    "type": "number",
-                    "label": "Capacity Units",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Locations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:locations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Locations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:locations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Locations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:locations",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "custodians",
-            "title": "Custodians",
-            "icon": "QrCode",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"custodians\" in FL-243 · Business Asset Register & QR Labels.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Custodians",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-243-business-asset-register-app",
-                    "table": "custodians",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "custodian_code": "custodian_code",
-                        "full_name": "full_name",
-                        "department": "department",
-                        "role_title": "role_title",
-                        "default_location_id": "default_location_id",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "profile_url": "profile_url",
-                        "owner_user_id": "owner_user_id",
-                        "is_internal": "is_internal",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-243 · Business Asset Register & QR Labels application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Custodians",
-                    "description": "Read-only reporting view bound to SQLite table \"custodians\" in FL-243 · Business Asset Register & QR Labels. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "custodian_code",
-                    "type": "short_text",
-                    "label": "Custodian Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "department",
-                    "type": "short_text",
-                    "label": "Department",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "role_title",
-                    "type": "short_text",
-                    "label": "Role Title",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_location_id",
-                    "type": "short_text",
-                    "label": "Default Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "profile_url",
-                    "type": "url",
-                    "label": "Profile URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Custodians",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:custodians",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Custodians by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:custodians",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Custodians",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:custodians",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "assets",
-            "title": "Assets",
-            "icon": "QrCode",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"assets\" in FL-243 · Business Asset Register & QR Labels.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Assets",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-243-business-asset-register-app",
-                    "table": "assets",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "asset_code": "asset_code",
-                        "qr_payload": "qr_payload",
-                        "name": "name",
-                        "category": "category",
-                        "make_model": "make_model",
-                        "serial_number": "serial_number",
-                        "location_id": "location_id",
-                        "custodian_id": "custodian_id",
-                        "owner_user_id": "owner_user_id",
-                        "condition_grade": "condition_grade",
-                        "quantity": "quantity",
-                        "unit": "unit",
-                        "purchase_date": "purchase_date",
-                        "warranty_expiry_date": "warranty_expiry_date",
-                        "purchase_price_cents": "purchase_price_cents",
-                        "book_value_cents": "book_value_cents",
-                        "insurance_value_cents": "insurance_value_cents",
-                        "disposal_fee_cents": "disposal_fee_cents",
-                        "fee_status": "fee_status",
-                        "fee_paid_date": "fee_paid_date",
-                        "fee_payment_method": "fee_payment_method",
-                        "fee_payment_ref": "fee_payment_ref",
-                        "waiver_note": "waiver_note",
-                        "supplier_name": "supplier_name",
-                        "supplier_invoice_ref": "supplier_invoice_ref",
-                        "asset_url": "asset_url",
-                        "last_custody_confirmed_at": "last_custody_confirmed_at",
-                        "last_custody_confirmed_by": "last_custody_confirmed_by",
-                        "is_mandatory_audit": "is_mandatory_audit",
-                        "is_internal": "is_internal",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "depreciation_method": "depreciation_method",
-                        "useful_life_months": "useful_life_months"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-243 · Business Asset Register & QR Labels application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Assets",
-                    "description": "Read-only reporting view bound to SQLite table \"assets\" in FL-243 · Business Asset Register & QR Labels. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "asset_code",
-                    "type": "short_text",
-                    "label": "Asset Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "qr_payload",
-                    "type": "short_text",
-                    "label": "Qr Payload",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "make_model",
-                    "type": "short_text",
-                    "label": "Make Model",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "serial_number",
-                    "type": "short_text",
-                    "label": "Serial Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "location_id",
-                    "type": "linked_record",
-                    "label": "Location",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:locations",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "custodian_id",
-                    "type": "linked_record",
-                    "label": "Custodian",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:custodians",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_grade",
-                    "type": "short_text",
-                    "label": "Condition Grade",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit",
-                    "type": "short_text",
-                    "label": "Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "purchase_date",
-                    "type": "date",
-                    "label": "Purchase Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "warranty_expiry_date",
-                    "type": "date",
-                    "label": "Warranty Expiry Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "purchase_price_cents",
-                    "type": "number",
-                    "label": "Purchase Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "book_value_cents",
-                    "type": "number",
-                    "label": "Book Value (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "insurance_value_cents",
-                    "type": "number",
-                    "label": "Insurance Value (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "disposal_fee_cents",
-                    "type": "number",
-                    "label": "Disposal Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_status",
-                    "type": "short_text",
-                    "label": "Fee Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_paid_date",
-                    "type": "date",
-                    "label": "Fee Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_payment_method",
-                    "type": "short_text",
-                    "label": "Fee Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_payment_ref",
-                    "type": "short_text",
-                    "label": "Fee Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "waiver_note",
-                    "type": "short_text",
-                    "label": "Waiver Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_name",
-                    "type": "short_text",
-                    "label": "Supplier Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_invoice_ref",
-                    "type": "short_text",
-                    "label": "Supplier Invoice Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "asset_url",
-                    "type": "url",
-                    "label": "Asset URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_custody_confirmed_at",
-                    "type": "short_text",
-                    "label": "Last Custody Confirmed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_custody_confirmed_by",
-                    "type": "short_text",
-                    "label": "Last Custody Confirmed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_mandatory_audit",
-                    "type": "number",
-                    "label": "Is Mandatory AUDit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "depreciation_method",
-                    "type": "short_text",
-                    "label": "Depreciation Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "useful_life_months",
-                    "type": "number",
-                    "label": "Useful Life Months",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Assets",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:assets",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Assets by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:assets",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Assets",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:assets",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "serial_number"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "labels",
-            "title": "Labels",
-            "icon": "QrCode",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"labels\" in FL-243 · Business Asset Register & QR Labels.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Labels",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-243-business-asset-register-app",
-                    "table": "labels",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "label_code": "label_code",
-                        "asset_id": "asset_id",
-                        "qr_payload": "qr_payload",
-                        "label_template": "label_template",
-                        "print_count": "print_count",
-                        "last_printed_at": "last_printed_at",
-                        "is_internal": "is_internal",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "label_size_mm": "label_size_mm",
-                        "printed_by": "printed_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-243 · Business Asset Register & QR Labels application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Labels",
-                    "description": "Read-only reporting view bound to SQLite table \"labels\" in FL-243 · Business Asset Register & QR Labels. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "label_code",
-                    "type": "short_text",
-                    "label": "Label Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "asset_id",
-                    "type": "linked_record",
-                    "label": "Asset",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:assets",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "qr_payload",
-                    "type": "short_text",
-                    "label": "Qr Payload",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "label_template",
-                    "type": "short_text",
-                    "label": "Label Template",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "print_count",
-                    "type": "number",
-                    "label": "Print Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_printed_at",
-                    "type": "short_text",
-                    "label": "Last Printed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "label_size_mm",
-                    "type": "short_text",
-                    "label": "Label Size Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "printed_by",
-                    "type": "short_text",
-                    "label": "Printed By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Labels",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:labels",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Labels by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:labels",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Labels",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:labels",
-                                "titleField": "label_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "transfers",
-            "title": "Transfers",
-            "icon": "QrCode",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"transfers\" in FL-243 · Business Asset Register & QR Labels.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Transfers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-243-business-asset-register-app",
-                    "table": "transfers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "transfer_code": "transfer_code",
-                        "asset_id": "asset_id",
-                        "from_location_id": "from_location_id",
-                        "to_location_id": "to_location_id",
-                        "from_custodian_id": "from_custodian_id",
-                        "to_custodian_id": "to_custodian_id",
-                        "owner_user_id": "owner_user_id",
-                        "transferred_at": "transferred_at",
-                        "transferred_by": "transferred_by",
-                        "condition_at_transfer": "condition_at_transfer",
-                        "repair_fee_cents": "repair_fee_cents",
-                        "fee_status": "fee_status",
-                        "fee_paid_date": "fee_paid_date",
-                        "fee_payment_method": "fee_payment_method",
-                        "fee_payment_ref": "fee_payment_ref",
-                        "waiver_note": "waiver_note",
-                        "is_internal": "is_internal",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "reason_code": "reason_code"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-243 · Business Asset Register & QR Labels application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Transfers",
-                    "description": "Read-only reporting view bound to SQLite table \"transfers\" in FL-243 · Business Asset Register & QR Labels. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transfer_code",
-                    "type": "short_text",
-                    "label": "Transfer Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "asset_id",
-                    "type": "linked_record",
-                    "label": "Asset",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:assets",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "from_location_id",
-                    "type": "short_text",
-                    "label": "From Location",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "to_location_id",
-                    "type": "short_text",
-                    "label": "To Location",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "from_custodian_id",
-                    "type": "short_text",
-                    "label": "From Custodian",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "to_custodian_id",
-                    "type": "short_text",
-                    "label": "To Custodian",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transferred_at",
-                    "type": "short_text",
-                    "label": "Transferred At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transferred_by",
-                    "type": "short_text",
-                    "label": "Transferred By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_at_transfer",
-                    "type": "short_text",
-                    "label": "Condition At Transfer",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "repair_fee_cents",
-                    "type": "number",
-                    "label": "Repair Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_status",
-                    "type": "short_text",
-                    "label": "Fee Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_paid_date",
-                    "type": "date",
-                    "label": "Fee Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_payment_method",
-                    "type": "short_text",
-                    "label": "Fee Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_payment_ref",
-                    "type": "short_text",
-                    "label": "Fee Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "waiver_note",
-                    "type": "short_text",
-                    "label": "Waiver Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason_code",
-                    "type": "long_text",
-                    "label": "Reason Code",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Transfers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:transfers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Transfers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:transfers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Transfers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:transfers",
-                                "titleField": "transfer_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "stocktakes",
-            "title": "Stocktakes",
-            "icon": "QrCode",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"stocktakes\" in FL-243 · Business Asset Register & QR Labels.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Stocktakes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-243-business-asset-register-app",
-                    "table": "stocktakes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "stocktake_code": "stocktake_code",
-                        "title": "title",
-                        "location_id": "location_id",
-                        "expected_assets_count": "expected_assets_count",
-                        "counted_assets_count": "counted_assets_count",
-                        "total_scans_count": "total_scans_count",
-                        "duplicate_scans_count": "duplicate_scans_count",
-                        "unexpected_location_count": "unexpected_location_count",
-                        "custody_changed_count": "custody_changed_count",
-                        "missing_assets_count": "missing_assets_count",
-                        "started_at": "started_at",
-                        "closed_at": "closed_at",
-                        "closed_by": "closed_by",
-                        "is_mandatory_audit": "is_mandatory_audit",
-                        "is_internal": "is_internal",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-243 · Business Asset Register & QR Labels application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Stocktakes",
-                    "description": "Read-only reporting view bound to SQLite table \"stocktakes\" in FL-243 · Business Asset Register & QR Labels. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stocktake_code",
-                    "type": "short_text",
-                    "label": "Stocktake Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "location_id",
-                    "type": "linked_record",
-                    "label": "Location",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:locations",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "expected_assets_count",
-                    "type": "number",
-                    "label": "Expected Assets Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "counted_assets_count",
-                    "type": "number",
-                    "label": "Counted Assets Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_scans_count",
-                    "type": "number",
-                    "label": "Total Scans Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duplicate_scans_count",
-                    "type": "number",
-                    "label": "Duplicate Scans Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unexpected_location_count",
-                    "type": "number",
-                    "label": "Unexpected Location Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "custody_changed_count",
-                    "type": "number",
-                    "label": "Custody Changed Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "missing_assets_count",
-                    "type": "number",
-                    "label": "Missing Assets Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "started_at",
-                    "type": "short_text",
-                    "label": "Started At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "closed_at",
-                    "type": "short_text",
-                    "label": "Closed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "closed_by",
-                    "type": "short_text",
-                    "label": "Closed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_mandatory_audit",
-                    "type": "number",
-                    "label": "Is Mandatory AUDit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Stocktakes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stocktakes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Stocktakes by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stocktakes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Stocktakes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:stocktakes",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "counts",
-            "title": "Counts",
-            "icon": "QrCode",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"counts\" in FL-243 · Business Asset Register & QR Labels.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Counts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-243-business-asset-register-app",
-                    "table": "counts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "stocktake_id": "stocktake_id",
-                        "asset_id": "asset_id",
-                        "scanned_code": "scanned_code",
-                        "found_location_id": "found_location_id",
-                        "custodian_id_at_scan": "custodian_id_at_scan",
-                        "previous_custodian_id": "previous_custodian_id",
-                        "unexpected_location": "unexpected_location",
-                        "condition_observed": "condition_observed",
-                        "scan_count": "scan_count",
-                        "first_scanned_at": "first_scanned_at",
-                        "last_scanned_at": "last_scanned_at",
-                        "scanned_by": "scanned_by",
-                        "owner_user_id": "owner_user_id",
-                        "is_internal": "is_internal",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "expected_location_id": "expected_location_id",
-                        "custody_changed": "custody_changed"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-243 · Business Asset Register & QR Labels application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Counts",
-                    "description": "Read-only reporting view bound to SQLite table \"counts\" in FL-243 · Business Asset Register & QR Labels. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stocktake_id",
-                    "type": "linked_record",
-                    "label": "Stocktake",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:stocktakes",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "asset_id",
-                    "type": "linked_record",
-                    "label": "Asset",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:assets",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "scanned_code",
-                    "type": "short_text",
-                    "label": "Scanned Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "found_location_id",
-                    "type": "short_text",
-                    "label": "Found Location",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "custodian_id_at_scan",
-                    "type": "short_text",
-                    "label": "Custodian Id At Scan",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "previous_custodian_id",
-                    "type": "short_text",
-                    "label": "Previous Custodian",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unexpected_location",
-                    "type": "number",
-                    "label": "Unexpected Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_observed",
-                    "type": "short_text",
-                    "label": "Condition Observed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scan_count",
-                    "type": "number",
-                    "label": "Scan Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "first_scanned_at",
-                    "type": "short_text",
-                    "label": "First Scanned At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_scanned_at",
-                    "type": "short_text",
-                    "label": "Last Scanned At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scanned_by",
-                    "type": "short_text",
-                    "label": "Scanned By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "expected_location_id",
-                    "type": "short_text",
-                    "label": "Expected Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "custody_changed",
-                    "type": "number",
-                    "label": "Custody Changed",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Counts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:counts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Counts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:counts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Counts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:counts",
-                                "titleField": "scanned_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-243-business-asset-register-app",
-            "name": "FL-243 · Business Asset Register & QR Labels",
-            "description": "Business equipment register, local printable SVG QR labels, custody and location assignments, deduplicated stocktake scanning, and owner reconciliation for missing assets, unexpected locations, and custody changes.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-243-business-asset-register-forms",
-            "name": "FL-243 · Business Asset Register & QR Labels Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-243 · Business Asset Register & QR Labels's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-243-business-asset-register-app",
-                "linkedSoftnAppId": "@packApp:fl-243-business-asset-register-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "locations",
-                    "displayName": "Locations",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "custodians",
-                    "displayName": "Custodians",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "assets",
-                    "displayName": "Assets",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "labels",
-                    "displayName": "Labels",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "transfers",
-                    "displayName": "Transfers",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "stocktakes",
-                    "displayName": "Stocktakes",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "counts",
-                    "displayName": "Counts",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_locations",
-                    "kind": "chart",
-                    "name": "Total Locations",
-                    "spec": {
-                        "formId": "@pack:locations",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_locations",
-                    "kind": "chart",
-                    "name": "Locations by Status",
-                    "spec": {
-                        "formId": "@pack:locations",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_custodians",
-                    "kind": "chart",
-                    "name": "Total Custodians",
-                    "spec": {
-                        "formId": "@pack:custodians",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_custodians",
-                    "kind": "chart",
-                    "name": "Custodians by Status",
-                    "spec": {
-                        "formId": "@pack:custodians",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_assets",
-                    "kind": "chart",
-                    "name": "Total Assets",
-                    "spec": {
-                        "formId": "@pack:assets",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_labels",
-                    "kind": "chart",
-                    "name": "Total Labels",
-                    "spec": {
-                        "formId": "@pack:labels",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Locations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:locations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Locations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:locations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Custodians",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:custodians",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Custodians by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:custodians",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Assets",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:assets",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Labels",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:labels",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "locations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "locations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "custodians",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "custodians",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "labels",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "labels",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "transfers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "transfers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stocktakes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stocktakes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "counts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "counts",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "locations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "locations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "custodians",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "custodians",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "labels",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "labels",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "transfers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "transfers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stocktakes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stocktakes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "counts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "counts",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-243-business-asset-register",
+    "name": "FL-243 · Business Asset Register & QR Labels (SoftN + Reports)",
+    "description": "Business equipment register, local printable SVG QR labels, custody and location assignments, deduplicated stocktake scanning, and owner reconciliation for missing assets, unexpected locations, and custody changes. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-243",
+      "FL-243",
+      "asset tracking",
+      "equipment inventory",
+      "qr labels",
+      "stocktake",
+      "custody register",
+      "reconciliation",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "locations",
+      "title": "Locations",
+      "icon": "QrCode",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"locations\" in FL-243 · Business Asset Register & QR Labels.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Locations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-243-business-asset-register-app",
+          "table": "locations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "location_code": "location_code",
+            "name": "name",
+            "site_name": "site_name",
+            "floor_zone": "floor_zone",
+            "address_line": "address_line",
+            "site_url": "site_url",
+            "capacity_units": "capacity_units",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-243 · Business Asset Register & QR Labels application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Locations",
+          "description": "Read-only reporting view bound to SQLite table \"locations\" in FL-243 · Business Asset Register & QR Labels. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location_code",
+          "type": "short_text",
+          "label": "Location Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_name",
+          "type": "short_text",
+          "label": "Site Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floor_zone",
+          "type": "short_text",
+          "label": "Floor Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "address_line",
+          "type": "long_text",
+          "label": "Address Line",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_url",
+          "type": "url",
+          "label": "Site URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity_units",
+          "type": "number",
+          "label": "Capacity Units",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Locations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:locations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Locations by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:locations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Locations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:locations",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "custodians",
+      "title": "Custodians",
+      "icon": "QrCode",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"custodians\" in FL-243 · Business Asset Register & QR Labels.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Custodians",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-243-business-asset-register-app",
+          "table": "custodians",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "custodian_code": "custodian_code",
+            "full_name": "full_name",
+            "department": "department",
+            "role_title": "role_title",
+            "default_location_id": "default_location_id",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "profile_url": "profile_url",
+            "owner_user_id": "owner_user_id",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-243 · Business Asset Register & QR Labels application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Custodians",
+          "description": "Read-only reporting view bound to SQLite table \"custodians\" in FL-243 · Business Asset Register & QR Labels. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "custodian_code",
+          "type": "short_text",
+          "label": "Custodian Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "role_title",
+          "type": "short_text",
+          "label": "Role Title",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_location_id",
+          "type": "short_text",
+          "label": "Default Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "profile_url",
+          "type": "url",
+          "label": "Profile URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Custodians",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:custodians",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Custodians by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:custodians",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Custodians",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:custodians",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "assets",
+      "title": "Assets",
+      "icon": "QrCode",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"assets\" in FL-243 · Business Asset Register & QR Labels.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Assets",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-243-business-asset-register-app",
+          "table": "assets",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "asset_code": "asset_code",
+            "qr_payload": "qr_payload",
+            "name": "name",
+            "category": "category",
+            "make_model": "make_model",
+            "serial_number": "serial_number",
+            "location_id": "location_id",
+            "custodian_id": "custodian_id",
+            "owner_user_id": "owner_user_id",
+            "condition_grade": "condition_grade",
+            "quantity": "quantity",
+            "unit": "unit",
+            "purchase_date": "purchase_date",
+            "warranty_expiry_date": "warranty_expiry_date",
+            "purchase_price_cents": "purchase_price_cents",
+            "book_value_cents": "book_value_cents",
+            "insurance_value_cents": "insurance_value_cents",
+            "disposal_fee_cents": "disposal_fee_cents",
+            "fee_status": "fee_status",
+            "fee_paid_date": "fee_paid_date",
+            "fee_payment_method": "fee_payment_method",
+            "fee_payment_ref": "fee_payment_ref",
+            "waiver_note": "waiver_note",
+            "supplier_name": "supplier_name",
+            "supplier_invoice_ref": "supplier_invoice_ref",
+            "asset_url": "asset_url",
+            "last_custody_confirmed_at": "last_custody_confirmed_at",
+            "last_custody_confirmed_by": "last_custody_confirmed_by",
+            "is_mandatory_audit": "is_mandatory_audit",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "depreciation_method": "depreciation_method",
+            "useful_life_months": "useful_life_months"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-243 · Business Asset Register & QR Labels application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Assets",
+          "description": "Read-only reporting view bound to SQLite table \"assets\" in FL-243 · Business Asset Register & QR Labels. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "asset_code",
+          "type": "short_text",
+          "label": "Asset Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "qr_payload",
+          "type": "short_text",
+          "label": "Qr Payload",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "make_model",
+          "type": "short_text",
+          "label": "Make Model",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "serial_number",
+          "type": "short_text",
+          "label": "Serial Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location_id",
+          "type": "linked_record",
+          "label": "Location",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:locations",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "custodian_id",
+          "type": "linked_record",
+          "label": "Custodian",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:custodians",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_grade",
+          "type": "short_text",
+          "label": "Condition Grade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "purchase_date",
+          "type": "date",
+          "label": "Purchase Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "warranty_expiry_date",
+          "type": "date",
+          "label": "Warranty Expiry Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "purchase_price_cents",
+          "type": "number",
+          "label": "Purchase Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "book_value_cents",
+          "type": "number",
+          "label": "Book Value (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "insurance_value_cents",
+          "type": "number",
+          "label": "Insurance Value (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "disposal_fee_cents",
+          "type": "number",
+          "label": "Disposal Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_status",
+          "type": "short_text",
+          "label": "Fee Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_paid_date",
+          "type": "date",
+          "label": "Fee Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_payment_method",
+          "type": "short_text",
+          "label": "Fee Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_payment_ref",
+          "type": "short_text",
+          "label": "Fee Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waiver_note",
+          "type": "short_text",
+          "label": "Waiver Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_name",
+          "type": "short_text",
+          "label": "Supplier Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_invoice_ref",
+          "type": "short_text",
+          "label": "Supplier Invoice Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "asset_url",
+          "type": "url",
+          "label": "Asset URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_custody_confirmed_at",
+          "type": "short_text",
+          "label": "Last Custody Confirmed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_custody_confirmed_by",
+          "type": "short_text",
+          "label": "Last Custody Confirmed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_mandatory_audit",
+          "type": "number",
+          "label": "Is Mandatory AUDit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "depreciation_method",
+          "type": "short_text",
+          "label": "Depreciation Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "useful_life_months",
+          "type": "number",
+          "label": "Useful Life Months",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Assets",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Assets by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assets",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Assets",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:assets",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "serial_number"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "labels",
+      "title": "Labels",
+      "icon": "QrCode",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"labels\" in FL-243 · Business Asset Register & QR Labels.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Labels",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-243-business-asset-register-app",
+          "table": "labels",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "label_code": "label_code",
+            "asset_id": "asset_id",
+            "qr_payload": "qr_payload",
+            "label_template": "label_template",
+            "print_count": "print_count",
+            "last_printed_at": "last_printed_at",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "label_size_mm": "label_size_mm",
+            "printed_by": "printed_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-243 · Business Asset Register & QR Labels application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Labels",
+          "description": "Read-only reporting view bound to SQLite table \"labels\" in FL-243 · Business Asset Register & QR Labels. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "label_code",
+          "type": "short_text",
+          "label": "Label Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "asset_id",
+          "type": "linked_record",
+          "label": "Asset",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:assets",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "qr_payload",
+          "type": "short_text",
+          "label": "Qr Payload",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "label_template",
+          "type": "short_text",
+          "label": "Label Template",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "print_count",
+          "type": "number",
+          "label": "Print Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_printed_at",
+          "type": "short_text",
+          "label": "Last Printed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "label_size_mm",
+          "type": "short_text",
+          "label": "Label Size Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "printed_by",
+          "type": "short_text",
+          "label": "Printed By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Labels",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:labels",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Labels by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:labels",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Labels",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:labels",
+                "titleField": "label_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "transfers",
+      "title": "Transfers",
+      "icon": "QrCode",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"transfers\" in FL-243 · Business Asset Register & QR Labels.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Transfers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-243-business-asset-register-app",
+          "table": "transfers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "transfer_code": "transfer_code",
+            "asset_id": "asset_id",
+            "from_location_id": "from_location_id",
+            "to_location_id": "to_location_id",
+            "from_custodian_id": "from_custodian_id",
+            "to_custodian_id": "to_custodian_id",
+            "owner_user_id": "owner_user_id",
+            "transferred_at": "transferred_at",
+            "transferred_by": "transferred_by",
+            "condition_at_transfer": "condition_at_transfer",
+            "repair_fee_cents": "repair_fee_cents",
+            "fee_status": "fee_status",
+            "fee_paid_date": "fee_paid_date",
+            "fee_payment_method": "fee_payment_method",
+            "fee_payment_ref": "fee_payment_ref",
+            "waiver_note": "waiver_note",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "reason_code": "reason_code"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-243 · Business Asset Register & QR Labels application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Transfers",
+          "description": "Read-only reporting view bound to SQLite table \"transfers\" in FL-243 · Business Asset Register & QR Labels. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transfer_code",
+          "type": "short_text",
+          "label": "Transfer Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "asset_id",
+          "type": "linked_record",
+          "label": "Asset",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:assets",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "from_location_id",
+          "type": "short_text",
+          "label": "From Location",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "to_location_id",
+          "type": "short_text",
+          "label": "To Location",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "from_custodian_id",
+          "type": "short_text",
+          "label": "From Custodian",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "to_custodian_id",
+          "type": "short_text",
+          "label": "To Custodian",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transferred_at",
+          "type": "short_text",
+          "label": "Transferred At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transferred_by",
+          "type": "short_text",
+          "label": "Transferred By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_at_transfer",
+          "type": "short_text",
+          "label": "Condition At Transfer",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "repair_fee_cents",
+          "type": "number",
+          "label": "Repair Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_status",
+          "type": "short_text",
+          "label": "Fee Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_paid_date",
+          "type": "date",
+          "label": "Fee Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_payment_method",
+          "type": "short_text",
+          "label": "Fee Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_payment_ref",
+          "type": "short_text",
+          "label": "Fee Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waiver_note",
+          "type": "short_text",
+          "label": "Waiver Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason_code",
+          "type": "long_text",
+          "label": "Reason Code",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Transfers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:transfers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Transfers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:transfers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Transfers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:transfers",
+                "titleField": "transfer_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "stocktakes",
+      "title": "Stocktakes",
+      "icon": "QrCode",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"stocktakes\" in FL-243 · Business Asset Register & QR Labels.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Stocktakes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-243-business-asset-register-app",
+          "table": "stocktakes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "stocktake_code": "stocktake_code",
+            "title": "title",
+            "location_id": "location_id",
+            "expected_assets_count": "expected_assets_count",
+            "counted_assets_count": "counted_assets_count",
+            "total_scans_count": "total_scans_count",
+            "duplicate_scans_count": "duplicate_scans_count",
+            "unexpected_location_count": "unexpected_location_count",
+            "custody_changed_count": "custody_changed_count",
+            "missing_assets_count": "missing_assets_count",
+            "started_at": "started_at",
+            "closed_at": "closed_at",
+            "closed_by": "closed_by",
+            "is_mandatory_audit": "is_mandatory_audit",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-243 · Business Asset Register & QR Labels application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Stocktakes",
+          "description": "Read-only reporting view bound to SQLite table \"stocktakes\" in FL-243 · Business Asset Register & QR Labels. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stocktake_code",
+          "type": "short_text",
+          "label": "Stocktake Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "location_id",
+          "type": "linked_record",
+          "label": "Location",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:locations",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "expected_assets_count",
+          "type": "number",
+          "label": "Expected Assets Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "counted_assets_count",
+          "type": "number",
+          "label": "Counted Assets Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_scans_count",
+          "type": "number",
+          "label": "Total Scans Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duplicate_scans_count",
+          "type": "number",
+          "label": "Duplicate Scans Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unexpected_location_count",
+          "type": "number",
+          "label": "Unexpected Location Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "custody_changed_count",
+          "type": "number",
+          "label": "Custody Changed Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "missing_assets_count",
+          "type": "number",
+          "label": "Missing Assets Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "started_at",
+          "type": "short_text",
+          "label": "Started At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closed_at",
+          "type": "short_text",
+          "label": "Closed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closed_by",
+          "type": "short_text",
+          "label": "Closed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_mandatory_audit",
+          "type": "number",
+          "label": "Is Mandatory AUDit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Stocktakes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stocktakes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Stocktakes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stocktakes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Stocktakes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:stocktakes",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "counts",
+      "title": "Counts",
+      "icon": "QrCode",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"counts\" in FL-243 · Business Asset Register & QR Labels.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Counts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-243-business-asset-register-app",
+          "table": "counts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "stocktake_id": "stocktake_id",
+            "asset_id": "asset_id",
+            "scanned_code": "scanned_code",
+            "found_location_id": "found_location_id",
+            "custodian_id_at_scan": "custodian_id_at_scan",
+            "previous_custodian_id": "previous_custodian_id",
+            "unexpected_location": "unexpected_location",
+            "condition_observed": "condition_observed",
+            "scan_count": "scan_count",
+            "first_scanned_at": "first_scanned_at",
+            "last_scanned_at": "last_scanned_at",
+            "scanned_by": "scanned_by",
+            "owner_user_id": "owner_user_id",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "expected_location_id": "expected_location_id",
+            "custody_changed": "custody_changed"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-243 · Business Asset Register & QR Labels application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Counts",
+          "description": "Read-only reporting view bound to SQLite table \"counts\" in FL-243 · Business Asset Register & QR Labels. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stocktake_id",
+          "type": "linked_record",
+          "label": "Stocktake",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:stocktakes",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "asset_id",
+          "type": "linked_record",
+          "label": "Asset",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:assets",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "scanned_code",
+          "type": "short_text",
+          "label": "Scanned Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "found_location_id",
+          "type": "short_text",
+          "label": "Found Location",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "custodian_id_at_scan",
+          "type": "short_text",
+          "label": "Custodian Id At Scan",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_custodian_id",
+          "type": "short_text",
+          "label": "Previous Custodian",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unexpected_location",
+          "type": "number",
+          "label": "Unexpected Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_observed",
+          "type": "short_text",
+          "label": "Condition Observed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scan_count",
+          "type": "number",
+          "label": "Scan Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "first_scanned_at",
+          "type": "short_text",
+          "label": "First Scanned At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_scanned_at",
+          "type": "short_text",
+          "label": "Last Scanned At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scanned_by",
+          "type": "short_text",
+          "label": "Scanned By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "expected_location_id",
+          "type": "short_text",
+          "label": "Expected Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "custody_changed",
+          "type": "number",
+          "label": "Custody Changed",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Counts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:counts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Counts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:counts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Counts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:counts",
+                "titleField": "scanned_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-243-business-asset-register-app",
+      "name": "FL-243 · Business Asset Register & QR Labels",
+      "description": "Business equipment register, local printable SVG QR labels, custody and location assignments, deduplicated stocktake scanning, and owner reconciliation for missing assets, unexpected locations, and custody changes.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-243-business-asset-register-forms",
+      "name": "FL-243 · Business Asset Register & QR Labels Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-243 · Business Asset Register & QR Labels's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-243-business-asset-register-app",
+        "linkedSoftnAppId": "@packApp:fl-243-business-asset-register-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "locations",
+          "displayName": "Locations",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "custodians",
+          "displayName": "Custodians",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "assets",
+          "displayName": "Assets",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "labels",
+          "displayName": "Labels",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "transfers",
+          "displayName": "Transfers",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "stocktakes",
+          "displayName": "Stocktakes",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "counts",
+          "displayName": "Counts",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_locations",
+          "kind": "chart",
+          "name": "Total Locations",
+          "spec": {
+            "formId": "@pack:locations",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_locations",
+          "kind": "chart",
+          "name": "Locations by Status",
+          "spec": {
+            "formId": "@pack:locations",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_custodians",
+          "kind": "chart",
+          "name": "Total Custodians",
+          "spec": {
+            "formId": "@pack:custodians",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_custodians",
+          "kind": "chart",
+          "name": "Custodians by Status",
+          "spec": {
+            "formId": "@pack:custodians",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_assets",
+          "kind": "chart",
+          "name": "Total Assets",
+          "spec": {
+            "formId": "@pack:assets",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_labels",
+          "kind": "chart",
+          "name": "Total Labels",
+          "spec": {
+            "formId": "@pack:labels",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Locations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:locations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Locations by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:locations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Custodians",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:custodians",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Custodians by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:custodians",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Assets",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:assets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Labels",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:labels",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "locations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "locations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "custodians",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "custodians",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "labels",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "labels",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stocktakes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stocktakes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "counts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "counts",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "locations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "locations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "custodians",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "custodians",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "labels",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "labels",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stocktakes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stocktakes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "counts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "counts",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

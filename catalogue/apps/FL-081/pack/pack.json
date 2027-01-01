@@ -11,11 +11,11 @@
     "tailor",
     "dressmaking"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-081-clothing-alterations-orders.softn",
-  "softnArchiveSha256": "c04a66c3795760ded020ef2ce71b9848af1f3506b9681060a0eb0c14e713d040",
+  "softnArchiveSha256": "bfe913bd6e92880a419da7ece082df2855b4f64d20051a0787133fd6df8bd76f",
   "softnPackAppId": "fl-081-clothing-alterations-orders-app",
   "formsPackAppId": "fl-081-clothing-alterations-orders-forms",
   "priceCents": 0,

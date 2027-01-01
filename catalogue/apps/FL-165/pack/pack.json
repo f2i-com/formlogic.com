@@ -16,11 +16,11 @@
     "field trip",
     "student roll"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-165-school-excursion-bus.softn",
-  "softnArchiveSha256": "593e6bf60d43f5870e430f339d42102f56d3e62069e0ff720aa1cf2c3dd726f8",
+  "softnArchiveSha256": "8d7f190267c74dd35828f9ccfd88b8d270a0507466fa1f0e9b840fed68b9529d",
   "softnPackAppId": "fl-165-school-excursion-bus-app",
   "formsPackAppId": "fl-165-school-excursion-bus-forms",
   "priceCents": 0,

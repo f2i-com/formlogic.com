@@ -15,11 +15,11 @@
     "custody register",
     "reconciliation"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-243-business-asset-register.softn",
-  "softnArchiveSha256": "7c4eb3181773cb4c5beb87dbad6070e22e4380454cda66045bd0ea315367bb8c",
+  "softnArchiveSha256": "ad7a25087d7bd2f0aaad7aedc616c7cb9e14ff7a71875f7767bf7d852e827bf0",
   "softnPackAppId": "fl-243-business-asset-register-app",
   "formsPackAppId": "fl-243-business-asset-register-forms",
   "priceCents": 0,

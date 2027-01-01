@@ -13,11 +13,11 @@
     "reorder",
     "suppliers"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-249-supplier-reorder-comparison.softn",
-  "softnArchiveSha256": "87039107cf2a24cf2acf1beeb5d5d0ae2b9914a88a97af68994656de3f67293a",
+  "softnArchiveSha256": "e662cf3cdd6efa2c59470516ae42a87a7664550b8cf27d39154863b8413ec325",
   "softnPackAppId": "fl-249-supplier-reorder-comparison-app",
   "formsPackAppId": "fl-249-supplier-reorder-comparison-forms",
   "priceCents": 0,

@@ -13,11 +13,11 @@
     "butcher cut sheets",
     "weigh-out"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-075-butcher-cut-sheets.softn",
-  "softnArchiveSha256": "fb0af3632f2c75c811cfb385c252e44d81a11d71dcbc2f7b2732efd92216bba0",
+  "softnArchiveSha256": "0aae0493099c559af50a40f4d34c97c1656e7f8ea25feca92511175492a7425d",
   "softnPackAppId": "fl-075-butcher-cut-sheets-app",
   "formsPackAppId": "fl-075-butcher-cut-sheets-forms",
   "priceCents": 0,

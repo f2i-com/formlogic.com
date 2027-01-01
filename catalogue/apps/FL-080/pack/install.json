@@ -1,2287 +1,2287 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-080-reusable-cup-deposit",
-        "name": "FL-080 · Reusable Cup Deposit & Return Management (SoftN + Reports)",
-        "description": "Festival and café reusable cup deposit pool with numbered cup issuing, single-use cross-stall refund enforcement, wash-cycle sanitisation queues, stock transfers, cross-stall deposit clearing reconciliation, and close-of-day variance adjustments. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-080",
-            "FL-080",
-            "cup exchange",
-            "container refunds",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "stations",
-            "title": "Stations",
-            "icon": "Coffee",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"stations\" in FL-080 · Reusable Cup Deposit & Return Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Stations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-080-reusable-cup-deposit-app",
-                    "table": "stations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "station_code": "station_code",
-                        "owner_user_id": "owner_user_id",
-                        "name": "name",
-                        "station_type": "station_type",
-                        "zone_location": "zone_location",
-                        "contact_name": "contact_name",
-                        "contact_phone": "contact_phone",
-                        "portal_url": "portal_url",
-                        "opening_float_cents": "opening_float_cents",
-                        "bank_bsb": "bank_bsb",
-                        "bank_account_no": "bank_account_no",
-                        "wash_station_cost_per_cycle_cents": "wash_station_cost_per_cycle_cents",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "closed_at": "closed_at",
-                        "close_reconciled": "close_reconciled"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Stations",
-                    "description": "Read-only reporting view bound to SQLite table \"stations\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "station_code",
-                    "type": "short_text",
-                    "label": "Station Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "station_type",
-                    "type": "short_text",
-                    "label": "Station Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_location",
-                    "type": "short_text",
-                    "label": "Zone Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "portal_url",
-                    "type": "url",
-                    "label": "Portal URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "opening_float_cents",
-                    "type": "number",
-                    "label": "Opening Float (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_bsb",
-                    "type": "short_text",
-                    "label": "Bank Bsb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_account_no",
-                    "type": "short_text",
-                    "label": "Bank Account No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wash_station_cost_per_cycle_cents",
-                    "type": "number",
-                    "label": "Wash Station Cost Per Cycle (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "closed_at",
-                    "type": "short_text",
-                    "label": "Closed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "close_reconciled",
-                    "type": "number",
-                    "label": "Close Reconciled",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Stations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Stations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Stations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:stations",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "cups",
-            "title": "Cups",
-            "icon": "Coffee",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"cups\" in FL-080 · Reusable Cup Deposit & Return Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Cups",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-080-reusable-cup-deposit-app",
-                    "table": "cups",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "cup_number": "cup_number",
-                        "external_rfid_tag": "external_rfid_tag",
-                        "cup_type_code": "cup_type_code",
-                        "cup_type_name": "cup_type_name",
-                        "volume_ml": "volume_ml",
-                        "default_deposit_cents": "default_deposit_cents",
-                        "unit_purchase_cost_cents": "unit_purchase_cost_cents",
-                        "current_station_id": "current_station_id",
-                        "status": "status",
-                        "wash_cycle_count": "wash_cycle_count",
-                        "internal_notes": "internal_notes",
-                        "last_washed_at": "last_washed_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Cups",
-                    "description": "Read-only reporting view bound to SQLite table \"cups\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cup_number",
-                    "type": "short_text",
-                    "label": "Cup Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_rfid_tag",
-                    "type": "short_text",
-                    "label": "External Rfid Tag",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cup_type_code",
-                    "type": "short_text",
-                    "label": "Cup Type Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cup_type_name",
-                    "type": "short_text",
-                    "label": "Cup Type Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "volume_ml",
-                    "type": "number",
-                    "label": "Volume Ml",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_deposit_cents",
-                    "type": "number",
-                    "label": "Default Deposit (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_purchase_cost_cents",
-                    "type": "number",
-                    "label": "Unit Purchase Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "current_station_id",
-                    "type": "short_text",
-                    "label": "Current Station",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wash_cycle_count",
-                    "type": "number",
-                    "label": "Wash Cycle Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_washed_at",
-                    "type": "short_text",
-                    "label": "Last Washed At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Cups",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:cups",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Cups by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:cups",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Cups",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:cups",
-                                "titleField": "cup_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "issues",
-            "title": "Issues",
-            "icon": "Coffee",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in FL-080 · Reusable Cup Deposit & Return Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Issues",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-080-reusable-cup-deposit-app",
-                    "table": "issues",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "issue_code": "issue_code",
-                        "cup_id": "cup_id",
-                        "cup_number": "cup_number",
-                        "issue_station_id": "issue_station_id",
-                        "issue_owner_user_id": "issue_owner_user_id",
-                        "return_station_id": "return_station_id",
-                        "return_owner_user_id": "return_owner_user_id",
-                        "deposit_cents": "deposit_cents",
-                        "wash_fee_cents_snapshot": "wash_fee_cents_snapshot",
-                        "issued_at": "issued_at",
-                        "issued_by": "issued_by",
-                        "returned_at": "returned_at",
-                        "refunded_by": "refunded_by",
-                        "patron_label": "patron_label",
-                        "cancel_reason": "cancel_reason",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Issues",
-                    "description": "Read-only reporting view bound to SQLite table \"issues\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issue_code",
-                    "type": "short_text",
-                    "label": "Issue Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "cup_id",
-                    "type": "linked_record",
-                    "label": "Cup",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:cups",
-                        "displayFieldIds": [
-                            "cup_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "cup_number",
-                    "type": "short_text",
-                    "label": "Cup Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "issue_station_id",
-                    "type": "short_text",
-                    "label": "Issue Station",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "issue_owner_user_id",
-                    "type": "short_text",
-                    "label": "Issue Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_station_id",
-                    "type": "short_text",
-                    "label": "Return Station",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_owner_user_id",
-                    "type": "short_text",
-                    "label": "Return Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_cents",
-                    "type": "number",
-                    "label": "Deposit (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wash_fee_cents_snapshot",
-                    "type": "number",
-                    "label": "Wash Fee (Cents) Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_at",
-                    "type": "short_text",
-                    "label": "Issued At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_by",
-                    "type": "short_text",
-                    "label": "Issued By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "returned_at",
-                    "type": "short_text",
-                    "label": "Returned At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "refunded_by",
-                    "type": "short_text",
-                    "label": "Refunded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "patron_label",
-                    "type": "short_text",
-                    "label": "Patron Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Issues",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:issues",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Issues by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:issues",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Issues",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:issues",
-                                "titleField": "issue_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "returns",
-            "title": "Returns",
-            "icon": "Coffee",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"returns\" in FL-080 · Reusable Cup Deposit & Return Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Returns",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-080-reusable-cup-deposit-app",
-                    "table": "returns",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "return_code": "return_code",
-                        "issue_id": "issue_id",
-                        "cup_id": "cup_id",
-                        "cup_number": "cup_number",
-                        "issue_station_id": "issue_station_id",
-                        "return_station_id": "return_station_id",
-                        "issue_owner_user_id": "issue_owner_user_id",
-                        "return_owner_user_id": "return_owner_user_id",
-                        "is_cross_stall": "is_cross_stall",
-                        "refund_cents": "refund_cents",
-                        "refund_method": "refund_method",
-                        "cup_condition": "cup_condition",
-                        "returned_at": "returned_at",
-                        "processed_by": "processed_by",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Returns",
-                    "description": "Read-only reporting view bound to SQLite table \"returns\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_code",
-                    "type": "short_text",
-                    "label": "Return Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "issue_id",
-                    "type": "linked_record",
-                    "label": "Issue",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:issues",
-                        "displayFieldIds": [
-                            "issue_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "cup_id",
-                    "type": "linked_record",
-                    "label": "Cup",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:cups",
-                        "displayFieldIds": [
-                            "cup_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "cup_number",
-                    "type": "short_text",
-                    "label": "Cup Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "issue_station_id",
-                    "type": "short_text",
-                    "label": "Issue Station",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "return_station_id",
-                    "type": "short_text",
-                    "label": "Return Station",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "issue_owner_user_id",
-                    "type": "short_text",
-                    "label": "Issue Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_owner_user_id",
-                    "type": "short_text",
-                    "label": "Return Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_cross_stall",
-                    "type": "number",
-                    "label": "Is Cross Stall",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "refund_cents",
-                    "type": "number",
-                    "label": "Refund (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "refund_method",
-                    "type": "short_text",
-                    "label": "Refund Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cup_condition",
-                    "type": "short_text",
-                    "label": "Cup Condition",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "returned_at",
-                    "type": "short_text",
-                    "label": "Returned At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "processed_by",
-                    "type": "short_text",
-                    "label": "Processed By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Returns",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:returns",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Returns",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:returns",
-                                "titleField": "return_code",
-                                "limit": 10,
-                                "subtitleField": "cup_number"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "transfers",
-            "title": "Transfers",
-            "icon": "Coffee",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"transfers\" in FL-080 · Reusable Cup Deposit & Return Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Transfers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-080-reusable-cup-deposit-app",
-                    "table": "transfers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "transfer_code": "transfer_code",
-                        "from_station_id": "from_station_id",
-                        "to_station_id": "to_station_id",
-                        "from_owner_user_id": "from_owner_user_id",
-                        "to_owner_user_id": "to_owner_user_id",
-                        "cup_type_code": "cup_type_code",
-                        "quantity": "quantity",
-                        "cup_state": "cup_state",
-                        "transferred_at": "transferred_at",
-                        "recorded_by": "recorded_by",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Transfers",
-                    "description": "Read-only reporting view bound to SQLite table \"transfers\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transfer_code",
-                    "type": "short_text",
-                    "label": "Transfer Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "from_station_id",
-                    "type": "short_text",
-                    "label": "From Station",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "to_station_id",
-                    "type": "short_text",
-                    "label": "To Station",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "from_owner_user_id",
-                    "type": "short_text",
-                    "label": "From Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "to_owner_user_id",
-                    "type": "short_text",
-                    "label": "To Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cup_type_code",
-                    "type": "short_text",
-                    "label": "Cup Type Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "cup_state",
-                    "type": "short_text",
-                    "label": "Cup State",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transferred_at",
-                    "type": "short_text",
-                    "label": "Transferred At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Transfers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:transfers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Transfers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:transfers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Transfers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:transfers",
-                                "titleField": "transfer_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "adjustments",
-            "title": "Adjustments",
-            "icon": "Coffee",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"adjustments\" in FL-080 · Reusable Cup Deposit & Return Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Adjustments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-080-reusable-cup-deposit-app",
-                    "table": "adjustments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "adjustment_code": "adjustment_code",
-                        "station_id": "station_id",
-                        "owner_user_id": "owner_user_id",
-                        "cup_id": "cup_id",
-                        "adjustment_type": "adjustment_type",
-                        "expected_count": "expected_count",
-                        "counted_count": "counted_count",
-                        "variance_count": "variance_count",
-                        "reason": "reason",
-                        "recorded_by": "recorded_by",
-                        "recorded_at": "recorded_at",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Adjustments",
-                    "description": "Read-only reporting view bound to SQLite table \"adjustments\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "adjustment_code",
-                    "type": "short_text",
-                    "label": "Adjustment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "station_id",
-                    "type": "linked_record",
-                    "label": "Station",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:stations",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cup_id",
-                    "type": "linked_record",
-                    "label": "Cup",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:cups",
-                        "displayFieldIds": [
-                            "cup_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "adjustment_type",
-                    "type": "short_text",
-                    "label": "Adjustment Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "expected_count",
-                    "type": "number",
-                    "label": "Expected Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "counted_count",
-                    "type": "number",
-                    "label": "Counted Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "variance_count",
-                    "type": "number",
-                    "label": "Variance Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_at",
-                    "type": "short_text",
-                    "label": "Recorded At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Adjustments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:adjustments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Adjustments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:adjustments",
-                                "titleField": "adjustment_code",
-                                "limit": 10,
-                                "subtitleField": "adjustment_type"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "wash-batches",
-            "title": "Wash Batches",
-            "icon": "Coffee",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"wash_batches\" in FL-080 · Reusable Cup Deposit & Return Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Wash Batches",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-080-reusable-cup-deposit-app",
-                    "table": "wash_batches",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "batch_code": "batch_code",
-                        "wash_station_id": "wash_station_id",
-                        "owner_user_id": "owner_user_id",
-                        "cup_count": "cup_count",
-                        "cup_ids_json": "cup_ids_json",
-                        "sanitiser_temp_c": "sanitiser_temp_c",
-                        "operating_cost_cents": "operating_cost_cents",
-                        "started_at": "started_at",
-                        "completed_at": "completed_at",
-                        "recorded_by": "recorded_by",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Wash Batches",
-                    "description": "Read-only reporting view bound to SQLite table \"wash_batches\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "batch_code",
-                    "type": "short_text",
-                    "label": "Batch Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "wash_station_id",
-                    "type": "short_text",
-                    "label": "Wash Station",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cup_count",
-                    "type": "number",
-                    "label": "Cup Count",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "cup_ids_json",
-                    "type": "long_text",
-                    "label": "Cup Ids Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sanitiser_temp_c",
-                    "type": "number",
-                    "label": "Sanitiser Temp C",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "operating_cost_cents",
-                    "type": "number",
-                    "label": "Operating Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "started_at",
-                    "type": "short_text",
-                    "label": "Started At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Wash Batches",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:wash-batches",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Wash Batches by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:wash-batches",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Wash Batches",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:wash-batches",
-                                "titleField": "batch_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "settlements",
-            "title": "Settlements",
-            "icon": "Coffee",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"settlements\" in FL-080 · Reusable Cup Deposit & Return Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Settlements",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-080-reusable-cup-deposit-app",
-                    "table": "settlements",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "settlement_ref": "settlement_ref",
-                        "station_id": "station_id",
-                        "owner_user_id": "owner_user_id",
-                        "direction": "direction",
-                        "amount_cents": "amount_cents",
-                        "currency": "currency",
-                        "payment_method": "payment_method",
-                        "external_receipt_ref": "external_receipt_ref",
-                        "settled_date": "settled_date",
-                        "recorded_by": "recorded_by",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "voided_at": "voided_at",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Settlements",
-                    "description": "Read-only reporting view bound to SQLite table \"settlements\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "settlement_ref",
-                    "type": "short_text",
-                    "label": "Settlement Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "station_id",
-                    "type": "linked_record",
-                    "label": "Station",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:stations",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "direction",
-                    "type": "short_text",
-                    "label": "Direction",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "currency",
-                    "type": "short_text",
-                    "label": "Currency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_receipt_ref",
-                    "type": "short_text",
-                    "label": "External Receipt Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "settled_date",
-                    "type": "date",
-                    "label": "Settled Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Settlements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:settlements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Settlements by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:settlements",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Settlements",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:settlements",
-                                "titleField": "settlement_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-080-reusable-cup-deposit-app",
-            "name": "FL-080 · Reusable Cup Deposit & Return Management",
-            "description": "Festival and café reusable cup deposit pool with numbered cup issuing, single-use cross-stall refund enforcement, wash-cycle sanitisation queues, stock transfers, cross-stall deposit clearing reconciliation, and close-of-day variance adjustments.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-080-reusable-cup-deposit-forms",
-            "name": "FL-080 · Reusable Cup Deposit & Return Management Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-080 · Reusable Cup Deposit & Return Management's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-080-reusable-cup-deposit-app",
-                "linkedSoftnAppId": "@packApp:fl-080-reusable-cup-deposit-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "stations",
-                    "displayName": "Stations",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "cups",
-                    "displayName": "Cups",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "issues",
-                    "displayName": "Issues",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "returns",
-                    "displayName": "Returns",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "transfers",
-                    "displayName": "Transfers",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "adjustments",
-                    "displayName": "Adjustments",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "wash-batches",
-                    "displayName": "Wash Batches",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "settlements",
-                    "displayName": "Settlements",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_stations",
-                    "kind": "chart",
-                    "name": "Total Stations",
-                    "spec": {
-                        "formId": "@pack:stations",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_stations",
-                    "kind": "chart",
-                    "name": "Stations by Status",
-                    "spec": {
-                        "formId": "@pack:stations",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_cups",
-                    "kind": "chart",
-                    "name": "Total Cups",
-                    "spec": {
-                        "formId": "@pack:cups",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_cups",
-                    "kind": "chart",
-                    "name": "Cups by Status",
-                    "spec": {
-                        "formId": "@pack:cups",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_issues",
-                    "kind": "chart",
-                    "name": "Total Issues",
-                    "spec": {
-                        "formId": "@pack:issues",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_returns",
-                    "kind": "chart",
-                    "name": "Total Returns",
-                    "spec": {
-                        "formId": "@pack:returns",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Stations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:stations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Stations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:stations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Cups",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:cups",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Cups by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:cups",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Issues",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:issues",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Returns",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:returns",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "stations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cups",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cups",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "returns",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "returns",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "transfers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "transfers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "adjustments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "adjustments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "wash-batches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "wash-batches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "settlements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "settlements",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "stations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cups",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cups",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "returns",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "returns",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "transfers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "transfers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "adjustments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "adjustments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "wash-batches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "wash-batches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "settlements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "settlements",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-080-reusable-cup-deposit",
+    "name": "FL-080 · Reusable Cup Deposit & Return Management (SoftN + Reports)",
+    "description": "Festival and café reusable cup deposit pool with numbered cup issuing, single-use cross-stall refund enforcement, wash-cycle sanitisation queues, stock transfers, cross-stall deposit clearing reconciliation, and close-of-day variance adjustments. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-080",
+      "FL-080",
+      "cup exchange",
+      "container refunds",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "stations",
+      "title": "Stations",
+      "icon": "Coffee",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"stations\" in FL-080 · Reusable Cup Deposit & Return Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Stations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-080-reusable-cup-deposit-app",
+          "table": "stations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "station_code": "station_code",
+            "owner_user_id": "owner_user_id",
+            "name": "name",
+            "station_type": "station_type",
+            "zone_location": "zone_location",
+            "contact_name": "contact_name",
+            "contact_phone": "contact_phone",
+            "portal_url": "portal_url",
+            "opening_float_cents": "opening_float_cents",
+            "bank_bsb": "bank_bsb",
+            "bank_account_no": "bank_account_no",
+            "wash_station_cost_per_cycle_cents": "wash_station_cost_per_cycle_cents",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "closed_at": "closed_at",
+            "close_reconciled": "close_reconciled"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Stations",
+          "description": "Read-only reporting view bound to SQLite table \"stations\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "station_code",
+          "type": "short_text",
+          "label": "Station Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "station_type",
+          "type": "short_text",
+          "label": "Station Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "zone_location",
+          "type": "short_text",
+          "label": "Zone Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "portal_url",
+          "type": "url",
+          "label": "Portal URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "opening_float_cents",
+          "type": "number",
+          "label": "Opening Float (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_bsb",
+          "type": "short_text",
+          "label": "Bank Bsb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_account_no",
+          "type": "short_text",
+          "label": "Bank Account No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wash_station_cost_per_cycle_cents",
+          "type": "number",
+          "label": "Wash Station Cost Per Cycle (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closed_at",
+          "type": "short_text",
+          "label": "Closed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "close_reconciled",
+          "type": "number",
+          "label": "Close Reconciled",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Stations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Stations by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Stations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:stations",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "cups",
+      "title": "Cups",
+      "icon": "Coffee",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"cups\" in FL-080 · Reusable Cup Deposit & Return Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Cups",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-080-reusable-cup-deposit-app",
+          "table": "cups",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "cup_number": "cup_number",
+            "external_rfid_tag": "external_rfid_tag",
+            "cup_type_code": "cup_type_code",
+            "cup_type_name": "cup_type_name",
+            "volume_ml": "volume_ml",
+            "default_deposit_cents": "default_deposit_cents",
+            "unit_purchase_cost_cents": "unit_purchase_cost_cents",
+            "current_station_id": "current_station_id",
+            "status": "status",
+            "wash_cycle_count": "wash_cycle_count",
+            "internal_notes": "internal_notes",
+            "last_washed_at": "last_washed_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Cups",
+          "description": "Read-only reporting view bound to SQLite table \"cups\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cup_number",
+          "type": "short_text",
+          "label": "Cup Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_rfid_tag",
+          "type": "short_text",
+          "label": "External Rfid Tag",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cup_type_code",
+          "type": "short_text",
+          "label": "Cup Type Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cup_type_name",
+          "type": "short_text",
+          "label": "Cup Type Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "volume_ml",
+          "type": "number",
+          "label": "Volume Ml",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_deposit_cents",
+          "type": "number",
+          "label": "Default Deposit (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_purchase_cost_cents",
+          "type": "number",
+          "label": "Unit Purchase Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_station_id",
+          "type": "short_text",
+          "label": "Current Station",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wash_cycle_count",
+          "type": "number",
+          "label": "Wash Cycle Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_washed_at",
+          "type": "short_text",
+          "label": "Last Washed At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Cups",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cups",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Cups by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cups",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Cups",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:cups",
+                "titleField": "cup_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "issues",
+      "title": "Issues",
+      "icon": "Coffee",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in FL-080 · Reusable Cup Deposit & Return Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Issues",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-080-reusable-cup-deposit-app",
+          "table": "issues",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "issue_code": "issue_code",
+            "cup_id": "cup_id",
+            "cup_number": "cup_number",
+            "issue_station_id": "issue_station_id",
+            "issue_owner_user_id": "issue_owner_user_id",
+            "return_station_id": "return_station_id",
+            "return_owner_user_id": "return_owner_user_id",
+            "deposit_cents": "deposit_cents",
+            "wash_fee_cents_snapshot": "wash_fee_cents_snapshot",
+            "issued_at": "issued_at",
+            "issued_by": "issued_by",
+            "returned_at": "returned_at",
+            "refunded_by": "refunded_by",
+            "patron_label": "patron_label",
+            "cancel_reason": "cancel_reason",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Issues",
+          "description": "Read-only reporting view bound to SQLite table \"issues\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issue_code",
+          "type": "short_text",
+          "label": "Issue Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cup_id",
+          "type": "linked_record",
+          "label": "Cup",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cups",
+            "displayFieldIds": [
+              "cup_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "cup_number",
+          "type": "short_text",
+          "label": "Cup Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "issue_station_id",
+          "type": "short_text",
+          "label": "Issue Station",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "issue_owner_user_id",
+          "type": "short_text",
+          "label": "Issue Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_station_id",
+          "type": "short_text",
+          "label": "Return Station",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_owner_user_id",
+          "type": "short_text",
+          "label": "Return Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_cents",
+          "type": "number",
+          "label": "Deposit (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wash_fee_cents_snapshot",
+          "type": "number",
+          "label": "Wash Fee (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_at",
+          "type": "short_text",
+          "label": "Issued At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "issued_by",
+          "type": "short_text",
+          "label": "Issued By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "returned_at",
+          "type": "short_text",
+          "label": "Returned At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "refunded_by",
+          "type": "short_text",
+          "label": "Refunded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "patron_label",
+          "type": "short_text",
+          "label": "Patron Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Issues",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:issues",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Issues by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:issues",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Issues",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:issues",
+                "titleField": "issue_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "returns",
+      "title": "Returns",
+      "icon": "Coffee",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"returns\" in FL-080 · Reusable Cup Deposit & Return Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Returns",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-080-reusable-cup-deposit-app",
+          "table": "returns",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "return_code": "return_code",
+            "issue_id": "issue_id",
+            "cup_id": "cup_id",
+            "cup_number": "cup_number",
+            "issue_station_id": "issue_station_id",
+            "return_station_id": "return_station_id",
+            "issue_owner_user_id": "issue_owner_user_id",
+            "return_owner_user_id": "return_owner_user_id",
+            "is_cross_stall": "is_cross_stall",
+            "refund_cents": "refund_cents",
+            "refund_method": "refund_method",
+            "cup_condition": "cup_condition",
+            "returned_at": "returned_at",
+            "processed_by": "processed_by",
+            "notes": "notes",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Returns",
+          "description": "Read-only reporting view bound to SQLite table \"returns\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_code",
+          "type": "short_text",
+          "label": "Return Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "issue_id",
+          "type": "linked_record",
+          "label": "Issue",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:issues",
+            "displayFieldIds": [
+              "issue_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "cup_id",
+          "type": "linked_record",
+          "label": "Cup",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cups",
+            "displayFieldIds": [
+              "cup_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "cup_number",
+          "type": "short_text",
+          "label": "Cup Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "issue_station_id",
+          "type": "short_text",
+          "label": "Issue Station",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "return_station_id",
+          "type": "short_text",
+          "label": "Return Station",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "issue_owner_user_id",
+          "type": "short_text",
+          "label": "Issue Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_owner_user_id",
+          "type": "short_text",
+          "label": "Return Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_cross_stall",
+          "type": "number",
+          "label": "Is Cross Stall",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "refund_cents",
+          "type": "number",
+          "label": "Refund (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "refund_method",
+          "type": "short_text",
+          "label": "Refund Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cup_condition",
+          "type": "short_text",
+          "label": "Cup Condition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_at",
+          "type": "short_text",
+          "label": "Returned At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "processed_by",
+          "type": "short_text",
+          "label": "Processed By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Returns",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:returns",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Returns",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:returns",
+                "titleField": "return_code",
+                "limit": 10,
+                "subtitleField": "cup_number"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "transfers",
+      "title": "Transfers",
+      "icon": "Coffee",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"transfers\" in FL-080 · Reusable Cup Deposit & Return Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Transfers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-080-reusable-cup-deposit-app",
+          "table": "transfers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "transfer_code": "transfer_code",
+            "from_station_id": "from_station_id",
+            "to_station_id": "to_station_id",
+            "from_owner_user_id": "from_owner_user_id",
+            "to_owner_user_id": "to_owner_user_id",
+            "cup_type_code": "cup_type_code",
+            "quantity": "quantity",
+            "cup_state": "cup_state",
+            "transferred_at": "transferred_at",
+            "recorded_by": "recorded_by",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Transfers",
+          "description": "Read-only reporting view bound to SQLite table \"transfers\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transfer_code",
+          "type": "short_text",
+          "label": "Transfer Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "from_station_id",
+          "type": "short_text",
+          "label": "From Station",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "to_station_id",
+          "type": "short_text",
+          "label": "To Station",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "from_owner_user_id",
+          "type": "short_text",
+          "label": "From Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "to_owner_user_id",
+          "type": "short_text",
+          "label": "To Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cup_type_code",
+          "type": "short_text",
+          "label": "Cup Type Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cup_state",
+          "type": "short_text",
+          "label": "Cup State",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transferred_at",
+          "type": "short_text",
+          "label": "Transferred At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Transfers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:transfers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Transfers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:transfers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Transfers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:transfers",
+                "titleField": "transfer_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "adjustments",
+      "title": "Adjustments",
+      "icon": "Coffee",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"adjustments\" in FL-080 · Reusable Cup Deposit & Return Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Adjustments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-080-reusable-cup-deposit-app",
+          "table": "adjustments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "adjustment_code": "adjustment_code",
+            "station_id": "station_id",
+            "owner_user_id": "owner_user_id",
+            "cup_id": "cup_id",
+            "adjustment_type": "adjustment_type",
+            "expected_count": "expected_count",
+            "counted_count": "counted_count",
+            "variance_count": "variance_count",
+            "reason": "reason",
+            "recorded_by": "recorded_by",
+            "recorded_at": "recorded_at",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Adjustments",
+          "description": "Read-only reporting view bound to SQLite table \"adjustments\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adjustment_code",
+          "type": "short_text",
+          "label": "Adjustment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "station_id",
+          "type": "linked_record",
+          "label": "Station",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:stations",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cup_id",
+          "type": "linked_record",
+          "label": "Cup",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:cups",
+            "displayFieldIds": [
+              "cup_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "adjustment_type",
+          "type": "short_text",
+          "label": "Adjustment Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expected_count",
+          "type": "number",
+          "label": "Expected Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "counted_count",
+          "type": "number",
+          "label": "Counted Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "variance_count",
+          "type": "number",
+          "label": "Variance Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recorded_at",
+          "type": "short_text",
+          "label": "Recorded At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Adjustments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:adjustments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Adjustments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:adjustments",
+                "titleField": "adjustment_code",
+                "limit": 10,
+                "subtitleField": "adjustment_type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "wash-batches",
+      "title": "Wash Batches",
+      "icon": "Coffee",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"wash_batches\" in FL-080 · Reusable Cup Deposit & Return Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Wash Batches",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-080-reusable-cup-deposit-app",
+          "table": "wash_batches",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "batch_code": "batch_code",
+            "wash_station_id": "wash_station_id",
+            "owner_user_id": "owner_user_id",
+            "cup_count": "cup_count",
+            "cup_ids_json": "cup_ids_json",
+            "sanitiser_temp_c": "sanitiser_temp_c",
+            "operating_cost_cents": "operating_cost_cents",
+            "started_at": "started_at",
+            "completed_at": "completed_at",
+            "recorded_by": "recorded_by",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Wash Batches",
+          "description": "Read-only reporting view bound to SQLite table \"wash_batches\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "batch_code",
+          "type": "short_text",
+          "label": "Batch Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "wash_station_id",
+          "type": "short_text",
+          "label": "Wash Station",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cup_count",
+          "type": "number",
+          "label": "Cup Count",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cup_ids_json",
+          "type": "long_text",
+          "label": "Cup Ids Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sanitiser_temp_c",
+          "type": "number",
+          "label": "Sanitiser Temp C",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "operating_cost_cents",
+          "type": "number",
+          "label": "Operating Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "started_at",
+          "type": "short_text",
+          "label": "Started At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Wash Batches",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:wash-batches",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Wash Batches by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:wash-batches",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Wash Batches",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:wash-batches",
+                "titleField": "batch_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "settlements",
+      "title": "Settlements",
+      "icon": "Coffee",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"settlements\" in FL-080 · Reusable Cup Deposit & Return Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Settlements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-080-reusable-cup-deposit-app",
+          "table": "settlements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "settlement_ref": "settlement_ref",
+            "station_id": "station_id",
+            "owner_user_id": "owner_user_id",
+            "direction": "direction",
+            "amount_cents": "amount_cents",
+            "currency": "currency",
+            "payment_method": "payment_method",
+            "external_receipt_ref": "external_receipt_ref",
+            "settled_date": "settled_date",
+            "recorded_by": "recorded_by",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "voided_at": "voided_at",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-080 · Reusable Cup Deposit & Return Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Settlements",
+          "description": "Read-only reporting view bound to SQLite table \"settlements\" in FL-080 · Reusable Cup Deposit & Return Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "settlement_ref",
+          "type": "short_text",
+          "label": "Settlement Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "station_id",
+          "type": "linked_record",
+          "label": "Station",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:stations",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "direction",
+          "type": "short_text",
+          "label": "Direction",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "currency",
+          "type": "short_text",
+          "label": "Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_receipt_ref",
+          "type": "short_text",
+          "label": "External Receipt Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "settled_date",
+          "type": "date",
+          "label": "Settled Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Settlements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:settlements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Settlements by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:settlements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Settlements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:settlements",
+                "titleField": "settlement_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-080-reusable-cup-deposit-app",
+      "name": "FL-080 · Reusable Cup Deposit & Return Management",
+      "description": "Festival and café reusable cup deposit pool with numbered cup issuing, single-use cross-stall refund enforcement, wash-cycle sanitisation queues, stock transfers, cross-stall deposit clearing reconciliation, and close-of-day variance adjustments.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-080-reusable-cup-deposit-forms",
+      "name": "FL-080 · Reusable Cup Deposit & Return Management Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-080 · Reusable Cup Deposit & Return Management's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-080-reusable-cup-deposit-app",
+        "linkedSoftnAppId": "@packApp:fl-080-reusable-cup-deposit-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "stations",
+          "displayName": "Stations",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "cups",
+          "displayName": "Cups",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "issues",
+          "displayName": "Issues",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "returns",
+          "displayName": "Returns",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "transfers",
+          "displayName": "Transfers",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "adjustments",
+          "displayName": "Adjustments",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "wash-batches",
+          "displayName": "Wash Batches",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "settlements",
+          "displayName": "Settlements",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_stations",
+          "kind": "chart",
+          "name": "Total Stations",
+          "spec": {
+            "formId": "@pack:stations",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_stations",
+          "kind": "chart",
+          "name": "Stations by Status",
+          "spec": {
+            "formId": "@pack:stations",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_cups",
+          "kind": "chart",
+          "name": "Total Cups",
+          "spec": {
+            "formId": "@pack:cups",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_cups",
+          "kind": "chart",
+          "name": "Cups by Status",
+          "spec": {
+            "formId": "@pack:cups",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_issues",
+          "kind": "chart",
+          "name": "Total Issues",
+          "spec": {
+            "formId": "@pack:issues",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_returns",
+          "kind": "chart",
+          "name": "Total Returns",
+          "spec": {
+            "formId": "@pack:returns",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Stations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:stations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Stations by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:stations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Cups",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:cups",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Cups by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:cups",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Issues",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:issues",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Returns",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:returns",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "stations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cups",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cups",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "adjustments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "adjustments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "wash-batches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "wash-batches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "settlements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "settlements",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "stations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cups",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cups",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "adjustments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "adjustments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "wash-batches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "wash-batches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "settlements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "settlements",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

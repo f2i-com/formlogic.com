@@ -1,1883 +1,1883 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-158-beauty-chair-rentals",
-        "name": "FL-158 · Beauty Chair & Treatment Room Rentals (SoftN + Reports)",
-        "description": "Salon suite, styling chair, and treatment room rental coordinator featuring a Practitioner Calendar and Statement Preview screen, strict single-week room release protection ensuring a room released for one week remains booked for the rest of the series while opening that single slot for casual rebooking, utilities and equipment display, extra supplies and backbar ledger, manual payments, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-158",
-            "FL-158",
-            "salon suites",
-            "booth rental",
-            "chair rental",
-            "beauty studio",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "spaces",
-            "title": "Spaces",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"spaces\" in FL-158 · Beauty Chair & Treatment Room Rentals.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Spaces",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-158-beauty-chair-rentals-app",
-                    "table": "spaces",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "space_code": "space_code",
-                        "name": "name",
-                        "space_type": "space_type",
-                        "floor_area_tenths": "floor_area_tenths",
-                        "utilities_included_json": "utilities_included_json",
-                        "equipment_included_json": "equipment_included_json",
-                        "day_rate_cents": "day_rate_cents",
-                        "half_day_rate_cents": "half_day_rate_cents",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-158 · Beauty Chair & Treatment Room Rentals application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Spaces",
-                    "description": "Read-only reporting view bound to SQLite table \"spaces\" in FL-158 · Beauty Chair & Treatment Room Rentals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "space_code",
-                    "type": "short_text",
-                    "label": "Space Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "space_type",
-                    "type": "short_text",
-                    "label": "Space Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "floor_area_tenths",
-                    "type": "number",
-                    "label": "Floor Area Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "utilities_included_json",
-                    "type": "long_text",
-                    "label": "Utilities Included Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "equipment_included_json",
-                    "type": "long_text",
-                    "label": "Equipment Included Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "day_rate_cents",
-                    "type": "number",
-                    "label": "Day Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "half_day_rate_cents",
-                    "type": "number",
-                    "label": "Half Day Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Spaces",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Spaces by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Spaces",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:spaces",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "renters",
-            "title": "Renters",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"renters\" in FL-158 · Beauty Chair & Treatment Room Rentals.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Renters",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-158-beauty-chair-rentals-app",
-                    "table": "renters",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "renter_code": "renter_code",
-                        "full_name": "full_name",
-                        "business_name": "business_name",
-                        "specialty": "specialty",
-                        "abn_number": "abn_number",
-                        "owner_user_id": "owner_user_id",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "insurance_expiry_date": "insurance_expiry_date",
-                        "portfolio_url": "portfolio_url",
-                        "internal_renter_notes": "internal_renter_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-158 · Beauty Chair & Treatment Room Rentals application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Renters",
-                    "description": "Read-only reporting view bound to SQLite table \"renters\" in FL-158 · Beauty Chair & Treatment Room Rentals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "renter_code",
-                    "type": "short_text",
-                    "label": "Renter Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "business_name",
-                    "type": "short_text",
-                    "label": "Business Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "specialty",
-                    "type": "short_text",
-                    "label": "Specialty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "abn_number",
-                    "type": "short_text",
-                    "label": "ABN Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "insurance_expiry_date",
-                    "type": "date",
-                    "label": "Insurance Expiry Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "portfolio_url",
-                    "type": "url",
-                    "label": "Portfolio URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_renter_notes",
-                    "type": "long_text",
-                    "label": "Internal Renter Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Renters",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:renters",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Renters by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:renters",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Renters",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:renters",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "agreements",
-            "title": "Agreements",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"agreements\" in FL-158 · Beauty Chair & Treatment Room Rentals.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Agreements",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-158-beauty-chair-rentals-app",
-                    "table": "agreements",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "agreement_code": "agreement_code",
-                        "space_id": "space_id",
-                        "renter_id": "renter_id",
-                        "owner_user_id": "owner_user_id",
-                        "title": "title",
-                        "recurrence_type": "recurrence_type",
-                        "day_of_week": "day_of_week",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "day_rate_cents": "day_rate_cents",
-                        "deposit_held_cents": "deposit_held_cents",
-                        "release_notice_days": "release_notice_days",
-                        "status": "status",
-                        "cancel_reason": "cancel_reason",
-                        "billed_total_cents": "billed_total_cents",
-                        "paid_total_cents": "paid_total_cents",
-                        "payment_status": "payment_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-158 · Beauty Chair & Treatment Room Rentals application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Agreements",
-                    "description": "Read-only reporting view bound to SQLite table \"agreements\" in FL-158 · Beauty Chair & Treatment Room Rentals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agreement_code",
-                    "type": "short_text",
-                    "label": "Agreement Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "space_id",
-                    "type": "linked_record",
-                    "label": "Space",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:spaces",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "renter_id",
-                    "type": "linked_record",
-                    "label": "Renter",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:renters",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recurrence_type",
-                    "type": "short_text",
-                    "label": "Recurrence Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "day_of_week",
-                    "type": "short_text",
-                    "label": "Day Of Week",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_date",
-                    "type": "date",
-                    "label": "End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "day_rate_cents",
-                    "type": "number",
-                    "label": "Day Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_held_cents",
-                    "type": "number",
-                    "label": "Deposit Held (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "release_notice_days",
-                    "type": "number",
-                    "label": "Release Notice Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billed_total_cents",
-                    "type": "number",
-                    "label": "Billed Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_total_cents",
-                    "type": "number",
-                    "label": "Paid Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Agreements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:agreements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Agreements by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:agreements",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Agreements",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:agreements",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "blocks",
-            "title": "Blocks",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"blocks\" in FL-158 · Beauty Chair & Treatment Room Rentals.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Blocks",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-158-beauty-chair-rentals-app",
-                    "table": "blocks",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "block_code": "block_code",
-                        "agreement_id": "agreement_id",
-                        "space_id": "space_id",
-                        "renter_id": "renter_id",
-                        "owner_user_id": "owner_user_id",
-                        "block_date": "block_date",
-                        "week_index": "week_index",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "block_type": "block_type",
-                        "rate_cents": "rate_cents",
-                        "status": "status",
-                        "released_reason": "released_reason",
-                        "released_date": "released_date"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-158 · Beauty Chair & Treatment Room Rentals application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Blocks",
-                    "description": "Read-only reporting view bound to SQLite table \"blocks\" in FL-158 · Beauty Chair & Treatment Room Rentals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "block_code",
-                    "type": "short_text",
-                    "label": "Block Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "agreement_id",
-                    "type": "linked_record",
-                    "label": "Agreement",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:agreements",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "space_id",
-                    "type": "linked_record",
-                    "label": "Space",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:spaces",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "renter_id",
-                    "type": "linked_record",
-                    "label": "Renter",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:renters",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "block_date",
-                    "type": "date",
-                    "label": "Block Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "week_index",
-                    "type": "number",
-                    "label": "Week Index",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "block_type",
-                    "type": "short_text",
-                    "label": "Block Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rate_cents",
-                    "type": "number",
-                    "label": "Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_reason",
-                    "type": "long_text",
-                    "label": "Released Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_date",
-                    "type": "date",
-                    "label": "Released Date",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Blocks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:blocks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Blocks by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:blocks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Blocks",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:blocks",
-                                "titleField": "block_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "extras",
-            "title": "Extras",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"extras\" in FL-158 · Beauty Chair & Treatment Room Rentals.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Extras",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-158-beauty-chair-rentals-app",
-                    "table": "extras",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "extra_code": "extra_code",
-                        "renter_id": "renter_id",
-                        "owner_user_id": "owner_user_id",
-                        "block_id": "block_id",
-                        "space_id": "space_id",
-                        "charge_date": "charge_date",
-                        "category": "category",
-                        "description": "description",
-                        "quantity_tenths": "quantity_tenths",
-                        "quantity_unit": "quantity_unit",
-                        "unit_price_cents": "unit_price_cents",
-                        "total_cents": "total_cents",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-158 · Beauty Chair & Treatment Room Rentals application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Extras",
-                    "description": "Read-only reporting view bound to SQLite table \"extras\" in FL-158 · Beauty Chair & Treatment Room Rentals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extra_code",
-                    "type": "short_text",
-                    "label": "Extra Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "renter_id",
-                    "type": "linked_record",
-                    "label": "Renter",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:renters",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "block_id",
-                    "type": "linked_record",
-                    "label": "Block",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:blocks",
-                        "displayFieldIds": [
-                            "block_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "space_id",
-                    "type": "linked_record",
-                    "label": "Space",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:spaces",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "charge_date",
-                    "type": "date",
-                    "label": "Charge Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity_tenths",
-                    "type": "number",
-                    "label": "Quantity Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity_unit",
-                    "type": "short_text",
-                    "label": "Quantity Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_cents",
-                    "type": "number",
-                    "label": "Unit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Extras",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:extras",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Extras by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:extras",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Extras",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:extras",
-                                "titleField": "extra_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-158 · Beauty Chair & Treatment Room Rentals.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-158-beauty-chair-rentals-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payment_code": "payment_code",
-                        "renter_id": "renter_id",
-                        "agreement_id": "agreement_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "period_start": "period_start",
-                        "period_end": "period_end",
-                        "amount_cents": "amount_cents",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-158 · Beauty Chair & Treatment Room Rentals application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-158 · Beauty Chair & Treatment Room Rentals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_code",
-                    "type": "short_text",
-                    "label": "Payment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "renter_id",
-                    "type": "linked_record",
-                    "label": "Renter",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:renters",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "agreement_id",
-                    "type": "linked_record",
-                    "label": "Agreement",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:agreements",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "period_start",
-                    "type": "short_text",
-                    "label": "Period Start",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "period_end",
-                    "type": "short_text",
-                    "label": "Period End",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "payment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-158-beauty-chair-rentals-app",
-            "name": "FL-158 · Beauty Chair & Treatment Room Rentals",
-            "description": "Salon suite, styling chair, and treatment room rental coordinator featuring a Practitioner Calendar and Statement Preview screen, strict single-week room release protection ensuring a room released for one week remains booked for the rest of the series while opening that single slot for casual rebooking, utilities and equipment display, extra supplies and backbar ledger, manual payments, and formula-safe CSV exports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-158-beauty-chair-rentals-forms",
-            "name": "FL-158 · Beauty Chair & Treatment Room Rentals Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-158 · Beauty Chair & Treatment Room Rentals's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-158-beauty-chair-rentals-app",
-                "linkedSoftnAppId": "@packApp:fl-158-beauty-chair-rentals-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "spaces",
-                    "displayName": "Spaces",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "renters",
-                    "displayName": "Renters",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "agreements",
-                    "displayName": "Agreements",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "blocks",
-                    "displayName": "Blocks",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "extras",
-                    "displayName": "Extras",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_spaces",
-                    "kind": "chart",
-                    "name": "Total Spaces",
-                    "spec": {
-                        "formId": "@pack:spaces",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_spaces",
-                    "kind": "chart",
-                    "name": "Spaces by Status",
-                    "spec": {
-                        "formId": "@pack:spaces",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_renters",
-                    "kind": "chart",
-                    "name": "Total Renters",
-                    "spec": {
-                        "formId": "@pack:renters",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_renters",
-                    "kind": "chart",
-                    "name": "Renters by Status",
-                    "spec": {
-                        "formId": "@pack:renters",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_agreements",
-                    "kind": "chart",
-                    "name": "Total Agreements",
-                    "spec": {
-                        "formId": "@pack:agreements",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_blocks",
-                    "kind": "chart",
-                    "name": "Total Blocks",
-                    "spec": {
-                        "formId": "@pack:blocks",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Spaces",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Spaces by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Renters",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:renters",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Renters by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:renters",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Agreements",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:agreements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Blocks",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:blocks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "renters",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "renters",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "agreements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "agreements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "blocks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "blocks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "extras",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "extras",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "renters",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "renters",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "agreements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "agreements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "blocks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "blocks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "extras",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "extras",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-158-beauty-chair-rentals",
+    "name": "FL-158 · Beauty Chair & Treatment Room Rentals (SoftN + Reports)",
+    "description": "Salon suite, styling chair, and treatment room rental coordinator featuring a Practitioner Calendar and Statement Preview screen, strict single-week room release protection ensuring a room released for one week remains booked for the rest of the series while opening that single slot for casual rebooking, utilities and equipment display, extra supplies and backbar ledger, manual payments, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-158",
+      "FL-158",
+      "salon suites",
+      "booth rental",
+      "chair rental",
+      "beauty studio",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "spaces",
+      "title": "Spaces",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"spaces\" in FL-158 · Beauty Chair & Treatment Room Rentals.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Spaces",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-158-beauty-chair-rentals-app",
+          "table": "spaces",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "space_code": "space_code",
+            "name": "name",
+            "space_type": "space_type",
+            "floor_area_tenths": "floor_area_tenths",
+            "utilities_included_json": "utilities_included_json",
+            "equipment_included_json": "equipment_included_json",
+            "day_rate_cents": "day_rate_cents",
+            "half_day_rate_cents": "half_day_rate_cents",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-158 · Beauty Chair & Treatment Room Rentals application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Spaces",
+          "description": "Read-only reporting view bound to SQLite table \"spaces\" in FL-158 · Beauty Chair & Treatment Room Rentals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "space_code",
+          "type": "short_text",
+          "label": "Space Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "space_type",
+          "type": "short_text",
+          "label": "Space Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floor_area_tenths",
+          "type": "number",
+          "label": "Floor Area Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "utilities_included_json",
+          "type": "long_text",
+          "label": "Utilities Included Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "equipment_included_json",
+          "type": "long_text",
+          "label": "Equipment Included Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "day_rate_cents",
+          "type": "number",
+          "label": "Day Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "half_day_rate_cents",
+          "type": "number",
+          "label": "Half Day Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Spaces",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Spaces by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Spaces",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:spaces",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "renters",
+      "title": "Renters",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"renters\" in FL-158 · Beauty Chair & Treatment Room Rentals.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Renters",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-158-beauty-chair-rentals-app",
+          "table": "renters",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "renter_code": "renter_code",
+            "full_name": "full_name",
+            "business_name": "business_name",
+            "specialty": "specialty",
+            "abn_number": "abn_number",
+            "owner_user_id": "owner_user_id",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "insurance_expiry_date": "insurance_expiry_date",
+            "portfolio_url": "portfolio_url",
+            "internal_renter_notes": "internal_renter_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-158 · Beauty Chair & Treatment Room Rentals application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Renters",
+          "description": "Read-only reporting view bound to SQLite table \"renters\" in FL-158 · Beauty Chair & Treatment Room Rentals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "renter_code",
+          "type": "short_text",
+          "label": "Renter Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "business_name",
+          "type": "short_text",
+          "label": "Business Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "specialty",
+          "type": "short_text",
+          "label": "Specialty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "abn_number",
+          "type": "short_text",
+          "label": "ABN Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "insurance_expiry_date",
+          "type": "date",
+          "label": "Insurance Expiry Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "portfolio_url",
+          "type": "url",
+          "label": "Portfolio URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_renter_notes",
+          "type": "long_text",
+          "label": "Internal Renter Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Renters",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:renters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Renters by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:renters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Renters",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:renters",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "agreements",
+      "title": "Agreements",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"agreements\" in FL-158 · Beauty Chair & Treatment Room Rentals.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Agreements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-158-beauty-chair-rentals-app",
+          "table": "agreements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "agreement_code": "agreement_code",
+            "space_id": "space_id",
+            "renter_id": "renter_id",
+            "owner_user_id": "owner_user_id",
+            "title": "title",
+            "recurrence_type": "recurrence_type",
+            "day_of_week": "day_of_week",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "day_rate_cents": "day_rate_cents",
+            "deposit_held_cents": "deposit_held_cents",
+            "release_notice_days": "release_notice_days",
+            "status": "status",
+            "cancel_reason": "cancel_reason",
+            "billed_total_cents": "billed_total_cents",
+            "paid_total_cents": "paid_total_cents",
+            "payment_status": "payment_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-158 · Beauty Chair & Treatment Room Rentals application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Agreements",
+          "description": "Read-only reporting view bound to SQLite table \"agreements\" in FL-158 · Beauty Chair & Treatment Room Rentals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agreement_code",
+          "type": "short_text",
+          "label": "Agreement Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "space_id",
+          "type": "linked_record",
+          "label": "Space",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:spaces",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "renter_id",
+          "type": "linked_record",
+          "label": "Renter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:renters",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recurrence_type",
+          "type": "short_text",
+          "label": "Recurrence Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "day_of_week",
+          "type": "short_text",
+          "label": "Day Of Week",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "day_rate_cents",
+          "type": "number",
+          "label": "Day Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_held_cents",
+          "type": "number",
+          "label": "Deposit Held (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "release_notice_days",
+          "type": "number",
+          "label": "Release Notice Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billed_total_cents",
+          "type": "number",
+          "label": "Billed Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_total_cents",
+          "type": "number",
+          "label": "Paid Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Agreements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:agreements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Agreements by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:agreements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Agreements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:agreements",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "blocks",
+      "title": "Blocks",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"blocks\" in FL-158 · Beauty Chair & Treatment Room Rentals.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Blocks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-158-beauty-chair-rentals-app",
+          "table": "blocks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "block_code": "block_code",
+            "agreement_id": "agreement_id",
+            "space_id": "space_id",
+            "renter_id": "renter_id",
+            "owner_user_id": "owner_user_id",
+            "block_date": "block_date",
+            "week_index": "week_index",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "block_type": "block_type",
+            "rate_cents": "rate_cents",
+            "status": "status",
+            "released_reason": "released_reason",
+            "released_date": "released_date"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-158 · Beauty Chair & Treatment Room Rentals application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Blocks",
+          "description": "Read-only reporting view bound to SQLite table \"blocks\" in FL-158 · Beauty Chair & Treatment Room Rentals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "block_code",
+          "type": "short_text",
+          "label": "Block Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "agreement_id",
+          "type": "linked_record",
+          "label": "Agreement",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:agreements",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "space_id",
+          "type": "linked_record",
+          "label": "Space",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:spaces",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "renter_id",
+          "type": "linked_record",
+          "label": "Renter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:renters",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "block_date",
+          "type": "date",
+          "label": "Block Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "week_index",
+          "type": "number",
+          "label": "Week Index",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "block_type",
+          "type": "short_text",
+          "label": "Block Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rate_cents",
+          "type": "number",
+          "label": "Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_reason",
+          "type": "long_text",
+          "label": "Released Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_date",
+          "type": "date",
+          "label": "Released Date",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Blocks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:blocks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Blocks by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:blocks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Blocks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:blocks",
+                "titleField": "block_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "extras",
+      "title": "Extras",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"extras\" in FL-158 · Beauty Chair & Treatment Room Rentals.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Extras",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-158-beauty-chair-rentals-app",
+          "table": "extras",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "extra_code": "extra_code",
+            "renter_id": "renter_id",
+            "owner_user_id": "owner_user_id",
+            "block_id": "block_id",
+            "space_id": "space_id",
+            "charge_date": "charge_date",
+            "category": "category",
+            "description": "description",
+            "quantity_tenths": "quantity_tenths",
+            "quantity_unit": "quantity_unit",
+            "unit_price_cents": "unit_price_cents",
+            "total_cents": "total_cents",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-158 · Beauty Chair & Treatment Room Rentals application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Extras",
+          "description": "Read-only reporting view bound to SQLite table \"extras\" in FL-158 · Beauty Chair & Treatment Room Rentals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extra_code",
+          "type": "short_text",
+          "label": "Extra Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "renter_id",
+          "type": "linked_record",
+          "label": "Renter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:renters",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "block_id",
+          "type": "linked_record",
+          "label": "Block",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:blocks",
+            "displayFieldIds": [
+              "block_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "space_id",
+          "type": "linked_record",
+          "label": "Space",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:spaces",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "charge_date",
+          "type": "date",
+          "label": "Charge Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity_tenths",
+          "type": "number",
+          "label": "Quantity Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity_unit",
+          "type": "short_text",
+          "label": "Quantity Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents",
+          "type": "number",
+          "label": "Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Extras",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:extras",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Extras by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:extras",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Extras",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:extras",
+                "titleField": "extra_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-158 · Beauty Chair & Treatment Room Rentals.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-158-beauty-chair-rentals-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payment_code": "payment_code",
+            "renter_id": "renter_id",
+            "agreement_id": "agreement_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "period_start": "period_start",
+            "period_end": "period_end",
+            "amount_cents": "amount_cents",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-158 · Beauty Chair & Treatment Room Rentals application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-158 · Beauty Chair & Treatment Room Rentals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_code",
+          "type": "short_text",
+          "label": "Payment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "renter_id",
+          "type": "linked_record",
+          "label": "Renter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:renters",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "agreement_id",
+          "type": "linked_record",
+          "label": "Agreement",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:agreements",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_start",
+          "type": "short_text",
+          "label": "Period Start",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_end",
+          "type": "short_text",
+          "label": "Period End",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "payment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-158-beauty-chair-rentals-app",
+      "name": "FL-158 · Beauty Chair & Treatment Room Rentals",
+      "description": "Salon suite, styling chair, and treatment room rental coordinator featuring a Practitioner Calendar and Statement Preview screen, strict single-week room release protection ensuring a room released for one week remains booked for the rest of the series while opening that single slot for casual rebooking, utilities and equipment display, extra supplies and backbar ledger, manual payments, and formula-safe CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-158-beauty-chair-rentals-forms",
+      "name": "FL-158 · Beauty Chair & Treatment Room Rentals Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-158 · Beauty Chair & Treatment Room Rentals's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-158-beauty-chair-rentals-app",
+        "linkedSoftnAppId": "@packApp:fl-158-beauty-chair-rentals-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "spaces",
+          "displayName": "Spaces",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "renters",
+          "displayName": "Renters",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "agreements",
+          "displayName": "Agreements",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "blocks",
+          "displayName": "Blocks",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "extras",
+          "displayName": "Extras",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_spaces",
+          "kind": "chart",
+          "name": "Total Spaces",
+          "spec": {
+            "formId": "@pack:spaces",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_spaces",
+          "kind": "chart",
+          "name": "Spaces by Status",
+          "spec": {
+            "formId": "@pack:spaces",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_renters",
+          "kind": "chart",
+          "name": "Total Renters",
+          "spec": {
+            "formId": "@pack:renters",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_renters",
+          "kind": "chart",
+          "name": "Renters by Status",
+          "spec": {
+            "formId": "@pack:renters",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_agreements",
+          "kind": "chart",
+          "name": "Total Agreements",
+          "spec": {
+            "formId": "@pack:agreements",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_blocks",
+          "kind": "chart",
+          "name": "Total Blocks",
+          "spec": {
+            "formId": "@pack:blocks",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Spaces",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Spaces by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Renters",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:renters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Renters by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:renters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Agreements",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:agreements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Blocks",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:blocks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "renters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "renters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "agreements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "agreements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "blocks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "blocks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "renters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "renters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "agreements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "agreements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "blocks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "blocks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

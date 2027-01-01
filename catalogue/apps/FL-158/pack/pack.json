@@ -13,11 +13,11 @@
     "chair rental",
     "beauty studio"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-158-beauty-chair-rentals.softn",
-  "softnArchiveSha256": "b8d0ec0f08b8c06900a084bc54cca5b06ff4d891178e5f0e9e095cdbcd1b2bc3",
+  "softnArchiveSha256": "532c298c3193f0e8b3de76babc157791de4ae0e5c0958c15d687eb1cbbe09017",
   "softnPackAppId": "fl-158-beauty-chair-rentals-app",
   "formsPackAppId": "fl-158-beauty-chair-rentals-forms",
   "priceCents": 0,

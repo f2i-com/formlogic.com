@@ -14,11 +14,11 @@
     "closing checklist",
     "multi-branch"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-248-branch-opening-checklists.softn",
-  "softnArchiveSha256": "2239db552c815006261d1b1adb26b79dd59d5723e9c2e7fdd0be1f21bea01592",
+  "softnArchiveSha256": "08ba372a36df47179f75aaa31329590f78a4be746295835e2d60d764d7478566",
   "softnPackAppId": "fl-248-branch-opening-checklists-app",
   "formsPackAppId": "fl-248-branch-opening-checklists-forms",
   "priceCents": 0,

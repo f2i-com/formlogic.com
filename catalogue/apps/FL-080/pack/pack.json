@@ -11,11 +11,11 @@
     "cup exchange",
     "container refunds"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-080-reusable-cup-deposit.softn",
-  "softnArchiveSha256": "fa9a9d8c0f555637788c6f7f0d97e8024c99f1db4c73d4ee460e244ee5e9d8ba",
+  "softnArchiveSha256": "df004f8d0725dd139eff15c0f9c3e000f638dd89c9c3cfdd9c7ab42ec37224e3",
   "softnPackAppId": "fl-080-reusable-cup-deposit-app",
   "formsPackAppId": "fl-080-reusable-cup-deposit-forms",
   "priceCents": 0,

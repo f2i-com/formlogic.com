@@ -14,11 +14,11 @@
     "workplace training",
     "whs compliance"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-164-workplace-competency-matrix.softn",
-  "softnArchiveSha256": "84c470ffd3714093d9518120f253ca1ce0154d3c32fbfef139fdfde7168f6a86",
+  "softnArchiveSha256": "d741056ab1e34aaec737d875a3e05aa2247ef7a9ef206c5faf784ba44c1558f4",
   "softnPackAppId": "fl-164-workplace-competency-matrix-app",
   "formsPackAppId": "fl-164-workplace-competency-matrix-forms",
   "priceCents": 0,

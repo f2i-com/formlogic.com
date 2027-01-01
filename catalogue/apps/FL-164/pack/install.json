@@ -4,7 +4,7 @@
     "id": "fl-164-workplace-competency-matrix",
     "name": "FL-164 · Workplace Training Competency Matrix (SoftN + Reports)",
     "description": "Workplace training competency matrix managing role skill requirements, worker coverage against upcoming assignments, evidence drawers, assessor competency sign-off where attendance alone never changes an assessment to competent, refresher cohorts, and audit-ready CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-164",
