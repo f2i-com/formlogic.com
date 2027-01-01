@@ -14,11 +14,11 @@
     "appointment timing",
     "design quotes"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-152-nail-art-design-quotes.softn",
-  "softnArchiveSha256": "a216b31a9e8334d813a8265fd41ee6aef70778ccc1aeb97fa7766f1639947f2b",
+  "softnArchiveSha256": "44183d4caf6edd0c17a5c82bc7abacb9d0bdb39e616e311ed4a0b1fef78adb6b",
   "softnPackAppId": "fl-152-nail-art-design-quotes-app",
   "formsPackAppId": "fl-152-nail-art-design-quotes-forms",
   "priceCents": 0,

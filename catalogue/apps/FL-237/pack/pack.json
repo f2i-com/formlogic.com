@@ -16,11 +16,11 @@
     "occupancy roll",
     "evacuation muster"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-237-workplace-visitor-signin.softn",
-  "softnArchiveSha256": "41fec4a251f3c6ab1463589aa6db0b08b4803e2bb757f627fa671f159bec1f9c",
+  "softnArchiveSha256": "b39bd2cf0a9dbd339c1275833312f68ce102611c907c4d44974c0cb9ef206641",
   "softnPackAppId": "fl-237-workplace-visitor-signin-app",
   "formsPackAppId": "fl-237-workplace-visitor-signin-forms",
   "priceCents": 0,

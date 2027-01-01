@@ -1,1854 +1,1854 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-068-hotel-lost-property",
-        "name": "FL-068 · Hotel Lost Property & Guest Claims (SoftN + Reports)",
-        "description": "Hotel lost property vault, privacy-shielded public guest claim portal, side-by-side reception verification workbench, collection and courier postage handover tracking with manual postage ledger, and manager retention aging radar. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-068",
-            "FL-068",
-            "lost and found",
-            "guest recovery",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "locations",
-            "title": "Locations",
-            "icon": "Briefcase",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"locations\" in FL-068 · Hotel Lost Property & Guest Claims.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Locations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-068-hotel-lost-property-app",
-                    "table": "locations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "bin_code": "bin_code",
-                        "label": "label",
-                        "zone": "zone",
-                        "security_tier": "security_tier",
-                        "capacity": "capacity",
-                        "sort_order": "sort_order",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-068 · Hotel Lost Property & Guest Claims application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Locations",
-                    "description": "Read-only reporting view bound to SQLite table \"locations\" in FL-068 · Hotel Lost Property & Guest Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bin_code",
-                    "type": "short_text",
-                    "label": "Bin Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "label",
-                    "type": "short_text",
-                    "label": "Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "zone",
-                    "type": "short_text",
-                    "label": "Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "security_tier",
-                    "type": "short_text",
-                    "label": "Security Tier",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity",
-                    "type": "number",
-                    "label": "Capacity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Locations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:locations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Locations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:locations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Locations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:locations",
-                                "titleField": "bin_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "items",
-            "title": "Items",
-            "icon": "Briefcase",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"items\" in FL-068 · Hotel Lost Property & Guest Claims.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Items",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-068-hotel-lost-property-app",
-                    "table": "items",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "item_ref": "item_ref",
-                        "category": "category",
-                        "public_summary": "public_summary",
-                        "hidden_identifying_detail": "hidden_identifying_detail",
-                        "found_area": "found_area",
-                        "found_room_number": "found_room_number",
-                        "found_date": "found_date",
-                        "found_by_staff": "found_by_staff",
-                        "storage_bin_id": "storage_bin_id",
-                        "is_high_value": "is_high_value",
-                        "estimated_value_cents": "estimated_value_cents",
-                        "weight_grams": "weight_grams",
-                        "retention_days": "retention_days",
-                        "review_due_date": "review_due_date",
-                        "retention_expiry_date": "retention_expiry_date",
-                        "photo_url": "photo_url",
-                        "internal_notes": "internal_notes",
-                        "disposal_method": "disposal_method",
-                        "disposal_notes": "disposal_notes",
-                        "disposed_at": "disposed_at",
-                        "released_at": "released_at",
-                        "status": "status",
-                        "external_incident_ref": "external_incident_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-068 · Hotel Lost Property & Guest Claims application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Items",
-                    "description": "Read-only reporting view bound to SQLite table \"items\" in FL-068 · Hotel Lost Property & Guest Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "item_ref",
-                    "type": "short_text",
-                    "label": "Item Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "public_summary",
-                    "type": "long_text",
-                    "label": "Public Summary",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "hidden_identifying_detail",
-                    "type": "short_text",
-                    "label": "Hidden Identifying Detail",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "found_area",
-                    "type": "short_text",
-                    "label": "Found Area",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "found_room_number",
-                    "type": "short_text",
-                    "label": "Found Room Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "found_date",
-                    "type": "date",
-                    "label": "Found Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "found_by_staff",
-                    "type": "short_text",
-                    "label": "Found By Staff",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "storage_bin_id",
-                    "type": "short_text",
-                    "label": "Storage Bin",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "is_high_value",
-                    "type": "number",
-                    "label": "Is High Value",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_value_cents",
-                    "type": "number",
-                    "label": "Estimated Value (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weight_grams",
-                    "type": "number",
-                    "label": "Weight Grams",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retention_days",
-                    "type": "number",
-                    "label": "Retention Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "review_due_date",
-                    "type": "date",
-                    "label": "Review Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "retention_expiry_date",
-                    "type": "date",
-                    "label": "Retention Expiry Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_url",
-                    "type": "url",
-                    "label": "Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "disposal_method",
-                    "type": "short_text",
-                    "label": "Disposal Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "disposal_notes",
-                    "type": "long_text",
-                    "label": "Disposal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "disposed_at",
-                    "type": "short_text",
-                    "label": "Disposed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_at",
-                    "type": "short_text",
-                    "label": "Released At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_incident_ref",
-                    "type": "short_text",
-                    "label": "External Incident Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Items",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:items",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Items by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:items",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Items",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:items",
-                                "titleField": "item_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "claims",
-            "title": "Claims",
-            "icon": "Briefcase",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"claims\" in FL-068 · Hotel Lost Property & Guest Claims.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Claims",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-068-hotel-lost-property-app",
-                    "table": "claims",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "claim_ref": "claim_ref",
-                        "item_id": "item_id",
-                        "owner_user_id": "owner_user_id",
-                        "claimant_name": "claimant_name",
-                        "claimant_email": "claimant_email",
-                        "claimant_phone": "claimant_phone",
-                        "guest_booking_ref": "guest_booking_ref",
-                        "stay_checkin_date": "stay_checkin_date",
-                        "stay_checkout_date": "stay_checkout_date",
-                        "lost_date": "lost_date",
-                        "lost_area": "lost_area",
-                        "submitted_description": "submitted_description",
-                        "preferred_delivery": "preferred_delivery",
-                        "shipping_address": "shipping_address",
-                        "staff_comparison_notes": "staff_comparison_notes",
-                        "guest_message": "guest_message",
-                        "status": "status",
-                        "verified_by": "verified_by",
-                        "verified_at": "verified_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-068 · Hotel Lost Property & Guest Claims application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Claims",
-                    "description": "Read-only reporting view bound to SQLite table \"claims\" in FL-068 · Hotel Lost Property & Guest Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "claim_ref",
-                    "type": "short_text",
-                    "label": "Claim Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "item_id",
-                    "type": "linked_record",
-                    "label": "Item",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:items",
-                        "displayFieldIds": [
-                            "item_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "claimant_name",
-                    "type": "short_text",
-                    "label": "Claimant Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "claimant_email",
-                    "type": "email",
-                    "label": "Claimant Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "claimant_phone",
-                    "type": "phone",
-                    "label": "Claimant Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_booking_ref",
-                    "type": "short_text",
-                    "label": "Guest Booking Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stay_checkin_date",
-                    "type": "date",
-                    "label": "Stay Checkin Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stay_checkout_date",
-                    "type": "date",
-                    "label": "Stay Checkout Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lost_date",
-                    "type": "date",
-                    "label": "Lost Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "lost_area",
-                    "type": "short_text",
-                    "label": "Lost Area",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "submitted_description",
-                    "type": "long_text",
-                    "label": "Submitted Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_delivery",
-                    "type": "short_text",
-                    "label": "Preferred Delivery",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shipping_address",
-                    "type": "long_text",
-                    "label": "Shipping Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "staff_comparison_notes",
-                    "type": "long_text",
-                    "label": "Staff Comparison Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_message",
-                    "type": "short_text",
-                    "label": "Guest Message",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "verified_by",
-                    "type": "short_text",
-                    "label": "Verified By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "verified_at",
-                    "type": "short_text",
-                    "label": "Verified At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Claims",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:claims",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Claims by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:claims",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Claims",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:claims",
-                                "titleField": "claim_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "checks",
-            "title": "Checks",
-            "icon": "Briefcase",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"checks\" in FL-068 · Hotel Lost Property & Guest Claims.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Checks",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-068-hotel-lost-property-app",
-                    "table": "checks",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "claim_id": "claim_id",
-                        "item_id": "item_id",
-                        "owner_user_id": "owner_user_id",
-                        "check_date": "check_date",
-                        "checked_by": "checked_by",
-                        "detail_match_result": "detail_match_result",
-                        "id_check_method": "id_check_method",
-                        "id_document_ref": "id_document_ref",
-                        "staff_notes": "staff_notes",
-                        "guest_summary": "guest_summary",
-                        "outcome": "outcome"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-068 · Hotel Lost Property & Guest Claims application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Checks",
-                    "description": "Read-only reporting view bound to SQLite table \"checks\" in FL-068 · Hotel Lost Property & Guest Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "claim_id",
-                    "type": "linked_record",
-                    "label": "Claim",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:claims",
-                        "displayFieldIds": [
-                            "claim_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "item_id",
-                    "type": "linked_record",
-                    "label": "Item",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:items",
-                        "displayFieldIds": [
-                            "item_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "check_date",
-                    "type": "date",
-                    "label": "Check Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_by",
-                    "type": "short_text",
-                    "label": "Checked By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "detail_match_result",
-                    "type": "short_text",
-                    "label": "Detail Match Result",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "id_check_method",
-                    "type": "short_text",
-                    "label": "Id Check Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "id_document_ref",
-                    "type": "short_text",
-                    "label": "Id Document Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "staff_notes",
-                    "type": "long_text",
-                    "label": "Staff Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_summary",
-                    "type": "long_text",
-                    "label": "Guest Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outcome",
-                    "type": "short_text",
-                    "label": "Outcome",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Checks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:checks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Checks",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:checks",
-                                "titleField": "check_date",
-                                "limit": 10,
-                                "subtitleField": "checked_by"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "handovers",
-            "title": "Handovers",
-            "icon": "Briefcase",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"handovers\" in FL-068 · Hotel Lost Property & Guest Claims.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Handovers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-068-hotel-lost-property-app",
-                    "table": "handovers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "handover_ref": "handover_ref",
-                        "item_id": "item_id",
-                        "claim_id": "claim_id",
-                        "owner_user_id": "owner_user_id",
-                        "method": "method",
-                        "scheduled_date": "scheduled_date",
-                        "completed_date": "completed_date",
-                        "recipient_name": "recipient_name",
-                        "shipping_address": "shipping_address",
-                        "carrier_name": "carrier_name",
-                        "tracking_number": "tracking_number",
-                        "parcel_weight_grams": "parcel_weight_grams",
-                        "postage_fee_cents": "postage_fee_cents",
-                        "gst_cents": "gst_cents",
-                        "total_fee_cents": "total_fee_cents",
-                        "staff_notes": "staff_notes",
-                        "status": "status",
-                        "cancelled_reason": "cancelled_reason",
-                        "receipt_photo_url": "receipt_photo_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-068 · Hotel Lost Property & Guest Claims application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Handovers",
-                    "description": "Read-only reporting view bound to SQLite table \"handovers\" in FL-068 · Hotel Lost Property & Guest Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_ref",
-                    "type": "short_text",
-                    "label": "Handover Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "item_id",
-                    "type": "linked_record",
-                    "label": "Item",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:items",
-                        "displayFieldIds": [
-                            "item_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "claim_id",
-                    "type": "linked_record",
-                    "label": "Claim",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:claims",
-                        "displayFieldIds": [
-                            "claim_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scheduled_date",
-                    "type": "date",
-                    "label": "Scheduled Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recipient_name",
-                    "type": "short_text",
-                    "label": "Recipient Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shipping_address",
-                    "type": "long_text",
-                    "label": "Shipping Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "carrier_name",
-                    "type": "short_text",
-                    "label": "Carrier Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tracking_number",
-                    "type": "short_text",
-                    "label": "Tracking Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "parcel_weight_grams",
-                    "type": "number",
-                    "label": "Parcel Weight Grams",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "postage_fee_cents",
-                    "type": "number",
-                    "label": "Postage Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_fee_cents",
-                    "type": "number",
-                    "label": "Total Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "staff_notes",
-                    "type": "long_text",
-                    "label": "Staff Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_reason",
-                    "type": "long_text",
-                    "label": "Cancelled Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "receipt_photo_url",
-                    "type": "url",
-                    "label": "Receipt Photo URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Handovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:handovers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Handovers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:handovers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Handovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:handovers",
-                                "titleField": "handover_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "courier-payments",
-            "title": "Courier Payments",
-            "icon": "Briefcase",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"courier_payments\" in FL-068 · Hotel Lost Property & Guest Claims.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Courier Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-068-hotel-lost-property-app",
-                    "table": "courier_payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "handover_id": "handover_id",
-                        "claim_id": "claim_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-068 · Hotel Lost Property & Guest Claims application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Courier Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"courier_payments\" in FL-068 · Hotel Lost Property & Guest Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_id",
-                    "type": "linked_record",
-                    "label": "Handover",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:handovers",
-                        "displayFieldIds": [
-                            "handover_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "claim_id",
-                    "type": "linked_record",
-                    "label": "Claim",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:claims",
-                        "displayFieldIds": [
-                            "claim_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Courier Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:courier-payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Courier Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:courier-payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Courier Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:courier-payments",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-068-hotel-lost-property-app",
-            "name": "FL-068 · Hotel Lost Property & Guest Claims",
-            "description": "Hotel lost property vault, privacy-shielded public guest claim portal, side-by-side reception verification workbench, collection and courier postage handover tracking with manual postage ledger, and manager retention aging radar.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-068-hotel-lost-property-forms",
-            "name": "FL-068 · Hotel Lost Property & Guest Claims Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-068 · Hotel Lost Property & Guest Claims's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-068-hotel-lost-property-app",
-                "linkedSoftnAppId": "@packApp:fl-068-hotel-lost-property-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "locations",
-                    "displayName": "Locations",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "items",
-                    "displayName": "Items",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "claims",
-                    "displayName": "Claims",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "checks",
-                    "displayName": "Checks",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "handovers",
-                    "displayName": "Handovers",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "courier-payments",
-                    "displayName": "Courier Payments",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_locations",
-                    "kind": "chart",
-                    "name": "Total Locations",
-                    "spec": {
-                        "formId": "@pack:locations",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_locations",
-                    "kind": "chart",
-                    "name": "Locations by Status",
-                    "spec": {
-                        "formId": "@pack:locations",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_items",
-                    "kind": "chart",
-                    "name": "Total Items",
-                    "spec": {
-                        "formId": "@pack:items",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_items",
-                    "kind": "chart",
-                    "name": "Items by Category",
-                    "spec": {
-                        "formId": "@pack:items",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_claims",
-                    "kind": "chart",
-                    "name": "Total Claims",
-                    "spec": {
-                        "formId": "@pack:claims",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_checks",
-                    "kind": "chart",
-                    "name": "Total Checks",
-                    "spec": {
-                        "formId": "@pack:checks",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Locations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:locations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Locations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:locations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Items",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:items",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Items by Category",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:items",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Claims",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:claims",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Checks",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:checks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "locations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "locations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "items",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "items",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "claims",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "claims",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "checks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "checks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "courier-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "courier-payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "locations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "locations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "items",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "items",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "claims",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "claims",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "checks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "checks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "courier-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "courier-payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-068-hotel-lost-property",
+    "name": "FL-068 · Hotel Lost Property & Guest Claims (SoftN + Reports)",
+    "description": "Hotel lost property vault, privacy-shielded public guest claim portal, side-by-side reception verification workbench, collection and courier postage handover tracking with manual postage ledger, and manager retention aging radar. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-068",
+      "FL-068",
+      "lost and found",
+      "guest recovery",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "locations",
+      "title": "Locations",
+      "icon": "Briefcase",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"locations\" in FL-068 · Hotel Lost Property & Guest Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Locations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-068-hotel-lost-property-app",
+          "table": "locations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "bin_code": "bin_code",
+            "label": "label",
+            "zone": "zone",
+            "security_tier": "security_tier",
+            "capacity": "capacity",
+            "sort_order": "sort_order",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-068 · Hotel Lost Property & Guest Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Locations",
+          "description": "Read-only reporting view bound to SQLite table \"locations\" in FL-068 · Hotel Lost Property & Guest Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bin_code",
+          "type": "short_text",
+          "label": "Bin Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "label",
+          "type": "short_text",
+          "label": "Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "zone",
+          "type": "short_text",
+          "label": "Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "security_tier",
+          "type": "short_text",
+          "label": "Security Tier",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity",
+          "type": "number",
+          "label": "Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Locations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:locations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Locations by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:locations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Locations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:locations",
+                "titleField": "bin_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "items",
+      "title": "Items",
+      "icon": "Briefcase",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"items\" in FL-068 · Hotel Lost Property & Guest Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Items",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-068-hotel-lost-property-app",
+          "table": "items",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "item_ref": "item_ref",
+            "category": "category",
+            "public_summary": "public_summary",
+            "hidden_identifying_detail": "hidden_identifying_detail",
+            "found_area": "found_area",
+            "found_room_number": "found_room_number",
+            "found_date": "found_date",
+            "found_by_staff": "found_by_staff",
+            "storage_bin_id": "storage_bin_id",
+            "is_high_value": "is_high_value",
+            "estimated_value_cents": "estimated_value_cents",
+            "weight_grams": "weight_grams",
+            "retention_days": "retention_days",
+            "review_due_date": "review_due_date",
+            "retention_expiry_date": "retention_expiry_date",
+            "photo_url": "photo_url",
+            "internal_notes": "internal_notes",
+            "disposal_method": "disposal_method",
+            "disposal_notes": "disposal_notes",
+            "disposed_at": "disposed_at",
+            "released_at": "released_at",
+            "status": "status",
+            "external_incident_ref": "external_incident_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-068 · Hotel Lost Property & Guest Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Items",
+          "description": "Read-only reporting view bound to SQLite table \"items\" in FL-068 · Hotel Lost Property & Guest Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_ref",
+          "type": "short_text",
+          "label": "Item Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "public_summary",
+          "type": "long_text",
+          "label": "Public Summary",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "hidden_identifying_detail",
+          "type": "short_text",
+          "label": "Hidden Identifying Detail",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "found_area",
+          "type": "short_text",
+          "label": "Found Area",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "found_room_number",
+          "type": "short_text",
+          "label": "Found Room Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "found_date",
+          "type": "date",
+          "label": "Found Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "found_by_staff",
+          "type": "short_text",
+          "label": "Found By Staff",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "storage_bin_id",
+          "type": "short_text",
+          "label": "Storage Bin",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_high_value",
+          "type": "number",
+          "label": "Is High Value",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_value_cents",
+          "type": "number",
+          "label": "Estimated Value (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weight_grams",
+          "type": "number",
+          "label": "Weight Grams",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retention_days",
+          "type": "number",
+          "label": "Retention Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "review_due_date",
+          "type": "date",
+          "label": "Review Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "retention_expiry_date",
+          "type": "date",
+          "label": "Retention Expiry Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "disposal_method",
+          "type": "short_text",
+          "label": "Disposal Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "disposal_notes",
+          "type": "long_text",
+          "label": "Disposal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "disposed_at",
+          "type": "short_text",
+          "label": "Disposed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_at",
+          "type": "short_text",
+          "label": "Released At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_incident_ref",
+          "type": "short_text",
+          "label": "External Incident Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Items",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Items by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:items",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Items",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:items",
+                "titleField": "item_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "claims",
+      "title": "Claims",
+      "icon": "Briefcase",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"claims\" in FL-068 · Hotel Lost Property & Guest Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Claims",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-068-hotel-lost-property-app",
+          "table": "claims",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "claim_ref": "claim_ref",
+            "item_id": "item_id",
+            "owner_user_id": "owner_user_id",
+            "claimant_name": "claimant_name",
+            "claimant_email": "claimant_email",
+            "claimant_phone": "claimant_phone",
+            "guest_booking_ref": "guest_booking_ref",
+            "stay_checkin_date": "stay_checkin_date",
+            "stay_checkout_date": "stay_checkout_date",
+            "lost_date": "lost_date",
+            "lost_area": "lost_area",
+            "submitted_description": "submitted_description",
+            "preferred_delivery": "preferred_delivery",
+            "shipping_address": "shipping_address",
+            "staff_comparison_notes": "staff_comparison_notes",
+            "guest_message": "guest_message",
+            "status": "status",
+            "verified_by": "verified_by",
+            "verified_at": "verified_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-068 · Hotel Lost Property & Guest Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Claims",
+          "description": "Read-only reporting view bound to SQLite table \"claims\" in FL-068 · Hotel Lost Property & Guest Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_ref",
+          "type": "short_text",
+          "label": "Claim Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "item_id",
+          "type": "linked_record",
+          "label": "Item",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:items",
+            "displayFieldIds": [
+              "item_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claimant_name",
+          "type": "short_text",
+          "label": "Claimant Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "claimant_email",
+          "type": "email",
+          "label": "Claimant Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claimant_phone",
+          "type": "phone",
+          "label": "Claimant Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guest_booking_ref",
+          "type": "short_text",
+          "label": "Guest Booking Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stay_checkin_date",
+          "type": "date",
+          "label": "Stay Checkin Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stay_checkout_date",
+          "type": "date",
+          "label": "Stay Checkout Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lost_date",
+          "type": "date",
+          "label": "Lost Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "lost_area",
+          "type": "short_text",
+          "label": "Lost Area",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_description",
+          "type": "long_text",
+          "label": "Submitted Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "preferred_delivery",
+          "type": "short_text",
+          "label": "Preferred Delivery",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shipping_address",
+          "type": "long_text",
+          "label": "Shipping Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "staff_comparison_notes",
+          "type": "long_text",
+          "label": "Staff Comparison Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guest_message",
+          "type": "short_text",
+          "label": "Guest Message",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "verified_by",
+          "type": "short_text",
+          "label": "Verified By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "verified_at",
+          "type": "short_text",
+          "label": "Verified At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Claims",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:claims",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Claims by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:claims",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Claims",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:claims",
+                "titleField": "claim_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "checks",
+      "title": "Checks",
+      "icon": "Briefcase",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"checks\" in FL-068 · Hotel Lost Property & Guest Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Checks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-068-hotel-lost-property-app",
+          "table": "checks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "claim_id": "claim_id",
+            "item_id": "item_id",
+            "owner_user_id": "owner_user_id",
+            "check_date": "check_date",
+            "checked_by": "checked_by",
+            "detail_match_result": "detail_match_result",
+            "id_check_method": "id_check_method",
+            "id_document_ref": "id_document_ref",
+            "staff_notes": "staff_notes",
+            "guest_summary": "guest_summary",
+            "outcome": "outcome"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-068 · Hotel Lost Property & Guest Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Checks",
+          "description": "Read-only reporting view bound to SQLite table \"checks\" in FL-068 · Hotel Lost Property & Guest Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_id",
+          "type": "linked_record",
+          "label": "Claim",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:claims",
+            "displayFieldIds": [
+              "claim_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "item_id",
+          "type": "linked_record",
+          "label": "Item",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:items",
+            "displayFieldIds": [
+              "item_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "check_date",
+          "type": "date",
+          "label": "Check Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "checked_by",
+          "type": "short_text",
+          "label": "Checked By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "detail_match_result",
+          "type": "short_text",
+          "label": "Detail Match Result",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "id_check_method",
+          "type": "short_text",
+          "label": "Id Check Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "id_document_ref",
+          "type": "short_text",
+          "label": "Id Document Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "staff_notes",
+          "type": "long_text",
+          "label": "Staff Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guest_summary",
+          "type": "long_text",
+          "label": "Guest Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outcome",
+          "type": "short_text",
+          "label": "Outcome",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Checks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:checks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Checks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:checks",
+                "titleField": "check_date",
+                "limit": 10,
+                "subtitleField": "checked_by"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "handovers",
+      "title": "Handovers",
+      "icon": "Briefcase",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"handovers\" in FL-068 · Hotel Lost Property & Guest Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Handovers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-068-hotel-lost-property-app",
+          "table": "handovers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "handover_ref": "handover_ref",
+            "item_id": "item_id",
+            "claim_id": "claim_id",
+            "owner_user_id": "owner_user_id",
+            "method": "method",
+            "scheduled_date": "scheduled_date",
+            "completed_date": "completed_date",
+            "recipient_name": "recipient_name",
+            "shipping_address": "shipping_address",
+            "carrier_name": "carrier_name",
+            "tracking_number": "tracking_number",
+            "parcel_weight_grams": "parcel_weight_grams",
+            "postage_fee_cents": "postage_fee_cents",
+            "gst_cents": "gst_cents",
+            "total_fee_cents": "total_fee_cents",
+            "staff_notes": "staff_notes",
+            "status": "status",
+            "cancelled_reason": "cancelled_reason",
+            "receipt_photo_url": "receipt_photo_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-068 · Hotel Lost Property & Guest Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Handovers",
+          "description": "Read-only reporting view bound to SQLite table \"handovers\" in FL-068 · Hotel Lost Property & Guest Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_ref",
+          "type": "short_text",
+          "label": "Handover Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "item_id",
+          "type": "linked_record",
+          "label": "Item",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:items",
+            "displayFieldIds": [
+              "item_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "claim_id",
+          "type": "linked_record",
+          "label": "Claim",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:claims",
+            "displayFieldIds": [
+              "claim_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_date",
+          "type": "date",
+          "label": "Scheduled Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recipient_name",
+          "type": "short_text",
+          "label": "Recipient Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shipping_address",
+          "type": "long_text",
+          "label": "Shipping Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "carrier_name",
+          "type": "short_text",
+          "label": "Carrier Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tracking_number",
+          "type": "short_text",
+          "label": "Tracking Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "parcel_weight_grams",
+          "type": "number",
+          "label": "Parcel Weight Grams",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "postage_fee_cents",
+          "type": "number",
+          "label": "Postage Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_fee_cents",
+          "type": "number",
+          "label": "Total Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "staff_notes",
+          "type": "long_text",
+          "label": "Staff Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_reason",
+          "type": "long_text",
+          "label": "Cancelled Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "receipt_photo_url",
+          "type": "url",
+          "label": "Receipt Photo URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Handovers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:handovers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Handovers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:handovers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Handovers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:handovers",
+                "titleField": "handover_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "courier-payments",
+      "title": "Courier Payments",
+      "icon": "Briefcase",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"courier_payments\" in FL-068 · Hotel Lost Property & Guest Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Courier Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-068-hotel-lost-property-app",
+          "table": "courier_payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "handover_id": "handover_id",
+            "claim_id": "claim_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-068 · Hotel Lost Property & Guest Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Courier Payments",
+          "description": "Read-only reporting view bound to SQLite table \"courier_payments\" in FL-068 · Hotel Lost Property & Guest Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_id",
+          "type": "linked_record",
+          "label": "Handover",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:handovers",
+            "displayFieldIds": [
+              "handover_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "claim_id",
+          "type": "linked_record",
+          "label": "Claim",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:claims",
+            "displayFieldIds": [
+              "claim_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Courier Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:courier-payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Courier Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:courier-payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Courier Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:courier-payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-068-hotel-lost-property-app",
+      "name": "FL-068 · Hotel Lost Property & Guest Claims",
+      "description": "Hotel lost property vault, privacy-shielded public guest claim portal, side-by-side reception verification workbench, collection and courier postage handover tracking with manual postage ledger, and manager retention aging radar.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-068-hotel-lost-property-forms",
+      "name": "FL-068 · Hotel Lost Property & Guest Claims Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-068 · Hotel Lost Property & Guest Claims's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-068-hotel-lost-property-app",
+        "linkedSoftnAppId": "@packApp:fl-068-hotel-lost-property-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "locations",
+          "displayName": "Locations",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "items",
+          "displayName": "Items",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "claims",
+          "displayName": "Claims",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "checks",
+          "displayName": "Checks",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "handovers",
+          "displayName": "Handovers",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "courier-payments",
+          "displayName": "Courier Payments",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_locations",
+          "kind": "chart",
+          "name": "Total Locations",
+          "spec": {
+            "formId": "@pack:locations",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_locations",
+          "kind": "chart",
+          "name": "Locations by Status",
+          "spec": {
+            "formId": "@pack:locations",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_items",
+          "kind": "chart",
+          "name": "Total Items",
+          "spec": {
+            "formId": "@pack:items",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_items",
+          "kind": "chart",
+          "name": "Items by Category",
+          "spec": {
+            "formId": "@pack:items",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_claims",
+          "kind": "chart",
+          "name": "Total Claims",
+          "spec": {
+            "formId": "@pack:claims",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_checks",
+          "kind": "chart",
+          "name": "Total Checks",
+          "spec": {
+            "formId": "@pack:checks",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Locations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:locations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Locations by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:locations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Items",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Items by Category",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:items",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Claims",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:claims",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Checks",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:checks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "locations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "locations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "checks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "checks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "courier-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "courier-payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "locations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "locations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "checks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "checks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "courier-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "courier-payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

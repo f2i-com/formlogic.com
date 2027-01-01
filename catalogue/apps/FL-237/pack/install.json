@@ -1,1935 +1,1935 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-237-workplace-visitor-signin",
-        "name": "FL-237 · Workplace Visitor & Contractor Sign-In (SoftN + Reports)",
-        "description": "Reception kiosk for visitor and contractor arrival, host selection, single-issue temporary badge allocation, live occupancy and evacuation muster roll, day's-end unreturned badge review, and private visitor confirmation pass. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-237",
-            "FL-237",
-            "reception kiosk",
-            "guest register",
-            "visitor sign-in",
-            "contractor register",
-            "temporary badges",
-            "occupancy roll",
-            "evacuation muster",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "hosts",
-            "title": "Hosts",
-            "icon": "BadgeCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"hosts\" in FL-237 · Workplace Visitor & Contractor Sign-In.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Hosts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-237-workplace-visitor-signin-app",
-                    "table": "hosts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "host_code": "host_code",
-                        "full_name": "full_name",
-                        "department": "department",
-                        "floor_zone": "floor_zone",
-                        "role_title": "role_title",
-                        "site_url": "site_url",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "owner_user_id": "owner_user_id",
-                        "is_internal": "is_internal",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-237 · Workplace Visitor & Contractor Sign-In application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Hosts",
-                    "description": "Read-only reporting view bound to SQLite table \"hosts\" in FL-237 · Workplace Visitor & Contractor Sign-In. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "host_code",
-                    "type": "short_text",
-                    "label": "Host Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "department",
-                    "type": "short_text",
-                    "label": "Department",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "floor_zone",
-                    "type": "short_text",
-                    "label": "Floor Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "role_title",
-                    "type": "short_text",
-                    "label": "Role Title",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_url",
-                    "type": "url",
-                    "label": "Site URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Hosts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:hosts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Hosts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:hosts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Hosts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:hosts",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "visitors",
-            "title": "Visitors",
-            "icon": "BadgeCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"visitors\" in FL-237 · Workplace Visitor & Contractor Sign-In.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Visitors",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-237-workplace-visitor-signin-app",
-                    "table": "visitors",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visitor_code": "visitor_code",
-                        "full_name": "full_name",
-                        "visitor_type": "visitor_type",
-                        "company_name": "company_name",
-                        "induction_status": "induction_status",
-                        "induction_expiry_date": "induction_expiry_date",
-                        "profile_url": "profile_url",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "emergency_contact": "emergency_contact",
-                        "owner_user_id": "owner_user_id",
-                        "is_internal": "is_internal",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-237 · Workplace Visitor & Contractor Sign-In application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Visitors",
-                    "description": "Read-only reporting view bound to SQLite table \"visitors\" in FL-237 · Workplace Visitor & Contractor Sign-In. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visitor_code",
-                    "type": "short_text",
-                    "label": "Visitor Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "visitor_type",
-                    "type": "short_text",
-                    "label": "Visitor Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "company_name",
-                    "type": "short_text",
-                    "label": "Company Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "induction_status",
-                    "type": "short_text",
-                    "label": "Induction Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "induction_expiry_date",
-                    "type": "date",
-                    "label": "Induction Expiry Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "profile_url",
-                    "type": "url",
-                    "label": "Profile URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact",
-                    "type": "short_text",
-                    "label": "Emergency Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Visitors",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visitors",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Visitors by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visitors",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Visitors",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:visitors",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "badges",
-            "title": "Badges",
-            "icon": "BadgeCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"badges\" in FL-237 · Workplace Visitor & Contractor Sign-In.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Badges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-237-workplace-visitor-signin-app",
-                    "table": "badges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "badge_code": "badge_code",
-                        "badge_type": "badge_type",
-                        "access_zone": "access_zone",
-                        "status": "status",
-                        "current_visit_id": "current_visit_id",
-                        "checkout_release_count": "checkout_release_count",
-                        "replacement_fee_cents": "replacement_fee_cents",
-                        "is_internal": "is_internal",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-237 · Workplace Visitor & Contractor Sign-In application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Badges",
-                    "description": "Read-only reporting view bound to SQLite table \"badges\" in FL-237 · Workplace Visitor & Contractor Sign-In. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "badge_code",
-                    "type": "short_text",
-                    "label": "Badge Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "badge_type",
-                    "type": "short_text",
-                    "label": "Badge Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "access_zone",
-                    "type": "short_text",
-                    "label": "Access Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "current_visit_id",
-                    "type": "short_text",
-                    "label": "Current Visit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checkout_release_count",
-                    "type": "number",
-                    "label": "Checkout Release Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replacement_fee_cents",
-                    "type": "number",
-                    "label": "Replacement Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Badges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:badges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Badges by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:badges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Badges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:badges",
-                                "titleField": "badge_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "visits",
-            "title": "Visits",
-            "icon": "BadgeCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-237 · Workplace Visitor & Contractor Sign-In.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Visits",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-237-workplace-visitor-signin-app",
-                    "table": "visits",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visit_code": "visit_code",
-                        "visitor_id": "visitor_id",
-                        "host_id": "host_id",
-                        "badge_id": "badge_id",
-                        "owner_user_id": "owner_user_id",
-                        "visitor_type": "visitor_type",
-                        "purpose": "purpose",
-                        "work_area": "work_area",
-                        "induction_verified": "induction_verified",
-                        "is_mandatory_escort": "is_mandatory_escort",
-                        "signed_in_at": "signed_in_at",
-                        "expected_checkout_at": "expected_checkout_at",
-                        "expected_duration_mins": "expected_duration_mins",
-                        "checked_out_at": "checked_out_at",
-                        "checked_out_by": "checked_out_by",
-                        "confirmation_code": "confirmation_code",
-                        "induction_fee_cents": "induction_fee_cents",
-                        "lost_badge_fee_cents": "lost_badge_fee_cents",
-                        "fee_status": "fee_status",
-                        "fee_paid_date": "fee_paid_date",
-                        "fee_payment_method": "fee_payment_method",
-                        "fee_payment_ref": "fee_payment_ref",
-                        "waiver_note": "waiver_note",
-                        "is_internal": "is_internal",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "evacuation_zone": "evacuation_zone",
-                        "work_permit_ref": "work_permit_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-237 · Workplace Visitor & Contractor Sign-In application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Visits",
-                    "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-237 · Workplace Visitor & Contractor Sign-In. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_code",
-                    "type": "short_text",
-                    "label": "Visit Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "visitor_id",
-                    "type": "linked_record",
-                    "label": "Visitor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visitors",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "host_id",
-                    "type": "linked_record",
-                    "label": "Host",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:hosts",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "badge_id",
-                    "type": "linked_record",
-                    "label": "Badge",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:badges",
-                        "displayFieldIds": [
-                            "badge_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visitor_type",
-                    "type": "short_text",
-                    "label": "Visitor Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "purpose",
-                    "type": "short_text",
-                    "label": "Purpose",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "work_area",
-                    "type": "short_text",
-                    "label": "Work Area",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "induction_verified",
-                    "type": "number",
-                    "label": "Induction Verified",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_mandatory_escort",
-                    "type": "number",
-                    "label": "Is Mandatory Escort",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "signed_in_at",
-                    "type": "short_text",
-                    "label": "Signed In At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "expected_checkout_at",
-                    "type": "short_text",
-                    "label": "Expected Checkout At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "expected_duration_mins",
-                    "type": "number",
-                    "label": "Expected Duration Mins",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_out_at",
-                    "type": "short_text",
-                    "label": "Checked Out At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_out_by",
-                    "type": "short_text",
-                    "label": "Checked Out By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "confirmation_code",
-                    "type": "short_text",
-                    "label": "Confirmation Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "induction_fee_cents",
-                    "type": "number",
-                    "label": "Induction Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lost_badge_fee_cents",
-                    "type": "number",
-                    "label": "Lost Badge Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_status",
-                    "type": "short_text",
-                    "label": "Fee Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_paid_date",
-                    "type": "date",
-                    "label": "Fee Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_payment_method",
-                    "type": "short_text",
-                    "label": "Fee Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_payment_ref",
-                    "type": "short_text",
-                    "label": "Fee Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "waiver_note",
-                    "type": "short_text",
-                    "label": "Waiver Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "evacuation_zone",
-                    "type": "short_text",
-                    "label": "Evacuation Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "work_permit_ref",
-                    "type": "short_text",
-                    "label": "Work Permit Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Visits",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Visits by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visits",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Visits",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:visits",
-                                "titleField": "visit_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "issues",
-            "title": "Issues",
-            "icon": "BadgeCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in FL-237 · Workplace Visitor & Contractor Sign-In.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Issues",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-237-workplace-visitor-signin-app",
-                    "table": "issues",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "issue_code": "issue_code",
-                        "visit_id": "visit_id",
-                        "badge_id": "badge_id",
-                        "visitor_id": "visitor_id",
-                        "owner_user_id": "owner_user_id",
-                        "issue_type": "issue_type",
-                        "severity": "severity",
-                        "summary": "summary",
-                        "resolution_note": "resolution_note",
-                        "resolved_at": "resolved_at",
-                        "resolved_by": "resolved_by",
-                        "is_mandatory": "is_mandatory",
-                        "is_internal": "is_internal",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "escort_name": "escort_name"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-237 · Workplace Visitor & Contractor Sign-In application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Issues",
-                    "description": "Read-only reporting view bound to SQLite table \"issues\" in FL-237 · Workplace Visitor & Contractor Sign-In. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issue_code",
-                    "type": "short_text",
-                    "label": "Issue Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_id",
-                    "type": "linked_record",
-                    "label": "Visit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visits",
-                        "displayFieldIds": [
-                            "visit_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "badge_id",
-                    "type": "linked_record",
-                    "label": "Badge",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:badges",
-                        "displayFieldIds": [
-                            "badge_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "visitor_id",
-                    "type": "linked_record",
-                    "label": "Visitor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visitors",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issue_type",
-                    "type": "short_text",
-                    "label": "Issue Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "severity",
-                    "type": "short_text",
-                    "label": "Severity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "summary",
-                    "type": "long_text",
-                    "label": "Summary",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "resolution_note",
-                    "type": "short_text",
-                    "label": "Resolution Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolved_at",
-                    "type": "short_text",
-                    "label": "Resolved At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolved_by",
-                    "type": "short_text",
-                    "label": "Resolved By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_mandatory",
-                    "type": "number",
-                    "label": "Is Mandatory",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "escort_name",
-                    "type": "short_text",
-                    "label": "Escort Name",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Issues",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:issues",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Issues by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:issues",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Issues",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:issues",
-                                "titleField": "issue_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "checkouts",
-            "title": "Checkouts",
-            "icon": "BadgeCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"checkouts\" in FL-237 · Workplace Visitor & Contractor Sign-In.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Checkouts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-237-workplace-visitor-signin-app",
-                    "table": "checkouts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "checkout_code": "checkout_code",
-                        "visit_id": "visit_id",
-                        "visitor_id": "visitor_id",
-                        "badge_id": "badge_id",
-                        "owner_user_id": "owner_user_id",
-                        "badge_returned": "badge_returned",
-                        "badge_freed": "badge_freed",
-                        "badge_condition": "badge_condition",
-                        "checked_out_by": "checked_out_by",
-                        "checked_out_at": "checked_out_at",
-                        "duration_mins": "duration_mins",
-                        "notes": "notes",
-                        "is_internal": "is_internal",
-                        "handover_notes": "handover_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-237 · Workplace Visitor & Contractor Sign-In application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Checkouts",
-                    "description": "Read-only reporting view bound to SQLite table \"checkouts\" in FL-237 · Workplace Visitor & Contractor Sign-In. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checkout_code",
-                    "type": "short_text",
-                    "label": "Checkout Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_id",
-                    "type": "linked_record",
-                    "label": "Visit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visits",
-                        "displayFieldIds": [
-                            "visit_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "visitor_id",
-                    "type": "linked_record",
-                    "label": "Visitor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visitors",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "badge_id",
-                    "type": "linked_record",
-                    "label": "Badge",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:badges",
-                        "displayFieldIds": [
-                            "badge_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "badge_returned",
-                    "type": "number",
-                    "label": "Badge Returned",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "badge_freed",
-                    "type": "number",
-                    "label": "Badge Freed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "badge_condition",
-                    "type": "short_text",
-                    "label": "Badge Condition",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_out_by",
-                    "type": "short_text",
-                    "label": "Checked Out By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_out_at",
-                    "type": "short_text",
-                    "label": "Checked Out At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_mins",
-                    "type": "number",
-                    "label": "Duration Mins",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_notes",
-                    "type": "long_text",
-                    "label": "Handover Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Checkouts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:checkouts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Checkouts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:checkouts",
-                                "titleField": "checkout_code",
-                                "limit": 10,
-                                "subtitleField": "badge_returned"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-237-workplace-visitor-signin-app",
-            "name": "FL-237 · Workplace Visitor & Contractor Sign-In",
-            "description": "Reception kiosk for visitor and contractor arrival, host selection, single-issue temporary badge allocation, live occupancy and evacuation muster roll, day's-end unreturned badge review, and private visitor confirmation pass.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-237-workplace-visitor-signin-forms",
-            "name": "FL-237 · Workplace Visitor & Contractor Sign-In Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-237 · Workplace Visitor & Contractor Sign-In's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-237-workplace-visitor-signin-app",
-                "linkedSoftnAppId": "@packApp:fl-237-workplace-visitor-signin-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "hosts",
-                    "displayName": "Hosts",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "visitors",
-                    "displayName": "Visitors",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "badges",
-                    "displayName": "Badges",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "visits",
-                    "displayName": "Visits",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "issues",
-                    "displayName": "Issues",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "checkouts",
-                    "displayName": "Checkouts",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_hosts",
-                    "kind": "chart",
-                    "name": "Total Hosts",
-                    "spec": {
-                        "formId": "@pack:hosts",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_hosts",
-                    "kind": "chart",
-                    "name": "Hosts by Status",
-                    "spec": {
-                        "formId": "@pack:hosts",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_visitors",
-                    "kind": "chart",
-                    "name": "Total Visitors",
-                    "spec": {
-                        "formId": "@pack:visitors",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_visitors",
-                    "kind": "chart",
-                    "name": "Visitors by Status",
-                    "spec": {
-                        "formId": "@pack:visitors",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_badges",
-                    "kind": "chart",
-                    "name": "Total Badges",
-                    "spec": {
-                        "formId": "@pack:badges",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_visits",
-                    "kind": "chart",
-                    "name": "Total Visits",
-                    "spec": {
-                        "formId": "@pack:visits",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Hosts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:hosts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Hosts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:hosts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Visitors",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:visitors",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Visitors by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:visitors",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Badges",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:badges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Visits",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:visits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "hosts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "hosts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visitors",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visitors",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "badges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "badges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "checkouts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "checkouts",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "hosts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "hosts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visitors",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visitors",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "badges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "badges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "checkouts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "checkouts",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-237-workplace-visitor-signin",
+    "name": "FL-237 · Workplace Visitor & Contractor Sign-In (SoftN + Reports)",
+    "description": "Reception kiosk for visitor and contractor arrival, host selection, single-issue temporary badge allocation, live occupancy and evacuation muster roll, day's-end unreturned badge review, and private visitor confirmation pass. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-237",
+      "FL-237",
+      "reception kiosk",
+      "guest register",
+      "visitor sign-in",
+      "contractor register",
+      "temporary badges",
+      "occupancy roll",
+      "evacuation muster",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "hosts",
+      "title": "Hosts",
+      "icon": "BadgeCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"hosts\" in FL-237 · Workplace Visitor & Contractor Sign-In.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Hosts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-237-workplace-visitor-signin-app",
+          "table": "hosts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "host_code": "host_code",
+            "full_name": "full_name",
+            "department": "department",
+            "floor_zone": "floor_zone",
+            "role_title": "role_title",
+            "site_url": "site_url",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "owner_user_id": "owner_user_id",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-237 · Workplace Visitor & Contractor Sign-In application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Hosts",
+          "description": "Read-only reporting view bound to SQLite table \"hosts\" in FL-237 · Workplace Visitor & Contractor Sign-In. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "host_code",
+          "type": "short_text",
+          "label": "Host Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floor_zone",
+          "type": "short_text",
+          "label": "Floor Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "role_title",
+          "type": "short_text",
+          "label": "Role Title",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_url",
+          "type": "url",
+          "label": "Site URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Hosts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:hosts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Hosts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:hosts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Hosts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:hosts",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "visitors",
+      "title": "Visitors",
+      "icon": "BadgeCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"visitors\" in FL-237 · Workplace Visitor & Contractor Sign-In.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Visitors",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-237-workplace-visitor-signin-app",
+          "table": "visitors",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visitor_code": "visitor_code",
+            "full_name": "full_name",
+            "visitor_type": "visitor_type",
+            "company_name": "company_name",
+            "induction_status": "induction_status",
+            "induction_expiry_date": "induction_expiry_date",
+            "profile_url": "profile_url",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "emergency_contact": "emergency_contact",
+            "owner_user_id": "owner_user_id",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-237 · Workplace Visitor & Contractor Sign-In application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Visitors",
+          "description": "Read-only reporting view bound to SQLite table \"visitors\" in FL-237 · Workplace Visitor & Contractor Sign-In. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visitor_code",
+          "type": "short_text",
+          "label": "Visitor Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "visitor_type",
+          "type": "short_text",
+          "label": "Visitor Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "company_name",
+          "type": "short_text",
+          "label": "Company Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "induction_status",
+          "type": "short_text",
+          "label": "Induction Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "induction_expiry_date",
+          "type": "date",
+          "label": "Induction Expiry Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "profile_url",
+          "type": "url",
+          "label": "Profile URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact",
+          "type": "short_text",
+          "label": "Emergency Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Visitors",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visitors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Visitors by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visitors",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Visitors",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:visitors",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "badges",
+      "title": "Badges",
+      "icon": "BadgeCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"badges\" in FL-237 · Workplace Visitor & Contractor Sign-In.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Badges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-237-workplace-visitor-signin-app",
+          "table": "badges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "badge_code": "badge_code",
+            "badge_type": "badge_type",
+            "access_zone": "access_zone",
+            "status": "status",
+            "current_visit_id": "current_visit_id",
+            "checkout_release_count": "checkout_release_count",
+            "replacement_fee_cents": "replacement_fee_cents",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-237 · Workplace Visitor & Contractor Sign-In application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Badges",
+          "description": "Read-only reporting view bound to SQLite table \"badges\" in FL-237 · Workplace Visitor & Contractor Sign-In. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "badge_code",
+          "type": "short_text",
+          "label": "Badge Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "badge_type",
+          "type": "short_text",
+          "label": "Badge Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "access_zone",
+          "type": "short_text",
+          "label": "Access Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_visit_id",
+          "type": "short_text",
+          "label": "Current Visit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checkout_release_count",
+          "type": "number",
+          "label": "Checkout Release Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_fee_cents",
+          "type": "number",
+          "label": "Replacement Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Badges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:badges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Badges by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:badges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Badges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:badges",
+                "titleField": "badge_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "visits",
+      "title": "Visits",
+      "icon": "BadgeCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-237 · Workplace Visitor & Contractor Sign-In.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Visits",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-237-workplace-visitor-signin-app",
+          "table": "visits",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_code": "visit_code",
+            "visitor_id": "visitor_id",
+            "host_id": "host_id",
+            "badge_id": "badge_id",
+            "owner_user_id": "owner_user_id",
+            "visitor_type": "visitor_type",
+            "purpose": "purpose",
+            "work_area": "work_area",
+            "induction_verified": "induction_verified",
+            "is_mandatory_escort": "is_mandatory_escort",
+            "signed_in_at": "signed_in_at",
+            "expected_checkout_at": "expected_checkout_at",
+            "expected_duration_mins": "expected_duration_mins",
+            "checked_out_at": "checked_out_at",
+            "checked_out_by": "checked_out_by",
+            "confirmation_code": "confirmation_code",
+            "induction_fee_cents": "induction_fee_cents",
+            "lost_badge_fee_cents": "lost_badge_fee_cents",
+            "fee_status": "fee_status",
+            "fee_paid_date": "fee_paid_date",
+            "fee_payment_method": "fee_payment_method",
+            "fee_payment_ref": "fee_payment_ref",
+            "waiver_note": "waiver_note",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "evacuation_zone": "evacuation_zone",
+            "work_permit_ref": "work_permit_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-237 · Workplace Visitor & Contractor Sign-In application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Visits",
+          "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-237 · Workplace Visitor & Contractor Sign-In. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_code",
+          "type": "short_text",
+          "label": "Visit Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "visitor_id",
+          "type": "linked_record",
+          "label": "Visitor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visitors",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "host_id",
+          "type": "linked_record",
+          "label": "Host",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:hosts",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "badge_id",
+          "type": "linked_record",
+          "label": "Badge",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:badges",
+            "displayFieldIds": [
+              "badge_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visitor_type",
+          "type": "short_text",
+          "label": "Visitor Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "purpose",
+          "type": "short_text",
+          "label": "Purpose",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "work_area",
+          "type": "short_text",
+          "label": "Work Area",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "induction_verified",
+          "type": "number",
+          "label": "Induction Verified",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_mandatory_escort",
+          "type": "number",
+          "label": "Is Mandatory Escort",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "signed_in_at",
+          "type": "short_text",
+          "label": "Signed In At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expected_checkout_at",
+          "type": "short_text",
+          "label": "Expected Checkout At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expected_duration_mins",
+          "type": "number",
+          "label": "Expected Duration Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_out_at",
+          "type": "short_text",
+          "label": "Checked Out At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_out_by",
+          "type": "short_text",
+          "label": "Checked Out By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "confirmation_code",
+          "type": "short_text",
+          "label": "Confirmation Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "induction_fee_cents",
+          "type": "number",
+          "label": "Induction Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lost_badge_fee_cents",
+          "type": "number",
+          "label": "Lost Badge Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_status",
+          "type": "short_text",
+          "label": "Fee Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_paid_date",
+          "type": "date",
+          "label": "Fee Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_payment_method",
+          "type": "short_text",
+          "label": "Fee Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_payment_ref",
+          "type": "short_text",
+          "label": "Fee Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waiver_note",
+          "type": "short_text",
+          "label": "Waiver Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evacuation_zone",
+          "type": "short_text",
+          "label": "Evacuation Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_permit_ref",
+          "type": "short_text",
+          "label": "Work Permit Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Visits",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Visits by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Visits",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:visits",
+                "titleField": "visit_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "issues",
+      "title": "Issues",
+      "icon": "BadgeCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in FL-237 · Workplace Visitor & Contractor Sign-In.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Issues",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-237-workplace-visitor-signin-app",
+          "table": "issues",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "issue_code": "issue_code",
+            "visit_id": "visit_id",
+            "badge_id": "badge_id",
+            "visitor_id": "visitor_id",
+            "owner_user_id": "owner_user_id",
+            "issue_type": "issue_type",
+            "severity": "severity",
+            "summary": "summary",
+            "resolution_note": "resolution_note",
+            "resolved_at": "resolved_at",
+            "resolved_by": "resolved_by",
+            "is_mandatory": "is_mandatory",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "escort_name": "escort_name"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-237 · Workplace Visitor & Contractor Sign-In application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Issues",
+          "description": "Read-only reporting view bound to SQLite table \"issues\" in FL-237 · Workplace Visitor & Contractor Sign-In. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issue_code",
+          "type": "short_text",
+          "label": "Issue Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "badge_id",
+          "type": "linked_record",
+          "label": "Badge",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:badges",
+            "displayFieldIds": [
+              "badge_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "visitor_id",
+          "type": "linked_record",
+          "label": "Visitor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visitors",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issue_type",
+          "type": "short_text",
+          "label": "Issue Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "severity",
+          "type": "short_text",
+          "label": "Severity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "summary",
+          "type": "long_text",
+          "label": "Summary",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "resolution_note",
+          "type": "short_text",
+          "label": "Resolution Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_at",
+          "type": "short_text",
+          "label": "Resolved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_by",
+          "type": "short_text",
+          "label": "Resolved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_mandatory",
+          "type": "number",
+          "label": "Is Mandatory",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "escort_name",
+          "type": "short_text",
+          "label": "Escort Name",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Issues",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:issues",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Issues by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:issues",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Issues",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:issues",
+                "titleField": "issue_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "checkouts",
+      "title": "Checkouts",
+      "icon": "BadgeCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"checkouts\" in FL-237 · Workplace Visitor & Contractor Sign-In.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Checkouts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-237-workplace-visitor-signin-app",
+          "table": "checkouts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "checkout_code": "checkout_code",
+            "visit_id": "visit_id",
+            "visitor_id": "visitor_id",
+            "badge_id": "badge_id",
+            "owner_user_id": "owner_user_id",
+            "badge_returned": "badge_returned",
+            "badge_freed": "badge_freed",
+            "badge_condition": "badge_condition",
+            "checked_out_by": "checked_out_by",
+            "checked_out_at": "checked_out_at",
+            "duration_mins": "duration_mins",
+            "notes": "notes",
+            "is_internal": "is_internal",
+            "handover_notes": "handover_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-237 · Workplace Visitor & Contractor Sign-In application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Checkouts",
+          "description": "Read-only reporting view bound to SQLite table \"checkouts\" in FL-237 · Workplace Visitor & Contractor Sign-In. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checkout_code",
+          "type": "short_text",
+          "label": "Checkout Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "visitor_id",
+          "type": "linked_record",
+          "label": "Visitor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visitors",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "badge_id",
+          "type": "linked_record",
+          "label": "Badge",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:badges",
+            "displayFieldIds": [
+              "badge_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "badge_returned",
+          "type": "number",
+          "label": "Badge Returned",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "badge_freed",
+          "type": "number",
+          "label": "Badge Freed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "badge_condition",
+          "type": "short_text",
+          "label": "Badge Condition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_out_by",
+          "type": "short_text",
+          "label": "Checked Out By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_out_at",
+          "type": "short_text",
+          "label": "Checked Out At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duration_mins",
+          "type": "number",
+          "label": "Duration Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_notes",
+          "type": "long_text",
+          "label": "Handover Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Checkouts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:checkouts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Checkouts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:checkouts",
+                "titleField": "checkout_code",
+                "limit": 10,
+                "subtitleField": "badge_returned"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-237-workplace-visitor-signin-app",
+      "name": "FL-237 · Workplace Visitor & Contractor Sign-In",
+      "description": "Reception kiosk for visitor and contractor arrival, host selection, single-issue temporary badge allocation, live occupancy and evacuation muster roll, day's-end unreturned badge review, and private visitor confirmation pass.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-237-workplace-visitor-signin-forms",
+      "name": "FL-237 · Workplace Visitor & Contractor Sign-In Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-237 · Workplace Visitor & Contractor Sign-In's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-237-workplace-visitor-signin-app",
+        "linkedSoftnAppId": "@packApp:fl-237-workplace-visitor-signin-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "hosts",
+          "displayName": "Hosts",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "visitors",
+          "displayName": "Visitors",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "badges",
+          "displayName": "Badges",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "visits",
+          "displayName": "Visits",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "issues",
+          "displayName": "Issues",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "checkouts",
+          "displayName": "Checkouts",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_hosts",
+          "kind": "chart",
+          "name": "Total Hosts",
+          "spec": {
+            "formId": "@pack:hosts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_hosts",
+          "kind": "chart",
+          "name": "Hosts by Status",
+          "spec": {
+            "formId": "@pack:hosts",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_visitors",
+          "kind": "chart",
+          "name": "Total Visitors",
+          "spec": {
+            "formId": "@pack:visitors",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_visitors",
+          "kind": "chart",
+          "name": "Visitors by Status",
+          "spec": {
+            "formId": "@pack:visitors",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_badges",
+          "kind": "chart",
+          "name": "Total Badges",
+          "spec": {
+            "formId": "@pack:badges",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_visits",
+          "kind": "chart",
+          "name": "Total Visits",
+          "spec": {
+            "formId": "@pack:visits",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Hosts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:hosts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Hosts by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:hosts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Visitors",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:visitors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Visitors by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:visitors",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Badges",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:badges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Visits",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "hosts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "hosts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visitors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visitors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "badges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "badges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "checkouts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "checkouts",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "hosts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "hosts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visitors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visitors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "badges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "badges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "checkouts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "checkouts",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

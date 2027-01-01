@@ -1,2521 +1,2521 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-152-nail-art-design-quotes",
-        "name": "FL-152 · Nail Art Design Quotes & Appointment Timing (SoftN + Reports)",
-        "description": "Nail artists price removal, shape and design complexity separately using a ten-finger layout. Clients approve the look before the diary reserves time. A saved set can be repeated with individual changes and a revised estimate at the next appointment. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-152",
-            "FL-152",
-            "nail salon",
-            "manicure design",
-            "nail art",
-            "appointment timing",
-            "design quotes",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "options",
-            "title": "Options",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"options\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Options",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-152-nail-art-design-quotes-app",
-                    "table": "options",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "option_code": "option_code",
-                        "name": "name",
-                        "category": "category",
-                        "pricing_mode": "pricing_mode",
-                        "tier_level": "tier_level",
-                        "price_cents": "price_cents",
-                        "product_cost_cents": "product_cost_cents",
-                        "duration_min": "duration_min",
-                        "swatch_hex": "swatch_hex",
-                        "description": "description",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Options",
-                    "description": "Read-only reporting view bound to SQLite table \"options\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "option_code",
-                    "type": "short_text",
-                    "label": "Option Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pricing_mode",
-                    "type": "short_text",
-                    "label": "Pricing Mode",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "tier_level",
-                    "type": "number",
-                    "label": "Tier Level",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "price_cents",
-                    "type": "number",
-                    "label": "Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "product_cost_cents",
-                    "type": "number",
-                    "label": "Product Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_min",
-                    "type": "number",
-                    "label": "Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "swatch_hex",
-                    "type": "short_text",
-                    "label": "Swatch Hex",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Options",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:options",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Options by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:options",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Options",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:options",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "clients",
-            "title": "Clients",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"clients\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Clients",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-152-nail-art-design-quotes-app",
-                    "table": "clients",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "client_code": "client_code",
-                        "name": "name",
-                        "preferred_shape": "preferred_shape",
-                        "nail_bed_notes": "nail_bed_notes",
-                        "phone": "phone",
-                        "email": "email",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Clients",
-                    "description": "Read-only reporting view bound to SQLite table \"clients\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_code",
-                    "type": "short_text",
-                    "label": "Client Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_shape",
-                    "type": "short_text",
-                    "label": "Preferred Shape",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "nail_bed_notes",
-                    "type": "long_text",
-                    "label": "Nail Bed Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Clients",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Clients by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Clients",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:clients",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "sets",
-            "title": "Sets",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sets\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sets",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-152-nail-art-design-quotes-app",
-                    "table": "sets",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "set_code": "set_code",
-                        "client_id": "client_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "title": "title",
-                        "design_date": "design_date",
-                        "repeated_from_set_id": "repeated_from_set_id",
-                        "removal_option_id": "removal_option_id",
-                        "base_service_option_id": "base_service_option_id",
-                        "shape_option_id": "shape_option_id",
-                        "finish_addon_option_id": "finish_addon_option_id",
-                        "base_colour": "base_colour",
-                        "inspiration_url": "inspiration_url",
-                        "client_notes": "client_notes",
-                        "internal_notes": "internal_notes",
-                        "removal_price_cents": "removal_price_cents",
-                        "removal_duration_min": "removal_duration_min",
-                        "base_price_cents": "base_price_cents",
-                        "base_duration_min": "base_duration_min",
-                        "shape_price_cents": "shape_price_cents",
-                        "shape_duration_min": "shape_duration_min",
-                        "finish_addon_price_cents": "finish_addon_price_cents",
-                        "finish_addon_duration_min": "finish_addon_duration_min",
-                        "feature_nail_count": "feature_nail_count",
-                        "feature_price_cents": "feature_price_cents",
-                        "feature_duration_min": "feature_duration_min",
-                        "total_price_cents": "total_price_cents",
-                        "total_duration_min": "total_duration_min",
-                        "total_product_cost_cents": "total_product_cost_cents",
-                        "currency": "currency",
-                        "status": "status",
-                        "archived_from_status": "archived_from_status",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sets",
-                    "description": "Read-only reporting view bound to SQLite table \"sets\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "set_code",
-                    "type": "short_text",
-                    "label": "Set Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "design_date",
-                    "type": "date",
-                    "label": "Design Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "repeated_from_set_id",
-                    "type": "short_text",
-                    "label": "Repeated From Set",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "removal_option_id",
-                    "type": "short_text",
-                    "label": "Removal Option",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "base_service_option_id",
-                    "type": "short_text",
-                    "label": "Base Service Option",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shape_option_id",
-                    "type": "short_text",
-                    "label": "Shape Option",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "finish_addon_option_id",
-                    "type": "short_text",
-                    "label": "Finish Addon Option",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "base_colour",
-                    "type": "short_text",
-                    "label": "Base Colour",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspiration_url",
-                    "type": "url",
-                    "label": "Inspiration URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_notes",
-                    "type": "long_text",
-                    "label": "Client Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "removal_price_cents",
-                    "type": "number",
-                    "label": "Removal Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "removal_duration_min",
-                    "type": "number",
-                    "label": "Removal Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "base_price_cents",
-                    "type": "number",
-                    "label": "Base Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "base_duration_min",
-                    "type": "number",
-                    "label": "Base Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shape_price_cents",
-                    "type": "number",
-                    "label": "Shape Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shape_duration_min",
-                    "type": "number",
-                    "label": "Shape Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "finish_addon_price_cents",
-                    "type": "number",
-                    "label": "Finish Addon Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "finish_addon_duration_min",
-                    "type": "number",
-                    "label": "Finish Addon Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "feature_nail_count",
-                    "type": "number",
-                    "label": "Feature Nail Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "feature_price_cents",
-                    "type": "number",
-                    "label": "Feature Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "feature_duration_min",
-                    "type": "number",
-                    "label": "Feature Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_price_cents",
-                    "type": "number",
-                    "label": "Total Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_duration_min",
-                    "type": "number",
-                    "label": "Total Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_product_cost_cents",
-                    "type": "number",
-                    "label": "Total Product Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "currency",
-                    "type": "short_text",
-                    "label": "Currency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_from_status",
-                    "type": "short_text",
-                    "label": "Archived From Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sets",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sets",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sets by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sets",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sets",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sets",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "nails",
-            "title": "Nails",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"nails\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Nails",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-152-nail-art-design-quotes-app",
-                    "table": "nails",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "set_id": "set_id",
-                        "client_id": "client_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "finger_code": "finger_code",
-                        "is_feature": "is_feature",
-                        "design_option_id": "design_option_id",
-                        "extra_addon_option_id": "extra_addon_option_id",
-                        "colour_code": "colour_code",
-                        "design_notes": "design_notes",
-                        "nail_price_cents": "nail_price_cents",
-                        "nail_duration_min": "nail_duration_min",
-                        "nail_cost_cents": "nail_cost_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Nails",
-                    "description": "Read-only reporting view bound to SQLite table \"nails\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "set_id",
-                    "type": "linked_record",
-                    "label": "Set",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sets",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "finger_code",
-                    "type": "short_text",
-                    "label": "Finger Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "is_feature",
-                    "type": "number",
-                    "label": "Is Feature",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "design_option_id",
-                    "type": "short_text",
-                    "label": "Design Option",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extra_addon_option_id",
-                    "type": "short_text",
-                    "label": "Extra Addon Option",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "colour_code",
-                    "type": "short_text",
-                    "label": "Colour Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "design_notes",
-                    "type": "long_text",
-                    "label": "Design Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "nail_price_cents",
-                    "type": "number",
-                    "label": "Nail Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "nail_duration_min",
-                    "type": "number",
-                    "label": "Nail Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "nail_cost_cents",
-                    "type": "number",
-                    "label": "Nail Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Nails",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:nails",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Nails",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:nails",
-                                "titleField": "owner_user_id_snapshot",
-                                "limit": 10,
-                                "subtitleField": "finger_code"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "estimates",
-            "title": "Estimates",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"estimates\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Estimates",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-152-nail-art-design-quotes-app",
-                    "table": "estimates",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "estimate_code": "estimate_code",
-                        "set_id": "set_id",
-                        "client_id": "client_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "revision_no": "revision_no",
-                        "quote_date": "quote_date",
-                        "valid_until": "valid_until",
-                        "currency": "currency",
-                        "base_subtotal_cents": "base_subtotal_cents",
-                        "base_duration_min": "base_duration_min",
-                        "feature_nail_count": "feature_nail_count",
-                        "feature_price_cents": "feature_price_cents",
-                        "feature_duration_min": "feature_duration_min",
-                        "total_price_cents": "total_price_cents",
-                        "total_duration_min": "total_duration_min",
-                        "total_product_cost_cents": "total_product_cost_cents",
-                        "deposit_required_cents": "deposit_required_cents",
-                        "status": "status",
-                        "approved_date": "approved_date",
-                        "approved_by": "approved_by",
-                        "revision_notes": "revision_notes",
-                        "cancel_reason": "cancel_reason",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "recorded_by": "recorded_by",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Estimates",
-                    "description": "Read-only reporting view bound to SQLite table \"estimates\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimate_code",
-                    "type": "short_text",
-                    "label": "Estimate Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "set_id",
-                    "type": "linked_record",
-                    "label": "Set",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sets",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "revision_no",
-                    "type": "number",
-                    "label": "Revision No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quote_date",
-                    "type": "date",
-                    "label": "Quote Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "valid_until",
-                    "type": "short_text",
-                    "label": "Valid Until",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "currency",
-                    "type": "short_text",
-                    "label": "Currency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "base_subtotal_cents",
-                    "type": "number",
-                    "label": "Base Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "base_duration_min",
-                    "type": "number",
-                    "label": "Base Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "feature_nail_count",
-                    "type": "number",
-                    "label": "Feature Nail Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "feature_price_cents",
-                    "type": "number",
-                    "label": "Feature Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "feature_duration_min",
-                    "type": "number",
-                    "label": "Feature Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_price_cents",
-                    "type": "number",
-                    "label": "Total Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_duration_min",
-                    "type": "number",
-                    "label": "Total Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_product_cost_cents",
-                    "type": "number",
-                    "label": "Total Product Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_required_cents",
-                    "type": "number",
-                    "label": "Deposit Required (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_date",
-                    "type": "date",
-                    "label": "Approved Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_by",
-                    "type": "short_text",
-                    "label": "Approved By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "revision_notes",
-                    "type": "long_text",
-                    "label": "Revision Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Estimates",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:estimates",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Estimates by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:estimates",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Estimates",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:estimates",
-                                "titleField": "estimate_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "appointments",
-            "title": "Appointments",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"appointments\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Appointments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-152-nail-art-design-quotes-app",
-                    "table": "appointments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "appointment_code": "appointment_code",
-                        "estimate_id": "estimate_id",
-                        "set_id": "set_id",
-                        "client_id": "client_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "technician_name": "technician_name",
-                        "appointment_date": "appointment_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "duration_min": "duration_min",
-                        "quoted_price_cents": "quoted_price_cents",
-                        "feature_nail_count": "feature_nail_count",
-                        "status": "status",
-                        "completed_date": "completed_date",
-                        "cancel_reason": "cancel_reason",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "recorded_by": "recorded_by",
-                        "technician_id": "technician_id"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Appointments",
-                    "description": "Read-only reporting view bound to SQLite table \"appointments\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "appointment_code",
-                    "type": "short_text",
-                    "label": "Appointment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "estimate_id",
-                    "type": "linked_record",
-                    "label": "Estimate",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:estimates",
-                        "displayFieldIds": [
-                            "estimate_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "set_id",
-                    "type": "linked_record",
-                    "label": "Set",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sets",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "technician_name",
-                    "type": "short_text",
-                    "label": "Technician Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "appointment_date",
-                    "type": "date",
-                    "label": "Appointment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_min",
-                    "type": "number",
-                    "label": "Duration Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quoted_price_cents",
-                    "type": "number",
-                    "label": "Quoted Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "feature_nail_count",
-                    "type": "number",
-                    "label": "Feature Nail Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "technician_id",
-                    "type": "linked_record",
-                    "label": "Technician",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:technicians",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Appointments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:appointments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Appointments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:appointments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Appointments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:appointments",
-                                "titleField": "appointment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "technicians",
-            "title": "Technicians",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"technicians\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Technicians",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-152-nail-art-design-quotes-app",
-                    "table": "technicians",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "tech_code": "tech_code",
-                        "name": "name",
-                        "specialty": "specialty",
-                        "chair_label": "chair_label",
-                        "commission_bps": "commission_bps",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Technicians",
-                    "description": "Read-only reporting view bound to SQLite table \"technicians\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tech_code",
-                    "type": "short_text",
-                    "label": "Tech Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "specialty",
-                    "type": "short_text",
-                    "label": "Specialty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "chair_label",
-                    "type": "short_text",
-                    "label": "Chair Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "commission_bps",
-                    "type": "number",
-                    "label": "Commission Bps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Technicians",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:technicians",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Technicians by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:technicians",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Technicians",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:technicians",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-152-nail-art-design-quotes-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payment_code": "payment_code",
-                        "estimate_id": "estimate_id",
-                        "client_id": "client_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "amount_cents": "amount_cents",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "paid_date": "paid_date",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_by": "voided_by",
-                        "voided_at": "voided_at",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_code",
-                    "type": "short_text",
-                    "label": "Payment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "estimate_id",
-                    "type": "linked_record",
-                    "label": "Estimate",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:estimates",
-                        "displayFieldIds": [
-                            "estimate_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "payment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-152-nail-art-design-quotes-app",
-            "name": "FL-152 · Nail Art Design Quotes & Appointment Timing",
-            "description": "Nail artists price removal, shape and design complexity separately using a ten-finger layout. Clients approve the look before the diary reserves time. A saved set can be repeated with individual changes and a revised estimate at the next appointment.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-152-nail-art-design-quotes-forms",
-            "name": "FL-152 · Nail Art Design Quotes & Appointment Timing Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-152 · Nail Art Design Quotes & Appointment Timing's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-152-nail-art-design-quotes-app",
-                "linkedSoftnAppId": "@packApp:fl-152-nail-art-design-quotes-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "options",
-                    "displayName": "Options",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "clients",
-                    "displayName": "Clients",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "sets",
-                    "displayName": "Sets",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "nails",
-                    "displayName": "Nails",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "estimates",
-                    "displayName": "Estimates",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "appointments",
-                    "displayName": "Appointments",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "technicians",
-                    "displayName": "Technicians",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_options",
-                    "kind": "chart",
-                    "name": "Total Options",
-                    "spec": {
-                        "formId": "@pack:options",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_options",
-                    "kind": "chart",
-                    "name": "Options by Category",
-                    "spec": {
-                        "formId": "@pack:options",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_clients",
-                    "kind": "chart",
-                    "name": "Total Clients",
-                    "spec": {
-                        "formId": "@pack:clients",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_clients",
-                    "kind": "chart",
-                    "name": "Clients by Status",
-                    "spec": {
-                        "formId": "@pack:clients",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_sets",
-                    "kind": "chart",
-                    "name": "Total Sets",
-                    "spec": {
-                        "formId": "@pack:sets",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_nails",
-                    "kind": "chart",
-                    "name": "Total Nails",
-                    "spec": {
-                        "formId": "@pack:nails",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Options",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:options",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Options by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:options",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Clients",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Clients by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Sets",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:sets",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Nails",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:nails",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "options",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "options",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "nails",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "nails",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "estimates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "estimates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "appointments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "appointments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "technicians",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "technicians",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "options",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "options",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "nails",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "nails",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "estimates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "estimates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "appointments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "appointments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "technicians",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "technicians",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-152-nail-art-design-quotes",
+    "name": "FL-152 · Nail Art Design Quotes & Appointment Timing (SoftN + Reports)",
+    "description": "Nail artists price removal, shape and design complexity separately using a ten-finger layout. Clients approve the look before the diary reserves time. A saved set can be repeated with individual changes and a revised estimate at the next appointment. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-152",
+      "FL-152",
+      "nail salon",
+      "manicure design",
+      "nail art",
+      "appointment timing",
+      "design quotes",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "options",
+      "title": "Options",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"options\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Options",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-152-nail-art-design-quotes-app",
+          "table": "options",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "option_code": "option_code",
+            "name": "name",
+            "category": "category",
+            "pricing_mode": "pricing_mode",
+            "tier_level": "tier_level",
+            "price_cents": "price_cents",
+            "product_cost_cents": "product_cost_cents",
+            "duration_min": "duration_min",
+            "swatch_hex": "swatch_hex",
+            "description": "description",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Options",
+          "description": "Read-only reporting view bound to SQLite table \"options\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "option_code",
+          "type": "short_text",
+          "label": "Option Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pricing_mode",
+          "type": "short_text",
+          "label": "Pricing Mode",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "tier_level",
+          "type": "number",
+          "label": "Tier Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "price_cents",
+          "type": "number",
+          "label": "Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "product_cost_cents",
+          "type": "number",
+          "label": "Product Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duration_min",
+          "type": "number",
+          "label": "Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "swatch_hex",
+          "type": "short_text",
+          "label": "Swatch Hex",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Options",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:options",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Options by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:options",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Options",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:options",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "clients",
+      "title": "Clients",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"clients\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Clients",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-152-nail-art-design-quotes-app",
+          "table": "clients",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "client_code": "client_code",
+            "name": "name",
+            "preferred_shape": "preferred_shape",
+            "nail_bed_notes": "nail_bed_notes",
+            "phone": "phone",
+            "email": "email",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Clients",
+          "description": "Read-only reporting view bound to SQLite table \"clients\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_code",
+          "type": "short_text",
+          "label": "Client Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "preferred_shape",
+          "type": "short_text",
+          "label": "Preferred Shape",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "nail_bed_notes",
+          "type": "long_text",
+          "label": "Nail Bed Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Clients",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Clients by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Clients",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:clients",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sets",
+      "title": "Sets",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sets\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sets",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-152-nail-art-design-quotes-app",
+          "table": "sets",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "set_code": "set_code",
+            "client_id": "client_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "title": "title",
+            "design_date": "design_date",
+            "repeated_from_set_id": "repeated_from_set_id",
+            "removal_option_id": "removal_option_id",
+            "base_service_option_id": "base_service_option_id",
+            "shape_option_id": "shape_option_id",
+            "finish_addon_option_id": "finish_addon_option_id",
+            "base_colour": "base_colour",
+            "inspiration_url": "inspiration_url",
+            "client_notes": "client_notes",
+            "internal_notes": "internal_notes",
+            "removal_price_cents": "removal_price_cents",
+            "removal_duration_min": "removal_duration_min",
+            "base_price_cents": "base_price_cents",
+            "base_duration_min": "base_duration_min",
+            "shape_price_cents": "shape_price_cents",
+            "shape_duration_min": "shape_duration_min",
+            "finish_addon_price_cents": "finish_addon_price_cents",
+            "finish_addon_duration_min": "finish_addon_duration_min",
+            "feature_nail_count": "feature_nail_count",
+            "feature_price_cents": "feature_price_cents",
+            "feature_duration_min": "feature_duration_min",
+            "total_price_cents": "total_price_cents",
+            "total_duration_min": "total_duration_min",
+            "total_product_cost_cents": "total_product_cost_cents",
+            "currency": "currency",
+            "status": "status",
+            "archived_from_status": "archived_from_status",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sets",
+          "description": "Read-only reporting view bound to SQLite table \"sets\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "set_code",
+          "type": "short_text",
+          "label": "Set Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "design_date",
+          "type": "date",
+          "label": "Design Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "repeated_from_set_id",
+          "type": "short_text",
+          "label": "Repeated From Set",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "removal_option_id",
+          "type": "short_text",
+          "label": "Removal Option",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_service_option_id",
+          "type": "short_text",
+          "label": "Base Service Option",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shape_option_id",
+          "type": "short_text",
+          "label": "Shape Option",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finish_addon_option_id",
+          "type": "short_text",
+          "label": "Finish Addon Option",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_colour",
+          "type": "short_text",
+          "label": "Base Colour",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspiration_url",
+          "type": "url",
+          "label": "Inspiration URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_notes",
+          "type": "long_text",
+          "label": "Client Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "removal_price_cents",
+          "type": "number",
+          "label": "Removal Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "removal_duration_min",
+          "type": "number",
+          "label": "Removal Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_price_cents",
+          "type": "number",
+          "label": "Base Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_duration_min",
+          "type": "number",
+          "label": "Base Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shape_price_cents",
+          "type": "number",
+          "label": "Shape Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shape_duration_min",
+          "type": "number",
+          "label": "Shape Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finish_addon_price_cents",
+          "type": "number",
+          "label": "Finish Addon Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finish_addon_duration_min",
+          "type": "number",
+          "label": "Finish Addon Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "feature_nail_count",
+          "type": "number",
+          "label": "Feature Nail Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "feature_price_cents",
+          "type": "number",
+          "label": "Feature Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "feature_duration_min",
+          "type": "number",
+          "label": "Feature Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_price_cents",
+          "type": "number",
+          "label": "Total Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_duration_min",
+          "type": "number",
+          "label": "Total Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_product_cost_cents",
+          "type": "number",
+          "label": "Total Product Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "currency",
+          "type": "short_text",
+          "label": "Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_from_status",
+          "type": "short_text",
+          "label": "Archived From Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sets",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sets by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sets",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sets",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sets",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "nails",
+      "title": "Nails",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"nails\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Nails",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-152-nail-art-design-quotes-app",
+          "table": "nails",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "set_id": "set_id",
+            "client_id": "client_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "finger_code": "finger_code",
+            "is_feature": "is_feature",
+            "design_option_id": "design_option_id",
+            "extra_addon_option_id": "extra_addon_option_id",
+            "colour_code": "colour_code",
+            "design_notes": "design_notes",
+            "nail_price_cents": "nail_price_cents",
+            "nail_duration_min": "nail_duration_min",
+            "nail_cost_cents": "nail_cost_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Nails",
+          "description": "Read-only reporting view bound to SQLite table \"nails\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "set_id",
+          "type": "linked_record",
+          "label": "Set",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sets",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finger_code",
+          "type": "short_text",
+          "label": "Finger Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_feature",
+          "type": "number",
+          "label": "Is Feature",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "design_option_id",
+          "type": "short_text",
+          "label": "Design Option",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extra_addon_option_id",
+          "type": "short_text",
+          "label": "Extra Addon Option",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "colour_code",
+          "type": "short_text",
+          "label": "Colour Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "design_notes",
+          "type": "long_text",
+          "label": "Design Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "nail_price_cents",
+          "type": "number",
+          "label": "Nail Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "nail_duration_min",
+          "type": "number",
+          "label": "Nail Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "nail_cost_cents",
+          "type": "number",
+          "label": "Nail Cost (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Nails",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:nails",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Nails",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:nails",
+                "titleField": "owner_user_id_snapshot",
+                "limit": 10,
+                "subtitleField": "finger_code"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "estimates",
+      "title": "Estimates",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"estimates\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Estimates",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-152-nail-art-design-quotes-app",
+          "table": "estimates",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "estimate_code": "estimate_code",
+            "set_id": "set_id",
+            "client_id": "client_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "revision_no": "revision_no",
+            "quote_date": "quote_date",
+            "valid_until": "valid_until",
+            "currency": "currency",
+            "base_subtotal_cents": "base_subtotal_cents",
+            "base_duration_min": "base_duration_min",
+            "feature_nail_count": "feature_nail_count",
+            "feature_price_cents": "feature_price_cents",
+            "feature_duration_min": "feature_duration_min",
+            "total_price_cents": "total_price_cents",
+            "total_duration_min": "total_duration_min",
+            "total_product_cost_cents": "total_product_cost_cents",
+            "deposit_required_cents": "deposit_required_cents",
+            "status": "status",
+            "approved_date": "approved_date",
+            "approved_by": "approved_by",
+            "revision_notes": "revision_notes",
+            "cancel_reason": "cancel_reason",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "recorded_by": "recorded_by",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Estimates",
+          "description": "Read-only reporting view bound to SQLite table \"estimates\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimate_code",
+          "type": "short_text",
+          "label": "Estimate Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "set_id",
+          "type": "linked_record",
+          "label": "Set",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sets",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revision_no",
+          "type": "number",
+          "label": "Revision No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_date",
+          "type": "date",
+          "label": "Quote Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "valid_until",
+          "type": "short_text",
+          "label": "Valid Until",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "currency",
+          "type": "short_text",
+          "label": "Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_subtotal_cents",
+          "type": "number",
+          "label": "Base Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_duration_min",
+          "type": "number",
+          "label": "Base Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "feature_nail_count",
+          "type": "number",
+          "label": "Feature Nail Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "feature_price_cents",
+          "type": "number",
+          "label": "Feature Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "feature_duration_min",
+          "type": "number",
+          "label": "Feature Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_price_cents",
+          "type": "number",
+          "label": "Total Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_duration_min",
+          "type": "number",
+          "label": "Total Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_product_cost_cents",
+          "type": "number",
+          "label": "Total Product Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_required_cents",
+          "type": "number",
+          "label": "Deposit Required (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_date",
+          "type": "date",
+          "label": "Approved Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_by",
+          "type": "short_text",
+          "label": "Approved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revision_notes",
+          "type": "long_text",
+          "label": "Revision Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Estimates",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:estimates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Estimates by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:estimates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Estimates",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:estimates",
+                "titleField": "estimate_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "appointments",
+      "title": "Appointments",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"appointments\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Appointments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-152-nail-art-design-quotes-app",
+          "table": "appointments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "appointment_code": "appointment_code",
+            "estimate_id": "estimate_id",
+            "set_id": "set_id",
+            "client_id": "client_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "technician_name": "technician_name",
+            "appointment_date": "appointment_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "duration_min": "duration_min",
+            "quoted_price_cents": "quoted_price_cents",
+            "feature_nail_count": "feature_nail_count",
+            "status": "status",
+            "completed_date": "completed_date",
+            "cancel_reason": "cancel_reason",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "recorded_by": "recorded_by",
+            "technician_id": "technician_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Appointments",
+          "description": "Read-only reporting view bound to SQLite table \"appointments\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "appointment_code",
+          "type": "short_text",
+          "label": "Appointment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "estimate_id",
+          "type": "linked_record",
+          "label": "Estimate",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:estimates",
+            "displayFieldIds": [
+              "estimate_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "set_id",
+          "type": "linked_record",
+          "label": "Set",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sets",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "technician_name",
+          "type": "short_text",
+          "label": "Technician Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "appointment_date",
+          "type": "date",
+          "label": "Appointment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duration_min",
+          "type": "number",
+          "label": "Duration Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quoted_price_cents",
+          "type": "number",
+          "label": "Quoted Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "feature_nail_count",
+          "type": "number",
+          "label": "Feature Nail Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "technician_id",
+          "type": "linked_record",
+          "label": "Technician",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:technicians",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Appointments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:appointments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Appointments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:appointments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Appointments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:appointments",
+                "titleField": "appointment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "technicians",
+      "title": "Technicians",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"technicians\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Technicians",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-152-nail-art-design-quotes-app",
+          "table": "technicians",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "tech_code": "tech_code",
+            "name": "name",
+            "specialty": "specialty",
+            "chair_label": "chair_label",
+            "commission_bps": "commission_bps",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Technicians",
+          "description": "Read-only reporting view bound to SQLite table \"technicians\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tech_code",
+          "type": "short_text",
+          "label": "Tech Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "specialty",
+          "type": "short_text",
+          "label": "Specialty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "chair_label",
+          "type": "short_text",
+          "label": "Chair Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "commission_bps",
+          "type": "number",
+          "label": "Commission Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Technicians",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:technicians",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Technicians by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:technicians",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Technicians",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:technicians",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-152 · Nail Art Design Quotes & Appointment Timing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-152-nail-art-design-quotes-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payment_code": "payment_code",
+            "estimate_id": "estimate_id",
+            "client_id": "client_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "amount_cents": "amount_cents",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "paid_date": "paid_date",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_by": "voided_by",
+            "voided_at": "voided_at",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-152 · Nail Art Design Quotes & Appointment Timing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-152 · Nail Art Design Quotes & Appointment Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_code",
+          "type": "short_text",
+          "label": "Payment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "estimate_id",
+          "type": "linked_record",
+          "label": "Estimate",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:estimates",
+            "displayFieldIds": [
+              "estimate_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "payment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-152-nail-art-design-quotes-app",
+      "name": "FL-152 · Nail Art Design Quotes & Appointment Timing",
+      "description": "Nail artists price removal, shape and design complexity separately using a ten-finger layout. Clients approve the look before the diary reserves time. A saved set can be repeated with individual changes and a revised estimate at the next appointment.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-152-nail-art-design-quotes-forms",
+      "name": "FL-152 · Nail Art Design Quotes & Appointment Timing Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-152 · Nail Art Design Quotes & Appointment Timing's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-152-nail-art-design-quotes-app",
+        "linkedSoftnAppId": "@packApp:fl-152-nail-art-design-quotes-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "options",
+          "displayName": "Options",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "clients",
+          "displayName": "Clients",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sets",
+          "displayName": "Sets",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "nails",
+          "displayName": "Nails",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "estimates",
+          "displayName": "Estimates",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "appointments",
+          "displayName": "Appointments",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "technicians",
+          "displayName": "Technicians",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_options",
+          "kind": "chart",
+          "name": "Total Options",
+          "spec": {
+            "formId": "@pack:options",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_options",
+          "kind": "chart",
+          "name": "Options by Category",
+          "spec": {
+            "formId": "@pack:options",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_clients",
+          "kind": "chart",
+          "name": "Total Clients",
+          "spec": {
+            "formId": "@pack:clients",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_clients",
+          "kind": "chart",
+          "name": "Clients by Status",
+          "spec": {
+            "formId": "@pack:clients",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_sets",
+          "kind": "chart",
+          "name": "Total Sets",
+          "spec": {
+            "formId": "@pack:sets",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_nails",
+          "kind": "chart",
+          "name": "Total Nails",
+          "spec": {
+            "formId": "@pack:nails",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Options",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:options",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Options by Category",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:options",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Clients",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Clients by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Sets",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Nails",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:nails",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "options",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "options",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "nails",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "nails",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "estimates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "estimates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "appointments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "appointments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "technicians",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "technicians",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "options",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "options",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "nails",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "nails",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "estimates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "estimates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "appointments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "appointments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "technicians",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "technicians",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

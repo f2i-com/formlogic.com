@@ -11,11 +11,11 @@
     "lost and found",
     "guest recovery"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-068-hotel-lost-property.softn",
-  "softnArchiveSha256": "f318b4fe60ab6a56376ba46d975eb73594d34429387dc62f6738e9e6e4b61e2c",
+  "softnArchiveSha256": "e7cb8c862778fc7f677a8a67dd75a8cd52b940c13af51ceaae05c03aa6c9dc11",
   "softnPackAppId": "fl-068-hotel-lost-property-app",
   "formsPackAppId": "fl-068-hotel-lost-property-forms",
   "priceCents": 0,
