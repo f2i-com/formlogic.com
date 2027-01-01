@@ -35,6 +35,8 @@ class MarketplaceSandboxService
     private const MAX_SESSIONS = 200;
     /** How long a preview waits for another visitor's to make the sample of the day. */
     private const DAY_SAMPLE_WAIT_SECONDS = 15;
+    /** Samples of the day kept for one app: today's for the time zones its visitors are in. */
+    private const MAX_DAY_SAMPLES = 12;
     /** Sessions one address holds at once: a busy office's, and a tenth of all there are. */
     private const MAX_SESSIONS_PER_ADDRESS = 20;
     /**
@@ -438,7 +440,7 @@ HTML;
      * @param array{demoAppId: string, dir: string, ...} $session
      * @param array<string, mixed> $catalog
      */
-    private function bringToDay(array $session, array $catalog, ?string $said, string $publicOrigin): void
+    private function bringToDay(array $session, array $catalog, ?string $said, ?string $zone, string $publicOrigin): void
     {
         if (empty($catalog['_bundledSoftnPack'])) return;
         $lock = @fopen($session['dir'] . '/day.lock', 'c');
@@ -450,7 +452,7 @@ HTML;
             if (!is_array($meta) || isset($meta['day'])) return;
             $day = self::visitorDay($said);
             try {
-                $sample = $this->sampleOfDay($session['demoAppId'], $catalog, $day, $publicOrigin);
+                $sample = $this->sampleOfDay($session['demoAppId'], $catalog, $day, $zone, $publicOrigin);
                 if ($sample !== null) {
                     $database = $session['dir'] . '/private/data/application.sqlite';
                     foreach (['-wal', '-shm'] as $part) {
@@ -475,20 +477,27 @@ HTML;
      * copied for the rest. Null when the template's own is of that day, or it has no sample.
      *
      * Kept by the server's day as well as the visitor's: an app that counts by the server's clock
-     * is a day further once that turns, while it is still the same day for the visitor.
+     * is a day further once that turns, while it is still the same day for the visitor. And by the
+     * time zone, for an app that keeps one for the business: it is set up in the visitor's.
      *
      * @param array<string, mixed> $catalog
      */
-    private function sampleOfDay(string $demoAppId, array $catalog, string $day, string $publicOrigin): ?string
+    private function sampleOfDay(string $demoAppId, array $catalog, string $day, ?string $zone, string $publicOrigin): ?string
     {
         $state = $this->templateState($demoAppId);
         $serverDay = gmdate('Y-m-d');
         if (!is_file($state) || trim((string) file_get_contents($state)) !== 'ready') return null;
-        if ($day === $serverDay && is_file($state . '-day') && trim((string) file_get_contents($state . '-day')) === $day) return null;
-        $plan = MarketplaceDemoPlan::fromPack((string) $catalog['slug'], $catalog['_archivePath'] ?? null);
-        if ($plan->seed === 'empty') return null;
+        $shared = MarketplaceDemoPlan::fromPack((string) $catalog['slug'], $catalog['_archivePath'] ?? null);
+        if ($shared->seed === 'empty') return null;
+        $keepsZone = $this->keepsTimeZone($demoAppId);
+        $plan = $keepsZone ? $shared->forZone($zone) : $shared;
+        $itsZone = $plan->defaults['timezone'];
+        // Its page counts the days by the business's clock, which this site or the pack may have named.
+        if ($keepsZone) $day = (new \DateTimeImmutable('now', new \DateTimeZone($itsZone)))->format('Y-m-d');
+        if ($itsZone === $shared->defaults['timezone'] && $day === $serverDay
+            && is_file($state . '-day') && trim((string) file_get_contents($state . '-day')) === $day) return null;
 
-        $sample = $state . '-' . $day . '-' . $serverDay . '.sqlite';
+        $sample = $state . '-' . $day . '-' . $serverDay . ($plan === $shared ? '' : '-' . strtr($itsZone, '/', '_')) . '.sqlite';
         if (is_file($sample)) return $sample;
         $lock = fopen($state . '-day.lock', 'c');
         if (!$lock) return null;
@@ -513,12 +522,18 @@ HTML;
                 'bodyBase64' => $method === 'GET' ? '' : base64_encode(json_encode((object) $input, JSON_THROW_ON_ERROR)),
             ] + $address, self::guestOwner($demoAppId));
             $name = (string) ($catalog['name'] ?? $catalog['slug']);
-            if ($this->fillWithSample($demoAppId, $send, $plan, $name) !== 'ready') return null;
+            if ($this->fillWithSample($demoAppId, $send, $plan, $name) !== 'ready') {
+                // Some apps know only a few zones: theirs is the template's then, on the visitor's day.
+                if ($plan === $shared || $this->fillWithSample($demoAppId, $send, $shared, $name) !== 'ready') return null;
+            }
             if ($plan->sessionSample) $this->checkSeedReply($send('/api/demo/load'), 'sample', true);
             // Its owner joins the team here, as in the template (openTemplate).
             $send('/api/team', [], 'GET');
             (new SqliteSnapshot())->snapshot($work . '/private/data/application.sqlite', $sample . '.new');
             $plan->verifyRows($sample . '.new');
+            $kept = glob($state . '-*.sqlite') ?: [];
+            usort($kept, static fn(string $a, string $b): int => (int) @filemtime($b) <=> (int) @filemtime($a));
+            foreach (array_slice($kept, self::MAX_DAY_SAMPLES - 1) as $oldest) @unlink($oldest);
             return rename($sample . '.new', $sample) ? $sample : null;
         } finally {
             if (is_file($sample . '.new')) unlink($sample . '.new');
@@ -526,6 +541,15 @@ HTML;
             flock($lock, LOCK_UN);
             fclose($lock);
         }
+    }
+
+    /** Whether the app's server reads a time zone: one that doesn't is the same in every zone. */
+    private function keepsTimeZone(string $demoAppId): bool
+    {
+        foreach ($this->native->project($demoAppId)['files'] ?? [] as $path => $text) {
+            if (is_string($text) && str_ends_with((string) $path, '.php') && str_contains($text, 'timezone')) return true;
+        }
+        return false;
     }
 
     private function checkSeedReply(array $response, string $stage, bool $required, bool $wizardSample = false): void
@@ -718,12 +742,12 @@ HTML;
 
     /**
      * Render a page or safe public asset inside the opaque-origin marketplace sandbox iframe.
-     * $day is the visitor's own, as the page that holds the frame says it (YYYY-MM-DD).
+     * $day (YYYY-MM-DD) and $zone are the visitor's own, as the page that holds the frame says them.
      *
      * @param array<string, mixed> $catalog
      * @return array{status: int, contentType: string, body: string, isHtml: bool}
      */
-    public function renderFrame(array $catalog, string $token, string $subPath, string $publicOrigin, ?string $day = null): array
+    public function renderFrame(array $catalog, string $token, string $subPath, string $publicOrigin, ?string $day = null, ?string $zone = null): array
     {
         $session = $this->verifySession($catalog, $token);
         $demoAppId = $session['demoAppId'];
@@ -749,7 +773,7 @@ HTML;
         }
 
         if ($cleanPath === '' || $cleanPath === 'index.html') {
-            $this->bringToDay($session, $catalog, $day, $publicOrigin);
+            $this->bringToDay($session, $catalog, $day, $zone, $publicOrigin);
         }
 
         // Mode A: Classic `.ui` + `.logic` — 100% server-side DOM rendering (zero source sent!)

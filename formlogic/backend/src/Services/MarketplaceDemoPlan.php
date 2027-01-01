@@ -63,6 +63,17 @@ final class MarketplaceDemoPlan
         'units' => 't', 'dateFormat' => 'DD/MM/YYYY',
     ];
 
+    /** Names a browser may still give a time zone, and today's for it. */
+    private const ZONES_RENAMED = [
+        'America/Buenos_Aires' => 'America/Argentina/Buenos_Aires', 'America/Catamarca' => 'America/Argentina/Catamarca',
+        'America/Cordoba' => 'America/Argentina/Cordoba', 'America/Godthab' => 'America/Nuuk',
+        'America/Indianapolis' => 'America/Indiana/Indianapolis', 'America/Jujuy' => 'America/Argentina/Jujuy',
+        'America/Louisville' => 'America/Kentucky/Louisville', 'America/Mendoza' => 'America/Argentina/Mendoza',
+        'Asia/Calcutta' => 'Asia/Kolkata', 'Asia/Katmandu' => 'Asia/Kathmandu', 'Asia/Rangoon' => 'Asia/Yangon',
+        'Asia/Saigon' => 'Asia/Ho_Chi_Minh', 'Atlantic/Faeroe' => 'Atlantic/Faroe', 'Europe/Kiev' => 'Europe/Kyiv',
+        'Pacific/Enderbury' => 'Pacific/Kanton', 'Pacific/Ponape' => 'Pacific/Pohnpei', 'Pacific/Truk' => 'Pacific/Chuuk',
+    ];
+
     /** @param array<string, string> $defaults @param array<string, int> $expectedRows */
     private function __construct(
         public readonly array $defaults,
@@ -75,6 +86,7 @@ final class MarketplaceDemoPlan
         public readonly bool $sessionSample,
         private readonly bool $seedApplianceCategories,
         private readonly bool $skipPhotoBoothStarterKits,
+        private readonly bool $zoneIsSet,
     ) {}
 
     public static function fromPack(string $slug, ?string $archive): self
@@ -101,7 +113,8 @@ final class MarketplaceDemoPlan
         $quarry = $slug === self::QUARRY;
         $declared = $demo['defaults'] ?? [];
         if (!is_array($declared)) throw new MarketplaceDemoFailure('configuration');
-        $defaults = $declared + ($quarry ? self::QUARRY_DEFAULTS : []) + $operator + ['currency' => 'USD', 'timezone' => 'UTC'];
+        $set = $declared + ($quarry ? self::QUARRY_DEFAULTS : []) + $operator;
+        $defaults = $set + ['currency' => 'USD', 'timezone' => 'UTC'];
         foreach ($defaults as $key => $value) {
             if (!is_string($value) || !match ($key) {
                 'currency' => in_array($value, ['AUD','NZD','USD','GBP','EUR','CAD','SGD','JPY','INR','CHF','ZAR'], true),
@@ -134,7 +147,27 @@ final class MarketplaceDemoPlan
             $wizardSample, $slug === 'fl-149-practice-room-bookings' && $seed !== 'empty',
             $wizardSample && $slug === 'fl-130-appliance-reuse-donation',
             $wizardSample && $slug === 'fl-197-photo-booth-hire',
+            isset($set['timezone']),
         );
+    }
+
+    /**
+     * The same plan in the visitor's time zone: an app that keeps one for the business counts its
+     * days and hours by it, and in UTC an Australian morning was yesterday evening. A zone the pack
+     * or this site names stays. Only for a visitor's copy: the shared template is one for everybody.
+     */
+    public function forZone(?string $said): self
+    {
+        if ($this->zoneIsSet || $said === null) return $this;
+        foreach ([$said, self::ZONES_RENAMED[$said] ?? ''] as $zone) {
+            if (!in_array($zone, \DateTimeZone::listIdentifiers(), true)) continue;
+            return new self(
+                ['timezone' => $zone] + $this->defaults, $this->seed, $this->expectedRows, $this->nameField, $this->setupVersion,
+                $this->setupPath, $this->wizardSample, $this->sessionSample, $this->seedApplianceCategories,
+                $this->skipPhotoBoothStarterKits, $this->zoneIsSet,
+            );
+        }
+        return $this;
     }
 
     public function revision(): string

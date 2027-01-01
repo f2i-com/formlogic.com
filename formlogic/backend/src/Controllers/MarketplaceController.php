@@ -478,8 +478,8 @@ class MarketplaceController
 
         try {
             $publicOrigin = McpOAuthService::publicOrigin($request);
-            $day = $request->getQueryParams()['day'] ?? null;
-            $rendered = $this->sandbox->renderFrame($catalog, $token, $subPath, $publicOrigin, is_string($day) ? $day : null);
+            ['day' => $day, 'zone' => $zone] = $request->getQueryParams() + ['day' => null, 'zone' => null];
+            $rendered = $this->sandbox->renderFrame($catalog, $token, $subPath, $publicOrigin, is_string($day) ? $day : null, is_string($zone) ? $zone : null);
             $demoApiPrefix = '/api/packs/catalog/' . rawurlencode($slug) . '/demo/';
             $framePrefix = $demoApiPrefix . 'frame/' . $token . '/';
             $policy = MarketplaceSandboxService::demoFramePolicy($publicOrigin, $framePrefix, $demoApiPrefix);

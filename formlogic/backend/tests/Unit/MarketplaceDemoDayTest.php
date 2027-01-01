@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace FormLogic\Tests\Unit;
 
+use FormLogic\Services\MarketplaceDemoPlan;
 use FormLogic\Services\MarketplaceSandboxService;
 use FormLogic\Services\NativeAppService;
 use PHPUnit\Framework\TestCase;
@@ -16,12 +17,17 @@ use PHPUnit\Framework\TestCase;
 final class MarketplaceDemoDayTest extends TestCase
 {
     private const APP = 'mkt_sbp_example';
-    private const CATALOG = ['slug' => 'example', 'name' => 'Example', 'demo_enabled' => 1, 'demo_app_id' => self::APP, '_bundledSoftnPack' => true];
+    private const CATALOG = ['slug' => 'example', 'name' => 'Example', 'demo_enabled' => 1, 'demo_app_id' => self::APP, '_bundledSoftnPack' => true, '_archivePath' => null];
 
     private string $root;
+    /** @var list<string> the time zone of each setup */
+    private array $setUpIn = [];
     /** @var list<array{string, string, ?string}> path, method and day of each call to the app's server */
     private array $calls = [];
     private int $sampleStatus = 200;
+    /** The app's own server code, and the time zones its setup takes: null is every one. */
+    private string $server = '<?php echo "{}";';
+    private ?array $zones = null;
 
     protected function setUp(): void
     {
@@ -68,6 +74,7 @@ final class MarketplaceDemoDayTest extends TestCase
         $native->method('project')->willReturn(['files' => [
             'manifest.json' => '{"name":"Example","main":"index.html","backend":{"runtime":"php","entry":"server/index.php"}}',
             'index.html' => '<!doctype html><html><head></head><body>Example</body></html>',
+            'server/index.php' => $this->server,
         ]]);
         $native->method('snapshotDatabase')->willReturnCallback(static function (string $app, string $to): array {
             self::write($to, 'template');
@@ -76,6 +83,10 @@ final class MarketplaceDemoDayTest extends TestCase
         $native->method('sandboxContainerRequest')->willReturnCallback(function (string $app, string $folder, array $request): array {
             $day = array_column($request['headers'], 1, 0)['x-local-day'] ?? null;
             $this->calls[] = [$request['path'], $request['method'], $day];
+            if ($request['path'] === '/api/setup') {
+                $this->setUpIn[] = $zone = json_decode(base64_decode($request['bodyBase64']), true)['timezone'];
+                if ($this->zones !== null && !in_array($zone, $this->zones, true)) return ['status' => 422, 'headers' => [], 'bodyBase64' => ''];
+            }
             if ($request['path'] === '/api/sample/load') {
                 if ($this->sampleStatus === 200) self::write($folder . '/application.sqlite', (string) $day);
                 return ['status' => $this->sampleStatus, 'headers' => [], 'bodyBase64' => base64_encode('{"ok":true}')];
@@ -85,9 +96,14 @@ final class MarketplaceDemoDayTest extends TestCase
         return new MarketplaceSandboxService($native, $this->root, 'demo-day-test-secret');
     }
 
-    private function open(MarketplaceSandboxService $sandbox, string $token, ?string $day): void
+    private function open(MarketplaceSandboxService $sandbox, string $token, ?string $day, ?string $zone = null): void
     {
-        self::assertSame(200, $sandbox->renderFrame(self::CATALOG, $token, '', 'https://forms.example.test', $day)['status']);
+        self::assertSame(200, $sandbox->renderFrame(self::CATALOG, $token, '', 'https://forms.example.test', $day, $zone)['status']);
+    }
+
+    private static function dayIn(string $zone): string
+    {
+        return (new \DateTimeImmutable('now', new \DateTimeZone($zone)))->format('Y-m-d');
     }
 
     public function testAVisitorSeesTheSampleOfTheirOwnDay(): void
@@ -168,6 +184,57 @@ final class MarketplaceDemoDayTest extends TestCase
         $token = $sandbox->createSession(self::CATALOG)['token'];
         $this->open($sandbox, $token, self::day(1));
         self::assertCount($calls, $this->calls);
+    }
+
+    public function testAnAppThatKeepsATimeZoneIsSetUpInTheVisitors(): void
+    {
+        $this->server = '<?php $zone = $settings["timezone"];';
+        $sandbox = $this->sandbox();
+        foreach (['Pacific/Kiritimati' => 'Pacific/Kiritimati', 'Asia/Calcutta' => 'Asia/Kolkata', 'Pacific/Pago_Pago' => 'Pacific/Pago_Pago'] as $said => $zone) {
+            $token = $sandbox->createSession(self::CATALOG)['token'];
+            $this->open($sandbox, $token, self::dayIn($said), $said);
+            self::assertSame([self::dayIn($zone)], $this->days($token));
+            self::assertSame($zone, end($this->setUpIn));
+        }
+        // The next one there takes the same; one whose zone is no zone keeps the template's.
+        foreach (['Pacific/Kiritimati', '../etc', ''] as $said) {
+            $token = $sandbox->createSession(self::CATALOG)['token'];
+            $this->open($sandbox, $token, self::day(1), $said);
+            self::assertSame([$said === 'Pacific/Kiritimati' ? self::dayIn($said) : 'template'], $this->days($token));
+        }
+        self::assertCount(3, $this->setUpIn);
+    }
+
+    public function testAnAppThatTakesOnlyItsOwnZonesStillHasItsSample(): void
+    {
+        $this->server = '<?php $zone = $settings["timezone"];';
+        $this->zones = ['UTC', 'Australia/Sydney'];
+        $sandbox = $this->sandbox();
+        $token = $sandbox->createSession(self::CATALOG)['token'];
+        $this->open($sandbox, $token, self::dayIn('Asia/Tokyo'), 'Asia/Tokyo');
+        self::assertSame(['Asia/Tokyo', 'UTC'], $this->setUpIn);
+        self::assertSame([self::dayIn('Asia/Tokyo')], $this->days($token));
+    }
+
+    public function testAnAppWithoutATimeZoneIsTheSameInEveryOne(): void
+    {
+        $sandbox = $this->sandbox();
+        foreach (['Asia/Tokyo', 'Australia/Sydney'] as $zone) {
+            $token = $sandbox->createSession(self::CATALOG)['token'];
+            $this->open($sandbox, $token, self::day(1), $zone);
+            self::assertSame([self::day(1)], $this->days($token));
+        }
+        self::assertSame(['UTC'], $this->setUpIn);
+    }
+
+    public function testAZoneThisSiteOrThePackNamesStays(): void
+    {
+        $named = MarketplaceDemoPlan::resolve('example', ['defaults' => ['timezone' => 'Australia/Perth']]);
+        self::assertSame('Australia/Perth', $named->forZone('Asia/Tokyo')->defaults['timezone']);
+        $open = MarketplaceDemoPlan::resolve('example', [], ['currency' => 'AUD']);
+        $there = $open->forZone('Asia/Tokyo');
+        self::assertSame(['Asia/Tokyo', 'AUD'], [$there->setup('Example')['timezone'], $there->setup('Example')['currency']]);
+        self::assertSame('UTC', $open->defaults['timezone']);
     }
 
     public function testADaysSamplesGoOnceItIsOver(): void

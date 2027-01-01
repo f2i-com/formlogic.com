@@ -59,7 +59,7 @@ describe('MarketplaceDemoFrame lifecycle', () => {
     vi.setSystemTime(new Date(2027, 0, 2, 23, 59));
     vi.spyOn(api, 'startMarketplaceDemo').mockResolvedValue({ data: session() });
     await mount(slug, true);
-    const opened = `/api/packs/catalog/${slug}/demo/frame/first/?day=2027-01-02`;
+    const opened = `/api/packs/catalog/${slug}/demo/frame/first/?day=2027-01-02&zone=`;
     expect(host.querySelector('iframe')?.getAttribute('src')).toContain(opened);
     vi.setSystemTime(new Date(2027, 0, 3, 0, 1));
     await mount(slug, true);
