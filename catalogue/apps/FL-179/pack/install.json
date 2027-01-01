@@ -1,2630 +1,2630 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-179-fishing-club-catch-log",
-        "name": "FL-179 · Fishing Club Catch & Competition Log (SoftN + Reports)",
-        "description": "Fishing clubs register entrants and approved competition categories. Members submit catches with photos and measurements. Judges accept, reject or query entries and publish a leaderboard that hides exact fishing locations and separates junior divisions. Includes the standalone SoftN v2 application plus 10 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-179",
-            "FL-179",
-            "angling",
-            "fishing tournament",
-            "catch log",
-            "leaderboard",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "species",
-            "title": "Species",
-            "icon": "Fish",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"species\" in FL-179 · Fishing Club Catch & Competition Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Species",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-179-fishing-club-catch-log-app",
-                    "table": "species",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "species_code": "species_code",
-                        "name": "name",
-                        "min_length_mm": "min_length_mm",
-                        "bag_limit": "bag_limit",
-                        "points_per_cm": "points_per_cm",
-                        "catch_and_release_bonus_pts": "catch_and_release_bonus_pts",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Species",
-                    "description": "Read-only reporting view bound to SQLite table \"species\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "species_code",
-                    "type": "short_text",
-                    "label": "Species Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "min_length_mm",
-                    "type": "number",
-                    "label": "Min Length Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bag_limit",
-                    "type": "number",
-                    "label": "Bag Limit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "points_per_cm",
-                    "type": "number",
-                    "label": "Points Per Cm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "catch_and_release_bonus_pts",
-                    "type": "number",
-                    "label": "Catch And Release Bonus Pts",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Species",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:species",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Species by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:species",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Species",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:species",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "events",
-            "title": "Events",
-            "icon": "Fish",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"events\" in FL-179 · Fishing Club Catch & Competition Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Events",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-179-fishing-club-catch-log-app",
-                    "table": "events",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "event_code": "event_code",
-                        "title": "title",
-                        "waterway": "waterway",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "entry_fee_cents": "entry_fee_cents",
-                        "rules_summary": "rules_summary",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "archived_from_status": "archived_from_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Events",
-                    "description": "Read-only reporting view bound to SQLite table \"events\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "event_code",
-                    "type": "short_text",
-                    "label": "Event Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "waterway",
-                    "type": "short_text",
-                    "label": "Waterway",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_date",
-                    "type": "date",
-                    "label": "End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_fee_cents",
-                    "type": "number",
-                    "label": "Entry Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rules_summary",
-                    "type": "long_text",
-                    "label": "Rules Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_from_status",
-                    "type": "short_text",
-                    "label": "Archived From Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Events",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:events",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Events by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:events",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Events",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:events",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "divisions",
-            "title": "Divisions",
-            "icon": "Fish",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"divisions\" in FL-179 · Fishing Club Catch & Competition Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Divisions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-179-fishing-club-catch-log-app",
-                    "table": "divisions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "event_id": "event_id",
-                        "division_code": "division_code",
-                        "name": "name",
-                        "age_group": "age_group",
-                        "is_junior": "is_junior",
-                        "scoring_mode": "scoring_mode",
-                        "max_counted_catches": "max_counted_catches",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Divisions",
-                    "description": "Read-only reporting view bound to SQLite table \"divisions\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "event_id",
-                    "type": "linked_record",
-                    "label": "Event",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:events",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "division_code",
-                    "type": "short_text",
-                    "label": "Division Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "age_group",
-                    "type": "short_text",
-                    "label": "Age Group",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_junior",
-                    "type": "number",
-                    "label": "Is Junior",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scoring_mode",
-                    "type": "short_text",
-                    "label": "Scoring Mode",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_counted_catches",
-                    "type": "number",
-                    "label": "Max Counted Catches",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Divisions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:divisions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Divisions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:divisions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Divisions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:divisions",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "anglers",
-            "title": "Anglers",
-            "icon": "Fish",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"anglers\" in FL-179 · Fishing Club Catch & Competition Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Anglers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-179-fishing-club-catch-log-app",
-                    "table": "anglers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "angler_code": "angler_code",
-                        "owner_user_id": "owner_user_id",
-                        "full_name": "full_name",
-                        "division_id": "division_id",
-                        "is_junior": "is_junior",
-                        "boat_name": "boat_name",
-                        "membership_no": "membership_no",
-                        "phone": "phone",
-                        "email": "email",
-                        "emergency_contact": "emergency_contact",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Anglers",
-                    "description": "Read-only reporting view bound to SQLite table \"anglers\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "angler_code",
-                    "type": "short_text",
-                    "label": "Angler Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "division_id",
-                    "type": "linked_record",
-                    "label": "Division",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:divisions",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "is_junior",
-                    "type": "number",
-                    "label": "Is Junior",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "boat_name",
-                    "type": "short_text",
-                    "label": "Boat Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "membership_no",
-                    "type": "short_text",
-                    "label": "Membership No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact",
-                    "type": "short_text",
-                    "label": "Emergency Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Anglers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:anglers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Anglers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:anglers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Anglers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:anglers",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "catches",
-            "title": "Catches",
-            "icon": "Fish",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"catches\" in FL-179 · Fishing Club Catch & Competition Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Catches",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-179-fishing-club-catch-log-app",
-                    "table": "catches",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "catch_code": "catch_code",
-                        "event_id": "event_id",
-                        "division_id": "division_id",
-                        "angler_id": "angler_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "species_id": "species_id",
-                        "catch_date": "catch_date",
-                        "catch_time": "catch_time",
-                        "length_mm": "length_mm",
-                        "weight_g": "weight_g",
-                        "points": "points",
-                        "released": "released",
-                        "is_undersize": "is_undersize",
-                        "zone_label": "zone_label",
-                        "exact_gps_coords": "exact_gps_coords",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "verified_at": "verified_at",
-                        "verified_decision_id": "verified_decision_id",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Catches",
-                    "description": "Read-only reporting view bound to SQLite table \"catches\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "catch_code",
-                    "type": "short_text",
-                    "label": "Catch Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "event_id",
-                    "type": "linked_record",
-                    "label": "Event",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:events",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "division_id",
-                    "type": "linked_record",
-                    "label": "Division",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:divisions",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "angler_id",
-                    "type": "linked_record",
-                    "label": "Angler",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:anglers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "species_id",
-                    "type": "linked_record",
-                    "label": "Species",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:species",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "catch_date",
-                    "type": "date",
-                    "label": "Catch Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "catch_time",
-                    "type": "time",
-                    "label": "Catch Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "length_mm",
-                    "type": "number",
-                    "label": "Length Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "weight_g",
-                    "type": "number",
-                    "label": "Weight G",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "points",
-                    "type": "number",
-                    "label": "Points",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released",
-                    "type": "number",
-                    "label": "Released",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_undersize",
-                    "type": "number",
-                    "label": "Is Undersize",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_label",
-                    "type": "short_text",
-                    "label": "Zone Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exact_gps_coords",
-                    "type": "short_text",
-                    "label": "Exact Gps Coords",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "verified_at",
-                    "type": "short_text",
-                    "label": "Verified At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "verified_decision_id",
-                    "type": "short_text",
-                    "label": "Verified Decision",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Catches",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:catches",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Catches by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:catches",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Catches",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:catches",
-                                "titleField": "catch_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "evidence",
-            "title": "Evidence",
-            "icon": "Fish",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"evidence\" in FL-179 · Fishing Club Catch & Competition Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Evidence",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-179-fishing-club-catch-log-app",
-                    "table": "evidence",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "catch_id": "catch_id",
-                        "angler_id": "angler_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "evidence_type": "evidence_type",
-                        "title": "title",
-                        "reference_code": "reference_code",
-                        "evidence_url": "evidence_url",
-                        "notes": "notes",
-                        "status": "status",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Evidence",
-                    "description": "Read-only reporting view bound to SQLite table \"evidence\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "catch_id",
-                    "type": "linked_record",
-                    "label": "Catch",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:catches",
-                        "displayFieldIds": [
-                            "catch_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "angler_id",
-                    "type": "linked_record",
-                    "label": "Angler",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:anglers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "evidence_type",
-                    "type": "long_text",
-                    "label": "Evidence Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_code",
-                    "type": "short_text",
-                    "label": "Reference Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "evidence_url",
-                    "type": "url",
-                    "label": "Evidence URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Evidence",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:evidence",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Evidence by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:evidence",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Evidence",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:evidence",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "decisions",
-            "title": "Decisions",
-            "icon": "Fish",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"decisions\" in FL-179 · Fishing Club Catch & Competition Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Decisions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-179-fishing-club-catch-log-app",
-                    "table": "decisions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "decision_code": "decision_code",
-                        "catch_id": "catch_id",
-                        "event_id": "event_id",
-                        "angler_id": "angler_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "decision": "decision",
-                        "comments": "comments",
-                        "decided_date": "decided_date",
-                        "decided_at": "decided_at",
-                        "decided_by_name": "decided_by_name",
-                        "decided_by_role": "decided_by_role",
-                        "snapshot_length_mm": "snapshot_length_mm",
-                        "snapshot_weight_g": "snapshot_weight_g",
-                        "snapshot_points": "snapshot_points",
-                        "snapshot_evidence_count": "snapshot_evidence_count"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Decisions",
-                    "description": "Read-only reporting view bound to SQLite table \"decisions\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision_code",
-                    "type": "short_text",
-                    "label": "Decision Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "catch_id",
-                    "type": "linked_record",
-                    "label": "Catch",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:catches",
-                        "displayFieldIds": [
-                            "catch_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "event_id",
-                    "type": "linked_record",
-                    "label": "Event",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:events",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "angler_id",
-                    "type": "linked_record",
-                    "label": "Angler",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:anglers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision",
-                    "type": "short_text",
-                    "label": "Decision",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "comments",
-                    "type": "short_text",
-                    "label": "Comments",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_date",
-                    "type": "date",
-                    "label": "Decided Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_at",
-                    "type": "short_text",
-                    "label": "Decided At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_by_name",
-                    "type": "short_text",
-                    "label": "Decided By Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_by_role",
-                    "type": "short_text",
-                    "label": "Decided By Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "snapshot_length_mm",
-                    "type": "number",
-                    "label": "Snapshot Length Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "snapshot_weight_g",
-                    "type": "number",
-                    "label": "Snapshot Weight G",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "snapshot_points",
-                    "type": "number",
-                    "label": "Snapshot Points",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "snapshot_evidence_count",
-                    "type": "number",
-                    "label": "Snapshot Evidence Count",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Decisions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:decisions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Decisions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:decisions",
-                                "titleField": "decision_code",
-                                "limit": 10,
-                                "subtitleField": "owner_user_id_snapshot"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "standings-publications",
-            "title": "Standings Publications",
-            "icon": "Fish",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"standings_publications\" in FL-179 · Fishing Club Catch & Competition Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Standings Publications",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-179-fishing-club-catch-log-app",
-                    "table": "standings_publications",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "publication_code": "publication_code",
-                        "event_id": "event_id",
-                        "verified_catch_count": "verified_catch_count",
-                        "published_by": "published_by",
-                        "published_date": "published_date",
-                        "notes": "notes",
-                        "snapshot_json": "snapshot_json"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Standings Publications",
-                    "description": "Read-only reporting view bound to SQLite table \"standings_publications\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "publication_code",
-                    "type": "short_text",
-                    "label": "Publication Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "event_id",
-                    "type": "linked_record",
-                    "label": "Event",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:events",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "verified_catch_count",
-                    "type": "number",
-                    "label": "Verified Catch Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "published_by",
-                    "type": "short_text",
-                    "label": "Published By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "published_date",
-                    "type": "date",
-                    "label": "Published Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "snapshot_json",
-                    "type": "long_text",
-                    "label": "Snapshot Json",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Standings Publications",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:standings-publications",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Standings Publications",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:standings-publications",
-                                "titleField": "publication_code",
-                                "limit": 10,
-                                "subtitleField": "verified_catch_count"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "published-entries",
-            "title": "Published Entries",
-            "icon": "Fish",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"published_entries\" in FL-179 · Fishing Club Catch & Competition Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Published Entries",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-179-fishing-club-catch-log-app",
-                    "table": "published_entries",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "publication_id": "publication_id",
-                        "event_id": "event_id",
-                        "division_id": "division_id",
-                        "angler_id": "angler_id",
-                        "catch_id": "catch_id",
-                        "points": "points",
-                        "length_mm": "length_mm",
-                        "weight_g": "weight_g"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Published Entries",
-                    "description": "Read-only reporting view bound to SQLite table \"published_entries\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "publication_id",
-                    "type": "linked_record",
-                    "label": "Publication",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:standings-publications",
-                        "displayFieldIds": [
-                            "publication_code",
-                            "verified_catch_count"
-                        ]
-                    }
-                },
-                {
-                    "id": "event_id",
-                    "type": "linked_record",
-                    "label": "Event",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:events",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "division_id",
-                    "type": "linked_record",
-                    "label": "Division",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:divisions",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "angler_id",
-                    "type": "linked_record",
-                    "label": "Angler",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:anglers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "catch_id",
-                    "type": "linked_record",
-                    "label": "Catch",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:catches",
-                        "displayFieldIds": [
-                            "catch_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "points",
-                    "type": "number",
-                    "label": "Points",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "length_mm",
-                    "type": "number",
-                    "label": "Length Mm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "weight_g",
-                    "type": "number",
-                    "label": "Weight G",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Published Entries",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:published-entries",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Published Entries",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:published-entries",
-                                "titleField": "points",
-                                "limit": 10,
-                                "subtitleField": "length_mm"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "entry-fees",
-            "title": "Entry Fees",
-            "icon": "Fish",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"entry_fees\" in FL-179 · Fishing Club Catch & Competition Log.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Entry Fees",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-179-fishing-club-catch-log-app",
-                    "table": "entry_fees",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "fee_code": "fee_code",
-                        "event_id": "event_id",
-                        "angler_id": "angler_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "amount_cents": "amount_cents",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "notes": "notes",
-                        "status": "status",
-                        "voided_at": "voided_at",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by",
-                        "voided_by": "voided_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Entry Fees",
-                    "description": "Read-only reporting view bound to SQLite table \"entry_fees\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_code",
-                    "type": "short_text",
-                    "label": "Fee Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "event_id",
-                    "type": "linked_record",
-                    "label": "Event",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:events",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "angler_id",
-                    "type": "linked_record",
-                    "label": "Angler",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:anglers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Entry Fees",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:entry-fees",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Entry Fees by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:entry-fees",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Entry Fees",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:entry-fees",
-                                "titleField": "fee_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-179-fishing-club-catch-log-app",
-            "name": "FL-179 · Fishing Club Catch & Competition Log",
-            "description": "Fishing clubs register entrants and approved competition categories. Members submit catches with photos and measurements. Judges accept, reject or query entries and publish a leaderboard that hides exact fishing locations and separates junior divisions.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-179-fishing-club-catch-log-forms",
-            "name": "FL-179 · Fishing Club Catch & Competition Log Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-179 · Fishing Club Catch & Competition Log's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-179-fishing-club-catch-log-app",
-                "linkedSoftnAppId": "@packApp:fl-179-fishing-club-catch-log-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "species",
-                    "displayName": "Species",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "events",
-                    "displayName": "Events",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "divisions",
-                    "displayName": "Divisions",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "anglers",
-                    "displayName": "Anglers",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "catches",
-                    "displayName": "Catches",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "evidence",
-                    "displayName": "Evidence",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "decisions",
-                    "displayName": "Decisions",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "standings-publications",
-                    "displayName": "Standings Publications",
-                    "sortOrder": 7,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "published-entries",
-                    "displayName": "Published Entries",
-                    "sortOrder": 8,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "entry-fees",
-                    "displayName": "Entry Fees",
-                    "sortOrder": 9,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_species",
-                    "kind": "chart",
-                    "name": "Total Species",
-                    "spec": {
-                        "formId": "@pack:species",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_species",
-                    "kind": "chart",
-                    "name": "Species by Status",
-                    "spec": {
-                        "formId": "@pack:species",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_events",
-                    "kind": "chart",
-                    "name": "Total Events",
-                    "spec": {
-                        "formId": "@pack:events",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_events",
-                    "kind": "chart",
-                    "name": "Events by Status",
-                    "spec": {
-                        "formId": "@pack:events",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_divisions",
-                    "kind": "chart",
-                    "name": "Total Divisions",
-                    "spec": {
-                        "formId": "@pack:divisions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_anglers",
-                    "kind": "chart",
-                    "name": "Total Anglers",
-                    "spec": {
-                        "formId": "@pack:anglers",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Species",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:species",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Species by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:species",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Events",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:events",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Events by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:events",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Divisions",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:divisions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Anglers",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:anglers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "species",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "species",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "events",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "events",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "divisions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "divisions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "anglers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "anglers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "catches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "catches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "evidence",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "evidence",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "decisions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "decisions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "standings-publications",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "standings-publications",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "published-entries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "published-entries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "entry-fees",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "entry-fees",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "species",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "species",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "events",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "events",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "divisions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "divisions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "anglers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "anglers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "catches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "catches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "evidence",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "evidence",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "decisions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "decisions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "standings-publications",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "standings-publications",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "published-entries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "published-entries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "entry-fees",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "entry-fees",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-179-fishing-club-catch-log",
+    "name": "FL-179 · Fishing Club Catch & Competition Log (SoftN + Reports)",
+    "description": "Fishing clubs register entrants and approved competition categories. Members submit catches with photos and measurements. Judges accept, reject or query entries and publish a leaderboard that hides exact fishing locations and separates junior divisions. Includes the standalone SoftN v2 application plus 10 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-179",
+      "FL-179",
+      "angling",
+      "fishing tournament",
+      "catch log",
+      "leaderboard",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "species",
+      "title": "Species",
+      "icon": "Fish",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"species\" in FL-179 · Fishing Club Catch & Competition Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Species",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-179-fishing-club-catch-log-app",
+          "table": "species",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "species_code": "species_code",
+            "name": "name",
+            "min_length_mm": "min_length_mm",
+            "bag_limit": "bag_limit",
+            "points_per_cm": "points_per_cm",
+            "catch_and_release_bonus_pts": "catch_and_release_bonus_pts",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Species",
+          "description": "Read-only reporting view bound to SQLite table \"species\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "species_code",
+          "type": "short_text",
+          "label": "Species Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "min_length_mm",
+          "type": "number",
+          "label": "Min Length Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bag_limit",
+          "type": "number",
+          "label": "Bag Limit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "points_per_cm",
+          "type": "number",
+          "label": "Points Per Cm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "catch_and_release_bonus_pts",
+          "type": "number",
+          "label": "Catch And Release Bonus Pts",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Species",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:species",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Species by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:species",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Species",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:species",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "events",
+      "title": "Events",
+      "icon": "Fish",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"events\" in FL-179 · Fishing Club Catch & Competition Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Events",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-179-fishing-club-catch-log-app",
+          "table": "events",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "event_code": "event_code",
+            "title": "title",
+            "waterway": "waterway",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "entry_fee_cents": "entry_fee_cents",
+            "rules_summary": "rules_summary",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "archived_from_status": "archived_from_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Events",
+          "description": "Read-only reporting view bound to SQLite table \"events\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "event_code",
+          "type": "short_text",
+          "label": "Event Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "waterway",
+          "type": "short_text",
+          "label": "Waterway",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "entry_fee_cents",
+          "type": "number",
+          "label": "Entry Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rules_summary",
+          "type": "long_text",
+          "label": "Rules Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_from_status",
+          "type": "short_text",
+          "label": "Archived From Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Events",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:events",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Events by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:events",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Events",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:events",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "divisions",
+      "title": "Divisions",
+      "icon": "Fish",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"divisions\" in FL-179 · Fishing Club Catch & Competition Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Divisions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-179-fishing-club-catch-log-app",
+          "table": "divisions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "event_id": "event_id",
+            "division_code": "division_code",
+            "name": "name",
+            "age_group": "age_group",
+            "is_junior": "is_junior",
+            "scoring_mode": "scoring_mode",
+            "max_counted_catches": "max_counted_catches",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Divisions",
+          "description": "Read-only reporting view bound to SQLite table \"divisions\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "event_id",
+          "type": "linked_record",
+          "label": "Event",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:events",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "division_code",
+          "type": "short_text",
+          "label": "Division Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "age_group",
+          "type": "short_text",
+          "label": "Age Group",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_junior",
+          "type": "number",
+          "label": "Is Junior",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scoring_mode",
+          "type": "short_text",
+          "label": "Scoring Mode",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_counted_catches",
+          "type": "number",
+          "label": "Max Counted Catches",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Divisions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:divisions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Divisions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:divisions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Divisions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:divisions",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "anglers",
+      "title": "Anglers",
+      "icon": "Fish",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"anglers\" in FL-179 · Fishing Club Catch & Competition Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Anglers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-179-fishing-club-catch-log-app",
+          "table": "anglers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "angler_code": "angler_code",
+            "owner_user_id": "owner_user_id",
+            "full_name": "full_name",
+            "division_id": "division_id",
+            "is_junior": "is_junior",
+            "boat_name": "boat_name",
+            "membership_no": "membership_no",
+            "phone": "phone",
+            "email": "email",
+            "emergency_contact": "emergency_contact",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Anglers",
+          "description": "Read-only reporting view bound to SQLite table \"anglers\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "angler_code",
+          "type": "short_text",
+          "label": "Angler Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "division_id",
+          "type": "linked_record",
+          "label": "Division",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:divisions",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "is_junior",
+          "type": "number",
+          "label": "Is Junior",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "boat_name",
+          "type": "short_text",
+          "label": "Boat Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "membership_no",
+          "type": "short_text",
+          "label": "Membership No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact",
+          "type": "short_text",
+          "label": "Emergency Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Anglers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:anglers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Anglers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:anglers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Anglers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:anglers",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "catches",
+      "title": "Catches",
+      "icon": "Fish",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"catches\" in FL-179 · Fishing Club Catch & Competition Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Catches",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-179-fishing-club-catch-log-app",
+          "table": "catches",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "catch_code": "catch_code",
+            "event_id": "event_id",
+            "division_id": "division_id",
+            "angler_id": "angler_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "species_id": "species_id",
+            "catch_date": "catch_date",
+            "catch_time": "catch_time",
+            "length_mm": "length_mm",
+            "weight_g": "weight_g",
+            "points": "points",
+            "released": "released",
+            "is_undersize": "is_undersize",
+            "zone_label": "zone_label",
+            "exact_gps_coords": "exact_gps_coords",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "verified_at": "verified_at",
+            "verified_decision_id": "verified_decision_id",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Catches",
+          "description": "Read-only reporting view bound to SQLite table \"catches\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "catch_code",
+          "type": "short_text",
+          "label": "Catch Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "event_id",
+          "type": "linked_record",
+          "label": "Event",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:events",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "division_id",
+          "type": "linked_record",
+          "label": "Division",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:divisions",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "angler_id",
+          "type": "linked_record",
+          "label": "Angler",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:anglers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "species_id",
+          "type": "linked_record",
+          "label": "Species",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:species",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "catch_date",
+          "type": "date",
+          "label": "Catch Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "catch_time",
+          "type": "time",
+          "label": "Catch Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "length_mm",
+          "type": "number",
+          "label": "Length Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "weight_g",
+          "type": "number",
+          "label": "Weight G",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "points",
+          "type": "number",
+          "label": "Points",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released",
+          "type": "number",
+          "label": "Released",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_undersize",
+          "type": "number",
+          "label": "Is Undersize",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "zone_label",
+          "type": "short_text",
+          "label": "Zone Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exact_gps_coords",
+          "type": "short_text",
+          "label": "Exact Gps Coords",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "verified_at",
+          "type": "short_text",
+          "label": "Verified At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "verified_decision_id",
+          "type": "short_text",
+          "label": "Verified Decision",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Catches",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:catches",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Catches by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:catches",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Catches",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:catches",
+                "titleField": "catch_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "evidence",
+      "title": "Evidence",
+      "icon": "Fish",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"evidence\" in FL-179 · Fishing Club Catch & Competition Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Evidence",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-179-fishing-club-catch-log-app",
+          "table": "evidence",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "catch_id": "catch_id",
+            "angler_id": "angler_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "evidence_type": "evidence_type",
+            "title": "title",
+            "reference_code": "reference_code",
+            "evidence_url": "evidence_url",
+            "notes": "notes",
+            "status": "status",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Evidence",
+          "description": "Read-only reporting view bound to SQLite table \"evidence\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "catch_id",
+          "type": "linked_record",
+          "label": "Catch",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:catches",
+            "displayFieldIds": [
+              "catch_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "angler_id",
+          "type": "linked_record",
+          "label": "Angler",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:anglers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_type",
+          "type": "long_text",
+          "label": "Evidence Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference_code",
+          "type": "short_text",
+          "label": "Reference Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_url",
+          "type": "url",
+          "label": "Evidence URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Evidence",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:evidence",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Evidence by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:evidence",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Evidence",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:evidence",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "decisions",
+      "title": "Decisions",
+      "icon": "Fish",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"decisions\" in FL-179 · Fishing Club Catch & Competition Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Decisions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-179-fishing-club-catch-log-app",
+          "table": "decisions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "decision_code": "decision_code",
+            "catch_id": "catch_id",
+            "event_id": "event_id",
+            "angler_id": "angler_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "decision": "decision",
+            "comments": "comments",
+            "decided_date": "decided_date",
+            "decided_at": "decided_at",
+            "decided_by_name": "decided_by_name",
+            "decided_by_role": "decided_by_role",
+            "snapshot_length_mm": "snapshot_length_mm",
+            "snapshot_weight_g": "snapshot_weight_g",
+            "snapshot_points": "snapshot_points",
+            "snapshot_evidence_count": "snapshot_evidence_count"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Decisions",
+          "description": "Read-only reporting view bound to SQLite table \"decisions\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_code",
+          "type": "short_text",
+          "label": "Decision Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "catch_id",
+          "type": "linked_record",
+          "label": "Catch",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:catches",
+            "displayFieldIds": [
+              "catch_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "event_id",
+          "type": "linked_record",
+          "label": "Event",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:events",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "angler_id",
+          "type": "linked_record",
+          "label": "Angler",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:anglers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision",
+          "type": "short_text",
+          "label": "Decision",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "comments",
+          "type": "short_text",
+          "label": "Comments",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_date",
+          "type": "date",
+          "label": "Decided Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "decided_at",
+          "type": "short_text",
+          "label": "Decided At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "decided_by_name",
+          "type": "short_text",
+          "label": "Decided By Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_by_role",
+          "type": "short_text",
+          "label": "Decided By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_length_mm",
+          "type": "number",
+          "label": "Snapshot Length Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_weight_g",
+          "type": "number",
+          "label": "Snapshot Weight G",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_points",
+          "type": "number",
+          "label": "Snapshot Points",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_evidence_count",
+          "type": "number",
+          "label": "Snapshot Evidence Count",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Decisions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:decisions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Decisions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:decisions",
+                "titleField": "decision_code",
+                "limit": 10,
+                "subtitleField": "owner_user_id_snapshot"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "standings-publications",
+      "title": "Standings Publications",
+      "icon": "Fish",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"standings_publications\" in FL-179 · Fishing Club Catch & Competition Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Standings Publications",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-179-fishing-club-catch-log-app",
+          "table": "standings_publications",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "publication_code": "publication_code",
+            "event_id": "event_id",
+            "verified_catch_count": "verified_catch_count",
+            "published_by": "published_by",
+            "published_date": "published_date",
+            "notes": "notes",
+            "snapshot_json": "snapshot_json"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Standings Publications",
+          "description": "Read-only reporting view bound to SQLite table \"standings_publications\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "publication_code",
+          "type": "short_text",
+          "label": "Publication Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "event_id",
+          "type": "linked_record",
+          "label": "Event",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:events",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "verified_catch_count",
+          "type": "number",
+          "label": "Verified Catch Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "published_by",
+          "type": "short_text",
+          "label": "Published By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "published_date",
+          "type": "date",
+          "label": "Published Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_json",
+          "type": "long_text",
+          "label": "Snapshot Json",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Standings Publications",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:standings-publications",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Standings Publications",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:standings-publications",
+                "titleField": "publication_code",
+                "limit": 10,
+                "subtitleField": "verified_catch_count"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "published-entries",
+      "title": "Published Entries",
+      "icon": "Fish",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"published_entries\" in FL-179 · Fishing Club Catch & Competition Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Published Entries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-179-fishing-club-catch-log-app",
+          "table": "published_entries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "publication_id": "publication_id",
+            "event_id": "event_id",
+            "division_id": "division_id",
+            "angler_id": "angler_id",
+            "catch_id": "catch_id",
+            "points": "points",
+            "length_mm": "length_mm",
+            "weight_g": "weight_g"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Published Entries",
+          "description": "Read-only reporting view bound to SQLite table \"published_entries\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "publication_id",
+          "type": "linked_record",
+          "label": "Publication",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:standings-publications",
+            "displayFieldIds": [
+              "publication_code",
+              "verified_catch_count"
+            ]
+          }
+        },
+        {
+          "id": "event_id",
+          "type": "linked_record",
+          "label": "Event",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:events",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "division_id",
+          "type": "linked_record",
+          "label": "Division",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:divisions",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "angler_id",
+          "type": "linked_record",
+          "label": "Angler",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:anglers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "catch_id",
+          "type": "linked_record",
+          "label": "Catch",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:catches",
+            "displayFieldIds": [
+              "catch_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "points",
+          "type": "number",
+          "label": "Points",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "length_mm",
+          "type": "number",
+          "label": "Length Mm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "weight_g",
+          "type": "number",
+          "label": "Weight G",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Published Entries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:published-entries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Published Entries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:published-entries",
+                "titleField": "points",
+                "limit": 10,
+                "subtitleField": "length_mm"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "entry-fees",
+      "title": "Entry Fees",
+      "icon": "Fish",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"entry_fees\" in FL-179 · Fishing Club Catch & Competition Log.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Entry Fees",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-179-fishing-club-catch-log-app",
+          "table": "entry_fees",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "fee_code": "fee_code",
+            "event_id": "event_id",
+            "angler_id": "angler_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "amount_cents": "amount_cents",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "notes": "notes",
+            "status": "status",
+            "voided_at": "voided_at",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by",
+            "voided_by": "voided_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-179 · Fishing Club Catch & Competition Log application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Entry Fees",
+          "description": "Read-only reporting view bound to SQLite table \"entry_fees\" in FL-179 · Fishing Club Catch & Competition Log. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_code",
+          "type": "short_text",
+          "label": "Fee Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "event_id",
+          "type": "linked_record",
+          "label": "Event",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:events",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "angler_id",
+          "type": "linked_record",
+          "label": "Angler",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:anglers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Entry Fees",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:entry-fees",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Entry Fees by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:entry-fees",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Entry Fees",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:entry-fees",
+                "titleField": "fee_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-179-fishing-club-catch-log-app",
+      "name": "FL-179 · Fishing Club Catch & Competition Log",
+      "description": "Fishing clubs register entrants and approved competition categories. Members submit catches with photos and measurements. Judges accept, reject or query entries and publish a leaderboard that hides exact fishing locations and separates junior divisions.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-179-fishing-club-catch-log-forms",
+      "name": "FL-179 · Fishing Club Catch & Competition Log Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-179 · Fishing Club Catch & Competition Log's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-179-fishing-club-catch-log-app",
+        "linkedSoftnAppId": "@packApp:fl-179-fishing-club-catch-log-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "species",
+          "displayName": "Species",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "events",
+          "displayName": "Events",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "divisions",
+          "displayName": "Divisions",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "anglers",
+          "displayName": "Anglers",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "catches",
+          "displayName": "Catches",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "evidence",
+          "displayName": "Evidence",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "decisions",
+          "displayName": "Decisions",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "standings-publications",
+          "displayName": "Standings Publications",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "published-entries",
+          "displayName": "Published Entries",
+          "sortOrder": 8,
+          "isVisible": true
+        },
+        {
+          "packFormId": "entry-fees",
+          "displayName": "Entry Fees",
+          "sortOrder": 9,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_species",
+          "kind": "chart",
+          "name": "Total Species",
+          "spec": {
+            "formId": "@pack:species",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_species",
+          "kind": "chart",
+          "name": "Species by Status",
+          "spec": {
+            "formId": "@pack:species",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_events",
+          "kind": "chart",
+          "name": "Total Events",
+          "spec": {
+            "formId": "@pack:events",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_events",
+          "kind": "chart",
+          "name": "Events by Status",
+          "spec": {
+            "formId": "@pack:events",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_divisions",
+          "kind": "chart",
+          "name": "Total Divisions",
+          "spec": {
+            "formId": "@pack:divisions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_anglers",
+          "kind": "chart",
+          "name": "Total Anglers",
+          "spec": {
+            "formId": "@pack:anglers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Species",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:species",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Species by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:species",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Events",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:events",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Events by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:events",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Divisions",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:divisions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Anglers",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:anglers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "species",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "species",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "events",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "events",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "divisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "divisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "anglers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "anglers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "catches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "catches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "standings-publications",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "standings-publications",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "published-entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "published-entries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "entry-fees",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "entry-fees",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "species",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "species",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "events",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "events",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "divisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "divisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "anglers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "anglers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "catches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "catches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "standings-publications",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "standings-publications",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "published-entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "published-entries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "entry-fees",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "entry-fees",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

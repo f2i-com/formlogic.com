@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-096-packaging-label-version-control.softn",
-  "softnArchiveSha256": "c3eb6157c000c5e03b560ee06919d61e00b403e44b86866e3fd2fc2f539dfc58",
+  "softnArchiveSha256": "1dbb1d3fe4b5bbb389c168ec27dae9cd296dc812a97bdc5862bc9b360e554245",
   "softnPackAppId": "fl-096-packaging-label-version-control-app",
   "formsPackAppId": "fl-096-packaging-label-version-control-forms",
   "priceCents": 0,

@@ -13,11 +13,11 @@
     "catch log",
     "leaderboard"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-179-fishing-club-catch-log.softn",
-  "softnArchiveSha256": "ccbd6136e812475ce43abce3c7bf4c6eb4dbc6418da066d52375d0badccfde9d",
+  "softnArchiveSha256": "5e317999ea4812c9c336bef0e2db51406d16789b9e708b7d9b4b56e029e9e269",
   "softnPackAppId": "fl-179-fishing-club-catch-log-app",
   "formsPackAppId": "fl-179-fishing-club-catch-log-forms",
   "priceCents": 0,

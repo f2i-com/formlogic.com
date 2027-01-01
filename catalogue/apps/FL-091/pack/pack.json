@@ -17,7 +17,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-091-factory-work-orders-routing.softn",
-  "softnArchiveSha256": "08e714b920410109714978b1279edc35f2b7d2dd3ceb5e41c497af755504e2e3",
+  "softnArchiveSha256": "fb092595cb706795daaad8257b69b00feff2c107caa193af637e47cc8a2ffc8b",
   "softnPackAppId": "fl-091-factory-work-orders-routing-app",
   "formsPackAppId": "fl-091-factory-work-orders-routing-forms",
   "priceCents": 0,

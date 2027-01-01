@@ -11,11 +11,11 @@
     "first article",
     "vendor samples"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-095-supplier-sample-spec-approval.softn",
-  "softnArchiveSha256": "595af23257319dc65347a68c98f2635ed237194049daf322d34929b9a9ec493c",
+  "softnArchiveSha256": "36d45e5fde3f7a767b57d1791b7fe65be174fb7df69ee183456f5dcb9c6e3c46",
   "softnPackAppId": "fl-095-supplier-sample-spec-approval-app",
   "formsPackAppId": "fl-095-supplier-sample-spec-approval-forms",
   "priceCents": 0,
