@@ -1,2169 +1,2169 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-186-community-garden-plots",
-        "name": "FL-186 · Community Garden Plot Allocation (SoftN + Reports)",
-        "description": "Community garden allotment desk featuring an interactive Garden Plot Map with independent half-plot (Half A / Half B) exclusivity so releasing one half-plot leaves the other member's allocation completely intact, a prioritisation Waiting List Queue with one-click full or half-bed allocation, full-bed split-release downsizing, seasonal renewals, communal working bee duties, manual plot fee & key deposit tracking, isolated Member Portal, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-186",
-            "FL-186",
-            "allotments",
-            "garden waiting list",
-            "community garden",
-            "plot allocation",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "periods",
-            "title": "Periods",
-            "icon": "Sprout",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"periods\" in FL-186 · Community Garden Plot Allocation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Periods",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-186-community-garden-plots-app",
-                    "table": "periods",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "period_code": "period_code",
-                        "name": "name",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "renewal_due_date": "renewal_due_date",
-                        "full_plot_fee_cents": "full_plot_fee_cents",
-                        "half_plot_fee_cents": "half_plot_fee_cents",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-186 · Community Garden Plot Allocation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Periods",
-                    "description": "Read-only reporting view bound to SQLite table \"periods\" in FL-186 · Community Garden Plot Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "period_code",
-                    "type": "short_text",
-                    "label": "Period Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_date",
-                    "type": "date",
-                    "label": "End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "renewal_due_date",
-                    "type": "date",
-                    "label": "Renewal Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "full_plot_fee_cents",
-                    "type": "number",
-                    "label": "Full Plot Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "half_plot_fee_cents",
-                    "type": "number",
-                    "label": "Half Plot Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Periods",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:periods",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Periods by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:periods",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Periods",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:periods",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "plots",
-            "title": "Plots",
-            "icon": "Sprout",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"plots\" in FL-186 · Community Garden Plot Allocation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Plots",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-186-community-garden-plots-app",
-                    "table": "plots",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "plot_code": "plot_code",
-                        "name": "name",
-                        "zone_name": "zone_name",
-                        "row_num": "row_num",
-                        "col_num": "col_num",
-                        "area_dm2": "area_dm2",
-                        "sun_exposure": "sun_exposure",
-                        "is_accessible_raised": "is_accessible_raised",
-                        "has_water_tap": "has_water_tap",
-                        "can_split": "can_split",
-                        "photo_url": "photo_url",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "soil_type": "soil_type"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-186 · Community Garden Plot Allocation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Plots",
-                    "description": "Read-only reporting view bound to SQLite table \"plots\" in FL-186 · Community Garden Plot Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "plot_code",
-                    "type": "short_text",
-                    "label": "Plot Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_name",
-                    "type": "short_text",
-                    "label": "Zone Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "row_num",
-                    "type": "number",
-                    "label": "Row Num",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "col_num",
-                    "type": "number",
-                    "label": "Col Num",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "area_dm2",
-                    "type": "number",
-                    "label": "Area Dm2",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sun_exposure",
-                    "type": "short_text",
-                    "label": "Sun Exposure",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_accessible_raised",
-                    "type": "number",
-                    "label": "Is Accessible Raised",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "has_water_tap",
-                    "type": "number",
-                    "label": "Has Water Tap",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "can_split",
-                    "type": "number",
-                    "label": "Can Split",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_url",
-                    "type": "url",
-                    "label": "Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "soil_type",
-                    "type": "short_text",
-                    "label": "Soil Type",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Plots",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:plots",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Plots by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:plots",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Plots",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:plots",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "members",
-            "title": "Members",
-            "icon": "Sprout",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"members\" in FL-186 · Community Garden Plot Allocation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Members",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-186-community-garden-plots-app",
-                    "table": "members",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "member_code": "member_code",
-                        "full_name": "full_name",
-                        "suburb": "suburb",
-                        "accessibility_needs": "accessibility_needs",
-                        "owner_user_id": "owner_user_id",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "emergency_contact": "emergency_contact",
-                        "profile_url": "profile_url",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-186 · Community Garden Plot Allocation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Members",
-                    "description": "Read-only reporting view bound to SQLite table \"members\" in FL-186 · Community Garden Plot Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "member_code",
-                    "type": "short_text",
-                    "label": "Member Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accessibility_needs",
-                    "type": "short_text",
-                    "label": "Accessibility Needs",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact",
-                    "type": "short_text",
-                    "label": "Emergency Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "profile_url",
-                    "type": "url",
-                    "label": "Profile URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Members",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:members",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Members by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:members",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Members",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:members",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "applications",
-            "title": "Applications",
-            "icon": "Sprout",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"applications\" in FL-186 · Community Garden Plot Allocation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Applications",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-186-community-garden-plots-app",
-                    "table": "applications",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "application_code": "application_code",
-                        "member_id": "member_id",
-                        "owner_user_id": "owner_user_id",
-                        "preferred_period_id": "preferred_period_id",
-                        "applied_date": "applied_date",
-                        "preferred_share": "preferred_share",
-                        "needs_accessible_bed": "needs_accessible_bed",
-                        "preferred_zone": "preferred_zone",
-                        "priority_rank": "priority_rank",
-                        "allocated_allocation_id": "allocated_allocation_id",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-186 · Community Garden Plot Allocation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Applications",
-                    "description": "Read-only reporting view bound to SQLite table \"applications\" in FL-186 · Community Garden Plot Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "application_code",
-                    "type": "short_text",
-                    "label": "Application Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "member_id",
-                    "type": "linked_record",
-                    "label": "Member",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:members",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_period_id",
-                    "type": "short_text",
-                    "label": "Preferred Period",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "applied_date",
-                    "type": "date",
-                    "label": "Applied Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_share",
-                    "type": "short_text",
-                    "label": "Preferred Share",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "needs_accessible_bed",
-                    "type": "number",
-                    "label": "Needs Accessible Bed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_zone",
-                    "type": "short_text",
-                    "label": "Preferred Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "priority_rank",
-                    "type": "number",
-                    "label": "Priority Rank",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "allocated_allocation_id",
-                    "type": "short_text",
-                    "label": "Allocated Allocation",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Applications",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:applications",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Applications by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:applications",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Applications",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:applications",
-                                "titleField": "application_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "allocations",
-            "title": "Allocations",
-            "icon": "Sprout",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in FL-186 · Community Garden Plot Allocation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Allocations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-186-community-garden-plots-app",
-                    "table": "allocations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "allocation_code": "allocation_code",
-                        "period_id": "period_id",
-                        "plot_id": "plot_id",
-                        "member_id": "member_id",
-                        "owner_user_id": "owner_user_id",
-                        "application_id": "application_id",
-                        "renewed_from_allocation_id": "renewed_from_allocation_id",
-                        "allocation_share": "allocation_share",
-                        "allocated_area_dm2": "allocated_area_dm2",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "released_date": "released_date",
-                        "release_reason": "release_reason",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "last_renewed_at": "last_renewed_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-186 · Community Garden Plot Allocation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Allocations",
-                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in FL-186 · Community Garden Plot Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "allocation_code",
-                    "type": "short_text",
-                    "label": "Allocation Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "period_id",
-                    "type": "linked_record",
-                    "label": "Period",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:periods",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "plot_id",
-                    "type": "linked_record",
-                    "label": "Plot",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:plots",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "member_id",
-                    "type": "linked_record",
-                    "label": "Member",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:members",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "application_id",
-                    "type": "linked_record",
-                    "label": "Application",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:applications",
-                        "displayFieldIds": [
-                            "application_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "renewed_from_allocation_id",
-                    "type": "short_text",
-                    "label": "Renewed From Allocation",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "allocation_share",
-                    "type": "short_text",
-                    "label": "Allocation Share",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "allocated_area_dm2",
-                    "type": "number",
-                    "label": "Allocated Area Dm2",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_date",
-                    "type": "date",
-                    "label": "End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "released_date",
-                    "type": "date",
-                    "label": "Released Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "release_reason",
-                    "type": "long_text",
-                    "label": "Release Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_renewed_at",
-                    "type": "short_text",
-                    "label": "Last Renewed At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Allocations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:allocations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Allocations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:allocations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Allocations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:allocations",
-                                "titleField": "allocation_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "duties",
-            "title": "Duties",
-            "icon": "Sprout",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"duties\" in FL-186 · Community Garden Plot Allocation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Duties",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-186-community-garden-plots-app",
-                    "table": "duties",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "duty_code": "duty_code",
-                        "period_id": "period_id",
-                        "member_id": "member_id",
-                        "owner_user_id": "owner_user_id",
-                        "plot_id": "plot_id",
-                        "title": "title",
-                        "duty_type": "duty_type",
-                        "scheduled_date": "scheduled_date",
-                        "duration_mins": "duration_mins",
-                        "completed_date": "completed_date",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-186 · Community Garden Plot Allocation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Duties",
-                    "description": "Read-only reporting view bound to SQLite table \"duties\" in FL-186 · Community Garden Plot Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duty_code",
-                    "type": "short_text",
-                    "label": "Duty Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "period_id",
-                    "type": "linked_record",
-                    "label": "Period",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:periods",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "member_id",
-                    "type": "linked_record",
-                    "label": "Member",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:members",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "plot_id",
-                    "type": "linked_record",
-                    "label": "Plot",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:plots",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "duty_type",
-                    "type": "short_text",
-                    "label": "Duty Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scheduled_date",
-                    "type": "date",
-                    "label": "Scheduled Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_mins",
-                    "type": "number",
-                    "label": "Duration Mins",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Duties",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:duties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Duties by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:duties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Duties",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:duties",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "plot-fees",
-            "title": "Plot Fees",
-            "icon": "Sprout",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"plot_fees\" in FL-186 · Community Garden Plot Allocation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Plot Fees",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-186-community-garden-plots-app",
-                    "table": "plot_fees",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "fee_code": "fee_code",
-                        "period_id": "period_id",
-                        "allocation_id": "allocation_id",
-                        "member_id": "member_id",
-                        "owner_user_id": "owner_user_id",
-                        "fee_type": "fee_type",
-                        "fee_date": "fee_date",
-                        "due_date": "due_date",
-                        "amount_cents": "amount_cents",
-                        "paid_cents": "paid_cents",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "bank_remittance_notes": "bank_remittance_notes",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "void_reason": "void_reason",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-186 · Community Garden Plot Allocation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Plot Fees",
-                    "description": "Read-only reporting view bound to SQLite table \"plot_fees\" in FL-186 · Community Garden Plot Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_code",
-                    "type": "short_text",
-                    "label": "Fee Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "period_id",
-                    "type": "linked_record",
-                    "label": "Period",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:periods",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "allocation_id",
-                    "type": "linked_record",
-                    "label": "Allocation",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:allocations",
-                        "displayFieldIds": [
-                            "allocation_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "member_id",
-                    "type": "linked_record",
-                    "label": "Member",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:members",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_type",
-                    "type": "short_text",
-                    "label": "Fee Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_date",
-                    "type": "date",
-                    "label": "Fee Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_remittance_notes",
-                    "type": "long_text",
-                    "label": "Bank Remittance Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Plot Fees",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:plot-fees",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Plot Fees by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:plot-fees",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Plot Fees",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:plot-fees",
-                                "titleField": "fee_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-186-community-garden-plots-app",
-            "name": "FL-186 · Community Garden Plot Allocation",
-            "description": "Community garden allotment desk featuring an interactive Garden Plot Map with independent half-plot (Half A / Half B) exclusivity so releasing one half-plot leaves the other member's allocation completely intact, a prioritisation Waiting List Queue with one-click full or half-bed allocation, full-bed split-release downsizing, seasonal renewals, communal working bee duties, manual plot fee & key deposit tracking, isolated Member Portal, and formula-safe CSV exports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-186-community-garden-plots-forms",
-            "name": "FL-186 · Community Garden Plot Allocation Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-186 · Community Garden Plot Allocation's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-186-community-garden-plots-app",
-                "linkedSoftnAppId": "@packApp:fl-186-community-garden-plots-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "periods",
-                    "displayName": "Periods",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "plots",
-                    "displayName": "Plots",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "members",
-                    "displayName": "Members",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "applications",
-                    "displayName": "Applications",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "allocations",
-                    "displayName": "Allocations",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "duties",
-                    "displayName": "Duties",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "plot-fees",
-                    "displayName": "Plot Fees",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_periods",
-                    "kind": "chart",
-                    "name": "Total Periods",
-                    "spec": {
-                        "formId": "@pack:periods",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_periods",
-                    "kind": "chart",
-                    "name": "Periods by Status",
-                    "spec": {
-                        "formId": "@pack:periods",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_plots",
-                    "kind": "chart",
-                    "name": "Total Plots",
-                    "spec": {
-                        "formId": "@pack:plots",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_plots",
-                    "kind": "chart",
-                    "name": "Plots by Status",
-                    "spec": {
-                        "formId": "@pack:plots",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_members",
-                    "kind": "chart",
-                    "name": "Total Members",
-                    "spec": {
-                        "formId": "@pack:members",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_applications",
-                    "kind": "chart",
-                    "name": "Total Applications",
-                    "spec": {
-                        "formId": "@pack:applications",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Periods",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:periods",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Periods by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:periods",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Plots",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:plots",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Plots by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:plots",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Members",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:members",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Applications",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:applications",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "periods",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "periods",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "plots",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "plots",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "applications",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "applications",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "duties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "duties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "plot-fees",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "plot-fees",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "periods",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "periods",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "plots",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "plots",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "applications",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "applications",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "duties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "duties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "plot-fees",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "plot-fees",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-186-community-garden-plots",
+    "name": "FL-186 · Community Garden Plot Allocation (SoftN + Reports)",
+    "description": "Community garden allotment desk featuring an interactive Garden Plot Map with independent half-plot (Half A / Half B) exclusivity so releasing one half-plot leaves the other member's allocation completely intact, a prioritisation Waiting List Queue with one-click full or half-bed allocation, full-bed split-release downsizing, seasonal renewals, communal working bee duties, manual plot fee & key deposit tracking, isolated Member Portal, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-186",
+      "FL-186",
+      "allotments",
+      "garden waiting list",
+      "community garden",
+      "plot allocation",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "periods",
+      "title": "Periods",
+      "icon": "Sprout",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"periods\" in FL-186 · Community Garden Plot Allocation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Periods",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-186-community-garden-plots-app",
+          "table": "periods",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "period_code": "period_code",
+            "name": "name",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "renewal_due_date": "renewal_due_date",
+            "full_plot_fee_cents": "full_plot_fee_cents",
+            "half_plot_fee_cents": "half_plot_fee_cents",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-186 · Community Garden Plot Allocation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Periods",
+          "description": "Read-only reporting view bound to SQLite table \"periods\" in FL-186 · Community Garden Plot Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_code",
+          "type": "short_text",
+          "label": "Period Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "renewal_due_date",
+          "type": "date",
+          "label": "Renewal Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "full_plot_fee_cents",
+          "type": "number",
+          "label": "Full Plot Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "half_plot_fee_cents",
+          "type": "number",
+          "label": "Half Plot Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Periods",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Periods by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Periods",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:periods",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "plots",
+      "title": "Plots",
+      "icon": "Sprout",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"plots\" in FL-186 · Community Garden Plot Allocation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Plots",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-186-community-garden-plots-app",
+          "table": "plots",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "plot_code": "plot_code",
+            "name": "name",
+            "zone_name": "zone_name",
+            "row_num": "row_num",
+            "col_num": "col_num",
+            "area_dm2": "area_dm2",
+            "sun_exposure": "sun_exposure",
+            "is_accessible_raised": "is_accessible_raised",
+            "has_water_tap": "has_water_tap",
+            "can_split": "can_split",
+            "photo_url": "photo_url",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "soil_type": "soil_type"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-186 · Community Garden Plot Allocation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Plots",
+          "description": "Read-only reporting view bound to SQLite table \"plots\" in FL-186 · Community Garden Plot Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "plot_code",
+          "type": "short_text",
+          "label": "Plot Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "zone_name",
+          "type": "short_text",
+          "label": "Zone Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "row_num",
+          "type": "number",
+          "label": "Row Num",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "col_num",
+          "type": "number",
+          "label": "Col Num",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "area_dm2",
+          "type": "number",
+          "label": "Area Dm2",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sun_exposure",
+          "type": "short_text",
+          "label": "Sun Exposure",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_accessible_raised",
+          "type": "number",
+          "label": "Is Accessible Raised",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "has_water_tap",
+          "type": "number",
+          "label": "Has Water Tap",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "can_split",
+          "type": "number",
+          "label": "Can Split",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "soil_type",
+          "type": "short_text",
+          "label": "Soil Type",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Plots",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:plots",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Plots by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:plots",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Plots",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:plots",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "members",
+      "title": "Members",
+      "icon": "Sprout",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"members\" in FL-186 · Community Garden Plot Allocation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Members",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-186-community-garden-plots-app",
+          "table": "members",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "member_code": "member_code",
+            "full_name": "full_name",
+            "suburb": "suburb",
+            "accessibility_needs": "accessibility_needs",
+            "owner_user_id": "owner_user_id",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "emergency_contact": "emergency_contact",
+            "profile_url": "profile_url",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-186 · Community Garden Plot Allocation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Members",
+          "description": "Read-only reporting view bound to SQLite table \"members\" in FL-186 · Community Garden Plot Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "member_code",
+          "type": "short_text",
+          "label": "Member Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accessibility_needs",
+          "type": "short_text",
+          "label": "Accessibility Needs",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact",
+          "type": "short_text",
+          "label": "Emergency Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "profile_url",
+          "type": "url",
+          "label": "Profile URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Members",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Members by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Members",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:members",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "applications",
+      "title": "Applications",
+      "icon": "Sprout",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"applications\" in FL-186 · Community Garden Plot Allocation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Applications",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-186-community-garden-plots-app",
+          "table": "applications",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "application_code": "application_code",
+            "member_id": "member_id",
+            "owner_user_id": "owner_user_id",
+            "preferred_period_id": "preferred_period_id",
+            "applied_date": "applied_date",
+            "preferred_share": "preferred_share",
+            "needs_accessible_bed": "needs_accessible_bed",
+            "preferred_zone": "preferred_zone",
+            "priority_rank": "priority_rank",
+            "allocated_allocation_id": "allocated_allocation_id",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-186 · Community Garden Plot Allocation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Applications",
+          "description": "Read-only reporting view bound to SQLite table \"applications\" in FL-186 · Community Garden Plot Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "application_code",
+          "type": "short_text",
+          "label": "Application Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "member_id",
+          "type": "linked_record",
+          "label": "Member",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:members",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preferred_period_id",
+          "type": "short_text",
+          "label": "Preferred Period",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "applied_date",
+          "type": "date",
+          "label": "Applied Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "preferred_share",
+          "type": "short_text",
+          "label": "Preferred Share",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "needs_accessible_bed",
+          "type": "number",
+          "label": "Needs Accessible Bed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preferred_zone",
+          "type": "short_text",
+          "label": "Preferred Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "priority_rank",
+          "type": "number",
+          "label": "Priority Rank",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "allocated_allocation_id",
+          "type": "short_text",
+          "label": "Allocated Allocation",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Applications",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:applications",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Applications by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:applications",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Applications",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:applications",
+                "titleField": "application_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "allocations",
+      "title": "Allocations",
+      "icon": "Sprout",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in FL-186 · Community Garden Plot Allocation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Allocations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-186-community-garden-plots-app",
+          "table": "allocations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "allocation_code": "allocation_code",
+            "period_id": "period_id",
+            "plot_id": "plot_id",
+            "member_id": "member_id",
+            "owner_user_id": "owner_user_id",
+            "application_id": "application_id",
+            "renewed_from_allocation_id": "renewed_from_allocation_id",
+            "allocation_share": "allocation_share",
+            "allocated_area_dm2": "allocated_area_dm2",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "released_date": "released_date",
+            "release_reason": "release_reason",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "last_renewed_at": "last_renewed_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-186 · Community Garden Plot Allocation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Allocations",
+          "description": "Read-only reporting view bound to SQLite table \"allocations\" in FL-186 · Community Garden Plot Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "allocation_code",
+          "type": "short_text",
+          "label": "Allocation Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "plot_id",
+          "type": "linked_record",
+          "label": "Plot",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:plots",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "member_id",
+          "type": "linked_record",
+          "label": "Member",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:members",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "application_id",
+          "type": "linked_record",
+          "label": "Application",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:applications",
+            "displayFieldIds": [
+              "application_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "renewed_from_allocation_id",
+          "type": "short_text",
+          "label": "Renewed From Allocation",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "allocation_share",
+          "type": "short_text",
+          "label": "Allocation Share",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "allocated_area_dm2",
+          "type": "number",
+          "label": "Allocated Area Dm2",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "released_date",
+          "type": "date",
+          "label": "Released Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "release_reason",
+          "type": "long_text",
+          "label": "Release Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_renewed_at",
+          "type": "short_text",
+          "label": "Last Renewed At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Allocations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:allocations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Allocations by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:allocations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Allocations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:allocations",
+                "titleField": "allocation_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "duties",
+      "title": "Duties",
+      "icon": "Sprout",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"duties\" in FL-186 · Community Garden Plot Allocation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Duties",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-186-community-garden-plots-app",
+          "table": "duties",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "duty_code": "duty_code",
+            "period_id": "period_id",
+            "member_id": "member_id",
+            "owner_user_id": "owner_user_id",
+            "plot_id": "plot_id",
+            "title": "title",
+            "duty_type": "duty_type",
+            "scheduled_date": "scheduled_date",
+            "duration_mins": "duration_mins",
+            "completed_date": "completed_date",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-186 · Community Garden Plot Allocation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Duties",
+          "description": "Read-only reporting view bound to SQLite table \"duties\" in FL-186 · Community Garden Plot Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duty_code",
+          "type": "short_text",
+          "label": "Duty Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "member_id",
+          "type": "linked_record",
+          "label": "Member",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:members",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "plot_id",
+          "type": "linked_record",
+          "label": "Plot",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:plots",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duty_type",
+          "type": "short_text",
+          "label": "Duty Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_date",
+          "type": "date",
+          "label": "Scheduled Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duration_mins",
+          "type": "number",
+          "label": "Duration Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Duties",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:duties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Duties by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:duties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Duties",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:duties",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "plot-fees",
+      "title": "Plot Fees",
+      "icon": "Sprout",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"plot_fees\" in FL-186 · Community Garden Plot Allocation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Plot Fees",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-186-community-garden-plots-app",
+          "table": "plot_fees",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "fee_code": "fee_code",
+            "period_id": "period_id",
+            "allocation_id": "allocation_id",
+            "member_id": "member_id",
+            "owner_user_id": "owner_user_id",
+            "fee_type": "fee_type",
+            "fee_date": "fee_date",
+            "due_date": "due_date",
+            "amount_cents": "amount_cents",
+            "paid_cents": "paid_cents",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "bank_remittance_notes": "bank_remittance_notes",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "void_reason": "void_reason",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-186 · Community Garden Plot Allocation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Plot Fees",
+          "description": "Read-only reporting view bound to SQLite table \"plot_fees\" in FL-186 · Community Garden Plot Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_code",
+          "type": "short_text",
+          "label": "Fee Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "allocation_id",
+          "type": "linked_record",
+          "label": "Allocation",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:allocations",
+            "displayFieldIds": [
+              "allocation_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "member_id",
+          "type": "linked_record",
+          "label": "Member",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:members",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_type",
+          "type": "short_text",
+          "label": "Fee Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_date",
+          "type": "date",
+          "label": "Fee Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_remittance_notes",
+          "type": "long_text",
+          "label": "Bank Remittance Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Plot Fees",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:plot-fees",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Plot Fees by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:plot-fees",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Plot Fees",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:plot-fees",
+                "titleField": "fee_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-186-community-garden-plots-app",
+      "name": "FL-186 · Community Garden Plot Allocation",
+      "description": "Community garden allotment desk featuring an interactive Garden Plot Map with independent half-plot (Half A / Half B) exclusivity so releasing one half-plot leaves the other member's allocation completely intact, a prioritisation Waiting List Queue with one-click full or half-bed allocation, full-bed split-release downsizing, seasonal renewals, communal working bee duties, manual plot fee & key deposit tracking, isolated Member Portal, and formula-safe CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-186-community-garden-plots-forms",
+      "name": "FL-186 · Community Garden Plot Allocation Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-186 · Community Garden Plot Allocation's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-186-community-garden-plots-app",
+        "linkedSoftnAppId": "@packApp:fl-186-community-garden-plots-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "periods",
+          "displayName": "Periods",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "plots",
+          "displayName": "Plots",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "members",
+          "displayName": "Members",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "applications",
+          "displayName": "Applications",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "allocations",
+          "displayName": "Allocations",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "duties",
+          "displayName": "Duties",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "plot-fees",
+          "displayName": "Plot Fees",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_periods",
+          "kind": "chart",
+          "name": "Total Periods",
+          "spec": {
+            "formId": "@pack:periods",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_periods",
+          "kind": "chart",
+          "name": "Periods by Status",
+          "spec": {
+            "formId": "@pack:periods",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_plots",
+          "kind": "chart",
+          "name": "Total Plots",
+          "spec": {
+            "formId": "@pack:plots",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_plots",
+          "kind": "chart",
+          "name": "Plots by Status",
+          "spec": {
+            "formId": "@pack:plots",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_members",
+          "kind": "chart",
+          "name": "Total Members",
+          "spec": {
+            "formId": "@pack:members",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_applications",
+          "kind": "chart",
+          "name": "Total Applications",
+          "spec": {
+            "formId": "@pack:applications",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Periods",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Periods by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Plots",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:plots",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Plots by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:plots",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Members",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Applications",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:applications",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "plots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "plots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "applications",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "applications",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "duties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "duties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "plot-fees",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "plot-fees",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "plots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "plots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "applications",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "applications",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "duties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "duties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "plot-fees",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "plot-fees",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

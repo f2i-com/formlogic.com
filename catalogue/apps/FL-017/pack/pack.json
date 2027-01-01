@@ -11,11 +11,11 @@
     "restricted keys",
     "key cutting"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-017-locksmith-key-register.softn",
-  "softnArchiveSha256": "ba202aa4ba98385e72d73dbd90a99e52b8c66447bb8343a5b7896bc20019c39c",
+  "softnArchiveSha256": "279192c96482e4ea630ea79654debe65b79c3c581588f3340428cf1ad59f0c6a",
   "softnPackAppId": "fl-017-locksmith-key-register-app",
   "formsPackAppId": "fl-017-locksmith-key-register-forms",
   "priceCents": 0,

@@ -13,11 +13,11 @@
     "packhouse",
     "bin traceability"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-102-orchard-picking-bin-traceability.softn",
-  "softnArchiveSha256": "35890c9e39d0ca7b35b739ac664cafd41a9ed4c89580f4b8cc8d8a22177c87d9",
+  "softnArchiveSha256": "da9c02341e19b7e1d0668fbe5e7d1f1d2fd9dc40fadebdb7a8c01575298eb4ff",
   "softnPackAppId": "fl-102-orchard-picking-bin-traceability-app",
   "formsPackAppId": "fl-102-orchard-picking-bin-traceability-forms",
   "priceCents": 0,

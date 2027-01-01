@@ -1,2072 +1,2072 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-017-locksmith-key-register",
-        "name": "FL-017 · Locksmith Key Order & Collection Register (SoftN + Reports)",
-        "description": "Restricted key order and counter collection register for Australian locksmiths: customer accounts and authorised signatories/collectors, requested vs approved quantity checks, numbered tamper-evident collection envelopes, photo-ID and signature release logs with strict revoked-collector blocking, manual payment tracking, and reference-label-only records without physical key patterns. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-017",
-            "FL-017",
-            "restricted keys",
-            "key cutting",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "accounts",
-            "title": "Accounts",
-            "icon": "KeyRound",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"accounts\" in FL-017 · Locksmith Key Order & Collection Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Accounts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-017-locksmith-key-register-app",
-                    "table": "accounts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "account_code": "account_code",
-                        "external_ref_id": "external_ref_id",
-                        "account_name": "account_name",
-                        "account_type": "account_type",
-                        "system_ref_label": "system_ref_label",
-                        "site_address": "site_address",
-                        "suburb_state": "suburb_state",
-                        "billing_terms": "billing_terms",
-                        "owner_user_id": "owner_user_id",
-                        "active": "active",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Accounts",
-                    "description": "Read-only reporting view bound to SQLite table \"accounts\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "account_code",
-                    "type": "short_text",
-                    "label": "Account Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "account_name",
-                    "type": "short_text",
-                    "label": "Account Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "account_type",
-                    "type": "short_text",
-                    "label": "Account Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "system_ref_label",
-                    "type": "short_text",
-                    "label": "System Ref Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_address",
-                    "type": "long_text",
-                    "label": "Site Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb_state",
-                    "type": "short_text",
-                    "label": "Suburb State",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_terms",
-                    "type": "short_text",
-                    "label": "Billing Terms",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active",
-                    "type": "number",
-                    "label": "Active",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Accounts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:accounts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Accounts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:accounts",
-                                "titleField": "account_code",
-                                "limit": 10,
-                                "subtitleField": "account_name"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "collectors",
-            "title": "Collectors",
-            "icon": "KeyRound",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"collectors\" in FL-017 · Locksmith Key Order & Collection Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Collectors",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-017-locksmith-key-register-app",
-                    "table": "collectors",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "account_id": "account_id",
-                        "collector_code": "collector_code",
-                        "full_name": "full_name",
-                        "role_title": "role_title",
-                        "can_approve": "can_approve",
-                        "can_collect": "can_collect",
-                        "phone": "phone",
-                        "email": "email",
-                        "status": "status",
-                        "revoked_at": "revoked_at",
-                        "revoked_by": "revoked_by",
-                        "revoked_reason": "revoked_reason",
-                        "notes": "notes",
-                        "verified_id_type": "verified_id_type",
-                        "reinstated_at": "reinstated_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Collectors",
-                    "description": "Read-only reporting view bound to SQLite table \"collectors\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "account_id",
-                    "type": "linked_record",
-                    "label": "Account",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:accounts",
-                        "displayFieldIds": [
-                            "account_code",
-                            "account_name"
-                        ]
-                    }
-                },
-                {
-                    "id": "collector_code",
-                    "type": "short_text",
-                    "label": "Collector Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "role_title",
-                    "type": "short_text",
-                    "label": "Role Title",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "can_approve",
-                    "type": "number",
-                    "label": "Can Approve",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "can_collect",
-                    "type": "number",
-                    "label": "Can Collect",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "revoked_at",
-                    "type": "short_text",
-                    "label": "Revoked At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "revoked_by",
-                    "type": "short_text",
-                    "label": "Revoked By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "revoked_reason",
-                    "type": "long_text",
-                    "label": "Revoked Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "verified_id_type",
-                    "type": "short_text",
-                    "label": "Verified Id Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reinstated_at",
-                    "type": "short_text",
-                    "label": "Reinstated At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Collectors",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:collectors",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Collectors by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:collectors",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Collectors",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:collectors",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "orders",
-            "title": "Orders",
-            "icon": "KeyRound",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-017 · Locksmith Key Order & Collection Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Orders",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-017-locksmith-key-register-app",
-                    "table": "orders",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_ref": "order_ref",
-                        "account_id": "account_id",
-                        "owner_user_id": "owner_user_id",
-                        "key_ref_label": "key_ref_label",
-                        "key_profile_label": "key_profile_label",
-                        "requested_qty": "requested_qty",
-                        "unit_label": "unit_label",
-                        "approved_qty": "approved_qty",
-                        "unit_price_cents": "unit_price_cents",
-                        "designated_collector_id": "designated_collector_id",
-                        "urgency": "urgency",
-                        "due_date": "due_date",
-                        "status": "status",
-                        "po_reference": "po_reference",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Orders",
-                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_ref",
-                    "type": "short_text",
-                    "label": "Order Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "account_id",
-                    "type": "linked_record",
-                    "label": "Account",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:accounts",
-                        "displayFieldIds": [
-                            "account_code",
-                            "account_name"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "key_ref_label",
-                    "type": "short_text",
-                    "label": "Key Ref Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "key_profile_label",
-                    "type": "short_text",
-                    "label": "Key Profile Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_qty",
-                    "type": "number",
-                    "label": "Requested Qty",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_qty",
-                    "type": "number",
-                    "label": "Approved Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_cents",
-                    "type": "number",
-                    "label": "Unit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "designated_collector_id",
-                    "type": "short_text",
-                    "label": "Designated Collector",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "urgency",
-                    "type": "short_text",
-                    "label": "Urgency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "po_reference",
-                    "type": "short_text",
-                    "label": "PO Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Orders by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:orders",
-                                "titleField": "order_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "approvals",
-            "title": "Approvals",
-            "icon": "KeyRound",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-017 · Locksmith Key Order & Collection Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Approvals",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-017-locksmith-key-register-app",
-                    "table": "approvals",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_id": "order_id",
-                        "approver_collector_id": "approver_collector_id",
-                        "approver_name": "approver_name",
-                        "approver_role": "approver_role",
-                        "verification_method": "verification_method",
-                        "requested_qty_snapshot": "requested_qty_snapshot",
-                        "approved_qty": "approved_qty",
-                        "decision": "decision",
-                        "reference_doc": "reference_doc",
-                        "notes": "notes",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Approvals",
-                    "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "order_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "approver_collector_id",
-                    "type": "short_text",
-                    "label": "Approver Collector",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approver_name",
-                    "type": "short_text",
-                    "label": "Approver Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "approver_role",
-                    "type": "short_text",
-                    "label": "Approver Role",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "verification_method",
-                    "type": "short_text",
-                    "label": "Verification Method",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_qty_snapshot",
-                    "type": "number",
-                    "label": "Requested Qty Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_qty",
-                    "type": "number",
-                    "label": "Approved Qty",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "decision",
-                    "type": "short_text",
-                    "label": "Decision",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_doc",
-                    "type": "short_text",
-                    "label": "Reference Doc",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Approvals",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:approvals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Approvals",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:approvals",
-                                "titleField": "approver_name",
-                                "limit": 10,
-                                "subtitleField": "approver_role"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "envelopes",
-            "title": "Envelopes",
-            "icon": "KeyRound",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"envelopes\" in FL-017 · Locksmith Key Order & Collection Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Envelopes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-017-locksmith-key-register-app",
-                    "table": "envelopes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "envelope_number": "envelope_number",
-                        "order_id": "order_id",
-                        "account_id": "account_id",
-                        "key_count": "key_count",
-                        "unit_label": "unit_label",
-                        "stamped_serial_range": "stamped_serial_range",
-                        "status": "status",
-                        "cut_by": "cut_by",
-                        "released_at": "released_at",
-                        "void_reason": "void_reason",
-                        "seal_number": "seal_number",
-                        "bin_location": "bin_location"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Envelopes",
-                    "description": "Read-only reporting view bound to SQLite table \"envelopes\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "envelope_number",
-                    "type": "short_text",
-                    "label": "Envelope Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "order_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "account_id",
-                    "type": "linked_record",
-                    "label": "Account",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:accounts",
-                        "displayFieldIds": [
-                            "account_code",
-                            "account_name"
-                        ]
-                    }
-                },
-                {
-                    "id": "key_count",
-                    "type": "number",
-                    "label": "Key Count",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stamped_serial_range",
-                    "type": "short_text",
-                    "label": "Stamped Serial Range",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cut_by",
-                    "type": "short_text",
-                    "label": "Cut By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_at",
-                    "type": "short_text",
-                    "label": "Released At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seal_number",
-                    "type": "short_text",
-                    "label": "Seal Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bin_location",
-                    "type": "short_text",
-                    "label": "Bin Location",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Envelopes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:envelopes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Envelopes by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:envelopes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Envelopes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:envelopes",
-                                "titleField": "envelope_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "releases",
-            "title": "Releases",
-            "icon": "KeyRound",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"releases\" in FL-017 · Locksmith Key Order & Collection Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Releases",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-017-locksmith-key-register-app",
-                    "table": "releases",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "release_ref": "release_ref",
-                        "order_id": "order_id",
-                        "envelope_id": "envelope_id",
-                        "account_id": "account_id",
-                        "collector_id": "collector_id",
-                        "collector_name_snapshot": "collector_name_snapshot",
-                        "collector_status_at_attempt": "collector_status_at_attempt",
-                        "outcome": "outcome",
-                        "id_check_type": "id_check_type",
-                        "signature_captured": "signature_captured",
-                        "released_qty": "released_qty",
-                        "released_by": "released_by",
-                        "notes": "notes",
-                        "collector_signature_name": "collector_signature_name",
-                        "id_check_last4": "id_check_last4"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Releases",
-                    "description": "Read-only reporting view bound to SQLite table \"releases\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "release_ref",
-                    "type": "short_text",
-                    "label": "Release Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "order_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "envelope_id",
-                    "type": "linked_record",
-                    "label": "Envelope",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:envelopes",
-                        "displayFieldIds": [
-                            "envelope_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "account_id",
-                    "type": "linked_record",
-                    "label": "Account",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:accounts",
-                        "displayFieldIds": [
-                            "account_code",
-                            "account_name"
-                        ]
-                    }
-                },
-                {
-                    "id": "collector_id",
-                    "type": "linked_record",
-                    "label": "Collector",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:collectors",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "collector_name_snapshot",
-                    "type": "short_text",
-                    "label": "Collector Name Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "collector_status_at_attempt",
-                    "type": "short_text",
-                    "label": "Collector Status At Attempt",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "outcome",
-                    "type": "short_text",
-                    "label": "Outcome",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "id_check_type",
-                    "type": "short_text",
-                    "label": "Id Check Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "signature_captured",
-                    "type": "number",
-                    "label": "Signature Captured",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_qty",
-                    "type": "number",
-                    "label": "Released Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_by",
-                    "type": "short_text",
-                    "label": "Released By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collector_signature_name",
-                    "type": "short_text",
-                    "label": "Collector Signature Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "id_check_last4",
-                    "type": "short_text",
-                    "label": "Id Check Last4",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Releases",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:releases",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Releases",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:releases",
-                                "titleField": "release_ref",
-                                "limit": 10,
-                                "subtitleField": "collector_name_snapshot"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "charges",
-            "title": "Charges",
-            "icon": "KeyRound",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-017 · Locksmith Key Order & Collection Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Charges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-017-locksmith-key-register-app",
-                    "table": "charges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_id": "order_id",
-                        "charge_type": "charge_type",
-                        "description": "description",
-                        "quantity": "quantity",
-                        "unit_label": "unit_label",
-                        "unit_amount_cents": "unit_amount_cents",
-                        "total_cents": "total_cents",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Charges",
-                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "order_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "charge_type",
-                    "type": "short_text",
-                    "label": "Charge Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_amount_cents",
-                    "type": "number",
-                    "label": "Unit Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Charges by Charge Type",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "charge_type",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:charges",
-                                "titleField": "unit_label",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "KeyRound",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-017 · Locksmith Key Order & Collection Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-017-locksmith-key-register-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_id": "order_id",
-                        "method": "method",
-                        "amount_cents": "amount_cents",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "order_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-017-locksmith-key-register-app",
-            "name": "FL-017 · Locksmith Key Order & Collection Register",
-            "description": "Restricted key order and counter collection register for Australian locksmiths: customer accounts and authorised signatories/collectors, requested vs approved quantity checks, numbered tamper-evident collection envelopes, photo-ID and signature release logs with strict revoked-collector blocking, manual payment tracking, and reference-label-only records without physical key patterns.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-017-locksmith-key-register-forms",
-            "name": "FL-017 · Locksmith Key Order & Collection Register Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-017 · Locksmith Key Order & Collection Register's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-017-locksmith-key-register-app",
-                "linkedSoftnAppId": "@packApp:fl-017-locksmith-key-register-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "accounts",
-                    "displayName": "Accounts",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "collectors",
-                    "displayName": "Collectors",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "orders",
-                    "displayName": "Orders",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "approvals",
-                    "displayName": "Approvals",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "envelopes",
-                    "displayName": "Envelopes",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "releases",
-                    "displayName": "Releases",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "charges",
-                    "displayName": "Charges",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_accounts",
-                    "kind": "chart",
-                    "name": "Total Accounts",
-                    "spec": {
-                        "formId": "@pack:accounts",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "kpi_collectors",
-                    "kind": "chart",
-                    "name": "Total Collectors",
-                    "spec": {
-                        "formId": "@pack:collectors",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_collectors",
-                    "kind": "chart",
-                    "name": "Collectors by Status",
-                    "spec": {
-                        "formId": "@pack:collectors",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_orders",
-                    "kind": "chart",
-                    "name": "Total Orders",
-                    "spec": {
-                        "formId": "@pack:orders",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_approvals",
-                    "kind": "chart",
-                    "name": "Total Approvals",
-                    "spec": {
-                        "formId": "@pack:approvals",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Accounts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:accounts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Collectors",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:collectors",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Collectors by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:collectors",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Orders",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Approvals",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:approvals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "collectors",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "collectors",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "envelopes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "envelopes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "releases",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "releases",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "collectors",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "collectors",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "envelopes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "envelopes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "releases",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "releases",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-017-locksmith-key-register",
+    "name": "FL-017 · Locksmith Key Order & Collection Register (SoftN + Reports)",
+    "description": "Restricted key order and counter collection register for Australian locksmiths: customer accounts and authorised signatories/collectors, requested vs approved quantity checks, numbered tamper-evident collection envelopes, photo-ID and signature release logs with strict revoked-collector blocking, manual payment tracking, and reference-label-only records without physical key patterns. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-017",
+      "FL-017",
+      "restricted keys",
+      "key cutting",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "accounts",
+      "title": "Accounts",
+      "icon": "KeyRound",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"accounts\" in FL-017 · Locksmith Key Order & Collection Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Accounts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-017-locksmith-key-register-app",
+          "table": "accounts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "account_code": "account_code",
+            "external_ref_id": "external_ref_id",
+            "account_name": "account_name",
+            "account_type": "account_type",
+            "system_ref_label": "system_ref_label",
+            "site_address": "site_address",
+            "suburb_state": "suburb_state",
+            "billing_terms": "billing_terms",
+            "owner_user_id": "owner_user_id",
+            "active": "active",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Accounts",
+          "description": "Read-only reporting view bound to SQLite table \"accounts\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "account_code",
+          "type": "short_text",
+          "label": "Account Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "account_name",
+          "type": "short_text",
+          "label": "Account Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "account_type",
+          "type": "short_text",
+          "label": "Account Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "system_ref_label",
+          "type": "short_text",
+          "label": "System Ref Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_address",
+          "type": "long_text",
+          "label": "Site Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "suburb_state",
+          "type": "short_text",
+          "label": "Suburb State",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_terms",
+          "type": "short_text",
+          "label": "Billing Terms",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active",
+          "type": "number",
+          "label": "Active",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Accounts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:accounts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Accounts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:accounts",
+                "titleField": "account_code",
+                "limit": 10,
+                "subtitleField": "account_name"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "collectors",
+      "title": "Collectors",
+      "icon": "KeyRound",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"collectors\" in FL-017 · Locksmith Key Order & Collection Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Collectors",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-017-locksmith-key-register-app",
+          "table": "collectors",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "account_id": "account_id",
+            "collector_code": "collector_code",
+            "full_name": "full_name",
+            "role_title": "role_title",
+            "can_approve": "can_approve",
+            "can_collect": "can_collect",
+            "phone": "phone",
+            "email": "email",
+            "status": "status",
+            "revoked_at": "revoked_at",
+            "revoked_by": "revoked_by",
+            "revoked_reason": "revoked_reason",
+            "notes": "notes",
+            "verified_id_type": "verified_id_type",
+            "reinstated_at": "reinstated_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Collectors",
+          "description": "Read-only reporting view bound to SQLite table \"collectors\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "account_id",
+          "type": "linked_record",
+          "label": "Account",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:accounts",
+            "displayFieldIds": [
+              "account_code",
+              "account_name"
+            ]
+          }
+        },
+        {
+          "id": "collector_code",
+          "type": "short_text",
+          "label": "Collector Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "role_title",
+          "type": "short_text",
+          "label": "Role Title",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "can_approve",
+          "type": "number",
+          "label": "Can Approve",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "can_collect",
+          "type": "number",
+          "label": "Can Collect",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revoked_at",
+          "type": "short_text",
+          "label": "Revoked At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revoked_by",
+          "type": "short_text",
+          "label": "Revoked By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revoked_reason",
+          "type": "long_text",
+          "label": "Revoked Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "verified_id_type",
+          "type": "short_text",
+          "label": "Verified Id Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reinstated_at",
+          "type": "short_text",
+          "label": "Reinstated At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Collectors",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:collectors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Collectors by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:collectors",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Collectors",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:collectors",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "orders",
+      "title": "Orders",
+      "icon": "KeyRound",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-017 · Locksmith Key Order & Collection Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Orders",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-017-locksmith-key-register-app",
+          "table": "orders",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_ref": "order_ref",
+            "account_id": "account_id",
+            "owner_user_id": "owner_user_id",
+            "key_ref_label": "key_ref_label",
+            "key_profile_label": "key_profile_label",
+            "requested_qty": "requested_qty",
+            "unit_label": "unit_label",
+            "approved_qty": "approved_qty",
+            "unit_price_cents": "unit_price_cents",
+            "designated_collector_id": "designated_collector_id",
+            "urgency": "urgency",
+            "due_date": "due_date",
+            "status": "status",
+            "po_reference": "po_reference",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Orders",
+          "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_ref",
+          "type": "short_text",
+          "label": "Order Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "account_id",
+          "type": "linked_record",
+          "label": "Account",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:accounts",
+            "displayFieldIds": [
+              "account_code",
+              "account_name"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "key_ref_label",
+          "type": "short_text",
+          "label": "Key Ref Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "key_profile_label",
+          "type": "short_text",
+          "label": "Key Profile Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requested_qty",
+          "type": "number",
+          "label": "Requested Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_qty",
+          "type": "number",
+          "label": "Approved Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents",
+          "type": "number",
+          "label": "Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "designated_collector_id",
+          "type": "short_text",
+          "label": "Designated Collector",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "urgency",
+          "type": "short_text",
+          "label": "Urgency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "po_reference",
+          "type": "short_text",
+          "label": "PO Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Orders",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Orders by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Orders",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:orders",
+                "titleField": "order_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "approvals",
+      "title": "Approvals",
+      "icon": "KeyRound",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-017 · Locksmith Key Order & Collection Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Approvals",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-017-locksmith-key-register-app",
+          "table": "approvals",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_id": "order_id",
+            "approver_collector_id": "approver_collector_id",
+            "approver_name": "approver_name",
+            "approver_role": "approver_role",
+            "verification_method": "verification_method",
+            "requested_qty_snapshot": "requested_qty_snapshot",
+            "approved_qty": "approved_qty",
+            "decision": "decision",
+            "reference_doc": "reference_doc",
+            "notes": "notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Approvals",
+          "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "order_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "approver_collector_id",
+          "type": "short_text",
+          "label": "Approver Collector",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approver_name",
+          "type": "short_text",
+          "label": "Approver Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "approver_role",
+          "type": "short_text",
+          "label": "Approver Role",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "verification_method",
+          "type": "short_text",
+          "label": "Verification Method",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "requested_qty_snapshot",
+          "type": "number",
+          "label": "Requested Qty Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "approved_qty",
+          "type": "number",
+          "label": "Approved Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "decision",
+          "type": "short_text",
+          "label": "Decision",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference_doc",
+          "type": "short_text",
+          "label": "Reference Doc",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Approvals",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Approvals",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:approvals",
+                "titleField": "approver_name",
+                "limit": 10,
+                "subtitleField": "approver_role"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "envelopes",
+      "title": "Envelopes",
+      "icon": "KeyRound",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"envelopes\" in FL-017 · Locksmith Key Order & Collection Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Envelopes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-017-locksmith-key-register-app",
+          "table": "envelopes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "envelope_number": "envelope_number",
+            "order_id": "order_id",
+            "account_id": "account_id",
+            "key_count": "key_count",
+            "unit_label": "unit_label",
+            "stamped_serial_range": "stamped_serial_range",
+            "status": "status",
+            "cut_by": "cut_by",
+            "released_at": "released_at",
+            "void_reason": "void_reason",
+            "seal_number": "seal_number",
+            "bin_location": "bin_location"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Envelopes",
+          "description": "Read-only reporting view bound to SQLite table \"envelopes\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "envelope_number",
+          "type": "short_text",
+          "label": "Envelope Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "order_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "account_id",
+          "type": "linked_record",
+          "label": "Account",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:accounts",
+            "displayFieldIds": [
+              "account_code",
+              "account_name"
+            ]
+          }
+        },
+        {
+          "id": "key_count",
+          "type": "number",
+          "label": "Key Count",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stamped_serial_range",
+          "type": "short_text",
+          "label": "Stamped Serial Range",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cut_by",
+          "type": "short_text",
+          "label": "Cut By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_at",
+          "type": "short_text",
+          "label": "Released At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seal_number",
+          "type": "short_text",
+          "label": "Seal Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bin_location",
+          "type": "short_text",
+          "label": "Bin Location",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Envelopes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:envelopes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Envelopes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:envelopes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Envelopes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:envelopes",
+                "titleField": "envelope_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "releases",
+      "title": "Releases",
+      "icon": "KeyRound",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"releases\" in FL-017 · Locksmith Key Order & Collection Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Releases",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-017-locksmith-key-register-app",
+          "table": "releases",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "release_ref": "release_ref",
+            "order_id": "order_id",
+            "envelope_id": "envelope_id",
+            "account_id": "account_id",
+            "collector_id": "collector_id",
+            "collector_name_snapshot": "collector_name_snapshot",
+            "collector_status_at_attempt": "collector_status_at_attempt",
+            "outcome": "outcome",
+            "id_check_type": "id_check_type",
+            "signature_captured": "signature_captured",
+            "released_qty": "released_qty",
+            "released_by": "released_by",
+            "notes": "notes",
+            "collector_signature_name": "collector_signature_name",
+            "id_check_last4": "id_check_last4"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Releases",
+          "description": "Read-only reporting view bound to SQLite table \"releases\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "release_ref",
+          "type": "short_text",
+          "label": "Release Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "order_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "envelope_id",
+          "type": "linked_record",
+          "label": "Envelope",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:envelopes",
+            "displayFieldIds": [
+              "envelope_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "account_id",
+          "type": "linked_record",
+          "label": "Account",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:accounts",
+            "displayFieldIds": [
+              "account_code",
+              "account_name"
+            ]
+          }
+        },
+        {
+          "id": "collector_id",
+          "type": "linked_record",
+          "label": "Collector",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:collectors",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "collector_name_snapshot",
+          "type": "short_text",
+          "label": "Collector Name Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "collector_status_at_attempt",
+          "type": "short_text",
+          "label": "Collector Status At Attempt",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "outcome",
+          "type": "short_text",
+          "label": "Outcome",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "id_check_type",
+          "type": "short_text",
+          "label": "Id Check Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "signature_captured",
+          "type": "number",
+          "label": "Signature Captured",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_qty",
+          "type": "number",
+          "label": "Released Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_by",
+          "type": "short_text",
+          "label": "Released By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collector_signature_name",
+          "type": "short_text",
+          "label": "Collector Signature Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "id_check_last4",
+          "type": "short_text",
+          "label": "Id Check Last4",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Releases",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:releases",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Releases",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:releases",
+                "titleField": "release_ref",
+                "limit": 10,
+                "subtitleField": "collector_name_snapshot"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "charges",
+      "title": "Charges",
+      "icon": "KeyRound",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-017 · Locksmith Key Order & Collection Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-017-locksmith-key-register-app",
+          "table": "charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_id": "order_id",
+            "charge_type": "charge_type",
+            "description": "description",
+            "quantity": "quantity",
+            "unit_label": "unit_label",
+            "unit_amount_cents": "unit_amount_cents",
+            "total_cents": "total_cents",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Charges",
+          "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "order_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "charge_type",
+          "type": "short_text",
+          "label": "Charge Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_amount_cents",
+          "type": "number",
+          "label": "Unit Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Charges by Charge Type",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "charge_type",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:charges",
+                "titleField": "unit_label",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "KeyRound",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-017 · Locksmith Key Order & Collection Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-017-locksmith-key-register-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_id": "order_id",
+            "method": "method",
+            "amount_cents": "amount_cents",
+            "reference": "reference",
+            "notes": "notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-017 · Locksmith Key Order & Collection Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-017 · Locksmith Key Order & Collection Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "order_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-017-locksmith-key-register-app",
+      "name": "FL-017 · Locksmith Key Order & Collection Register",
+      "description": "Restricted key order and counter collection register for Australian locksmiths: customer accounts and authorised signatories/collectors, requested vs approved quantity checks, numbered tamper-evident collection envelopes, photo-ID and signature release logs with strict revoked-collector blocking, manual payment tracking, and reference-label-only records without physical key patterns.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-017-locksmith-key-register-forms",
+      "name": "FL-017 · Locksmith Key Order & Collection Register Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-017 · Locksmith Key Order & Collection Register's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-017-locksmith-key-register-app",
+        "linkedSoftnAppId": "@packApp:fl-017-locksmith-key-register-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "accounts",
+          "displayName": "Accounts",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "collectors",
+          "displayName": "Collectors",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "orders",
+          "displayName": "Orders",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "approvals",
+          "displayName": "Approvals",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "envelopes",
+          "displayName": "Envelopes",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "releases",
+          "displayName": "Releases",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "charges",
+          "displayName": "Charges",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_accounts",
+          "kind": "chart",
+          "name": "Total Accounts",
+          "spec": {
+            "formId": "@pack:accounts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "kpi_collectors",
+          "kind": "chart",
+          "name": "Total Collectors",
+          "spec": {
+            "formId": "@pack:collectors",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_collectors",
+          "kind": "chart",
+          "name": "Collectors by Status",
+          "spec": {
+            "formId": "@pack:collectors",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_orders",
+          "kind": "chart",
+          "name": "Total Orders",
+          "spec": {
+            "formId": "@pack:orders",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_approvals",
+          "kind": "chart",
+          "name": "Total Approvals",
+          "spec": {
+            "formId": "@pack:approvals",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Accounts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:accounts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Collectors",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:collectors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Collectors by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:collectors",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Orders",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Approvals",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "collectors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "collectors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "envelopes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "envelopes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "releases",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "releases",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "collectors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "collectors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "envelopes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "envelopes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "releases",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "releases",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -1,2179 +1,2179 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-102-orchard-picking-bin-traceability",
-        "name": "FL-102 · Orchard Picking & Bin Traceability (SoftN + Reports)",
-        "description": "Orchard supervisors allocate numbered bins to picking crews and blocks, packing shed staff weigh incoming bins and record grade splits without duplicate tonnage, and block reports reconcile harvested weight against packed fruit and waste with links back to each bin docket. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-102",
-            "FL-102",
-            "fruit harvest",
-            "orchard bins",
-            "packhouse",
-            "bin traceability",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "blocks",
-            "title": "Blocks",
-            "icon": "Apple",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"blocks\" in FL-102 · Orchard Picking & Bin Traceability.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Blocks",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
-                    "table": "blocks",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "block_code": "block_code",
-                        "name": "name",
-                        "variety": "variety",
-                        "section": "section",
-                        "hectares_x100": "hectares_x100",
-                        "tree_count": "tree_count",
-                        "target_weight_g": "target_weight_g",
-                        "map_row": "map_row",
-                        "map_col": "map_col",
-                        "spray_diary_url": "spray_diary_url",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "grower_rate_cents_per_kg": "grower_rate_cents_per_kg"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Blocks",
-                    "description": "Read-only reporting view bound to SQLite table \"blocks\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "block_code",
-                    "type": "short_text",
-                    "label": "Block Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "variety",
-                    "type": "short_text",
-                    "label": "Variety",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "section",
-                    "type": "short_text",
-                    "label": "Section",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hectares_x100",
-                    "type": "number",
-                    "label": "Hectares X100",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tree_count",
-                    "type": "number",
-                    "label": "Tree Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_weight_g",
-                    "type": "number",
-                    "label": "Target Weight G",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "map_row",
-                    "type": "number",
-                    "label": "Map Row",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "map_col",
-                    "type": "number",
-                    "label": "Map Col",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "spray_diary_url",
-                    "type": "url",
-                    "label": "Spray Diary URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "grower_rate_cents_per_kg",
-                    "type": "number",
-                    "label": "Grower Rate (Cents) Per Kg",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Blocks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:blocks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Blocks by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:blocks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Blocks",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:blocks",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "crews",
-            "title": "Crews",
-            "icon": "Apple",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"crews\" in FL-102 · Orchard Picking & Bin Traceability.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Crews",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
-                    "table": "crews",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "crew_code": "crew_code",
-                        "name": "name",
-                        "supervisor_name": "supervisor_name",
-                        "picker_count": "picker_count",
-                        "phone": "phone",
-                        "email": "email",
-                        "owner_user_id": "owner_user_id",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "piece_rate_cents_per_bin": "piece_rate_cents_per_bin",
-                        "bank_details": "bank_details"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Crews",
-                    "description": "Read-only reporting view bound to SQLite table \"crews\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "crew_code",
-                    "type": "short_text",
-                    "label": "Crew Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "supervisor_name",
-                    "type": "short_text",
-                    "label": "Supervisor Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "picker_count",
-                    "type": "number",
-                    "label": "Picker Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "piece_rate_cents_per_bin",
-                    "type": "number",
-                    "label": "Piece Rate (Cents) Per Bin",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_details",
-                    "type": "long_text",
-                    "label": "Bank Details",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Crews",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:crews",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Crews by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:crews",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Crews",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:crews",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "grades",
-            "title": "Grades",
-            "icon": "Apple",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"grades\" in FL-102 · Orchard Picking & Bin Traceability.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Grades",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
-                    "table": "grades",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "grade_code": "grade_code",
-                        "name": "name",
-                        "category": "category",
-                        "sort_order": "sort_order",
-                        "price_cents_per_kg": "price_cents_per_kg",
-                        "status": "status",
-                        "packhouse_cost_cents_per_kg": "packhouse_cost_cents_per_kg"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Grades",
-                    "description": "Read-only reporting view bound to SQLite table \"grades\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "grade_code",
-                    "type": "short_text",
-                    "label": "Grade Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "price_cents_per_kg",
-                    "type": "number",
-                    "label": "Price (Cents) Per Kg",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "packhouse_cost_cents_per_kg",
-                    "type": "number",
-                    "label": "Packhouse Cost (Cents) Per Kg",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Grades",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:grades",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Grades by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:grades",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Grades",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:grades",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "bins",
-            "title": "Bins",
-            "icon": "Apple",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bins\" in FL-102 · Orchard Picking & Bin Traceability.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bins",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
-                    "table": "bins",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "bin_code": "bin_code",
-                        "tare_weight_g": "tare_weight_g",
-                        "capacity_kg": "capacity_kg",
-                        "current_block_id": "current_block_id",
-                        "current_crew_id": "current_crew_id",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bins",
-                    "description": "Read-only reporting view bound to SQLite table \"bins\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bin_code",
-                    "type": "short_text",
-                    "label": "Bin Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "tare_weight_g",
-                    "type": "number",
-                    "label": "Tare Weight G",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity_kg",
-                    "type": "number",
-                    "label": "Capacity Kg",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "current_block_id",
-                    "type": "short_text",
-                    "label": "Current Block",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "current_crew_id",
-                    "type": "short_text",
-                    "label": "Current Crew",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bins",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bins",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Bins by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bins",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bins",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bins",
-                                "titleField": "bin_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "picks",
-            "title": "Picks",
-            "icon": "Apple",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"picks\" in FL-102 · Orchard Picking & Bin Traceability.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Picks",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
-                    "table": "picks",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "docket_code": "docket_code",
-                        "bin_id": "bin_id",
-                        "block_id": "block_id",
-                        "crew_id": "crew_id",
-                        "pick_date": "pick_date",
-                        "harvest_shift": "harvest_shift",
-                        "field_est_weight_g": "field_est_weight_g",
-                        "docket_photo_url": "docket_photo_url",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "piece_rate_cents": "piece_rate_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Picks",
-                    "description": "Read-only reporting view bound to SQLite table \"picks\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "docket_code",
-                    "type": "short_text",
-                    "label": "Docket Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bin_id",
-                    "type": "linked_record",
-                    "label": "Bin",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bins",
-                        "displayFieldIds": [
-                            "bin_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "block_id",
-                    "type": "linked_record",
-                    "label": "Block",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:blocks",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "crew_id",
-                    "type": "linked_record",
-                    "label": "Crew",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:crews",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "pick_date",
-                    "type": "date",
-                    "label": "Pick Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "harvest_shift",
-                    "type": "short_text",
-                    "label": "Harvest Shift",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "field_est_weight_g",
-                    "type": "number",
-                    "label": "Field Est Weight G",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "docket_photo_url",
-                    "type": "url",
-                    "label": "Docket Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "piece_rate_cents",
-                    "type": "number",
-                    "label": "Piece Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Picks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:picks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Picks by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:picks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Picks",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:picks",
-                                "titleField": "docket_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "receipts",
-            "title": "Receipts",
-            "icon": "Apple",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in FL-102 · Orchard Picking & Bin Traceability.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Receipts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
-                    "table": "receipts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "receipt_code": "receipt_code",
-                        "pick_id": "pick_id",
-                        "bin_id": "bin_id",
-                        "block_id": "block_id",
-                        "crew_id": "crew_id",
-                        "received_date": "received_date",
-                        "gross_weight_g": "gross_weight_g",
-                        "tare_weight_g": "tare_weight_g",
-                        "net_weight_g": "net_weight_g",
-                        "coolstore_bay": "coolstore_bay",
-                        "weighbridge_ticket_ref": "weighbridge_ticket_ref",
-                        "weighbridge_doc_url": "weighbridge_doc_url",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "coolstore_cost_cents": "coolstore_cost_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Receipts",
-                    "description": "Read-only reporting view bound to SQLite table \"receipts\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "receipt_code",
-                    "type": "short_text",
-                    "label": "Receipt Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pick_id",
-                    "type": "linked_record",
-                    "label": "Pick",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:picks",
-                        "displayFieldIds": [
-                            "docket_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "bin_id",
-                    "type": "linked_record",
-                    "label": "Bin",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bins",
-                        "displayFieldIds": [
-                            "bin_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "block_id",
-                    "type": "linked_record",
-                    "label": "Block",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:blocks",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "crew_id",
-                    "type": "linked_record",
-                    "label": "Crew",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:crews",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "received_date",
-                    "type": "date",
-                    "label": "Received Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "gross_weight_g",
-                    "type": "number",
-                    "label": "Gross Weight G",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "tare_weight_g",
-                    "type": "number",
-                    "label": "Tare Weight G",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "net_weight_g",
-                    "type": "number",
-                    "label": "Net Weight G",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "coolstore_bay",
-                    "type": "short_text",
-                    "label": "Coolstore Bay",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weighbridge_ticket_ref",
-                    "type": "short_text",
-                    "label": "Weighbridge Ticket Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weighbridge_doc_url",
-                    "type": "url",
-                    "label": "Weighbridge Doc URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "coolstore_cost_cents",
-                    "type": "number",
-                    "label": "Coolstore Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Receipts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:receipts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Receipts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:receipts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Receipts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:receipts",
-                                "titleField": "receipt_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "receipt-grades",
-            "title": "Receipt Grades",
-            "icon": "Apple",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"receipt_grades\" in FL-102 · Orchard Picking & Bin Traceability.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Receipt Grades",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
-                    "table": "receipt_grades",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "receipt_id": "receipt_id",
-                        "grade_id": "grade_id",
-                        "weight_g": "weight_g",
-                        "cartons_count": "cartons_count",
-                        "unit_price_cents_per_kg": "unit_price_cents_per_kg",
-                        "notes": "notes",
-                        "status": "status",
-                        "unit_cost_cents_per_kg": "unit_cost_cents_per_kg"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Receipt Grades",
-                    "description": "Read-only reporting view bound to SQLite table \"receipt_grades\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "receipt_id",
-                    "type": "linked_record",
-                    "label": "Receipt",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:receipts",
-                        "displayFieldIds": [
-                            "receipt_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "grade_id",
-                    "type": "linked_record",
-                    "label": "Grade",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:grades",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "weight_g",
-                    "type": "number",
-                    "label": "Weight G",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "cartons_count",
-                    "type": "number",
-                    "label": "Cartons Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_cents_per_kg",
-                    "type": "number",
-                    "label": "Unit Price (Cents) Per Kg",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_cost_cents_per_kg",
-                    "type": "number",
-                    "label": "Unit Cost (Cents) Per Kg",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Receipt Grades",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:receipt-grades",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Receipt Grades by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:receipt-grades",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Receipt Grades",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:receipt-grades",
-                                "titleField": "receipt_id",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payouts",
-            "title": "Payouts",
-            "icon": "Apple",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payouts\" in FL-102 · Orchard Picking & Bin Traceability.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payouts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
-                    "table": "payouts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payout_code": "payout_code",
-                        "crew_id": "crew_id",
-                        "entry_type": "entry_type",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "paid_date": "paid_date",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payouts",
-                    "description": "Read-only reporting view bound to SQLite table \"payouts\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payout_code",
-                    "type": "short_text",
-                    "label": "Payout Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "crew_id",
-                    "type": "linked_record",
-                    "label": "Crew",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:crews",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "entry_type",
-                    "type": "short_text",
-                    "label": "Entry Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payouts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payouts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payouts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payouts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payouts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payouts",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-102-orchard-picking-bin-traceability-app",
-            "name": "FL-102 · Orchard Picking & Bin Traceability",
-            "description": "Orchard supervisors allocate numbered bins to picking crews and blocks, packing shed staff weigh incoming bins and record grade splits without duplicate tonnage, and block reports reconcile harvested weight against packed fruit and waste with links back to each bin docket.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-102-orchard-picking-bin-traceability-forms",
-            "name": "FL-102 · Orchard Picking & Bin Traceability Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-102 · Orchard Picking & Bin Traceability's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
-                "linkedSoftnAppId": "@packApp:fl-102-orchard-picking-bin-traceability-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "blocks",
-                    "displayName": "Blocks",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "crews",
-                    "displayName": "Crews",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "grades",
-                    "displayName": "Grades",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "bins",
-                    "displayName": "Bins",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "picks",
-                    "displayName": "Picks",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "receipts",
-                    "displayName": "Receipts",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "receipt-grades",
-                    "displayName": "Receipt Grades",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payouts",
-                    "displayName": "Payouts",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_blocks",
-                    "kind": "chart",
-                    "name": "Total Blocks",
-                    "spec": {
-                        "formId": "@pack:blocks",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_blocks",
-                    "kind": "chart",
-                    "name": "Blocks by Status",
-                    "spec": {
-                        "formId": "@pack:blocks",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_crews",
-                    "kind": "chart",
-                    "name": "Total Crews",
-                    "spec": {
-                        "formId": "@pack:crews",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_crews",
-                    "kind": "chart",
-                    "name": "Crews by Status",
-                    "spec": {
-                        "formId": "@pack:crews",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_grades",
-                    "kind": "chart",
-                    "name": "Total Grades",
-                    "spec": {
-                        "formId": "@pack:grades",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_bins",
-                    "kind": "chart",
-                    "name": "Total Bins",
-                    "spec": {
-                        "formId": "@pack:bins",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Blocks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:blocks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Blocks by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:blocks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Crews",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:crews",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Crews by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:crews",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Grades",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:grades",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Bins",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:bins",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "blocks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "blocks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "crews",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "crews",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "grades",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "grades",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bins",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bins",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "picks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "picks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "receipts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "receipts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "receipt-grades",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "receipt-grades",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payouts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payouts",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "blocks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "blocks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "crews",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "crews",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "grades",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "grades",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bins",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bins",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "picks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "picks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "receipts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "receipts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "receipt-grades",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "receipt-grades",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payouts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payouts",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-102-orchard-picking-bin-traceability",
+    "name": "FL-102 · Orchard Picking & Bin Traceability (SoftN + Reports)",
+    "description": "Orchard supervisors allocate numbered bins to picking crews and blocks, packing shed staff weigh incoming bins and record grade splits without duplicate tonnage, and block reports reconcile harvested weight against packed fruit and waste with links back to each bin docket. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-102",
+      "FL-102",
+      "fruit harvest",
+      "orchard bins",
+      "packhouse",
+      "bin traceability",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "blocks",
+      "title": "Blocks",
+      "icon": "Apple",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"blocks\" in FL-102 · Orchard Picking & Bin Traceability.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Blocks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
+          "table": "blocks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "block_code": "block_code",
+            "name": "name",
+            "variety": "variety",
+            "section": "section",
+            "hectares_x100": "hectares_x100",
+            "tree_count": "tree_count",
+            "target_weight_g": "target_weight_g",
+            "map_row": "map_row",
+            "map_col": "map_col",
+            "spray_diary_url": "spray_diary_url",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "grower_rate_cents_per_kg": "grower_rate_cents_per_kg"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Blocks",
+          "description": "Read-only reporting view bound to SQLite table \"blocks\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "block_code",
+          "type": "short_text",
+          "label": "Block Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "variety",
+          "type": "short_text",
+          "label": "Variety",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "section",
+          "type": "short_text",
+          "label": "Section",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hectares_x100",
+          "type": "number",
+          "label": "Hectares X100",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tree_count",
+          "type": "number",
+          "label": "Tree Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_weight_g",
+          "type": "number",
+          "label": "Target Weight G",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "map_row",
+          "type": "number",
+          "label": "Map Row",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "map_col",
+          "type": "number",
+          "label": "Map Col",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "spray_diary_url",
+          "type": "url",
+          "label": "Spray Diary URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "grower_rate_cents_per_kg",
+          "type": "number",
+          "label": "Grower Rate (Cents) Per Kg",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Blocks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:blocks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Blocks by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:blocks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Blocks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:blocks",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "crews",
+      "title": "Crews",
+      "icon": "Apple",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"crews\" in FL-102 · Orchard Picking & Bin Traceability.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Crews",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
+          "table": "crews",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "crew_code": "crew_code",
+            "name": "name",
+            "supervisor_name": "supervisor_name",
+            "picker_count": "picker_count",
+            "phone": "phone",
+            "email": "email",
+            "owner_user_id": "owner_user_id",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "piece_rate_cents_per_bin": "piece_rate_cents_per_bin",
+            "bank_details": "bank_details"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Crews",
+          "description": "Read-only reporting view bound to SQLite table \"crews\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "crew_code",
+          "type": "short_text",
+          "label": "Crew Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "supervisor_name",
+          "type": "short_text",
+          "label": "Supervisor Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "picker_count",
+          "type": "number",
+          "label": "Picker Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "piece_rate_cents_per_bin",
+          "type": "number",
+          "label": "Piece Rate (Cents) Per Bin",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_details",
+          "type": "long_text",
+          "label": "Bank Details",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Crews",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:crews",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Crews by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:crews",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Crews",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:crews",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "grades",
+      "title": "Grades",
+      "icon": "Apple",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"grades\" in FL-102 · Orchard Picking & Bin Traceability.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Grades",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
+          "table": "grades",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "grade_code": "grade_code",
+            "name": "name",
+            "category": "category",
+            "sort_order": "sort_order",
+            "price_cents_per_kg": "price_cents_per_kg",
+            "status": "status",
+            "packhouse_cost_cents_per_kg": "packhouse_cost_cents_per_kg"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Grades",
+          "description": "Read-only reporting view bound to SQLite table \"grades\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "grade_code",
+          "type": "short_text",
+          "label": "Grade Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "price_cents_per_kg",
+          "type": "number",
+          "label": "Price (Cents) Per Kg",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "packhouse_cost_cents_per_kg",
+          "type": "number",
+          "label": "Packhouse Cost (Cents) Per Kg",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Grades",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:grades",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Grades by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:grades",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Grades",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:grades",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bins",
+      "title": "Bins",
+      "icon": "Apple",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bins\" in FL-102 · Orchard Picking & Bin Traceability.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bins",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
+          "table": "bins",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "bin_code": "bin_code",
+            "tare_weight_g": "tare_weight_g",
+            "capacity_kg": "capacity_kg",
+            "current_block_id": "current_block_id",
+            "current_crew_id": "current_crew_id",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bins",
+          "description": "Read-only reporting view bound to SQLite table \"bins\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bin_code",
+          "type": "short_text",
+          "label": "Bin Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "tare_weight_g",
+          "type": "number",
+          "label": "Tare Weight G",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity_kg",
+          "type": "number",
+          "label": "Capacity Kg",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_block_id",
+          "type": "short_text",
+          "label": "Current Block",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_crew_id",
+          "type": "short_text",
+          "label": "Current Crew",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bins",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bins",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bins by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bins",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bins",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bins",
+                "titleField": "bin_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "picks",
+      "title": "Picks",
+      "icon": "Apple",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"picks\" in FL-102 · Orchard Picking & Bin Traceability.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Picks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
+          "table": "picks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "docket_code": "docket_code",
+            "bin_id": "bin_id",
+            "block_id": "block_id",
+            "crew_id": "crew_id",
+            "pick_date": "pick_date",
+            "harvest_shift": "harvest_shift",
+            "field_est_weight_g": "field_est_weight_g",
+            "docket_photo_url": "docket_photo_url",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "piece_rate_cents": "piece_rate_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Picks",
+          "description": "Read-only reporting view bound to SQLite table \"picks\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "docket_code",
+          "type": "short_text",
+          "label": "Docket Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bin_id",
+          "type": "linked_record",
+          "label": "Bin",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bins",
+            "displayFieldIds": [
+              "bin_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "block_id",
+          "type": "linked_record",
+          "label": "Block",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:blocks",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "crew_id",
+          "type": "linked_record",
+          "label": "Crew",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:crews",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "pick_date",
+          "type": "date",
+          "label": "Pick Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "harvest_shift",
+          "type": "short_text",
+          "label": "Harvest Shift",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "field_est_weight_g",
+          "type": "number",
+          "label": "Field Est Weight G",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "docket_photo_url",
+          "type": "url",
+          "label": "Docket Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "piece_rate_cents",
+          "type": "number",
+          "label": "Piece Rate (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Picks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:picks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Picks by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:picks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Picks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:picks",
+                "titleField": "docket_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "receipts",
+      "title": "Receipts",
+      "icon": "Apple",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in FL-102 · Orchard Picking & Bin Traceability.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Receipts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
+          "table": "receipts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "receipt_code": "receipt_code",
+            "pick_id": "pick_id",
+            "bin_id": "bin_id",
+            "block_id": "block_id",
+            "crew_id": "crew_id",
+            "received_date": "received_date",
+            "gross_weight_g": "gross_weight_g",
+            "tare_weight_g": "tare_weight_g",
+            "net_weight_g": "net_weight_g",
+            "coolstore_bay": "coolstore_bay",
+            "weighbridge_ticket_ref": "weighbridge_ticket_ref",
+            "weighbridge_doc_url": "weighbridge_doc_url",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "coolstore_cost_cents": "coolstore_cost_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Receipts",
+          "description": "Read-only reporting view bound to SQLite table \"receipts\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "receipt_code",
+          "type": "short_text",
+          "label": "Receipt Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pick_id",
+          "type": "linked_record",
+          "label": "Pick",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:picks",
+            "displayFieldIds": [
+              "docket_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "bin_id",
+          "type": "linked_record",
+          "label": "Bin",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bins",
+            "displayFieldIds": [
+              "bin_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "block_id",
+          "type": "linked_record",
+          "label": "Block",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:blocks",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "crew_id",
+          "type": "linked_record",
+          "label": "Crew",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:crews",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "received_date",
+          "type": "date",
+          "label": "Received Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gross_weight_g",
+          "type": "number",
+          "label": "Gross Weight G",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "tare_weight_g",
+          "type": "number",
+          "label": "Tare Weight G",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "net_weight_g",
+          "type": "number",
+          "label": "Net Weight G",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "coolstore_bay",
+          "type": "short_text",
+          "label": "Coolstore Bay",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weighbridge_ticket_ref",
+          "type": "short_text",
+          "label": "Weighbridge Ticket Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weighbridge_doc_url",
+          "type": "url",
+          "label": "Weighbridge Doc URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "coolstore_cost_cents",
+          "type": "number",
+          "label": "Coolstore Cost (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Receipts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:receipts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Receipts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:receipts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Receipts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:receipts",
+                "titleField": "receipt_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "receipt-grades",
+      "title": "Receipt Grades",
+      "icon": "Apple",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"receipt_grades\" in FL-102 · Orchard Picking & Bin Traceability.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Receipt Grades",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
+          "table": "receipt_grades",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "receipt_id": "receipt_id",
+            "grade_id": "grade_id",
+            "weight_g": "weight_g",
+            "cartons_count": "cartons_count",
+            "unit_price_cents_per_kg": "unit_price_cents_per_kg",
+            "notes": "notes",
+            "status": "status",
+            "unit_cost_cents_per_kg": "unit_cost_cents_per_kg"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Receipt Grades",
+          "description": "Read-only reporting view bound to SQLite table \"receipt_grades\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "receipt_id",
+          "type": "linked_record",
+          "label": "Receipt",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:receipts",
+            "displayFieldIds": [
+              "receipt_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "grade_id",
+          "type": "linked_record",
+          "label": "Grade",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:grades",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "weight_g",
+          "type": "number",
+          "label": "Weight G",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cartons_count",
+          "type": "number",
+          "label": "Cartons Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents_per_kg",
+          "type": "number",
+          "label": "Unit Price (Cents) Per Kg",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_cost_cents_per_kg",
+          "type": "number",
+          "label": "Unit Cost (Cents) Per Kg",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Receipt Grades",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:receipt-grades",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Receipt Grades by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:receipt-grades",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Receipt Grades",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:receipt-grades",
+                "titleField": "receipt_id",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payouts",
+      "title": "Payouts",
+      "icon": "Apple",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payouts\" in FL-102 · Orchard Picking & Bin Traceability.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payouts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
+          "table": "payouts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payout_code": "payout_code",
+            "crew_id": "crew_id",
+            "entry_type": "entry_type",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "paid_date": "paid_date",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-102 · Orchard Picking & Bin Traceability application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payouts",
+          "description": "Read-only reporting view bound to SQLite table \"payouts\" in FL-102 · Orchard Picking & Bin Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payout_code",
+          "type": "short_text",
+          "label": "Payout Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "crew_id",
+          "type": "linked_record",
+          "label": "Crew",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:crews",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "entry_type",
+          "type": "short_text",
+          "label": "Entry Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payouts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payouts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payouts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payouts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payouts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payouts",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-102-orchard-picking-bin-traceability-app",
+      "name": "FL-102 · Orchard Picking & Bin Traceability",
+      "description": "Orchard supervisors allocate numbered bins to picking crews and blocks, packing shed staff weigh incoming bins and record grade splits without duplicate tonnage, and block reports reconcile harvested weight against packed fruit and waste with links back to each bin docket.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-102-orchard-picking-bin-traceability-forms",
+      "name": "FL-102 · Orchard Picking & Bin Traceability Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-102 · Orchard Picking & Bin Traceability's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-102-orchard-picking-bin-traceability-app",
+        "linkedSoftnAppId": "@packApp:fl-102-orchard-picking-bin-traceability-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "blocks",
+          "displayName": "Blocks",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "crews",
+          "displayName": "Crews",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "grades",
+          "displayName": "Grades",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bins",
+          "displayName": "Bins",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "picks",
+          "displayName": "Picks",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "receipts",
+          "displayName": "Receipts",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "receipt-grades",
+          "displayName": "Receipt Grades",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payouts",
+          "displayName": "Payouts",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_blocks",
+          "kind": "chart",
+          "name": "Total Blocks",
+          "spec": {
+            "formId": "@pack:blocks",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_blocks",
+          "kind": "chart",
+          "name": "Blocks by Status",
+          "spec": {
+            "formId": "@pack:blocks",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_crews",
+          "kind": "chart",
+          "name": "Total Crews",
+          "spec": {
+            "formId": "@pack:crews",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_crews",
+          "kind": "chart",
+          "name": "Crews by Status",
+          "spec": {
+            "formId": "@pack:crews",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_grades",
+          "kind": "chart",
+          "name": "Total Grades",
+          "spec": {
+            "formId": "@pack:grades",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_bins",
+          "kind": "chart",
+          "name": "Total Bins",
+          "spec": {
+            "formId": "@pack:bins",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Blocks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:blocks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Blocks by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:blocks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Crews",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:crews",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Crews by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:crews",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Grades",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:grades",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Bins",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:bins",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "blocks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "blocks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "crews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "crews",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "grades",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "grades",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bins",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bins",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "picks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "picks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "receipt-grades",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "receipt-grades",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payouts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payouts",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "blocks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "blocks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "crews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "crews",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "grades",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "grades",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bins",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bins",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "picks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "picks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "receipt-grades",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "receipt-grades",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payouts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payouts",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
