@@ -11,11 +11,11 @@
     "motorbike club",
     "ride organiser"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-050-motorcycle-group-ride.softn",
-  "softnArchiveSha256": "aaac9de7862b7584eff70b8d6cecdd9991adf25c968febc792ab255bba48ee44",
+  "softnArchiveSha256": "0f183f2ab20d7394be1964866a4d15044003ca9b6dd1d9bd06996fb8fa0a5013",
   "softnPackAppId": "fl-050-motorcycle-group-ride-app",
   "formsPackAppId": "fl-050-motorcycle-group-ride-forms",
   "priceCents": 0,

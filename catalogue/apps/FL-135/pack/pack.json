@@ -11,11 +11,11 @@
     "mobile grooming",
     "dog bath van"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-135-mobile-dog-wash-routes.softn",
-  "softnArchiveSha256": "8fc4f0e0682f3b10520685d39aa73f830a124fa3f8c4166942c4f458562c9df2",
+  "softnArchiveSha256": "6d7e86ce32568dc134822b323ef21317985ba9936a4b325a8292ba8e31873749",
   "softnPackAppId": "fl-135-mobile-dog-wash-routes-app",
   "formsPackAppId": "fl-135-mobile-dog-wash-routes-forms",
   "priceCents": 0,

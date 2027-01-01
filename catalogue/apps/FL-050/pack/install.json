@@ -1,2530 +1,2530 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-050-motorcycle-group-ride",
-        "name": "FL-050 · Motorcycle Group Ride Coordination (SoftN + Reports)",
-        "description": "Publish motorcycle club routes with regroup points and fuel stops, assign lead and sweep marshals, cap each departure wave, and run a phone-friendly attendance, wave-transfer, checkpoint roll-call, and early-departure reconciliation sheet where every rider who transfers waves counts strictly once in the overall total. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-050",
-            "FL-050",
-            "motorbike club",
-            "ride organiser",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "rides",
-            "title": "Rides",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"rides\" in FL-050 · Motorcycle Group Ride Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Rides",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-050-motorcycle-group-ride-app",
-                    "table": "rides",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ride_code": "ride_code",
-                        "title": "title",
-                        "ride_date": "ride_date",
-                        "muster_time": "muster_time",
-                        "start_location": "start_location",
-                        "finish_location": "finish_location",
-                        "distance_tenths": "distance_tenths",
-                        "ride_fee_cents": "ride_fee_cents",
-                        "route_notes": "route_notes",
-                        "route_map_url": "route_map_url",
-                        "internal_marshal_notes": "internal_marshal_notes",
-                        "status": "status",
-                        "reconciled_at": "reconciled_at",
-                        "reconciled_by": "reconciled_by",
-                        "reconcile_notes": "reconcile_notes",
-                        "weather_brief": "weather_brief",
-                        "emergency_plan_notes": "emergency_plan_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Rides",
-                    "description": "Read-only reporting view bound to SQLite table \"rides\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ride_code",
-                    "type": "short_text",
-                    "label": "Ride Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "ride_date",
-                    "type": "date",
-                    "label": "Ride Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "muster_time",
-                    "type": "time",
-                    "label": "Muster Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_location",
-                    "type": "short_text",
-                    "label": "Start Location",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "finish_location",
-                    "type": "short_text",
-                    "label": "Finish Location",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "distance_tenths",
-                    "type": "number",
-                    "label": "Distance Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ride_fee_cents",
-                    "type": "number",
-                    "label": "Ride Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "route_notes",
-                    "type": "long_text",
-                    "label": "Route Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "route_map_url",
-                    "type": "url",
-                    "label": "Route Map URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_marshal_notes",
-                    "type": "long_text",
-                    "label": "Internal Marshal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reconciled_at",
-                    "type": "short_text",
-                    "label": "Reconciled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reconciled_by",
-                    "type": "short_text",
-                    "label": "Reconciled By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reconcile_notes",
-                    "type": "long_text",
-                    "label": "Reconcile Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weather_brief",
-                    "type": "short_text",
-                    "label": "Weather Brief",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_plan_notes",
-                    "type": "long_text",
-                    "label": "Emergency Plan Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Rides",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rides",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Rides by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rides",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Rides",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:rides",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "riders",
-            "title": "Riders",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"riders\" in FL-050 · Motorcycle Group Ride Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Riders",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-050-motorcycle-group-ride-app",
-                    "table": "riders",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "rider_code": "rider_code",
-                        "full_name": "full_name",
-                        "preferred_name": "preferred_name",
-                        "phone": "phone",
-                        "email": "email",
-                        "bike_make_model": "bike_make_model",
-                        "bike_rego": "bike_rego",
-                        "licence_tier": "licence_tier",
-                        "experience_level": "experience_level",
-                        "emergency_contact_name": "emergency_contact_name",
-                        "emergency_contact_phone": "emergency_contact_phone",
-                        "medical_notes": "medical_notes",
-                        "internal_coordinator_notes": "internal_coordinator_notes",
-                        "owner_user_id": "owner_user_id",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Riders",
-                    "description": "Read-only reporting view bound to SQLite table \"riders\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rider_code",
-                    "type": "short_text",
-                    "label": "Rider Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_name",
-                    "type": "short_text",
-                    "label": "Preferred Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bike_make_model",
-                    "type": "short_text",
-                    "label": "Bike Make Model",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bike_rego",
-                    "type": "short_text",
-                    "label": "Bike Rego",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "licence_tier",
-                    "type": "short_text",
-                    "label": "Licence Tier",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "experience_level",
-                    "type": "short_text",
-                    "label": "Experience Level",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact_name",
-                    "type": "short_text",
-                    "label": "Emergency Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact_phone",
-                    "type": "phone",
-                    "label": "Emergency Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "medical_notes",
-                    "type": "long_text",
-                    "label": "Medical Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_coordinator_notes",
-                    "type": "long_text",
-                    "label": "Internal Coordinator Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Riders",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:riders",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Riders by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:riders",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Riders",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:riders",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "waves",
-            "title": "Waves",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"waves\" in FL-050 · Motorcycle Group Ride Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Waves",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-050-motorcycle-group-ride-app",
-                    "table": "waves",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ride_id": "ride_id",
-                        "wave_code": "wave_code",
-                        "name": "name",
-                        "pace_tier": "pace_tier",
-                        "departure_time": "departure_time",
-                        "stagger_mins": "stagger_mins",
-                        "capacity": "capacity",
-                        "lead_rider_id": "lead_rider_id",
-                        "sweep_rider_id": "sweep_rider_id",
-                        "marshal_notes": "marshal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Waves",
-                    "description": "Read-only reporting view bound to SQLite table \"waves\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ride_id",
-                    "type": "linked_record",
-                    "label": "Ride",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rides",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "wave_code",
-                    "type": "short_text",
-                    "label": "Wave Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pace_tier",
-                    "type": "short_text",
-                    "label": "Pace Tier",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "departure_time",
-                    "type": "time",
-                    "label": "Departure Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stagger_mins",
-                    "type": "number",
-                    "label": "Stagger Mins",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity",
-                    "type": "number",
-                    "label": "Capacity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lead_rider_id",
-                    "type": "short_text",
-                    "label": "Lead Rider",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sweep_rider_id",
-                    "type": "short_text",
-                    "label": "Sweep Rider",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "marshal_notes",
-                    "type": "long_text",
-                    "label": "Marshal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Waves",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:waves",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Waves by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:waves",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Waves",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:waves",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "checkpoints",
-            "title": "Checkpoints",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"checkpoints\" in FL-050 · Motorcycle Group Ride Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Checkpoints",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-050-motorcycle-group-ride-app",
-                    "table": "checkpoints",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ride_id": "ride_id",
-                        "seq_order": "seq_order",
-                        "name": "name",
-                        "stop_type": "stop_type",
-                        "location_notes": "location_notes",
-                        "distance_tenths": "distance_tenths",
-                        "fuel_available": "fuel_available",
-                        "planned_eta": "planned_eta",
-                        "is_mandatory": "is_mandatory"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Checkpoints",
-                    "description": "Read-only reporting view bound to SQLite table \"checkpoints\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ride_id",
-                    "type": "linked_record",
-                    "label": "Ride",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rides",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "seq_order",
-                    "type": "number",
-                    "label": "Seq Order",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "stop_type",
-                    "type": "short_text",
-                    "label": "Stop Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "location_notes",
-                    "type": "long_text",
-                    "label": "Location Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "distance_tenths",
-                    "type": "number",
-                    "label": "Distance Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fuel_available",
-                    "type": "number",
-                    "label": "Fuel Available",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "planned_eta",
-                    "type": "short_text",
-                    "label": "Planned Eta",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_mandatory",
-                    "type": "number",
-                    "label": "Is Mandatory",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Checkpoints",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:checkpoints",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Checkpoints",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:checkpoints",
-                                "titleField": "name",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "registrations",
-            "title": "Registrations",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"registrations\" in FL-050 · Motorcycle Group Ride Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Registrations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-050-motorcycle-group-ride-app",
-                    "table": "registrations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ride_id": "ride_id",
-                        "rider_id": "rider_id",
-                        "wave_id": "wave_id",
-                        "role": "role",
-                        "status": "status",
-                        "waiver_signed": "waiver_signed",
-                        "briefing_attended": "briefing_attended",
-                        "checked_in_at": "checked_in_at",
-                        "departed_early_at": "departed_early_at",
-                        "early_departure_checkpoint_id": "early_departure_checkpoint_id",
-                        "early_departure_reason": "early_departure_reason",
-                        "finished_at": "finished_at",
-                        "transfer_count": "transfer_count",
-                        "fee_cents": "fee_cents",
-                        "paid_cents": "paid_cents",
-                        "notes": "notes",
-                        "owner_user_id": "owner_user_id",
-                        "bike_check_passed": "bike_check_passed"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Registrations",
-                    "description": "Read-only reporting view bound to SQLite table \"registrations\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ride_id",
-                    "type": "linked_record",
-                    "label": "Ride",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rides",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "rider_id",
-                    "type": "linked_record",
-                    "label": "Rider",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:riders",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "wave_id",
-                    "type": "linked_record",
-                    "label": "Wave",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:waves",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "role",
-                    "type": "short_text",
-                    "label": "Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "waiver_signed",
-                    "type": "number",
-                    "label": "Waiver Signed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "briefing_attended",
-                    "type": "number",
-                    "label": "Briefing Attended",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_in_at",
-                    "type": "short_text",
-                    "label": "Checked In At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "departed_early_at",
-                    "type": "short_text",
-                    "label": "Departed Early At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "early_departure_checkpoint_id",
-                    "type": "short_text",
-                    "label": "Early Departure Checkpoint",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "early_departure_reason",
-                    "type": "long_text",
-                    "label": "Early Departure Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "finished_at",
-                    "type": "short_text",
-                    "label": "Finished At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transfer_count",
-                    "type": "number",
-                    "label": "Transfer Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_cents",
-                    "type": "number",
-                    "label": "Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bike_check_passed",
-                    "type": "number",
-                    "label": "Bike Check Passed",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Registrations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:registrations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Registrations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:registrations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Registrations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:registrations",
-                                "titleField": "checked_in_at",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "wave-transfers",
-            "title": "Wave Transfers",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"wave_transfers\" in FL-050 · Motorcycle Group Ride Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Wave Transfers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-050-motorcycle-group-ride-app",
-                    "table": "wave_transfers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ride_id": "ride_id",
-                        "registration_id": "registration_id",
-                        "rider_id": "rider_id",
-                        "from_wave_id": "from_wave_id",
-                        "to_wave_id": "to_wave_id",
-                        "from_status": "from_status",
-                        "to_status": "to_status",
-                        "reason": "reason",
-                        "transferred_by": "transferred_by",
-                        "transferred_at": "transferred_at",
-                        "owner_user_id": "owner_user_id"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Wave Transfers",
-                    "description": "Read-only reporting view bound to SQLite table \"wave_transfers\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ride_id",
-                    "type": "linked_record",
-                    "label": "Ride",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rides",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "registration_id",
-                    "type": "linked_record",
-                    "label": "Registration",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:registrations",
-                        "displayFieldIds": [
-                            "checked_in_at",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "rider_id",
-                    "type": "linked_record",
-                    "label": "Rider",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:riders",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "from_wave_id",
-                    "type": "short_text",
-                    "label": "From Wave",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "to_wave_id",
-                    "type": "short_text",
-                    "label": "To Wave",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "from_status",
-                    "type": "short_text",
-                    "label": "From Status",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "to_status",
-                    "type": "short_text",
-                    "label": "To Status",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transferred_by",
-                    "type": "short_text",
-                    "label": "Transferred By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "transferred_at",
-                    "type": "short_text",
-                    "label": "Transferred At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Wave Transfers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:wave-transfers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Wave Transfers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:wave-transfers",
-                                "titleField": "from_status",
-                                "limit": 10,
-                                "subtitleField": "to_status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "checkins",
-            "title": "Checkins",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"checkins\" in FL-050 · Motorcycle Group Ride Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Checkins",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-050-motorcycle-group-ride-app",
-                    "table": "checkins",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ride_id": "ride_id",
-                        "checkpoint_id": "checkpoint_id",
-                        "registration_id": "registration_id",
-                        "rider_id": "rider_id",
-                        "wave_id_at_checkin": "wave_id_at_checkin",
-                        "status": "status",
-                        "recorded_at": "recorded_at",
-                        "recorded_by": "recorded_by",
-                        "notes": "notes",
-                        "voided_at": "voided_at",
-                        "void_reason": "void_reason",
-                        "owner_user_id": "owner_user_id"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Checkins",
-                    "description": "Read-only reporting view bound to SQLite table \"checkins\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ride_id",
-                    "type": "linked_record",
-                    "label": "Ride",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rides",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "checkpoint_id",
-                    "type": "linked_record",
-                    "label": "Checkpoint",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:checkpoints",
-                        "displayFieldIds": [
-                            "name"
-                        ]
-                    }
-                },
-                {
-                    "id": "registration_id",
-                    "type": "linked_record",
-                    "label": "Registration",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:registrations",
-                        "displayFieldIds": [
-                            "checked_in_at",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "rider_id",
-                    "type": "linked_record",
-                    "label": "Rider",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:riders",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "wave_id_at_checkin",
-                    "type": "short_text",
-                    "label": "Wave Id At Checkin",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_at",
-                    "type": "short_text",
-                    "label": "Recorded At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Checkins",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:checkins",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Checkins by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:checkins",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Checkins",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:checkins",
-                                "titleField": "recorded_at",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "ride-payments",
-            "title": "Ride Payments",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"ride_payments\" in FL-050 · Motorcycle Group Ride Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Ride Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-050-motorcycle-group-ride-app",
-                    "table": "ride_payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ride_id": "ride_id",
-                        "registration_id": "registration_id",
-                        "rider_id": "rider_id",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "paid_date": "paid_date",
-                        "status": "status",
-                        "voided_at": "voided_at",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by",
-                        "owner_user_id": "owner_user_id"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Ride Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"ride_payments\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ride_id",
-                    "type": "linked_record",
-                    "label": "Ride",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rides",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "registration_id",
-                    "type": "linked_record",
-                    "label": "Registration",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:registrations",
-                        "displayFieldIds": [
-                            "checked_in_at",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "rider_id",
-                    "type": "linked_record",
-                    "label": "Rider",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:riders",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Ride Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:ride-payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Ride Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:ride-payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Ride Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:ride-payments",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "ride-incidents",
-            "title": "Ride Incidents",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"ride_incidents\" in FL-050 · Motorcycle Group Ride Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Ride Incidents",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-050-motorcycle-group-ride-app",
-                    "table": "ride_incidents",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ride_id": "ride_id",
-                        "wave_id": "wave_id",
-                        "checkpoint_id": "checkpoint_id",
-                        "rider_id": "rider_id",
-                        "severity": "severity",
-                        "category": "category",
-                        "summary": "summary",
-                        "resolution_notes": "resolution_notes",
-                        "status": "status",
-                        "reported_by": "reported_by",
-                        "resolved_at": "resolved_at",
-                        "owner_user_id": "owner_user_id"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Ride Incidents",
-                    "description": "Read-only reporting view bound to SQLite table \"ride_incidents\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ride_id",
-                    "type": "linked_record",
-                    "label": "Ride",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rides",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "wave_id",
-                    "type": "linked_record",
-                    "label": "Wave",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:waves",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "checkpoint_id",
-                    "type": "linked_record",
-                    "label": "Checkpoint",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:checkpoints",
-                        "displayFieldIds": [
-                            "name"
-                        ]
-                    }
-                },
-                {
-                    "id": "rider_id",
-                    "type": "linked_record",
-                    "label": "Rider",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:riders",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "severity",
-                    "type": "short_text",
-                    "label": "Severity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "summary",
-                    "type": "long_text",
-                    "label": "Summary",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "resolution_notes",
-                    "type": "long_text",
-                    "label": "Resolution Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reported_by",
-                    "type": "short_text",
-                    "label": "Reported By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "resolved_at",
-                    "type": "short_text",
-                    "label": "Resolved At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Ride Incidents",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:ride-incidents",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Ride Incidents by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:ride-incidents",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Ride Incidents",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:ride-incidents",
-                                "titleField": "category",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-050-motorcycle-group-ride-app",
-            "name": "FL-050 · Motorcycle Group Ride Coordination",
-            "description": "Publish motorcycle club routes with regroup points and fuel stops, assign lead and sweep marshals, cap each departure wave, and run a phone-friendly attendance, wave-transfer, checkpoint roll-call, and early-departure reconciliation sheet where every rider who transfers waves counts strictly once in the overall total.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-050-motorcycle-group-ride-forms",
-            "name": "FL-050 · Motorcycle Group Ride Coordination Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-050 · Motorcycle Group Ride Coordination's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-050-motorcycle-group-ride-app",
-                "linkedSoftnAppId": "@packApp:fl-050-motorcycle-group-ride-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "rides",
-                    "displayName": "Rides",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "riders",
-                    "displayName": "Riders",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "waves",
-                    "displayName": "Waves",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "checkpoints",
-                    "displayName": "Checkpoints",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "registrations",
-                    "displayName": "Registrations",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "wave-transfers",
-                    "displayName": "Wave Transfers",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "checkins",
-                    "displayName": "Checkins",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "ride-payments",
-                    "displayName": "Ride Payments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "ride-incidents",
-                    "displayName": "Ride Incidents",
-                    "sortOrder": 8,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_rides",
-                    "kind": "chart",
-                    "name": "Total Rides",
-                    "spec": {
-                        "formId": "@pack:rides",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_rides",
-                    "kind": "chart",
-                    "name": "Rides by Status",
-                    "spec": {
-                        "formId": "@pack:rides",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_riders",
-                    "kind": "chart",
-                    "name": "Total Riders",
-                    "spec": {
-                        "formId": "@pack:riders",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_riders",
-                    "kind": "chart",
-                    "name": "Riders by Status",
-                    "spec": {
-                        "formId": "@pack:riders",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_waves",
-                    "kind": "chart",
-                    "name": "Total Waves",
-                    "spec": {
-                        "formId": "@pack:waves",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_checkpoints",
-                    "kind": "chart",
-                    "name": "Total Checkpoints",
-                    "spec": {
-                        "formId": "@pack:checkpoints",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Rides",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:rides",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Rides by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:rides",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Riders",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:riders",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Riders by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:riders",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Waves",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:waves",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Checkpoints",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:checkpoints",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "rides",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rides",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "riders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "riders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "waves",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "waves",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "checkpoints",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "checkpoints",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "registrations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "registrations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "wave-transfers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "wave-transfers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "checkins",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "checkins",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "ride-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "ride-payments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "ride-incidents",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "ride-incidents",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "rides",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rides",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "riders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "riders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "waves",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "waves",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "checkpoints",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "checkpoints",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "registrations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "registrations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "wave-transfers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "wave-transfers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "checkins",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "checkins",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "ride-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "ride-payments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "ride-incidents",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "ride-incidents",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-050-motorcycle-group-ride",
+    "name": "FL-050 · Motorcycle Group Ride Coordination (SoftN + Reports)",
+    "description": "Publish motorcycle club routes with regroup points and fuel stops, assign lead and sweep marshals, cap each departure wave, and run a phone-friendly attendance, wave-transfer, checkpoint roll-call, and early-departure reconciliation sheet where every rider who transfers waves counts strictly once in the overall total. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-050",
+      "FL-050",
+      "motorbike club",
+      "ride organiser",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "rides",
+      "title": "Rides",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rides\" in FL-050 · Motorcycle Group Ride Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rides",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-050-motorcycle-group-ride-app",
+          "table": "rides",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ride_code": "ride_code",
+            "title": "title",
+            "ride_date": "ride_date",
+            "muster_time": "muster_time",
+            "start_location": "start_location",
+            "finish_location": "finish_location",
+            "distance_tenths": "distance_tenths",
+            "ride_fee_cents": "ride_fee_cents",
+            "route_notes": "route_notes",
+            "route_map_url": "route_map_url",
+            "internal_marshal_notes": "internal_marshal_notes",
+            "status": "status",
+            "reconciled_at": "reconciled_at",
+            "reconciled_by": "reconciled_by",
+            "reconcile_notes": "reconcile_notes",
+            "weather_brief": "weather_brief",
+            "emergency_plan_notes": "emergency_plan_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rides",
+          "description": "Read-only reporting view bound to SQLite table \"rides\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ride_code",
+          "type": "short_text",
+          "label": "Ride Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "ride_date",
+          "type": "date",
+          "label": "Ride Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "muster_time",
+          "type": "time",
+          "label": "Muster Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_location",
+          "type": "short_text",
+          "label": "Start Location",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "finish_location",
+          "type": "short_text",
+          "label": "Finish Location",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "distance_tenths",
+          "type": "number",
+          "label": "Distance Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ride_fee_cents",
+          "type": "number",
+          "label": "Ride Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "route_notes",
+          "type": "long_text",
+          "label": "Route Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "route_map_url",
+          "type": "url",
+          "label": "Route Map URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_marshal_notes",
+          "type": "long_text",
+          "label": "Internal Marshal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reconciled_at",
+          "type": "short_text",
+          "label": "Reconciled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reconciled_by",
+          "type": "short_text",
+          "label": "Reconciled By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reconcile_notes",
+          "type": "long_text",
+          "label": "Reconcile Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weather_brief",
+          "type": "short_text",
+          "label": "Weather Brief",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_plan_notes",
+          "type": "long_text",
+          "label": "Emergency Plan Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rides",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rides",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rides by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rides",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rides",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rides",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "riders",
+      "title": "Riders",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"riders\" in FL-050 · Motorcycle Group Ride Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Riders",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-050-motorcycle-group-ride-app",
+          "table": "riders",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "rider_code": "rider_code",
+            "full_name": "full_name",
+            "preferred_name": "preferred_name",
+            "phone": "phone",
+            "email": "email",
+            "bike_make_model": "bike_make_model",
+            "bike_rego": "bike_rego",
+            "licence_tier": "licence_tier",
+            "experience_level": "experience_level",
+            "emergency_contact_name": "emergency_contact_name",
+            "emergency_contact_phone": "emergency_contact_phone",
+            "medical_notes": "medical_notes",
+            "internal_coordinator_notes": "internal_coordinator_notes",
+            "owner_user_id": "owner_user_id",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Riders",
+          "description": "Read-only reporting view bound to SQLite table \"riders\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rider_code",
+          "type": "short_text",
+          "label": "Rider Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "preferred_name",
+          "type": "short_text",
+          "label": "Preferred Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bike_make_model",
+          "type": "short_text",
+          "label": "Bike Make Model",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bike_rego",
+          "type": "short_text",
+          "label": "Bike Rego",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "licence_tier",
+          "type": "short_text",
+          "label": "Licence Tier",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "experience_level",
+          "type": "short_text",
+          "label": "Experience Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact_name",
+          "type": "short_text",
+          "label": "Emergency Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact_phone",
+          "type": "phone",
+          "label": "Emergency Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "medical_notes",
+          "type": "long_text",
+          "label": "Medical Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_coordinator_notes",
+          "type": "long_text",
+          "label": "Internal Coordinator Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Riders",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:riders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Riders by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:riders",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Riders",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:riders",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "waves",
+      "title": "Waves",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"waves\" in FL-050 · Motorcycle Group Ride Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Waves",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-050-motorcycle-group-ride-app",
+          "table": "waves",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ride_id": "ride_id",
+            "wave_code": "wave_code",
+            "name": "name",
+            "pace_tier": "pace_tier",
+            "departure_time": "departure_time",
+            "stagger_mins": "stagger_mins",
+            "capacity": "capacity",
+            "lead_rider_id": "lead_rider_id",
+            "sweep_rider_id": "sweep_rider_id",
+            "marshal_notes": "marshal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Waves",
+          "description": "Read-only reporting view bound to SQLite table \"waves\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ride_id",
+          "type": "linked_record",
+          "label": "Ride",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rides",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "wave_code",
+          "type": "short_text",
+          "label": "Wave Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pace_tier",
+          "type": "short_text",
+          "label": "Pace Tier",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "departure_time",
+          "type": "time",
+          "label": "Departure Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stagger_mins",
+          "type": "number",
+          "label": "Stagger Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity",
+          "type": "number",
+          "label": "Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lead_rider_id",
+          "type": "short_text",
+          "label": "Lead Rider",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sweep_rider_id",
+          "type": "short_text",
+          "label": "Sweep Rider",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "marshal_notes",
+          "type": "long_text",
+          "label": "Marshal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Waves",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:waves",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Waves by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:waves",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Waves",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:waves",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "checkpoints",
+      "title": "Checkpoints",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"checkpoints\" in FL-050 · Motorcycle Group Ride Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Checkpoints",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-050-motorcycle-group-ride-app",
+          "table": "checkpoints",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ride_id": "ride_id",
+            "seq_order": "seq_order",
+            "name": "name",
+            "stop_type": "stop_type",
+            "location_notes": "location_notes",
+            "distance_tenths": "distance_tenths",
+            "fuel_available": "fuel_available",
+            "planned_eta": "planned_eta",
+            "is_mandatory": "is_mandatory"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Checkpoints",
+          "description": "Read-only reporting view bound to SQLite table \"checkpoints\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ride_id",
+          "type": "linked_record",
+          "label": "Ride",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rides",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "seq_order",
+          "type": "number",
+          "label": "Seq Order",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stop_type",
+          "type": "short_text",
+          "label": "Stop Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location_notes",
+          "type": "long_text",
+          "label": "Location Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "distance_tenths",
+          "type": "number",
+          "label": "Distance Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fuel_available",
+          "type": "number",
+          "label": "Fuel Available",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "planned_eta",
+          "type": "short_text",
+          "label": "Planned Eta",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_mandatory",
+          "type": "number",
+          "label": "Is Mandatory",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Checkpoints",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:checkpoints",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Checkpoints",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:checkpoints",
+                "titleField": "name",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "registrations",
+      "title": "Registrations",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"registrations\" in FL-050 · Motorcycle Group Ride Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Registrations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-050-motorcycle-group-ride-app",
+          "table": "registrations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ride_id": "ride_id",
+            "rider_id": "rider_id",
+            "wave_id": "wave_id",
+            "role": "role",
+            "status": "status",
+            "waiver_signed": "waiver_signed",
+            "briefing_attended": "briefing_attended",
+            "checked_in_at": "checked_in_at",
+            "departed_early_at": "departed_early_at",
+            "early_departure_checkpoint_id": "early_departure_checkpoint_id",
+            "early_departure_reason": "early_departure_reason",
+            "finished_at": "finished_at",
+            "transfer_count": "transfer_count",
+            "fee_cents": "fee_cents",
+            "paid_cents": "paid_cents",
+            "notes": "notes",
+            "owner_user_id": "owner_user_id",
+            "bike_check_passed": "bike_check_passed"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Registrations",
+          "description": "Read-only reporting view bound to SQLite table \"registrations\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ride_id",
+          "type": "linked_record",
+          "label": "Ride",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rides",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "rider_id",
+          "type": "linked_record",
+          "label": "Rider",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:riders",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "wave_id",
+          "type": "linked_record",
+          "label": "Wave",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:waves",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "role",
+          "type": "short_text",
+          "label": "Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waiver_signed",
+          "type": "number",
+          "label": "Waiver Signed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "briefing_attended",
+          "type": "number",
+          "label": "Briefing Attended",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_in_at",
+          "type": "short_text",
+          "label": "Checked In At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "departed_early_at",
+          "type": "short_text",
+          "label": "Departed Early At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "early_departure_checkpoint_id",
+          "type": "short_text",
+          "label": "Early Departure Checkpoint",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "early_departure_reason",
+          "type": "long_text",
+          "label": "Early Departure Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finished_at",
+          "type": "short_text",
+          "label": "Finished At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transfer_count",
+          "type": "number",
+          "label": "Transfer Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_cents",
+          "type": "number",
+          "label": "Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bike_check_passed",
+          "type": "number",
+          "label": "Bike Check Passed",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Registrations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:registrations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Registrations by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:registrations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Registrations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:registrations",
+                "titleField": "checked_in_at",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "wave-transfers",
+      "title": "Wave Transfers",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"wave_transfers\" in FL-050 · Motorcycle Group Ride Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Wave Transfers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-050-motorcycle-group-ride-app",
+          "table": "wave_transfers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ride_id": "ride_id",
+            "registration_id": "registration_id",
+            "rider_id": "rider_id",
+            "from_wave_id": "from_wave_id",
+            "to_wave_id": "to_wave_id",
+            "from_status": "from_status",
+            "to_status": "to_status",
+            "reason": "reason",
+            "transferred_by": "transferred_by",
+            "transferred_at": "transferred_at",
+            "owner_user_id": "owner_user_id"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Wave Transfers",
+          "description": "Read-only reporting view bound to SQLite table \"wave_transfers\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ride_id",
+          "type": "linked_record",
+          "label": "Ride",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rides",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "registration_id",
+          "type": "linked_record",
+          "label": "Registration",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:registrations",
+            "displayFieldIds": [
+              "checked_in_at",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "rider_id",
+          "type": "linked_record",
+          "label": "Rider",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:riders",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "from_wave_id",
+          "type": "short_text",
+          "label": "From Wave",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "to_wave_id",
+          "type": "short_text",
+          "label": "To Wave",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "from_status",
+          "type": "short_text",
+          "label": "From Status",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "to_status",
+          "type": "short_text",
+          "label": "To Status",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transferred_by",
+          "type": "short_text",
+          "label": "Transferred By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "transferred_at",
+          "type": "short_text",
+          "label": "Transferred At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Wave Transfers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:wave-transfers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Wave Transfers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:wave-transfers",
+                "titleField": "from_status",
+                "limit": 10,
+                "subtitleField": "to_status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "checkins",
+      "title": "Checkins",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"checkins\" in FL-050 · Motorcycle Group Ride Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Checkins",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-050-motorcycle-group-ride-app",
+          "table": "checkins",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ride_id": "ride_id",
+            "checkpoint_id": "checkpoint_id",
+            "registration_id": "registration_id",
+            "rider_id": "rider_id",
+            "wave_id_at_checkin": "wave_id_at_checkin",
+            "status": "status",
+            "recorded_at": "recorded_at",
+            "recorded_by": "recorded_by",
+            "notes": "notes",
+            "voided_at": "voided_at",
+            "void_reason": "void_reason",
+            "owner_user_id": "owner_user_id"
+          },
+          "createdAtColumn": null,
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Checkins",
+          "description": "Read-only reporting view bound to SQLite table \"checkins\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ride_id",
+          "type": "linked_record",
+          "label": "Ride",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rides",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "checkpoint_id",
+          "type": "linked_record",
+          "label": "Checkpoint",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:checkpoints",
+            "displayFieldIds": [
+              "name"
+            ]
+          }
+        },
+        {
+          "id": "registration_id",
+          "type": "linked_record",
+          "label": "Registration",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:registrations",
+            "displayFieldIds": [
+              "checked_in_at",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "rider_id",
+          "type": "linked_record",
+          "label": "Rider",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:riders",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "wave_id_at_checkin",
+          "type": "short_text",
+          "label": "Wave Id At Checkin",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_at",
+          "type": "short_text",
+          "label": "Recorded At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Checkins",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:checkins",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Checkins by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:checkins",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Checkins",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:checkins",
+                "titleField": "recorded_at",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "ride-payments",
+      "title": "Ride Payments",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"ride_payments\" in FL-050 · Motorcycle Group Ride Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Ride Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-050-motorcycle-group-ride-app",
+          "table": "ride_payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ride_id": "ride_id",
+            "registration_id": "registration_id",
+            "rider_id": "rider_id",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "paid_date": "paid_date",
+            "status": "status",
+            "voided_at": "voided_at",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by",
+            "owner_user_id": "owner_user_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Ride Payments",
+          "description": "Read-only reporting view bound to SQLite table \"ride_payments\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ride_id",
+          "type": "linked_record",
+          "label": "Ride",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rides",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "registration_id",
+          "type": "linked_record",
+          "label": "Registration",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:registrations",
+            "displayFieldIds": [
+              "checked_in_at",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "rider_id",
+          "type": "linked_record",
+          "label": "Rider",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:riders",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Ride Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:ride-payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Ride Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:ride-payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Ride Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:ride-payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "ride-incidents",
+      "title": "Ride Incidents",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"ride_incidents\" in FL-050 · Motorcycle Group Ride Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Ride Incidents",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-050-motorcycle-group-ride-app",
+          "table": "ride_incidents",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ride_id": "ride_id",
+            "wave_id": "wave_id",
+            "checkpoint_id": "checkpoint_id",
+            "rider_id": "rider_id",
+            "severity": "severity",
+            "category": "category",
+            "summary": "summary",
+            "resolution_notes": "resolution_notes",
+            "status": "status",
+            "reported_by": "reported_by",
+            "resolved_at": "resolved_at",
+            "owner_user_id": "owner_user_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-050 · Motorcycle Group Ride Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Ride Incidents",
+          "description": "Read-only reporting view bound to SQLite table \"ride_incidents\" in FL-050 · Motorcycle Group Ride Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ride_id",
+          "type": "linked_record",
+          "label": "Ride",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rides",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "wave_id",
+          "type": "linked_record",
+          "label": "Wave",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:waves",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "checkpoint_id",
+          "type": "linked_record",
+          "label": "Checkpoint",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:checkpoints",
+            "displayFieldIds": [
+              "name"
+            ]
+          }
+        },
+        {
+          "id": "rider_id",
+          "type": "linked_record",
+          "label": "Rider",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:riders",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "severity",
+          "type": "short_text",
+          "label": "Severity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "summary",
+          "type": "long_text",
+          "label": "Summary",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "resolution_notes",
+          "type": "long_text",
+          "label": "Resolution Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reported_by",
+          "type": "short_text",
+          "label": "Reported By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "resolved_at",
+          "type": "short_text",
+          "label": "Resolved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Ride Incidents",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:ride-incidents",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Ride Incidents by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:ride-incidents",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Ride Incidents",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:ride-incidents",
+                "titleField": "category",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-050-motorcycle-group-ride-app",
+      "name": "FL-050 · Motorcycle Group Ride Coordination",
+      "description": "Publish motorcycle club routes with regroup points and fuel stops, assign lead and sweep marshals, cap each departure wave, and run a phone-friendly attendance, wave-transfer, checkpoint roll-call, and early-departure reconciliation sheet where every rider who transfers waves counts strictly once in the overall total.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-050-motorcycle-group-ride-forms",
+      "name": "FL-050 · Motorcycle Group Ride Coordination Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-050 · Motorcycle Group Ride Coordination's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-050-motorcycle-group-ride-app",
+        "linkedSoftnAppId": "@packApp:fl-050-motorcycle-group-ride-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "rides",
+          "displayName": "Rides",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "riders",
+          "displayName": "Riders",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "waves",
+          "displayName": "Waves",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "checkpoints",
+          "displayName": "Checkpoints",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "registrations",
+          "displayName": "Registrations",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "wave-transfers",
+          "displayName": "Wave Transfers",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "checkins",
+          "displayName": "Checkins",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "ride-payments",
+          "displayName": "Ride Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "ride-incidents",
+          "displayName": "Ride Incidents",
+          "sortOrder": 8,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_rides",
+          "kind": "chart",
+          "name": "Total Rides",
+          "spec": {
+            "formId": "@pack:rides",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_rides",
+          "kind": "chart",
+          "name": "Rides by Status",
+          "spec": {
+            "formId": "@pack:rides",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_riders",
+          "kind": "chart",
+          "name": "Total Riders",
+          "spec": {
+            "formId": "@pack:riders",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_riders",
+          "kind": "chart",
+          "name": "Riders by Status",
+          "spec": {
+            "formId": "@pack:riders",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_waves",
+          "kind": "chart",
+          "name": "Total Waves",
+          "spec": {
+            "formId": "@pack:waves",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_checkpoints",
+          "kind": "chart",
+          "name": "Total Checkpoints",
+          "spec": {
+            "formId": "@pack:checkpoints",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Rides",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:rides",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Rides by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:rides",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Riders",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:riders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Riders by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:riders",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Waves",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:waves",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Checkpoints",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:checkpoints",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "rides",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rides",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "riders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "riders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "waves",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "waves",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "checkpoints",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "checkpoints",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "registrations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "registrations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "wave-transfers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "wave-transfers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "checkins",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "checkins",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "ride-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "ride-payments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "ride-incidents",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "ride-incidents",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "rides",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rides",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "riders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "riders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "waves",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "waves",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "checkpoints",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "checkpoints",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "registrations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "registrations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "wave-transfers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "wave-transfers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "checkins",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "checkins",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "ride-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "ride-payments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "ride-incidents",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "ride-incidents",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
