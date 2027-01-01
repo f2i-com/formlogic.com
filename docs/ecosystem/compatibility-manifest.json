@@ -1,11 +1,11 @@
 {
   "kind": "formlogic.ecosystemCompatibilityManifest",
   "formatVersion": 1,
-  "generatedAt": "2027-01-01T01:28:17.716Z",
+  "generatedAt": "2027-01-01T22:17:43.182Z",
   "note": "Source revisions and digests of files present in the tree at generation time. Release workflows must recompute digests of the artifacts they actually ship; provenance is not verification of downloaded bytes.",
   "components": {
     "formlogic": {
-      "revision": "2e56ed594a74741a027a82ed869d6c6909676461",
+      "revision": "1c13232c6a6e927b4c2962608c3306c45646e119",
       "backupFormat": {
         "current": 2,
         "importable": [
@@ -17,16 +17,16 @@
     },
     "softn": {
       "pinnedBy": "latest GitHub release of f2i-com/softn.com (scripts/fetch-softn-release.mjs); SOFTN_RELEASE pins a tag; a release run freezes one record (--resolve-only) that every job installs (--frozen) and the release gate checks with --exact",
-      "release": "v0.0.71",
-      "revision": "69282b59fed155e7b9d30f077ad20dfa4fdbb3f5",
-      "archiveSha256": "2d04c87d7b907b779029e292d3852ab928abf76b9d9dad297d528a4633d46b95",
+      "release": "v0.0.72",
+      "revision": "ea2b980d4c8459973160d1484afb52ac52e5e4fc",
+      "archiveSha256": "d96307c61adca8782562bcb175a3b6706ba5507da8980323465a8f0bc55b1661",
       "frozen": {
-        "tag": "v0.0.71",
-        "tagCommit": "69282b59fed155e7b9d30f077ad20dfa4fdbb3f5",
-        "assetId": 980943964,
-        "assetName": "softn-formlogic-runtime-v0.0.71.zip",
-        "archiveSha256": "2d04c87d7b907b779029e292d3852ab928abf76b9d9dad297d528a4633d46b95",
-        "resolvedAt": "2027-01-01T01:28:11.481Z"
+        "tag": "v0.0.72",
+        "tagCommit": "ea2b980d4c8459973160d1484afb52ac52e5e4fc",
+        "assetId": 986098508,
+        "assetName": "softn-formlogic-runtime-v0.0.72.zip",
+        "archiveSha256": "d96307c61adca8782562bcb175a3b6706ba5507da8980323465a8f0bc55b1661",
+        "resolvedAt": "2027-01-01T22:17:33.510Z"
       },
       "nativeProtocol": 1,
       "recordEvents": 1,
@@ -174,14 +174,15 @@
       "request-worker.mjs": "c9ff8625458141283ae0ac2689a3e4b350f0a6a044774c8c881665bccf100f00",
       "request-hook.mjs": "a697c6bd8be7d9333b1b95d1d6ff0c31d0b9e056a4b9e80c4314737e742c8da0",
       "wasm-host.mjs": "0b263503678e1f0aab22f4b219b0e031ffaf2a91d48003472c4fbc94d5b69ddc",
-      "container-backend.mjs": "266edde494e54670bb213dedc55f0212fc835e7637a5ea2b04490fbcf74be0c9",
+      "container-backend.mjs": "b5159226dd00e8fd1056c82eda75f1193faab2501165188f88ddfe1dceadc54e",
       "migrations.mjs": "a85a59b04c7b61420ddfc4b11144d015ae3cf1207818b3551473b06b2f1b856e",
       "sql.mjs": "571dbec27043ee421393a8c8c8e4981f64bfc7b3046787f31c58432da90b662c",
       "crypto.mjs": "8f0bf018975abbe7ca43e51026b96669632be5c904e904b59bcd881a9d85e6a0",
       "time.mjs": "d54d59a0077921e213d8543b283b2c264da48fe9f462adbacee0751f62ab9e47",
       "host-protocol.json": "74bb077291ce87f84268a9cb0372025d3758165a08e137a14d0b58307bf6c2af",
       "record-events.mjs": "0062f0aceac3a965c4e7ef27b897ddc23bf0ae8b6c08ed53d2f265a5c7c6581e",
-      "directive-prologue.mjs": "bc1689392701b25788a45a03c3a7be62e19b40d13fc5d84f158a634c60f77540"
+      "directive-prologue.mjs": "bc1689392701b25788a45a03c3a7be62e19b40d13fc5d84f158a634c60f77540",
+      "php-text.mjs": "fcb542646e5735504a4b14e9a3d9b610212efb43534a7dca53959b19297b9ae8"
     }
   },
   "compatibility": {

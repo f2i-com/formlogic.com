@@ -19,7 +19,7 @@ Follow the [developer setup](formlogic/README.md#prerequisites) for PHP, MySQL a
 ```bash
 (cd formlogic/backend && composer install)
 (cd formlogic/ui && npm ci)
-SOFTN_RELEASE=v0.0.71 node scripts/fetch-softn-release.mjs
+SOFTN_RELEASE=v0.0.72 node scripts/fetch-softn-release.mjs
 node scripts/fetch-softn-release.mjs --check
 node scripts/fetch-bot-release.mjs
 node scripts/fetch-bot-release.mjs --check

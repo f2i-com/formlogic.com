@@ -363,7 +363,7 @@ cd formlogic.com/formlogic
 bash install.sh
 ```
 
-The installer creates environment files, generates security keys, prepares the database and builds the web client. It runs `npm ci` and fetches the app runtime and guide assets. To use the SoftN release recorded in this checkout, run `SOFTN_RELEASE=v0.0.71 bash install.sh`.
+The installer creates environment files, generates security keys, prepares the database and builds the web client. It runs `npm ci` and fetches the app runtime and guide assets. To use the SoftN release recorded in this checkout, run `SOFTN_RELEASE=v0.0.72 bash install.sh`.
 
 ### Browser installer for a local checkout
 
@@ -392,7 +392,7 @@ npm run build
 
 The fetch script defaults to the latest SoftN release. It checks the archive, manifest, ZIPP engine, protocols and adapter before installing the browser runtime, editors and native backend modules. These generated files stay out of Git. Include them in the deployment.
 
-- Use `SOFTN_RELEASE=v0.0.71` to select the version in the [compatibility manifest](docs/ecosystem/compatibility-manifest.json).
+- Use `SOFTN_RELEASE=v0.0.72` to select the version in the [compatibility manifest](docs/ecosystem/compatibility-manifest.json).
 - Run `node ../../scripts/fetch-softn-release.mjs --check` to verify an installation offline.
 - See [SoftN releases](docs/ecosystem/SOFTN_RELEASE.md) for frozen CI installs, adapter updates and local builds. The [hosted apps guide](docs/HOSTED_APPS.md) covers actions, SQLite storage, headers and backups.
 
