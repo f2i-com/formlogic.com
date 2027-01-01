@@ -46,7 +46,9 @@ final class CatalogueBrand
 
     /** Match raw packs and both generations of FormLogic-styled installations.
      *  Remove only our generated block before comparing to the reviewed digest.
-     *  A customer's changed page or base CSS must never be overwritten. */
+     *  A customer's changed page or base CSS must never be overwritten.
+     *  The third value says whether the app brings its own design, and only
+     *  takes the business's colours and logo from us. */
     private static function identify(array $files): ?array
     {
         $html = $files['index.html'] ?? null;
@@ -64,10 +66,15 @@ final class CatalogueBrand
             $html = preg_replace('/<html data-fl-guest="[a-z]+"(?: data-fl-app="[a-z0-9-]+")?(?: data-fl-mark="icon")?/', '<html', $html, 1) ?? $html;
         }
         static $byHash = null;
+        static $ownByHash = null;
         if ($byHash === null) {
             $byHash = [];
             foreach (CataloguePresentation::registry() as $slug => $entry) {
                 $byHash[$entry['sha256']] = $slug;
+            }
+            $ownByHash = [];
+            foreach (CataloguePresentation::designs() as $slug => $entry) {
+                $ownByHash[$entry['sha256']] = $slug;
             }
         }
         foreach (['app.css', 'kit/base.css'] as $path) {
@@ -76,7 +83,10 @@ final class CatalogueBrand
             }
             $key = hash('sha256', $html . "\0" . str_replace("\r\n", "\n", $files[$path]));
             if (isset($byHash[$key])) {
-                return [$byHash[$key], $html];
+                return [$byHash[$key], $html, false];
+            }
+            if (isset($ownByHash[$key])) {
+                return [$ownByHash[$key], $html, true];
             }
         }
         return null;
@@ -89,6 +99,10 @@ final class CatalogueBrand
         if ($match === null) {
             return null;
         }
+        if ($match[2]) {
+            $design = CataloguePresentation::designs()[$match[0]];
+            return ['slug' => $match[0], 'primary' => $design['primary'], 'secondary' => $design['secondary'], 'choices' => $design['choices']];
+        }
         static $palettes = null;
         if ($palettes === null) {
             $path = self::RESOURCES . 'catalogue-palettes.json';
@@ -98,8 +112,12 @@ final class CatalogueBrand
         return isset($palettes[$slug]) ? ['slug' => $slug] + $palettes[$slug] : null;
     }
 
-    private static function rules(string $slug): ?string
+    private static function rules(string $slug, bool $own = false): ?string
     {
+        if ($own) {
+            $path = self::RESOURCES . 'catalogue-brand-own.css';
+            return is_readable($path) ? (string) file_get_contents($path) : null;
+        }
         $family = CataloguePresentation::registry()[$slug]['family'];
         $sheet = match ($family) {
             'custom' => 'catalogue-brand-custom.css',
@@ -117,13 +135,15 @@ final class CatalogueBrand
      * No channel, settings or uploaded bytes are added to an installed project. */
     public static function preview(string $slug, array $files): array
     {
-        $styled = CataloguePresentation::decorate($slug, $files);
+        $match = self::identify($files);
+        $own = $match !== null && $match[2] && $match[0] === $slug;
+        $styled = $own ? self::markOwn($slug, $files) : CataloguePresentation::decorate($slug, $files);
         if ($styled === $files || !str_contains($styled['index.html'], 'data-fl-app="' . $slug . '"')) {
             return $styled;
         }
-        $rules = self::rules($slug);
+        $rules = self::rules($slug, $own);
         if ($rules === null) {
-            return $styled;
+            return $own ? $files : $styled;
         }
         // A private port belongs to this document, unlike a WindowProxy which can navigate.
         // Only accept known colour values and a bounded PNG, never arbitrary CSS or HTML.
@@ -181,6 +201,15 @@ HTML;
         return $styled;
     }
 
+    /** An app with its own design gets a name to hang the business's colours on, and nothing else. */
+    private static function markOwn(string $slug, array $files): array
+    {
+        if (preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $slug) === 1) {
+            $files['index.html'] = preg_replace('/<html\b/i', '<html data-fl-app="' . $slug . '"', $files['index.html'], 1) ?? $files['index.html'];
+        }
+        return $files;
+    }
+
     /** Render only after admission. This result is never cached as project source. */
     public static function render(array $files, mixed $settings): array
     {
@@ -188,15 +217,15 @@ HTML;
         if (!$brand || !($match = self::identify($files))) {
             return $files;
         }
-        [$slug, $html] = $match;
+        [$slug, $html, $own] = $match;
         $raw = $files;
         $raw['index.html'] = $html;
-        $styled = CataloguePresentation::decorate($slug, $raw);
+        $styled = $own ? self::markOwn($slug, $raw) : CataloguePresentation::decorate($slug, $raw);
         $html = $styled['index.html'];
         if (!str_contains($html, 'data-fl-app="' . $slug . '"')) {
             return $files;
         }
-        $rules = self::rules($slug);
+        $rules = self::rules($slug, $own);
         if ($rules === null) {
             return $files;
         }

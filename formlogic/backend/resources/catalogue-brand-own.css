@@ -1,0 +1,6 @@
+/* Apps with their own design read the --brand-* colours themselves. Only the logo needs a rule. */
+html[data-fl-logo] .app-mark {
+  background: #fff var(--brand-logo) center / contain no-repeat;
+  border-radius: 6px;
+}
+html[data-fl-logo] .app-mark > * { visibility: hidden }

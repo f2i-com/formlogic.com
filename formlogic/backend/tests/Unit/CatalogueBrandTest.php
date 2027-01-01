@@ -55,6 +55,59 @@ final class CatalogueBrandTest extends TestCase
         }
     }
 
+    /** The published page is one that brings its own design, not an earlier version that FormLogic styles. */
+    public static function hasOwnDesign(string $slug, array $files): bool
+    {
+        $entry = CataloguePresentation::designs()[$slug] ?? null;
+        return $entry !== null && isset($files['app.css'])
+            && hash('sha256', str_replace("\r\n", "\n", $files['index.html'] . "\0" . $files['app.css'])) === $entry['sha256'];
+    }
+
+    public function testAppsWithTheirOwnDesignOnlyTakeTheColoursAndLogo(): void
+    {
+        $designs = CataloguePresentation::designs();
+        self::assertNotEmpty($designs);
+        $brand = ['primary' => '#ffFFff', 'secondary' => '#141418', 'logo' => self::png()];
+        $apps = dirname(__DIR__, 4) . '/catalogue/apps/';
+        $folders = ['dog-walking' => 'DogWalking', 'food-orders' => 'FoodOrders'];
+        foreach ($designs as $slug => $design) {
+            $folder = $folders[$slug] ?? strtoupper(substr($slug, 0, 6));
+            $bare = NativeAppService::clientFiles(NativeAppService::extractProjectFromArchive("$apps$folder/pack/$slug.softn"));
+            self::assertTrue(self::hasOwnDesign($slug, $bare), "$slug is not the version catalogue-designs.json lists");
+            self::assertCount(3, array_unique(array_column($design['choices'], 'primary')), $slug);
+            foreach ([$design, ...$design['choices']] as $scheme) {
+                self::assertCount(2, CatalogueBrand::sanitize($scheme), $slug);
+            }
+
+            // Shown and installed as published, whatever styles an earlier version had here.
+            self::assertSame($bare, CataloguePresentation::decorate($slug, $bare), $slug);
+            self::assertSame($slug, CatalogueBrand::options($bare)['slug'] ?? null, $slug);
+            self::assertSame($design['choices'], CatalogueBrand::options($bare)['choices'], $slug);
+
+            $themed = CatalogueBrand::render($bare, $brand);
+            self::assertStringContainsString('<html data-fl-brand data-fl-logo data-fl-app="' . $slug . '"', $themed['index.html'], $slug);
+            self::assertStringContainsString('--brand-primary:#ffffff;', $themed['index.html']);
+            self::assertStringContainsString('--brand-on:#000000;', $themed['index.html']);
+            self::assertStringContainsString($brand['logo'], $themed['index.html']);
+            self::assertStringContainsString('.app-mark', $themed['index.html']);
+            self::assertStringNotContainsString('data-fl-guest=', $themed['index.html']);
+            $themed['index.html'] = $bare['index.html'];
+            self::assertSame($bare, $themed, $slug);
+            self::assertSame($bare, CatalogueBrand::render($bare, null));
+
+            $preview = CatalogueBrand::preview($slug, $bare);
+            self::assertStringContainsString('fl-demo:design', $preview['index.html'], $slug);
+            self::assertStringContainsString('data-fl-app="' . $slug . '"', $preview['index.html']);
+            self::assertSame($bare, CatalogueBrand::preview('other-app', $bare));
+
+            $custom = $bare;
+            $custom['index.html'] .= '<!-- owner change -->';
+            self::assertNull(CatalogueBrand::options($custom));
+            self::assertSame($custom, CatalogueBrand::render($custom, $brand));
+            self::assertSame($custom, CatalogueBrand::preview($slug, $custom));
+        }
+    }
+
     public function testNativeRuntimeHonoursBrandWithoutChangingSourcesOrAnotherInstallation(): void
     {
         $env = $_ENV;
@@ -69,6 +122,9 @@ final class CatalogueBrandTest extends TestCase
             foreach ($entries as $slug => $meta) {
                 $project = NativeAppService::extractProjectFromArchive($meta['_archivePath']);
                 $bare = NativeAppService::clientFiles($project);
+                if (self::hasOwnDesign($slug, $bare)) {
+                    continue; // testAppsWithTheirOwnDesignOnlyTakeTheColoursAndLogo
+                }
                 if (!isset(CataloguePresentation::registry()[$slug])) {
                     // No reviewed palette: the app is shown as published, and its owner is offered no colours.
                     self::assertNull(CatalogueBrand::options($bare), $slug);

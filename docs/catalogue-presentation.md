@@ -36,6 +36,22 @@ php formlogic/backend/vendor/bin/phpunit -c formlogic/backend/phpunit.xml formlo
 
 When a reviewed archive changes, check its controls, layout, icon and print view before regenerating the fingerprints with the same Node command without `--check`. Review the changes to `catalogue-appearance.json`. Unreviewed changes should continue using the original app styles. Test both the anonymous viewer and a new install on a disposable host. Check that app IDs, form bindings and settings are preserved. Keep customer workspaces and sample data separate.
 
+## Apps with their own design
+
+From version 1.1.0 the numbered apps bring their own finished design. FormLogic shows and installs them exactly as published: none of the shared or per-app styles above are added. `catalogue-appearance.json` and `catalogue-styles/` still hold the entry for the earlier version of each app, so copies installed before the change keep the look they had, including their colours and logo.
+
+`formlogic/backend/resources/catalogue-designs.json` lists these apps with the fingerprint of the published page, the app's own two colours and three suggestions. **App colours and logo** works for an app on this list if it does two things:
+
+* Its `styles.css` sets `--brand-primary`, `--brand-secondary`, `--brand-ink`, `--brand-on`, `--brand-on-secondary`, `--brand-soft` and `--brand-paper` on `:root` as six hex digits, and uses them for the header, the main button, links and selections. Colours with a meaning, such as a late date, stay the app's own.
+* Its header has one element with the class `app-mark`. A chosen logo takes the place of the drawing inside it (`catalogue-brand-own.css`).
+
+After publishing a new version of such an app, rebuild the list and run the tests:
+
+```powershell
+node scripts/catalogue-designs.mjs catalogue/apps
+php formlogic/backend/vendor/bin/phpunit -c formlogic/backend/phpunit.xml formlogic/backend/tests/Unit/CatalogueBrandTest.php
+```
+
 ## 21 December 2026 checks
 
 The disposable guest host opened all 281 apps. For the 252 external apps, the layout checks replayed the rendered opening screen with the new styles at 320, 360, 768 and 1280 CSS pixels. No page overflow or clipped controls remained in the measured screens. The 29 bundled apps were also checked at six sizes in both colour schemes. The catalogue search and launch tests cover mobile and desktop login, preview isolation, closing a preview and returning to the same filters. These checks cover the opening screens and selected interactions. They do not exercise every workflow inside each app.

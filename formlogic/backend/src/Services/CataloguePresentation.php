@@ -20,6 +20,24 @@ final class CataloguePresentation
     }
 
     /**
+     * Apps that bring their own finished design. They are shown and installed exactly as published:
+     * decorate() never matches them. This only says which published pages take the business's colours
+     * and logo (see CatalogueBrand), and which schemes their owner is offered first. An earlier version
+     * of the same app keeps its entry in registry(), so installed copies look the same as before.
+     *
+     * @return array<string, array{sha256: string, primary: string, secondary: string, choices: list<array{name: string, primary: string, secondary: string}>}>
+     */
+    public static function designs(): array
+    {
+        static $designs = null;
+        if ($designs === null) {
+            $path = self::RESOURCES . 'catalogue-designs.json';
+            $designs = is_readable($path) ? json_decode((string) file_get_contents($path), true) : [];
+        }
+        return is_array($designs) ? $designs : [];
+    }
+
+    /**
      * @param array<string, mixed> $files
      * @return array<string, mixed>
      */

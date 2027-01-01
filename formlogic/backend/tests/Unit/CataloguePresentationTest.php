@@ -46,8 +46,8 @@ final class CataloguePresentationTest extends TestCase
             foreach ($entries as $slug => $meta) {
                 $project = NativeAppService::extractProjectFromArchive($meta['_archivePath']);
                 $files = $project['files'];
-                if (!isset($reviewed[$slug])) {
-                    // Apps added after the reviewed 281 bring their own design, and are installed as they were published.
+                if (!isset($reviewed[$slug]) || CatalogueBrandTest::hasOwnDesign($slug, $files)) {
+                    // Apps that bring their own design are installed as they were published.
                     self::assertSame($files, CataloguePresentation::decorate($slug, $files), $slug);
                     self::assertSame($project, $catalogue->buildInstallablePack($slug, 'softn_only')['apps'][0]['nativeProject'], $slug);
                     continue;
