@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-329-newsagent-unsold-issue-returns.softn",
-    "softnArchiveSha256": "7e08963e370953bfa91aef74dd9c001ea1758dd0f1e10427c4b128645dcca473",
+    "softnArchiveSha256": "34222f9afc92e57ff892dbf6976e209e3f768a78930dd5fc2a12ee0b6ef3ba75",
     "softnPackAppId": "fl-329-newsagent-unsold-issue-returns-app",
     "formsPackAppId": "fl-329-newsagent-unsold-issue-returns-forms",
     "priceCents": 0,
