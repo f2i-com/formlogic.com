@@ -1049,7 +1049,7 @@ class NativeAppService
         try {
             $this->directory($this->storageRoot());
             $pending = $cacheFile . '.' . bin2hex(random_bytes(4));
-            if (file_put_contents($pending, json_encode(['key' => $key, 'at' => time(), 'result' => $result], JSON_THROW_ON_ERROR)) !== false) rename($pending, $cacheFile);
+            if (file_put_contents($pending, json_encode(['key' => $key, 'at' => time(), 'result' => $result], JSON_THROW_ON_ERROR)) !== false && !@rename($pending, $cacheFile)) @unlink($pending); // Windows refuses while another request reads it
         } catch (\Throwable $e) { /* caching is best effort */ }
         return ['cached' => false] + $result;
     }
@@ -1254,7 +1254,7 @@ class NativeAppService
         try {
             $this->directory($this->storageRoot());
             $pending = $cacheFile . '.' . bin2hex(random_bytes(4));
-            if (file_put_contents($pending, json_encode(['key' => $key, 'at' => time(), 'version' => $m[1]], JSON_THROW_ON_ERROR)) !== false) rename($pending, $cacheFile);
+            if (file_put_contents($pending, json_encode(['key' => $key, 'at' => time(), 'version' => $m[1]], JSON_THROW_ON_ERROR)) !== false && !@rename($pending, $cacheFile)) @unlink($pending); // Windows refuses while another request reads it
         } catch (\Throwable $e) { /* caching is best effort */ }
         return $m[1];
     }

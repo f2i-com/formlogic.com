@@ -489,6 +489,28 @@ final class NativeAppServiceTest extends TestCase
         $this->assertFileExists($this->storage . '/.node-version.json', 'the Node version is cached so a request does not spawn node --version every time');
     }
 
+    /** Windows refuses to replace a file another request is reading. The cache then waits for its next turn, and nothing of it reaches the answer. */
+    public function testACacheFileAnotherRequestIsReadingDoesNotDisturbTheAnswer(): void
+    {
+        $this->service->preflight(true);
+        (new \ReflectionMethod($this->service, 'nodeVersion'))->invoke($this->service);
+        $said = []; $held = [];
+        foreach (['.node-version.json', '.preflight.json'] as $name) {
+            $file = $this->storage . '/' . $name;
+            $this->assertFileExists($file);
+            file_put_contents($file, json_encode(['at' => 0] + json_decode((string) file_get_contents($file), true)));
+            $held[] = fopen($file, 'rb');
+        }
+        $level = error_reporting(E_ALL); // PHPUnit hides warnings while a test runs
+        set_error_handler(static function (int $level, string $message) use (&$said): bool { if (error_reporting() & $level) $said[] = $message; return true; });
+        try {
+            $this->assertMatchesRegularExpression('/^\d+\.\d+\.\d+$/', (string) (new \ReflectionMethod($this->service, 'nodeVersion'))->invoke($this->service));
+            $this->assertIsArray($this->service->preflight(true));
+        } finally { restore_error_handler(); error_reporting($level); array_map('fclose', $held); }
+        $this->assertSame([], $said, 'a cache that could not be saved is not worth a warning in the answer');
+        $this->assertSame([], glob($this->storage . '/{.node-version.json.*,.preflight.json.*}', GLOB_BRACE), 'and it leaves no half-saved copies');
+    }
+
     public function testNodeEnvironmentPassesOnlyAllowlistedVariablesAndTheHostContext(): void
     {
         $source = [
