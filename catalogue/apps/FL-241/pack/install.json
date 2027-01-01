@@ -1,1930 +1,1930 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-241-client-document-portal",
-        "name": "FL-241 · Client Management & Document Portal (SoftN + Reports)",
-        "description": "Branded client workspaces for action requests, shared documents, project progress notes, and formal client approvals with strict per-client document isolation. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-241",
-            "FL-241",
-            "customer portal",
-            "client workspace",
-            "document portal",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "clients",
-            "title": "Clients",
-            "icon": "FolderLock",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"clients\" in FL-241 · Client Management & Document Portal.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Clients",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-241-client-document-portal-app",
-                    "table": "clients",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "client_code": "client_code",
-                        "company_name": "company_name",
-                        "workspace_slug": "workspace_slug",
-                        "brand_accent": "brand_accent",
-                        "welcome_note": "welcome_note",
-                        "primary_contact_name": "primary_contact_name",
-                        "primary_contact_email": "primary_contact_email",
-                        "primary_contact_phone": "primary_contact_phone",
-                        "owner_user_id": "owner_user_id",
-                        "status": "status",
-                        "is_internal": "is_internal",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-241 · Client Management & Document Portal application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Clients",
-                    "description": "Read-only reporting view bound to SQLite table \"clients\" in FL-241 · Client Management & Document Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_code",
-                    "type": "short_text",
-                    "label": "Client Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "company_name",
-                    "type": "short_text",
-                    "label": "Company Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "workspace_slug",
-                    "type": "short_text",
-                    "label": "Workspace Slug",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "brand_accent",
-                    "type": "short_text",
-                    "label": "Brand Accent",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "welcome_note",
-                    "type": "short_text",
-                    "label": "Welcome Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "primary_contact_name",
-                    "type": "short_text",
-                    "label": "Primary Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "primary_contact_email",
-                    "type": "email",
-                    "label": "Primary Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "primary_contact_phone",
-                    "type": "phone",
-                    "label": "Primary Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Clients",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Clients by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Clients",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:clients",
-                                "titleField": "client_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "members",
-            "title": "Members",
-            "icon": "FolderLock",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"members\" in FL-241 · Client Management & Document Portal.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Members",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-241-client-document-portal-app",
-                    "table": "members",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "client_id": "client_id",
-                        "member_code": "member_code",
-                        "full_name": "full_name",
-                        "role_title": "role_title",
-                        "email": "email",
-                        "portal_user_id": "portal_user_id",
-                        "can_approve": "can_approve",
-                        "status": "status",
-                        "is_internal": "is_internal",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-241 · Client Management & Document Portal application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Members",
-                    "description": "Read-only reporting view bound to SQLite table \"members\" in FL-241 · Client Management & Document Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "client_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "member_code",
-                    "type": "short_text",
-                    "label": "Member Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "role_title",
-                    "type": "short_text",
-                    "label": "Role Title",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "portal_user_id",
-                    "type": "short_text",
-                    "label": "Portal User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "can_approve",
-                    "type": "number",
-                    "label": "Can Approve",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Members",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:members",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Members by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:members",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Members",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:members",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "projects",
-            "title": "Projects",
-            "icon": "FolderLock",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"projects\" in FL-241 · Client Management & Document Portal.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Projects",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-241-client-document-portal-app",
-                    "table": "projects",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "client_id": "client_id",
-                        "project_code": "project_code",
-                        "title": "title",
-                        "summary": "summary",
-                        "status": "status",
-                        "next_action_side": "next_action_side",
-                        "next_action_summary": "next_action_summary",
-                        "next_action_due_date": "next_action_due_date",
-                        "progress_notes": "progress_notes",
-                        "estimated_effort": "estimated_effort",
-                        "effort_unit": "effort_unit",
-                        "agreed_fee_cents": "agreed_fee_cents",
-                        "fee_status": "fee_status",
-                        "fee_paid_date": "fee_paid_date",
-                        "fee_payment_method": "fee_payment_method",
-                        "fee_reference": "fee_reference",
-                        "is_internal": "is_internal",
-                        "internal_notes": "internal_notes",
-                        "milestone_progress_pct": "milestone_progress_pct"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-241 · Client Management & Document Portal application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Projects",
-                    "description": "Read-only reporting view bound to SQLite table \"projects\" in FL-241 · Client Management & Document Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "client_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "project_code",
-                    "type": "short_text",
-                    "label": "Project Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "summary",
-                    "type": "long_text",
-                    "label": "Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "next_action_side",
-                    "type": "short_text",
-                    "label": "Next Action Side",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "next_action_summary",
-                    "type": "long_text",
-                    "label": "Next Action Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "next_action_due_date",
-                    "type": "date",
-                    "label": "Next Action Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "progress_notes",
-                    "type": "long_text",
-                    "label": "Progress Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_effort",
-                    "type": "number",
-                    "label": "Estimated Effort",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "effort_unit",
-                    "type": "short_text",
-                    "label": "Effort Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agreed_fee_cents",
-                    "type": "number",
-                    "label": "Agreed Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_status",
-                    "type": "short_text",
-                    "label": "Fee Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_paid_date",
-                    "type": "date",
-                    "label": "Fee Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_payment_method",
-                    "type": "short_text",
-                    "label": "Fee Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_reference",
-                    "type": "short_text",
-                    "label": "Fee Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "milestone_progress_pct",
-                    "type": "number",
-                    "label": "Milestone Progress Pct",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Projects",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:projects",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Projects by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:projects",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Projects",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:projects",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "requests",
-            "title": "Requests",
-            "icon": "FolderLock",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-241 · Client Management & Document Portal.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Requests",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-241-client-document-portal-app",
-                    "table": "requests",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "client_id": "client_id",
-                        "project_id": "project_id",
-                        "request_code": "request_code",
-                        "request_type": "request_type",
-                        "title": "title",
-                        "description": "description",
-                        "assigned_to": "assigned_to",
-                        "priority": "priority",
-                        "due_date": "due_date",
-                        "status": "status",
-                        "client_response": "client_response",
-                        "responded_at": "responded_at",
-                        "responded_by": "responded_by",
-                        "resolution_note": "resolution_note",
-                        "is_mandatory": "is_mandatory",
-                        "is_internal": "is_internal",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-241 · Client Management & Document Portal application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Requests",
-                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-241 · Client Management & Document Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "client_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "project_id",
-                    "type": "linked_record",
-                    "label": "Project",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:projects",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "request_code",
-                    "type": "short_text",
-                    "label": "Request Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "request_type",
-                    "type": "short_text",
-                    "label": "Request Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_to",
-                    "type": "short_text",
-                    "label": "Assigned To",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "priority",
-                    "type": "short_text",
-                    "label": "Priority",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_response",
-                    "type": "short_text",
-                    "label": "Client Response",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "responded_at",
-                    "type": "short_text",
-                    "label": "Responded At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "responded_by",
-                    "type": "short_text",
-                    "label": "Responded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolution_note",
-                    "type": "short_text",
-                    "label": "Resolution Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_mandatory",
-                    "type": "number",
-                    "label": "Is Mandatory",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Requests by Priority",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "priority",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:requests",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "documents",
-            "title": "Documents",
-            "icon": "FolderLock",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"documents\" in FL-241 · Client Management & Document Portal.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Documents",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-241-client-document-portal-app",
-                    "table": "documents",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "client_id": "client_id",
-                        "project_id": "project_id",
-                        "request_id": "request_id",
-                        "document_code": "document_code",
-                        "title": "title",
-                        "category": "category",
-                        "file_name": "file_name",
-                        "mime_type": "mime_type",
-                        "file_size_bytes": "file_size_bytes",
-                        "external_url": "external_url",
-                        "content_summary": "content_summary",
-                        "content_body": "content_body",
-                        "uploaded_by_side": "uploaded_by_side",
-                        "visibility": "visibility",
-                        "status": "status",
-                        "download_count": "download_count",
-                        "last_downloaded_at": "last_downloaded_at",
-                        "is_internal": "is_internal",
-                        "internal_notes": "internal_notes",
-                        "retention_tag": "retention_tag"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-241 · Client Management & Document Portal application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Documents",
-                    "description": "Read-only reporting view bound to SQLite table \"documents\" in FL-241 · Client Management & Document Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "client_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "project_id",
-                    "type": "linked_record",
-                    "label": "Project",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:projects",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "request_id",
-                    "type": "linked_record",
-                    "label": "Request",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:requests",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "document_code",
-                    "type": "short_text",
-                    "label": "Document Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "file_name",
-                    "type": "short_text",
-                    "label": "File Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "mime_type",
-                    "type": "short_text",
-                    "label": "Mime Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "file_size_bytes",
-                    "type": "number",
-                    "label": "File Size Bytes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_url",
-                    "type": "url",
-                    "label": "External URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "content_summary",
-                    "type": "long_text",
-                    "label": "Content Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "content_body",
-                    "type": "short_text",
-                    "label": "Content Body",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "uploaded_by_side",
-                    "type": "short_text",
-                    "label": "Uploaded By Side",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visibility",
-                    "type": "short_text",
-                    "label": "Visibility",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "download_count",
-                    "type": "number",
-                    "label": "Download Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_downloaded_at",
-                    "type": "short_text",
-                    "label": "Last Downloaded At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retention_tag",
-                    "type": "short_text",
-                    "label": "Retention Tag",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Documents",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:documents",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Documents by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:documents",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Documents",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:documents",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "approvals",
-            "title": "Approvals",
-            "icon": "FolderLock",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-241 · Client Management & Document Portal.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Approvals",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-241-client-document-portal-app",
-                    "table": "approvals",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "client_id": "client_id",
-                        "project_id": "project_id",
-                        "document_id": "document_id",
-                        "approval_code": "approval_code",
-                        "title": "title",
-                        "summary": "summary",
-                        "due_date": "due_date",
-                        "status": "status",
-                        "decision_note": "decision_note",
-                        "decided_at": "decided_at",
-                        "decided_by_label": "decided_by_label",
-                        "is_mandatory": "is_mandatory",
-                        "is_internal": "is_internal",
-                        "internal_notes": "internal_notes",
-                        "signoff_reference": "signoff_reference"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-241 · Client Management & Document Portal application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Approvals",
-                    "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-241 · Client Management & Document Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "client_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "project_id",
-                    "type": "linked_record",
-                    "label": "Project",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:projects",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "document_id",
-                    "type": "linked_record",
-                    "label": "Document",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:documents",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "approval_code",
-                    "type": "short_text",
-                    "label": "Approval Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "summary",
-                    "type": "long_text",
-                    "label": "Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision_note",
-                    "type": "short_text",
-                    "label": "Decision Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_at",
-                    "type": "short_text",
-                    "label": "Decided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_by_label",
-                    "type": "short_text",
-                    "label": "Decided By Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_mandatory",
-                    "type": "number",
-                    "label": "Is Mandatory",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "signoff_reference",
-                    "type": "short_text",
-                    "label": "Signoff Reference",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Approvals",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:approvals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Approvals by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:approvals",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Approvals",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:approvals",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-241-client-document-portal-app",
-            "name": "FL-241 · Client Management & Document Portal",
-            "description": "Branded client workspaces for action requests, shared documents, project progress notes, and formal client approvals with strict per-client document isolation.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-241-client-document-portal-forms",
-            "name": "FL-241 · Client Management & Document Portal Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-241 · Client Management & Document Portal's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-241-client-document-portal-app",
-                "linkedSoftnAppId": "@packApp:fl-241-client-document-portal-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "clients",
-                    "displayName": "Clients",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "members",
-                    "displayName": "Members",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "projects",
-                    "displayName": "Projects",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "requests",
-                    "displayName": "Requests",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "documents",
-                    "displayName": "Documents",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "approvals",
-                    "displayName": "Approvals",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_clients",
-                    "kind": "chart",
-                    "name": "Total Clients",
-                    "spec": {
-                        "formId": "@pack:clients",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_clients",
-                    "kind": "chart",
-                    "name": "Clients by Status",
-                    "spec": {
-                        "formId": "@pack:clients",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_members",
-                    "kind": "chart",
-                    "name": "Total Members",
-                    "spec": {
-                        "formId": "@pack:members",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_members",
-                    "kind": "chart",
-                    "name": "Members by Status",
-                    "spec": {
-                        "formId": "@pack:members",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_projects",
-                    "kind": "chart",
-                    "name": "Total Projects",
-                    "spec": {
-                        "formId": "@pack:projects",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_requests",
-                    "kind": "chart",
-                    "name": "Total Requests",
-                    "spec": {
-                        "formId": "@pack:requests",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Clients",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Clients by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Members",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:members",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Members by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:members",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Projects",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:projects",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Requests",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "projects",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "projects",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "documents",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "documents",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "projects",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "projects",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "documents",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "documents",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-241-client-document-portal",
+    "name": "FL-241 · Client Management & Document Portal (SoftN + Reports)",
+    "description": "Branded client workspaces for action requests, shared documents, project progress notes, and formal client approvals with strict per-client document isolation. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-241",
+      "FL-241",
+      "customer portal",
+      "client workspace",
+      "document portal",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "clients",
+      "title": "Clients",
+      "icon": "FolderLock",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"clients\" in FL-241 · Client Management & Document Portal.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Clients",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-241-client-document-portal-app",
+          "table": "clients",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "client_code": "client_code",
+            "company_name": "company_name",
+            "workspace_slug": "workspace_slug",
+            "brand_accent": "brand_accent",
+            "welcome_note": "welcome_note",
+            "primary_contact_name": "primary_contact_name",
+            "primary_contact_email": "primary_contact_email",
+            "primary_contact_phone": "primary_contact_phone",
+            "owner_user_id": "owner_user_id",
+            "status": "status",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-241 · Client Management & Document Portal application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Clients",
+          "description": "Read-only reporting view bound to SQLite table \"clients\" in FL-241 · Client Management & Document Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_code",
+          "type": "short_text",
+          "label": "Client Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "company_name",
+          "type": "short_text",
+          "label": "Company Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "workspace_slug",
+          "type": "short_text",
+          "label": "Workspace Slug",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "brand_accent",
+          "type": "short_text",
+          "label": "Brand Accent",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "welcome_note",
+          "type": "short_text",
+          "label": "Welcome Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "primary_contact_name",
+          "type": "short_text",
+          "label": "Primary Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "primary_contact_email",
+          "type": "email",
+          "label": "Primary Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "primary_contact_phone",
+          "type": "phone",
+          "label": "Primary Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Clients",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Clients by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Clients",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:clients",
+                "titleField": "client_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "members",
+      "title": "Members",
+      "icon": "FolderLock",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"members\" in FL-241 · Client Management & Document Portal.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Members",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-241-client-document-portal-app",
+          "table": "members",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "client_id": "client_id",
+            "member_code": "member_code",
+            "full_name": "full_name",
+            "role_title": "role_title",
+            "email": "email",
+            "portal_user_id": "portal_user_id",
+            "can_approve": "can_approve",
+            "status": "status",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-241 · Client Management & Document Portal application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Members",
+          "description": "Read-only reporting view bound to SQLite table \"members\" in FL-241 · Client Management & Document Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "member_code",
+          "type": "short_text",
+          "label": "Member Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "role_title",
+          "type": "short_text",
+          "label": "Role Title",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "portal_user_id",
+          "type": "short_text",
+          "label": "Portal User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "can_approve",
+          "type": "number",
+          "label": "Can Approve",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Members",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Members by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Members",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:members",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "projects",
+      "title": "Projects",
+      "icon": "FolderLock",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"projects\" in FL-241 · Client Management & Document Portal.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Projects",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-241-client-document-portal-app",
+          "table": "projects",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "client_id": "client_id",
+            "project_code": "project_code",
+            "title": "title",
+            "summary": "summary",
+            "status": "status",
+            "next_action_side": "next_action_side",
+            "next_action_summary": "next_action_summary",
+            "next_action_due_date": "next_action_due_date",
+            "progress_notes": "progress_notes",
+            "estimated_effort": "estimated_effort",
+            "effort_unit": "effort_unit",
+            "agreed_fee_cents": "agreed_fee_cents",
+            "fee_status": "fee_status",
+            "fee_paid_date": "fee_paid_date",
+            "fee_payment_method": "fee_payment_method",
+            "fee_reference": "fee_reference",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "milestone_progress_pct": "milestone_progress_pct"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-241 · Client Management & Document Portal application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Projects",
+          "description": "Read-only reporting view bound to SQLite table \"projects\" in FL-241 · Client Management & Document Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "project_code",
+          "type": "short_text",
+          "label": "Project Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "summary",
+          "type": "long_text",
+          "label": "Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "next_action_side",
+          "type": "short_text",
+          "label": "Next Action Side",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "next_action_summary",
+          "type": "long_text",
+          "label": "Next Action Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "next_action_due_date",
+          "type": "date",
+          "label": "Next Action Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "progress_notes",
+          "type": "long_text",
+          "label": "Progress Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_effort",
+          "type": "number",
+          "label": "Estimated Effort",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "effort_unit",
+          "type": "short_text",
+          "label": "Effort Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agreed_fee_cents",
+          "type": "number",
+          "label": "Agreed Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_status",
+          "type": "short_text",
+          "label": "Fee Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_paid_date",
+          "type": "date",
+          "label": "Fee Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_payment_method",
+          "type": "short_text",
+          "label": "Fee Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_reference",
+          "type": "short_text",
+          "label": "Fee Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "milestone_progress_pct",
+          "type": "number",
+          "label": "Milestone Progress Pct",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Projects",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:projects",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Projects by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:projects",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Projects",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:projects",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "requests",
+      "title": "Requests",
+      "icon": "FolderLock",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-241 · Client Management & Document Portal.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Requests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-241-client-document-portal-app",
+          "table": "requests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "client_id": "client_id",
+            "project_id": "project_id",
+            "request_code": "request_code",
+            "request_type": "request_type",
+            "title": "title",
+            "description": "description",
+            "assigned_to": "assigned_to",
+            "priority": "priority",
+            "due_date": "due_date",
+            "status": "status",
+            "client_response": "client_response",
+            "responded_at": "responded_at",
+            "responded_by": "responded_by",
+            "resolution_note": "resolution_note",
+            "is_mandatory": "is_mandatory",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-241 · Client Management & Document Portal application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Requests",
+          "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-241 · Client Management & Document Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "project_id",
+          "type": "linked_record",
+          "label": "Project",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:projects",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "request_code",
+          "type": "short_text",
+          "label": "Request Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "request_type",
+          "type": "short_text",
+          "label": "Request Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_to",
+          "type": "short_text",
+          "label": "Assigned To",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "priority",
+          "type": "short_text",
+          "label": "Priority",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_response",
+          "type": "short_text",
+          "label": "Client Response",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "responded_at",
+          "type": "short_text",
+          "label": "Responded At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "responded_by",
+          "type": "short_text",
+          "label": "Responded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_note",
+          "type": "short_text",
+          "label": "Resolution Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_mandatory",
+          "type": "number",
+          "label": "Is Mandatory",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Requests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Requests by Priority",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "priority",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Requests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:requests",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "documents",
+      "title": "Documents",
+      "icon": "FolderLock",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"documents\" in FL-241 · Client Management & Document Portal.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Documents",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-241-client-document-portal-app",
+          "table": "documents",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "client_id": "client_id",
+            "project_id": "project_id",
+            "request_id": "request_id",
+            "document_code": "document_code",
+            "title": "title",
+            "category": "category",
+            "file_name": "file_name",
+            "mime_type": "mime_type",
+            "file_size_bytes": "file_size_bytes",
+            "external_url": "external_url",
+            "content_summary": "content_summary",
+            "content_body": "content_body",
+            "uploaded_by_side": "uploaded_by_side",
+            "visibility": "visibility",
+            "status": "status",
+            "download_count": "download_count",
+            "last_downloaded_at": "last_downloaded_at",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "retention_tag": "retention_tag"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-241 · Client Management & Document Portal application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Documents",
+          "description": "Read-only reporting view bound to SQLite table \"documents\" in FL-241 · Client Management & Document Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "project_id",
+          "type": "linked_record",
+          "label": "Project",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:projects",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "document_code",
+          "type": "short_text",
+          "label": "Document Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "file_name",
+          "type": "short_text",
+          "label": "File Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "mime_type",
+          "type": "short_text",
+          "label": "Mime Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "file_size_bytes",
+          "type": "number",
+          "label": "File Size Bytes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_url",
+          "type": "url",
+          "label": "External URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "content_summary",
+          "type": "long_text",
+          "label": "Content Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "content_body",
+          "type": "short_text",
+          "label": "Content Body",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "uploaded_by_side",
+          "type": "short_text",
+          "label": "Uploaded By Side",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visibility",
+          "type": "short_text",
+          "label": "Visibility",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "download_count",
+          "type": "number",
+          "label": "Download Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_downloaded_at",
+          "type": "short_text",
+          "label": "Last Downloaded At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retention_tag",
+          "type": "short_text",
+          "label": "Retention Tag",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Documents",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:documents",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Documents by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:documents",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Documents",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:documents",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "approvals",
+      "title": "Approvals",
+      "icon": "FolderLock",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-241 · Client Management & Document Portal.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Approvals",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-241-client-document-portal-app",
+          "table": "approvals",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "client_id": "client_id",
+            "project_id": "project_id",
+            "document_id": "document_id",
+            "approval_code": "approval_code",
+            "title": "title",
+            "summary": "summary",
+            "due_date": "due_date",
+            "status": "status",
+            "decision_note": "decision_note",
+            "decided_at": "decided_at",
+            "decided_by_label": "decided_by_label",
+            "is_mandatory": "is_mandatory",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "signoff_reference": "signoff_reference"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-241 · Client Management & Document Portal application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Approvals",
+          "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-241 · Client Management & Document Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "project_id",
+          "type": "linked_record",
+          "label": "Project",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:projects",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "document_id",
+          "type": "linked_record",
+          "label": "Document",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:documents",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "approval_code",
+          "type": "short_text",
+          "label": "Approval Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "summary",
+          "type": "long_text",
+          "label": "Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_note",
+          "type": "short_text",
+          "label": "Decision Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_at",
+          "type": "short_text",
+          "label": "Decided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_by_label",
+          "type": "short_text",
+          "label": "Decided By Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_mandatory",
+          "type": "number",
+          "label": "Is Mandatory",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "signoff_reference",
+          "type": "short_text",
+          "label": "Signoff Reference",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Approvals",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Approvals by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Approvals",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:approvals",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-241-client-document-portal-app",
+      "name": "FL-241 · Client Management & Document Portal",
+      "description": "Branded client workspaces for action requests, shared documents, project progress notes, and formal client approvals with strict per-client document isolation.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-241-client-document-portal-forms",
+      "name": "FL-241 · Client Management & Document Portal Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-241 · Client Management & Document Portal's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-241-client-document-portal-app",
+        "linkedSoftnAppId": "@packApp:fl-241-client-document-portal-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "clients",
+          "displayName": "Clients",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "members",
+          "displayName": "Members",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "projects",
+          "displayName": "Projects",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "requests",
+          "displayName": "Requests",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "documents",
+          "displayName": "Documents",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "approvals",
+          "displayName": "Approvals",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_clients",
+          "kind": "chart",
+          "name": "Total Clients",
+          "spec": {
+            "formId": "@pack:clients",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_clients",
+          "kind": "chart",
+          "name": "Clients by Status",
+          "spec": {
+            "formId": "@pack:clients",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_members",
+          "kind": "chart",
+          "name": "Total Members",
+          "spec": {
+            "formId": "@pack:members",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_members",
+          "kind": "chart",
+          "name": "Members by Status",
+          "spec": {
+            "formId": "@pack:members",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_projects",
+          "kind": "chart",
+          "name": "Total Projects",
+          "spec": {
+            "formId": "@pack:projects",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_requests",
+          "kind": "chart",
+          "name": "Total Requests",
+          "spec": {
+            "formId": "@pack:requests",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Clients",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Clients by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Members",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Members by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Projects",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:projects",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Requests",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "projects",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "projects",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "documents",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "documents",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "projects",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "projects",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "documents",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "documents",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

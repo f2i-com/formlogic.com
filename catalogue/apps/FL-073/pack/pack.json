@@ -11,11 +11,11 @@
     "green beans",
     "roast tracking"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-073-coffee-roastery-batches.softn",
-  "softnArchiveSha256": "4e64c438818185a822cb9fad95a4ebcd93bbb8e5600c24ac43740866a3103059",
+  "softnArchiveSha256": "8aa34ee26b28ca9df2ca870923fad8a8842fcc25be5503c37ca447ee7b443cbd",
   "softnPackAppId": "fl-073-coffee-roastery-batches-app",
   "formsPackAppId": "fl-073-coffee-roastery-batches-forms",
   "priceCents": 0,

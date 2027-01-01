@@ -15,11 +15,11 @@
     "lookbook",
     "capsule wardrobe"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-156-personal-styling-wardrobe.softn",
-  "softnArchiveSha256": "f30c935c748ec067f4ec91e8e1449c6d28e097ad26ddcb419299823624584261",
+  "softnArchiveSha256": "62459e97744114d0ec20b0c23640e7097c192e7b624dbd9aebf1e1cd8dc68297",
   "softnPackAppId": "fl-156-personal-styling-wardrobe-app",
   "formsPackAppId": "fl-156-personal-styling-wardrobe-forms",
   "priceCents": 0,
