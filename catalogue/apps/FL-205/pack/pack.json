@@ -13,11 +13,11 @@
     "design agency",
     "revision rounds"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-205-design-agency-briefs.softn",
-  "softnArchiveSha256": "e7ecb05bdb9635a590e3f2d7667639c11aad6c97e075472420f46f9d2e00c714",
+  "softnArchiveSha256": "24ecefc6a00763703147eb072ec8160da37073b26974db1578fd9dd4f52a8eea",
   "softnPackAppId": "fl-205-design-agency-briefs-app",
   "formsPackAppId": "fl-205-design-agency-briefs-forms",
   "priceCents": 0,

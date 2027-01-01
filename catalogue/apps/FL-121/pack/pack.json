@@ -13,11 +13,11 @@
     "commercial waste",
     "reattempts"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-121-commercial-waste-exceptions.softn",
-  "softnArchiveSha256": "4e88d055d2ebb3918997ae4bbef667f456e1e29856bde544fba484ff58f53bd7",
+  "softnArchiveSha256": "66de94a9ddf6889f155e666d36c20e0eac621b7655a47d892229918477b82fa9",
   "softnPackAppId": "fl-121-commercial-waste-exceptions-app",
   "formsPackAppId": "fl-121-commercial-waste-exceptions-forms",
   "priceCents": 0,

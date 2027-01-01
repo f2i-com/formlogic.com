@@ -11,11 +11,11 @@
     "dock booking",
     "delivery slots"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-036-loading-dock-appointments.softn",
-  "softnArchiveSha256": "9f3da7dda5f43baaf54b0ea53e5f18cd1eb5d7b6f4d227d1be41b057cecc2473",
+  "softnArchiveSha256": "6e88712a66db7ca4516f1cea2fadfbbdfab561af33bd17be9da2196d8b8818b2",
   "softnPackAppId": "fl-036-loading-dock-appointments-app",
   "formsPackAppId": "fl-036-loading-dock-appointments-forms",
   "priceCents": 0,
