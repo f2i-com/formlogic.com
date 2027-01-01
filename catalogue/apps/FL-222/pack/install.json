@@ -1,2226 +1,2226 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-222-legal-intake-conflict-review",
-        "name": "FL-222 · Legal Matter Intake & Conflict Review (SoftN + Reports)",
-        "description": "Legal matter intake and conflict review console featuring restricted prospective party and alias capture, automated name/alias/ACN conflict screening that keeps every potential match unresolved until a reviewer records a decision, ethical wall and waiver governance, cleared matter opening with working-team assignment, manual trust retainers, restricted client portal, and pure-PHP formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-222",
-            "FL-222",
-            "law firm",
-            "matter opening",
-            "conflict check",
-            "legal intake",
-            "ethical wall",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "enquiries",
-            "title": "Enquiries",
-            "icon": "Scale",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"enquiries\" in FL-222 · Legal Matter Intake & Conflict Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Enquiries",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-222-legal-intake-conflict-review-app",
-                    "table": "enquiries",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "enquiry_code": "enquiry_code",
-                        "title": "title",
-                        "matter_category": "matter_category",
-                        "client_name": "client_name",
-                        "brief_description": "brief_description",
-                        "source_channel": "source_channel",
-                        "jurisdiction": "jurisdiction",
-                        "owner_user_id": "owner_user_id",
-                        "intake_by": "intake_by",
-                        "screened_at": "screened_at",
-                        "cleared_at": "cleared_at",
-                        "clearance_notes": "clearance_notes",
-                        "estimated_fee_cents": "estimated_fee_cents",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "is_internal": "is_internal",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "archived_by_owner": "archived_by_owner",
-                        "urgency_level": "urgency_level"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-222 · Legal Matter Intake & Conflict Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Enquiries",
-                    "description": "Read-only reporting view bound to SQLite table \"enquiries\" in FL-222 · Legal Matter Intake & Conflict Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "enquiry_code",
-                    "type": "short_text",
-                    "label": "Enquiry Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "matter_category",
-                    "type": "short_text",
-                    "label": "Matter Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_name",
-                    "type": "short_text",
-                    "label": "Client Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "brief_description",
-                    "type": "long_text",
-                    "label": "Brief Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "source_channel",
-                    "type": "short_text",
-                    "label": "Source Channel",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "jurisdiction",
-                    "type": "short_text",
-                    "label": "Jurisdiction",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "intake_by",
-                    "type": "short_text",
-                    "label": "Intake By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "screened_at",
-                    "type": "short_text",
-                    "label": "Screened At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cleared_at",
-                    "type": "short_text",
-                    "label": "Cleared At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "clearance_notes",
-                    "type": "long_text",
-                    "label": "Clearance Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_fee_cents",
-                    "type": "number",
-                    "label": "Estimated Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_by_owner",
-                    "type": "number",
-                    "label": "Archived By Owner",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "urgency_level",
-                    "type": "short_text",
-                    "label": "Urgency Level",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Enquiries",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:enquiries",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Enquiries by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:enquiries",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Enquiries",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:enquiries",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "matters",
-            "title": "Matters",
-            "icon": "Scale",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"matters\" in FL-222 · Legal Matter Intake & Conflict Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Matters",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-222-legal-intake-conflict-review-app",
-                    "table": "matters",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "matter_code": "matter_code",
-                        "enquiry_id": "enquiry_id",
-                        "owner_user_id": "owner_user_id",
-                        "title": "title",
-                        "matter_category": "matter_category",
-                        "client_name": "client_name",
-                        "responsible_partner": "responsible_partner",
-                        "working_team": "working_team",
-                        "opened_date": "opened_date",
-                        "closed_date": "closed_date",
-                        "estimated_fee_cents": "estimated_fee_cents",
-                        "billing_arrangement": "billing_arrangement",
-                        "ethical_wall_active": "ethical_wall_active",
-                        "conflict_clearance_ref": "conflict_clearance_ref",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "archived_by_owner": "archived_by_owner",
-                        "engagement_letter_ref": "engagement_letter_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-222 · Legal Matter Intake & Conflict Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Matters",
-                    "description": "Read-only reporting view bound to SQLite table \"matters\" in FL-222 · Legal Matter Intake & Conflict Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "matter_code",
-                    "type": "short_text",
-                    "label": "Matter Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "enquiry_id",
-                    "type": "linked_record",
-                    "label": "Enquiry",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:enquiries",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "matter_category",
-                    "type": "short_text",
-                    "label": "Matter Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_name",
-                    "type": "short_text",
-                    "label": "Client Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "responsible_partner",
-                    "type": "short_text",
-                    "label": "Responsible Partner",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "working_team",
-                    "type": "short_text",
-                    "label": "Working Team",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "opened_date",
-                    "type": "date",
-                    "label": "Opened Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "closed_date",
-                    "type": "date",
-                    "label": "Closed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_fee_cents",
-                    "type": "number",
-                    "label": "Estimated Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_arrangement",
-                    "type": "short_text",
-                    "label": "Billing Arrangement",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ethical_wall_active",
-                    "type": "number",
-                    "label": "Ethical Wall Active",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "conflict_clearance_ref",
-                    "type": "short_text",
-                    "label": "Conflict Clearance Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_by_owner",
-                    "type": "number",
-                    "label": "Archived By Owner",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "engagement_letter_ref",
-                    "type": "short_text",
-                    "label": "Engagement Letter Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Matters",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:matters",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Matters by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:matters",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Matters",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:matters",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "parties",
-            "title": "Parties",
-            "icon": "Scale",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"parties\" in FL-222 · Legal Matter Intake & Conflict Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Parties",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-222-legal-intake-conflict-review-app",
-                    "table": "parties",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "party_code": "party_code",
-                        "enquiry_id": "enquiry_id",
-                        "matter_id": "matter_id",
-                        "owner_user_id": "owner_user_id",
-                        "full_name": "full_name",
-                        "normalised_name": "normalised_name",
-                        "entity_type": "entity_type",
-                        "party_role": "party_role",
-                        "identifier_code": "identifier_code",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "jurisdiction": "jurisdiction",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "archived_by_owner": "archived_by_owner"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-222 · Legal Matter Intake & Conflict Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Parties",
-                    "description": "Read-only reporting view bound to SQLite table \"parties\" in FL-222 · Legal Matter Intake & Conflict Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "party_code",
-                    "type": "short_text",
-                    "label": "Party Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "enquiry_id",
-                    "type": "linked_record",
-                    "label": "Enquiry",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:enquiries",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "matter_id",
-                    "type": "linked_record",
-                    "label": "Matter",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:matters",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "normalised_name",
-                    "type": "short_text",
-                    "label": "Normalised Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "entity_type",
-                    "type": "short_text",
-                    "label": "Entity Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "party_role",
-                    "type": "short_text",
-                    "label": "Party Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "identifier_code",
-                    "type": "short_text",
-                    "label": "Identifier Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "jurisdiction",
-                    "type": "short_text",
-                    "label": "Jurisdiction",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_by_owner",
-                    "type": "number",
-                    "label": "Archived By Owner",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Parties",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:parties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Parties by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:parties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Parties",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:parties",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "aliases",
-            "title": "Aliases",
-            "icon": "Scale",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"aliases\" in FL-222 · Legal Matter Intake & Conflict Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Aliases",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-222-legal-intake-conflict-review-app",
-                    "table": "aliases",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "alias_code": "alias_code",
-                        "party_id": "party_id",
-                        "enquiry_id": "enquiry_id",
-                        "alias_name": "alias_name",
-                        "normalised_alias": "normalised_alias",
-                        "alias_type": "alias_type",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-222 · Legal Matter Intake & Conflict Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Aliases",
-                    "description": "Read-only reporting view bound to SQLite table \"aliases\" in FL-222 · Legal Matter Intake & Conflict Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "alias_code",
-                    "type": "short_text",
-                    "label": "Alias Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "party_id",
-                    "type": "linked_record",
-                    "label": "Party",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:parties",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "enquiry_id",
-                    "type": "linked_record",
-                    "label": "Enquiry",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:enquiries",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "alias_name",
-                    "type": "short_text",
-                    "label": "Alias Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "normalised_alias",
-                    "type": "short_text",
-                    "label": "Normalised Alias",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "alias_type",
-                    "type": "short_text",
-                    "label": "Alias Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Aliases",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:aliases",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Aliases by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:aliases",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Aliases",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:aliases",
-                                "titleField": "alias_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "matches",
-            "title": "Matches",
-            "icon": "Scale",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"matches\" in FL-222 · Legal Matter Intake & Conflict Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Matches",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-222-legal-intake-conflict-review-app",
-                    "table": "matches",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "match_code": "match_code",
-                        "enquiry_id": "enquiry_id",
-                        "enquiry_party_id": "enquiry_party_id",
-                        "matched_party_id": "matched_party_id",
-                        "matched_matter_id": "matched_matter_id",
-                        "match_basis": "match_basis",
-                        "compared_text": "compared_text",
-                        "matched_text": "matched_text",
-                        "confidence_score": "confidence_score",
-                        "decision_id": "decision_id",
-                        "resolved_at": "resolved_at",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "is_internal": "is_internal",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "archived_by_owner": "archived_by_owner"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-222 · Legal Matter Intake & Conflict Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Matches",
-                    "description": "Read-only reporting view bound to SQLite table \"matches\" in FL-222 · Legal Matter Intake & Conflict Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "match_code",
-                    "type": "short_text",
-                    "label": "Match Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "enquiry_id",
-                    "type": "linked_record",
-                    "label": "Enquiry",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:enquiries",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "enquiry_party_id",
-                    "type": "short_text",
-                    "label": "Enquiry Party",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "matched_party_id",
-                    "type": "short_text",
-                    "label": "Matched Party",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "matched_matter_id",
-                    "type": "short_text",
-                    "label": "Matched Matter",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "match_basis",
-                    "type": "short_text",
-                    "label": "Match Basis",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "compared_text",
-                    "type": "short_text",
-                    "label": "Compared Text",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "matched_text",
-                    "type": "short_text",
-                    "label": "Matched Text",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "confidence_score",
-                    "type": "number",
-                    "label": "Confidence Score",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision_id",
-                    "type": "linked_record",
-                    "label": "Decision",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:decisions",
-                        "displayFieldIds": [
-                            "decision_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "resolved_at",
-                    "type": "short_text",
-                    "label": "Resolved At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_by_owner",
-                    "type": "number",
-                    "label": "Archived By Owner",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Matches",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:matches",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Matches by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:matches",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Matches",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:matches",
-                                "titleField": "match_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "decisions",
-            "title": "Decisions",
-            "icon": "Scale",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"decisions\" in FL-222 · Legal Matter Intake & Conflict Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Decisions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-222-legal-intake-conflict-review-app",
-                    "table": "decisions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "decision_code": "decision_code",
-                        "enquiry_id": "enquiry_id",
-                        "match_id": "match_id",
-                        "outcome": "outcome",
-                        "reviewer_name": "reviewer_name",
-                        "reviewer_role": "reviewer_role",
-                        "rationale": "rationale",
-                        "ethical_wall_notes": "ethical_wall_notes",
-                        "waiver_ref": "waiver_ref",
-                        "evidence_url": "evidence_url",
-                        "decided_at": "decided_at",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-222 · Legal Matter Intake & Conflict Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Decisions",
-                    "description": "Read-only reporting view bound to SQLite table \"decisions\" in FL-222 · Legal Matter Intake & Conflict Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision_code",
-                    "type": "short_text",
-                    "label": "Decision Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "enquiry_id",
-                    "type": "linked_record",
-                    "label": "Enquiry",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:enquiries",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "match_id",
-                    "type": "linked_record",
-                    "label": "Match",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:matches",
-                        "displayFieldIds": [
-                            "match_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "outcome",
-                    "type": "short_text",
-                    "label": "Outcome",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reviewer_name",
-                    "type": "short_text",
-                    "label": "Reviewer Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reviewer_role",
-                    "type": "short_text",
-                    "label": "Reviewer Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rationale",
-                    "type": "short_text",
-                    "label": "Rationale",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "ethical_wall_notes",
-                    "type": "long_text",
-                    "label": "Ethical Wall Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "waiver_ref",
-                    "type": "short_text",
-                    "label": "Waiver Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "evidence_url",
-                    "type": "url",
-                    "label": "Evidence URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_at",
-                    "type": "short_text",
-                    "label": "Decided At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Decisions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:decisions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Decisions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:decisions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Decisions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:decisions",
-                                "titleField": "decision_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "trust-retainers",
-            "title": "Trust Retainers",
-            "icon": "Scale",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"trust_retainers\" in FL-222 · Legal Matter Intake & Conflict Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Trust Retainers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-222-legal-intake-conflict-review-app",
-                    "table": "trust_retainers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "retainer_code": "retainer_code",
-                        "matter_id": "matter_id",
-                        "enquiry_id": "enquiry_id",
-                        "owner_user_id": "owner_user_id",
-                        "description": "description",
-                        "total_cents": "total_cents",
-                        "paid_cents": "paid_cents",
-                        "due_date": "due_date",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "void_reason": "void_reason",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "archived_by_owner": "archived_by_owner"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-222 · Legal Matter Intake & Conflict Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Trust Retainers",
-                    "description": "Read-only reporting view bound to SQLite table \"trust_retainers\" in FL-222 · Legal Matter Intake & Conflict Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retainer_code",
-                    "type": "short_text",
-                    "label": "Retainer Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "matter_id",
-                    "type": "linked_record",
-                    "label": "Matter",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:matters",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "enquiry_id",
-                    "type": "linked_record",
-                    "label": "Enquiry",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:enquiries",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_by_owner",
-                    "type": "number",
-                    "label": "Archived By Owner",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Trust Retainers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:trust-retainers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Trust Retainers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:trust-retainers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Trust Retainers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:trust-retainers",
-                                "titleField": "retainer_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-222-legal-intake-conflict-review-app",
-            "name": "FL-222 · Legal Matter Intake & Conflict Review",
-            "description": "Legal matter intake and conflict review console featuring restricted prospective party and alias capture, automated name/alias/ACN conflict screening that keeps every potential match unresolved until a reviewer records a decision, ethical wall and waiver governance, cleared matter opening with working-team assignment, manual trust retainers, restricted client portal, and pure-PHP formula-safe CSV exports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-222-legal-intake-conflict-review-forms",
-            "name": "FL-222 · Legal Matter Intake & Conflict Review Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-222 · Legal Matter Intake & Conflict Review's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-222-legal-intake-conflict-review-app",
-                "linkedSoftnAppId": "@packApp:fl-222-legal-intake-conflict-review-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "enquiries",
-                    "displayName": "Enquiries",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "matters",
-                    "displayName": "Matters",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "parties",
-                    "displayName": "Parties",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "aliases",
-                    "displayName": "Aliases",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "matches",
-                    "displayName": "Matches",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "decisions",
-                    "displayName": "Decisions",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "trust-retainers",
-                    "displayName": "Trust Retainers",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_enquiries",
-                    "kind": "chart",
-                    "name": "Total Enquiries",
-                    "spec": {
-                        "formId": "@pack:enquiries",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_enquiries",
-                    "kind": "chart",
-                    "name": "Enquiries by Status",
-                    "spec": {
-                        "formId": "@pack:enquiries",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_matters",
-                    "kind": "chart",
-                    "name": "Total Matters",
-                    "spec": {
-                        "formId": "@pack:matters",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_matters",
-                    "kind": "chart",
-                    "name": "Matters by Status",
-                    "spec": {
-                        "formId": "@pack:matters",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_parties",
-                    "kind": "chart",
-                    "name": "Total Parties",
-                    "spec": {
-                        "formId": "@pack:parties",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_aliases",
-                    "kind": "chart",
-                    "name": "Total Aliases",
-                    "spec": {
-                        "formId": "@pack:aliases",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Enquiries",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:enquiries",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Enquiries by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:enquiries",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Matters",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:matters",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Matters by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:matters",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Parties",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:parties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Aliases",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:aliases",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "enquiries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "enquiries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "matters",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "matters",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "parties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "parties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "aliases",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "aliases",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "matches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "matches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "decisions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "decisions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "trust-retainers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "trust-retainers",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "enquiries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "enquiries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "matters",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "matters",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "parties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "parties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "aliases",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "aliases",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "matches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "matches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "decisions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "decisions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "trust-retainers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "trust-retainers",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-222-legal-intake-conflict-review",
+    "name": "FL-222 · Legal Matter Intake & Conflict Review (SoftN + Reports)",
+    "description": "Legal matter intake and conflict review console featuring restricted prospective party and alias capture, automated name/alias/ACN conflict screening that keeps every potential match unresolved until a reviewer records a decision, ethical wall and waiver governance, cleared matter opening with working-team assignment, manual trust retainers, restricted client portal, and pure-PHP formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-222",
+      "FL-222",
+      "law firm",
+      "matter opening",
+      "conflict check",
+      "legal intake",
+      "ethical wall",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "enquiries",
+      "title": "Enquiries",
+      "icon": "Scale",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"enquiries\" in FL-222 · Legal Matter Intake & Conflict Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Enquiries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-222-legal-intake-conflict-review-app",
+          "table": "enquiries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "enquiry_code": "enquiry_code",
+            "title": "title",
+            "matter_category": "matter_category",
+            "client_name": "client_name",
+            "brief_description": "brief_description",
+            "source_channel": "source_channel",
+            "jurisdiction": "jurisdiction",
+            "owner_user_id": "owner_user_id",
+            "intake_by": "intake_by",
+            "screened_at": "screened_at",
+            "cleared_at": "cleared_at",
+            "clearance_notes": "clearance_notes",
+            "estimated_fee_cents": "estimated_fee_cents",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_owner": "archived_by_owner",
+            "urgency_level": "urgency_level"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-222 · Legal Matter Intake & Conflict Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Enquiries",
+          "description": "Read-only reporting view bound to SQLite table \"enquiries\" in FL-222 · Legal Matter Intake & Conflict Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "enquiry_code",
+          "type": "short_text",
+          "label": "Enquiry Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "matter_category",
+          "type": "short_text",
+          "label": "Matter Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_name",
+          "type": "short_text",
+          "label": "Client Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "brief_description",
+          "type": "long_text",
+          "label": "Brief Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "source_channel",
+          "type": "short_text",
+          "label": "Source Channel",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "jurisdiction",
+          "type": "short_text",
+          "label": "Jurisdiction",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "intake_by",
+          "type": "short_text",
+          "label": "Intake By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "screened_at",
+          "type": "short_text",
+          "label": "Screened At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cleared_at",
+          "type": "short_text",
+          "label": "Cleared At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "clearance_notes",
+          "type": "long_text",
+          "label": "Clearance Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_fee_cents",
+          "type": "number",
+          "label": "Estimated Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_owner",
+          "type": "number",
+          "label": "Archived By Owner",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "urgency_level",
+          "type": "short_text",
+          "label": "Urgency Level",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Enquiries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:enquiries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Enquiries by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:enquiries",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Enquiries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:enquiries",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "matters",
+      "title": "Matters",
+      "icon": "Scale",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"matters\" in FL-222 · Legal Matter Intake & Conflict Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Matters",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-222-legal-intake-conflict-review-app",
+          "table": "matters",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "matter_code": "matter_code",
+            "enquiry_id": "enquiry_id",
+            "owner_user_id": "owner_user_id",
+            "title": "title",
+            "matter_category": "matter_category",
+            "client_name": "client_name",
+            "responsible_partner": "responsible_partner",
+            "working_team": "working_team",
+            "opened_date": "opened_date",
+            "closed_date": "closed_date",
+            "estimated_fee_cents": "estimated_fee_cents",
+            "billing_arrangement": "billing_arrangement",
+            "ethical_wall_active": "ethical_wall_active",
+            "conflict_clearance_ref": "conflict_clearance_ref",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_owner": "archived_by_owner",
+            "engagement_letter_ref": "engagement_letter_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-222 · Legal Matter Intake & Conflict Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Matters",
+          "description": "Read-only reporting view bound to SQLite table \"matters\" in FL-222 · Legal Matter Intake & Conflict Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "matter_code",
+          "type": "short_text",
+          "label": "Matter Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "enquiry_id",
+          "type": "linked_record",
+          "label": "Enquiry",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:enquiries",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "matter_category",
+          "type": "short_text",
+          "label": "Matter Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_name",
+          "type": "short_text",
+          "label": "Client Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "responsible_partner",
+          "type": "short_text",
+          "label": "Responsible Partner",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "working_team",
+          "type": "short_text",
+          "label": "Working Team",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "opened_date",
+          "type": "date",
+          "label": "Opened Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "closed_date",
+          "type": "date",
+          "label": "Closed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_fee_cents",
+          "type": "number",
+          "label": "Estimated Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_arrangement",
+          "type": "short_text",
+          "label": "Billing Arrangement",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ethical_wall_active",
+          "type": "number",
+          "label": "Ethical Wall Active",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "conflict_clearance_ref",
+          "type": "short_text",
+          "label": "Conflict Clearance Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_owner",
+          "type": "number",
+          "label": "Archived By Owner",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "engagement_letter_ref",
+          "type": "short_text",
+          "label": "Engagement Letter Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Matters",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:matters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Matters by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:matters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Matters",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:matters",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "parties",
+      "title": "Parties",
+      "icon": "Scale",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"parties\" in FL-222 · Legal Matter Intake & Conflict Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Parties",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-222-legal-intake-conflict-review-app",
+          "table": "parties",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "party_code": "party_code",
+            "enquiry_id": "enquiry_id",
+            "matter_id": "matter_id",
+            "owner_user_id": "owner_user_id",
+            "full_name": "full_name",
+            "normalised_name": "normalised_name",
+            "entity_type": "entity_type",
+            "party_role": "party_role",
+            "identifier_code": "identifier_code",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "jurisdiction": "jurisdiction",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_owner": "archived_by_owner"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-222 · Legal Matter Intake & Conflict Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Parties",
+          "description": "Read-only reporting view bound to SQLite table \"parties\" in FL-222 · Legal Matter Intake & Conflict Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "party_code",
+          "type": "short_text",
+          "label": "Party Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "enquiry_id",
+          "type": "linked_record",
+          "label": "Enquiry",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:enquiries",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "matter_id",
+          "type": "linked_record",
+          "label": "Matter",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:matters",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "normalised_name",
+          "type": "short_text",
+          "label": "Normalised Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "entity_type",
+          "type": "short_text",
+          "label": "Entity Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "party_role",
+          "type": "short_text",
+          "label": "Party Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "identifier_code",
+          "type": "short_text",
+          "label": "Identifier Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "jurisdiction",
+          "type": "short_text",
+          "label": "Jurisdiction",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_owner",
+          "type": "number",
+          "label": "Archived By Owner",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Parties",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:parties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Parties by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:parties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Parties",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:parties",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "aliases",
+      "title": "Aliases",
+      "icon": "Scale",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"aliases\" in FL-222 · Legal Matter Intake & Conflict Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Aliases",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-222-legal-intake-conflict-review-app",
+          "table": "aliases",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "alias_code": "alias_code",
+            "party_id": "party_id",
+            "enquiry_id": "enquiry_id",
+            "alias_name": "alias_name",
+            "normalised_alias": "normalised_alias",
+            "alias_type": "alias_type",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-222 · Legal Matter Intake & Conflict Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Aliases",
+          "description": "Read-only reporting view bound to SQLite table \"aliases\" in FL-222 · Legal Matter Intake & Conflict Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "alias_code",
+          "type": "short_text",
+          "label": "Alias Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "party_id",
+          "type": "linked_record",
+          "label": "Party",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:parties",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "enquiry_id",
+          "type": "linked_record",
+          "label": "Enquiry",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:enquiries",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "alias_name",
+          "type": "short_text",
+          "label": "Alias Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "normalised_alias",
+          "type": "short_text",
+          "label": "Normalised Alias",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "alias_type",
+          "type": "short_text",
+          "label": "Alias Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Aliases",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:aliases",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Aliases by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:aliases",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Aliases",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:aliases",
+                "titleField": "alias_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "matches",
+      "title": "Matches",
+      "icon": "Scale",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"matches\" in FL-222 · Legal Matter Intake & Conflict Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Matches",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-222-legal-intake-conflict-review-app",
+          "table": "matches",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "match_code": "match_code",
+            "enquiry_id": "enquiry_id",
+            "enquiry_party_id": "enquiry_party_id",
+            "matched_party_id": "matched_party_id",
+            "matched_matter_id": "matched_matter_id",
+            "match_basis": "match_basis",
+            "compared_text": "compared_text",
+            "matched_text": "matched_text",
+            "confidence_score": "confidence_score",
+            "decision_id": "decision_id",
+            "resolved_at": "resolved_at",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_owner": "archived_by_owner"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-222 · Legal Matter Intake & Conflict Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Matches",
+          "description": "Read-only reporting view bound to SQLite table \"matches\" in FL-222 · Legal Matter Intake & Conflict Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "match_code",
+          "type": "short_text",
+          "label": "Match Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "enquiry_id",
+          "type": "linked_record",
+          "label": "Enquiry",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:enquiries",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "enquiry_party_id",
+          "type": "short_text",
+          "label": "Enquiry Party",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "matched_party_id",
+          "type": "short_text",
+          "label": "Matched Party",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "matched_matter_id",
+          "type": "short_text",
+          "label": "Matched Matter",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "match_basis",
+          "type": "short_text",
+          "label": "Match Basis",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "compared_text",
+          "type": "short_text",
+          "label": "Compared Text",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "matched_text",
+          "type": "short_text",
+          "label": "Matched Text",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "confidence_score",
+          "type": "number",
+          "label": "Confidence Score",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_id",
+          "type": "linked_record",
+          "label": "Decision",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:decisions",
+            "displayFieldIds": [
+              "decision_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "resolved_at",
+          "type": "short_text",
+          "label": "Resolved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_owner",
+          "type": "number",
+          "label": "Archived By Owner",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Matches",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:matches",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Matches by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:matches",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Matches",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:matches",
+                "titleField": "match_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "decisions",
+      "title": "Decisions",
+      "icon": "Scale",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"decisions\" in FL-222 · Legal Matter Intake & Conflict Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Decisions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-222-legal-intake-conflict-review-app",
+          "table": "decisions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "decision_code": "decision_code",
+            "enquiry_id": "enquiry_id",
+            "match_id": "match_id",
+            "outcome": "outcome",
+            "reviewer_name": "reviewer_name",
+            "reviewer_role": "reviewer_role",
+            "rationale": "rationale",
+            "ethical_wall_notes": "ethical_wall_notes",
+            "waiver_ref": "waiver_ref",
+            "evidence_url": "evidence_url",
+            "decided_at": "decided_at",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-222 · Legal Matter Intake & Conflict Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Decisions",
+          "description": "Read-only reporting view bound to SQLite table \"decisions\" in FL-222 · Legal Matter Intake & Conflict Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_code",
+          "type": "short_text",
+          "label": "Decision Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "enquiry_id",
+          "type": "linked_record",
+          "label": "Enquiry",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:enquiries",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "match_id",
+          "type": "linked_record",
+          "label": "Match",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:matches",
+            "displayFieldIds": [
+              "match_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "outcome",
+          "type": "short_text",
+          "label": "Outcome",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reviewer_name",
+          "type": "short_text",
+          "label": "Reviewer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reviewer_role",
+          "type": "short_text",
+          "label": "Reviewer Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rationale",
+          "type": "short_text",
+          "label": "Rationale",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "ethical_wall_notes",
+          "type": "long_text",
+          "label": "Ethical Wall Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waiver_ref",
+          "type": "short_text",
+          "label": "Waiver Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_url",
+          "type": "url",
+          "label": "Evidence URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_at",
+          "type": "short_text",
+          "label": "Decided At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Decisions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:decisions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Decisions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:decisions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Decisions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:decisions",
+                "titleField": "decision_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "trust-retainers",
+      "title": "Trust Retainers",
+      "icon": "Scale",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"trust_retainers\" in FL-222 · Legal Matter Intake & Conflict Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Trust Retainers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-222-legal-intake-conflict-review-app",
+          "table": "trust_retainers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "retainer_code": "retainer_code",
+            "matter_id": "matter_id",
+            "enquiry_id": "enquiry_id",
+            "owner_user_id": "owner_user_id",
+            "description": "description",
+            "total_cents": "total_cents",
+            "paid_cents": "paid_cents",
+            "due_date": "due_date",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "void_reason": "void_reason",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_owner": "archived_by_owner"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-222 · Legal Matter Intake & Conflict Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Trust Retainers",
+          "description": "Read-only reporting view bound to SQLite table \"trust_retainers\" in FL-222 · Legal Matter Intake & Conflict Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retainer_code",
+          "type": "short_text",
+          "label": "Retainer Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "matter_id",
+          "type": "linked_record",
+          "label": "Matter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:matters",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "enquiry_id",
+          "type": "linked_record",
+          "label": "Enquiry",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:enquiries",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_owner",
+          "type": "number",
+          "label": "Archived By Owner",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Trust Retainers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:trust-retainers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Trust Retainers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:trust-retainers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Trust Retainers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:trust-retainers",
+                "titleField": "retainer_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-222-legal-intake-conflict-review-app",
+      "name": "FL-222 · Legal Matter Intake & Conflict Review",
+      "description": "Legal matter intake and conflict review console featuring restricted prospective party and alias capture, automated name/alias/ACN conflict screening that keeps every potential match unresolved until a reviewer records a decision, ethical wall and waiver governance, cleared matter opening with working-team assignment, manual trust retainers, restricted client portal, and pure-PHP formula-safe CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-222-legal-intake-conflict-review-forms",
+      "name": "FL-222 · Legal Matter Intake & Conflict Review Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-222 · Legal Matter Intake & Conflict Review's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-222-legal-intake-conflict-review-app",
+        "linkedSoftnAppId": "@packApp:fl-222-legal-intake-conflict-review-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "enquiries",
+          "displayName": "Enquiries",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "matters",
+          "displayName": "Matters",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "parties",
+          "displayName": "Parties",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "aliases",
+          "displayName": "Aliases",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "matches",
+          "displayName": "Matches",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "decisions",
+          "displayName": "Decisions",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "trust-retainers",
+          "displayName": "Trust Retainers",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_enquiries",
+          "kind": "chart",
+          "name": "Total Enquiries",
+          "spec": {
+            "formId": "@pack:enquiries",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_enquiries",
+          "kind": "chart",
+          "name": "Enquiries by Status",
+          "spec": {
+            "formId": "@pack:enquiries",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_matters",
+          "kind": "chart",
+          "name": "Total Matters",
+          "spec": {
+            "formId": "@pack:matters",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_matters",
+          "kind": "chart",
+          "name": "Matters by Status",
+          "spec": {
+            "formId": "@pack:matters",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_parties",
+          "kind": "chart",
+          "name": "Total Parties",
+          "spec": {
+            "formId": "@pack:parties",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_aliases",
+          "kind": "chart",
+          "name": "Total Aliases",
+          "spec": {
+            "formId": "@pack:aliases",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Enquiries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:enquiries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Enquiries by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:enquiries",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Matters",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:matters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Matters by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:matters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Parties",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:parties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Aliases",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:aliases",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "enquiries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "enquiries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "matters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "matters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "parties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "parties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "aliases",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "aliases",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "matches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "matches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "trust-retainers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "trust-retainers",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "enquiries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "enquiries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "matters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "matters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "parties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "parties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "aliases",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "aliases",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "matches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "matches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "trust-retainers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "trust-retainers",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

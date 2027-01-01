@@ -4,7 +4,7 @@
     "id": "fl-136-equestrian-stable-boarding",
     "name": "FL-136 · Equestrian Stable Boarding & Extras (SoftN + Reports)",
     "description": "Equestrian stable livery and agistment workspace managing stalls and paddocks, horse boarding packages with authoritative zero-fee enforcement for included services, continuous stall transfer logs without restarting agreements, daily owner-requested extras ledger, monthly statements separating included care from billable extras, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-136",

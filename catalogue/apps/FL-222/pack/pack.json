@@ -14,11 +14,11 @@
     "legal intake",
     "ethical wall"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-222-legal-intake-conflict-review.softn",
-  "softnArchiveSha256": "bab2fddd63bf267f9b68685f8f539aea0a09545c55e3753029f81bb0e11785c5",
+  "softnArchiveSha256": "0ef69a8591726e4ada490abc121e83a723988644f7979bd6073dac8891553daf",
   "softnPackAppId": "fl-222-legal-intake-conflict-review-app",
   "formsPackAppId": "fl-222-legal-intake-conflict-review-forms",
   "priceCents": 0,

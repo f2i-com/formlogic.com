@@ -13,11 +13,11 @@
     "pet transport",
     "handover tracking"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-137-pet-transport-handover.softn",
-  "softnArchiveSha256": "bad8f55a29e80e95e2425a06b068af0fb10206d017535a2a18503231b9adb064",
+  "softnArchiveSha256": "55a0dbe2e357f4037235c114257ca8d34983669ad0c13d556a7ff2d714c2bf5e",
   "softnPackAppId": "fl-137-pet-transport-handover-app",
   "formsPackAppId": "fl-137-pet-transport-handover-forms",
   "priceCents": 0,

@@ -14,11 +14,11 @@
     "client documents",
     "bas"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-221-bookkeeping-client-docs.softn",
-  "softnArchiveSha256": "3d69e7c8bbc651ffbf2e72c5b8554e6349887f86b9a4ab32c3b03b927b7931f8",
+  "softnArchiveSha256": "b40e7464ea9b80c731b8779775b9e72a3af35ea333dfed2c5b59800de81fe92e",
   "softnPackAppId": "fl-221-bookkeeping-client-docs-app",
   "formsPackAppId": "fl-221-bookkeeping-client-docs-forms",
   "priceCents": 0,

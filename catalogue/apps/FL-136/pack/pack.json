@@ -11,11 +11,11 @@
     "horse livery",
     "stable management"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-136-equestrian-stable-boarding.softn",
-  "softnArchiveSha256": "a3004aa271416bd8a1dee2632a26d3c1cf664527095695ddb072bcac38151ea1",
+  "softnArchiveSha256": "41eb6db5d7f6f9d74a61479abb17aabdd931f008743fec2da0a6282419752865",
   "softnPackAppId": "fl-136-equestrian-stable-boarding-app",
   "formsPackAppId": "fl-136-equestrian-stable-boarding-forms",
   "priceCents": 0,

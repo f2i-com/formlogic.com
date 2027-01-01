@@ -11,11 +11,11 @@
     "body corporate",
     "hoa management"
   ],
-  "version": "1.0.1",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-052-strata-requests-committee.softn",
-  "softnArchiveSha256": "58f6d89b145f9f91fb0e0b03d9b69fbdfc4ddd8990383f3cdcd45919f91aa8b1",
+  "softnArchiveSha256": "a59b7ea3c07fc6d8751ed8dde916803649b03215b437186d4eeec2355c268ada",
   "softnPackAppId": "fl-052-strata-requests-committee-app",
   "formsPackAppId": "fl-052-strata-requests-committee-forms",
   "priceCents": 0,

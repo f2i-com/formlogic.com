@@ -1,1871 +1,1871 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-221-bookkeeping-client-docs",
-        "name": "FL-221 · Bookkeeping Client Document Requests (SoftN + Reports)",
-        "description": "Monthly bookkeeping client document checklists, strict period-bound statement uploads, unavailable-item explanations, bookkeeper review clearance, and indexed handover folder exports. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-221",
-            "FL-221",
-            "bookkeeper",
-            "monthly close",
-            "bookkeeping",
-            "client documents",
-            "bas",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "clients",
-            "title": "Clients",
-            "icon": "FileCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"clients\" in FL-221 · Bookkeeping Client Document Requests.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Clients",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-221-bookkeeping-client-docs-app",
-                    "table": "clients",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "client_code": "client_code",
-                        "business_name": "business_name",
-                        "abn": "abn",
-                        "reporting_frequency": "reporting_frequency",
-                        "primary_contact_name": "primary_contact_name",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "accounting_software": "accounting_software",
-                        "monthly_fee_cents": "monthly_fee_cents",
-                        "owner_user_id": "owner_user_id",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-221 · Bookkeeping Client Document Requests application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Clients",
-                    "description": "Read-only reporting view bound to SQLite table \"clients\" in FL-221 · Bookkeeping Client Document Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_code",
-                    "type": "short_text",
-                    "label": "Client Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "business_name",
-                    "type": "short_text",
-                    "label": "Business Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "abn",
-                    "type": "short_text",
-                    "label": "ABN",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reporting_frequency",
-                    "type": "short_text",
-                    "label": "Reporting Frequency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "primary_contact_name",
-                    "type": "short_text",
-                    "label": "Primary Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accounting_software",
-                    "type": "short_text",
-                    "label": "Accounting Software",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "monthly_fee_cents",
-                    "type": "number",
-                    "label": "Monthly Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Clients",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Clients by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Clients",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:clients",
-                                "titleField": "client_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "periods",
-            "title": "Periods",
-            "icon": "FileCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"periods\" in FL-221 · Bookkeeping Client Document Requests.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Periods",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-221-bookkeeping-client-docs-app",
-                    "table": "periods",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "period_code": "period_code",
-                        "client_id": "client_id",
-                        "owner_user_id": "owner_user_id",
-                        "period_key": "period_key",
-                        "period_label": "period_label",
-                        "period_start_date": "period_start_date",
-                        "period_end_date": "period_end_date",
-                        "due_date": "due_date",
-                        "fee_cents": "fee_cents",
-                        "payment_status": "payment_status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "handover_folder_ref": "handover_folder_ref",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "bas_lodgement_note": "bas_lodgement_note"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-221 · Bookkeeping Client Document Requests application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Periods",
-                    "description": "Read-only reporting view bound to SQLite table \"periods\" in FL-221 · Bookkeeping Client Document Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "period_code",
-                    "type": "short_text",
-                    "label": "Period Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "client_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "period_key",
-                    "type": "short_text",
-                    "label": "Period Key",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "period_label",
-                    "type": "short_text",
-                    "label": "Period Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "period_start_date",
-                    "type": "date",
-                    "label": "Period Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "period_end_date",
-                    "type": "date",
-                    "label": "Period End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_cents",
-                    "type": "number",
-                    "label": "Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_folder_ref",
-                    "type": "short_text",
-                    "label": "Handover Folder Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bas_lodgement_note",
-                    "type": "short_text",
-                    "label": "Bas Lodgement Note",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Periods",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:periods",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Periods by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:periods",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Periods",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:periods",
-                                "titleField": "period_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "requirements",
-            "title": "Requirements",
-            "icon": "FileCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"requirements\" in FL-221 · Bookkeeping Client Document Requests.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Requirements",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-221-bookkeeping-client-docs-app",
-                    "table": "requirements",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "requirement_code": "requirement_code",
-                        "client_id": "client_id",
-                        "owner_user_id": "owner_user_id",
-                        "title": "title",
-                        "category": "category",
-                        "is_required": "is_required",
-                        "is_internal": "is_internal",
-                        "sort_order": "sort_order",
-                        "instructions": "instructions",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-221 · Bookkeeping Client Document Requests application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Requirements",
-                    "description": "Read-only reporting view bound to SQLite table \"requirements\" in FL-221 · Bookkeeping Client Document Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requirement_code",
-                    "type": "short_text",
-                    "label": "Requirement Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "client_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_required",
-                    "type": "number",
-                    "label": "Is Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "instructions",
-                    "type": "short_text",
-                    "label": "Instructions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Requirements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requirements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Requirements by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requirements",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Requirements",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:requirements",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "requests",
-            "title": "Requests",
-            "icon": "FileCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-221 · Bookkeeping Client Document Requests.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Requests",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-221-bookkeeping-client-docs-app",
-                    "table": "requests",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "request_code": "request_code",
-                        "period_id": "period_id",
-                        "client_id": "client_id",
-                        "requirement_id": "requirement_id",
-                        "owner_user_id": "owner_user_id",
-                        "period_key": "period_key",
-                        "title": "title",
-                        "category": "category",
-                        "is_required": "is_required",
-                        "is_internal": "is_internal",
-                        "unavailable_reason": "unavailable_reason",
-                        "unavailable_marked_at": "unavailable_marked_at",
-                        "due_date": "due_date",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "handover_index_code": "handover_index_code"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-221 · Bookkeeping Client Document Requests application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Requests",
-                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-221 · Bookkeeping Client Document Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "request_code",
-                    "type": "short_text",
-                    "label": "Request Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "period_id",
-                    "type": "linked_record",
-                    "label": "Period",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:periods",
-                        "displayFieldIds": [
-                            "period_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "client_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "requirement_id",
-                    "type": "linked_record",
-                    "label": "Requirement",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:requirements",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "period_key",
-                    "type": "short_text",
-                    "label": "Period Key",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_required",
-                    "type": "number",
-                    "label": "Is Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unavailable_reason",
-                    "type": "long_text",
-                    "label": "Unavailable Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unavailable_marked_at",
-                    "type": "short_text",
-                    "label": "Unavailable Marked At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_index_code",
-                    "type": "short_text",
-                    "label": "Handover Index Code",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Requests by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:requests",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "uploads",
-            "title": "Uploads",
-            "icon": "FileCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"uploads\" in FL-221 · Bookkeeping Client Document Requests.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Uploads",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-221-bookkeeping-client-docs-app",
-                    "table": "uploads",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "upload_code": "upload_code",
-                        "request_id": "request_id",
-                        "period_id": "period_id",
-                        "client_id": "client_id",
-                        "owner_user_id": "owner_user_id",
-                        "statement_period_key": "statement_period_key",
-                        "statement_date": "statement_date",
-                        "file_name": "file_name",
-                        "file_url": "file_url",
-                        "file_size_kb": "file_size_kb",
-                        "client_note": "client_note",
-                        "uploaded_by": "uploaded_by",
-                        "is_internal": "is_internal",
-                        "status": "status",
-                        "checksum_label": "checksum_label"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-221 · Bookkeeping Client Document Requests application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Uploads",
-                    "description": "Read-only reporting view bound to SQLite table \"uploads\" in FL-221 · Bookkeeping Client Document Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "upload_code",
-                    "type": "short_text",
-                    "label": "Upload Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "request_id",
-                    "type": "linked_record",
-                    "label": "Request",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:requests",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "period_id",
-                    "type": "linked_record",
-                    "label": "Period",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:periods",
-                        "displayFieldIds": [
-                            "period_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "client_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "statement_period_key",
-                    "type": "short_text",
-                    "label": "Statement Period Key",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "statement_date",
-                    "type": "date",
-                    "label": "Statement Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "file_name",
-                    "type": "short_text",
-                    "label": "File Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "file_url",
-                    "type": "url",
-                    "label": "File URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "file_size_kb",
-                    "type": "number",
-                    "label": "File Size Kb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_note",
-                    "type": "short_text",
-                    "label": "Client Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "uploaded_by",
-                    "type": "short_text",
-                    "label": "Uploaded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checksum_label",
-                    "type": "short_text",
-                    "label": "Checksum Label",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Uploads",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:uploads",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Uploads by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:uploads",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Uploads",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:uploads",
-                                "titleField": "upload_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "reviews",
-            "title": "Reviews",
-            "icon": "FileCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"reviews\" in FL-221 · Bookkeeping Client Document Requests.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Reviews",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-221-bookkeeping-client-docs-app",
-                    "table": "reviews",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "review_code": "review_code",
-                        "request_id": "request_id",
-                        "upload_id": "upload_id",
-                        "period_id": "period_id",
-                        "client_id": "client_id",
-                        "owner_user_id": "owner_user_id",
-                        "decision": "decision",
-                        "reviewer_name": "reviewer_name",
-                        "review_note": "review_note",
-                        "internal_notes": "internal_notes",
-                        "is_internal": "is_internal",
-                        "reviewed_at": "reviewed_at",
-                        "follow_up_due_date": "follow_up_due_date"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-221 · Bookkeeping Client Document Requests application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Reviews",
-                    "description": "Read-only reporting view bound to SQLite table \"reviews\" in FL-221 · Bookkeeping Client Document Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "review_code",
-                    "type": "short_text",
-                    "label": "Review Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "request_id",
-                    "type": "linked_record",
-                    "label": "Request",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:requests",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "upload_id",
-                    "type": "linked_record",
-                    "label": "Upload",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:uploads",
-                        "displayFieldIds": [
-                            "upload_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "period_id",
-                    "type": "linked_record",
-                    "label": "Period",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:periods",
-                        "displayFieldIds": [
-                            "period_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "client_id",
-                    "type": "linked_record",
-                    "label": "Client",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:clients",
-                        "displayFieldIds": [
-                            "client_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision",
-                    "type": "short_text",
-                    "label": "Decision",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reviewer_name",
-                    "type": "short_text",
-                    "label": "Reviewer Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "review_note",
-                    "type": "short_text",
-                    "label": "Review Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reviewed_at",
-                    "type": "short_text",
-                    "label": "Reviewed At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "follow_up_due_date",
-                    "type": "date",
-                    "label": "Follow Up Due Date",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Reviews",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reviews",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Reviews",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:reviews",
-                                "titleField": "review_code",
-                                "limit": 10,
-                                "subtitleField": "decision"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-221-bookkeeping-client-docs-app",
-            "name": "FL-221 · Bookkeeping Client Document Requests",
-            "description": "Monthly bookkeeping client document checklists, strict period-bound statement uploads, unavailable-item explanations, bookkeeper review clearance, and indexed handover folder exports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-221-bookkeeping-client-docs-forms",
-            "name": "FL-221 · Bookkeeping Client Document Requests Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-221 · Bookkeeping Client Document Requests's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-221-bookkeeping-client-docs-app",
-                "linkedSoftnAppId": "@packApp:fl-221-bookkeeping-client-docs-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "clients",
-                    "displayName": "Clients",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "periods",
-                    "displayName": "Periods",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "requirements",
-                    "displayName": "Requirements",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "requests",
-                    "displayName": "Requests",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "uploads",
-                    "displayName": "Uploads",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "reviews",
-                    "displayName": "Reviews",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_clients",
-                    "kind": "chart",
-                    "name": "Total Clients",
-                    "spec": {
-                        "formId": "@pack:clients",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_clients",
-                    "kind": "chart",
-                    "name": "Clients by Status",
-                    "spec": {
-                        "formId": "@pack:clients",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_periods",
-                    "kind": "chart",
-                    "name": "Total Periods",
-                    "spec": {
-                        "formId": "@pack:periods",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_periods",
-                    "kind": "chart",
-                    "name": "Periods by Status",
-                    "spec": {
-                        "formId": "@pack:periods",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_requirements",
-                    "kind": "chart",
-                    "name": "Total Requirements",
-                    "spec": {
-                        "formId": "@pack:requirements",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_requests",
-                    "kind": "chart",
-                    "name": "Total Requests",
-                    "spec": {
-                        "formId": "@pack:requests",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Clients",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Clients by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:clients",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Periods",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:periods",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Periods by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:periods",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Requirements",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:requirements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Requests",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "periods",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "periods",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requirements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requirements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "uploads",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "uploads",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reviews",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reviews",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "clients",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "periods",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "periods",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requirements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requirements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "uploads",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "uploads",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reviews",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reviews",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-221-bookkeeping-client-docs",
+    "name": "FL-221 · Bookkeeping Client Document Requests (SoftN + Reports)",
+    "description": "Monthly bookkeeping client document checklists, strict period-bound statement uploads, unavailable-item explanations, bookkeeper review clearance, and indexed handover folder exports. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-221",
+      "FL-221",
+      "bookkeeper",
+      "monthly close",
+      "bookkeeping",
+      "client documents",
+      "bas",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "clients",
+      "title": "Clients",
+      "icon": "FileCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"clients\" in FL-221 · Bookkeeping Client Document Requests.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Clients",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-221-bookkeeping-client-docs-app",
+          "table": "clients",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "client_code": "client_code",
+            "business_name": "business_name",
+            "abn": "abn",
+            "reporting_frequency": "reporting_frequency",
+            "primary_contact_name": "primary_contact_name",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "accounting_software": "accounting_software",
+            "monthly_fee_cents": "monthly_fee_cents",
+            "owner_user_id": "owner_user_id",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-221 · Bookkeeping Client Document Requests application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Clients",
+          "description": "Read-only reporting view bound to SQLite table \"clients\" in FL-221 · Bookkeeping Client Document Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_code",
+          "type": "short_text",
+          "label": "Client Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "business_name",
+          "type": "short_text",
+          "label": "Business Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "abn",
+          "type": "short_text",
+          "label": "ABN",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reporting_frequency",
+          "type": "short_text",
+          "label": "Reporting Frequency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "primary_contact_name",
+          "type": "short_text",
+          "label": "Primary Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accounting_software",
+          "type": "short_text",
+          "label": "Accounting Software",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "monthly_fee_cents",
+          "type": "number",
+          "label": "Monthly Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Clients",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Clients by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Clients",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:clients",
+                "titleField": "client_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "periods",
+      "title": "Periods",
+      "icon": "FileCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"periods\" in FL-221 · Bookkeeping Client Document Requests.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Periods",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-221-bookkeeping-client-docs-app",
+          "table": "periods",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "period_code": "period_code",
+            "client_id": "client_id",
+            "owner_user_id": "owner_user_id",
+            "period_key": "period_key",
+            "period_label": "period_label",
+            "period_start_date": "period_start_date",
+            "period_end_date": "period_end_date",
+            "due_date": "due_date",
+            "fee_cents": "fee_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "handover_folder_ref": "handover_folder_ref",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "bas_lodgement_note": "bas_lodgement_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-221 · Bookkeeping Client Document Requests application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Periods",
+          "description": "Read-only reporting view bound to SQLite table \"periods\" in FL-221 · Bookkeeping Client Document Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_code",
+          "type": "short_text",
+          "label": "Period Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_key",
+          "type": "short_text",
+          "label": "Period Key",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_label",
+          "type": "short_text",
+          "label": "Period Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_start_date",
+          "type": "date",
+          "label": "Period Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_end_date",
+          "type": "date",
+          "label": "Period End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fee_cents",
+          "type": "number",
+          "label": "Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_folder_ref",
+          "type": "short_text",
+          "label": "Handover Folder Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bas_lodgement_note",
+          "type": "short_text",
+          "label": "Bas Lodgement Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Periods",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Periods by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Periods",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:periods",
+                "titleField": "period_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "requirements",
+      "title": "Requirements",
+      "icon": "FileCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"requirements\" in FL-221 · Bookkeeping Client Document Requests.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Requirements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-221-bookkeeping-client-docs-app",
+          "table": "requirements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "requirement_code": "requirement_code",
+            "client_id": "client_id",
+            "owner_user_id": "owner_user_id",
+            "title": "title",
+            "category": "category",
+            "is_required": "is_required",
+            "is_internal": "is_internal",
+            "sort_order": "sort_order",
+            "instructions": "instructions",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-221 · Bookkeeping Client Document Requests application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Requirements",
+          "description": "Read-only reporting view bound to SQLite table \"requirements\" in FL-221 · Bookkeeping Client Document Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requirement_code",
+          "type": "short_text",
+          "label": "Requirement Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_required",
+          "type": "number",
+          "label": "Is Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "instructions",
+          "type": "short_text",
+          "label": "Instructions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Requirements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requirements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Requirements by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requirements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Requirements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:requirements",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "requests",
+      "title": "Requests",
+      "icon": "FileCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-221 · Bookkeeping Client Document Requests.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Requests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-221-bookkeeping-client-docs-app",
+          "table": "requests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "request_code": "request_code",
+            "period_id": "period_id",
+            "client_id": "client_id",
+            "requirement_id": "requirement_id",
+            "owner_user_id": "owner_user_id",
+            "period_key": "period_key",
+            "title": "title",
+            "category": "category",
+            "is_required": "is_required",
+            "is_internal": "is_internal",
+            "unavailable_reason": "unavailable_reason",
+            "unavailable_marked_at": "unavailable_marked_at",
+            "due_date": "due_date",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "handover_index_code": "handover_index_code"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-221 · Bookkeeping Client Document Requests application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Requests",
+          "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-221 · Bookkeeping Client Document Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_code",
+          "type": "short_text",
+          "label": "Request Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "period_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "requirement_id",
+          "type": "linked_record",
+          "label": "Requirement",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:requirements",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_key",
+          "type": "short_text",
+          "label": "Period Key",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_required",
+          "type": "number",
+          "label": "Is Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unavailable_reason",
+          "type": "long_text",
+          "label": "Unavailable Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unavailable_marked_at",
+          "type": "short_text",
+          "label": "Unavailable Marked At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_index_code",
+          "type": "short_text",
+          "label": "Handover Index Code",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Requests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Requests by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Requests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:requests",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "uploads",
+      "title": "Uploads",
+      "icon": "FileCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"uploads\" in FL-221 · Bookkeeping Client Document Requests.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Uploads",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-221-bookkeeping-client-docs-app",
+          "table": "uploads",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "upload_code": "upload_code",
+            "request_id": "request_id",
+            "period_id": "period_id",
+            "client_id": "client_id",
+            "owner_user_id": "owner_user_id",
+            "statement_period_key": "statement_period_key",
+            "statement_date": "statement_date",
+            "file_name": "file_name",
+            "file_url": "file_url",
+            "file_size_kb": "file_size_kb",
+            "client_note": "client_note",
+            "uploaded_by": "uploaded_by",
+            "is_internal": "is_internal",
+            "status": "status",
+            "checksum_label": "checksum_label"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-221 · Bookkeeping Client Document Requests application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Uploads",
+          "description": "Read-only reporting view bound to SQLite table \"uploads\" in FL-221 · Bookkeeping Client Document Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "upload_code",
+          "type": "short_text",
+          "label": "Upload Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "period_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "statement_period_key",
+          "type": "short_text",
+          "label": "Statement Period Key",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "statement_date",
+          "type": "date",
+          "label": "Statement Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "file_name",
+          "type": "short_text",
+          "label": "File Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "file_url",
+          "type": "url",
+          "label": "File URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "file_size_kb",
+          "type": "number",
+          "label": "File Size Kb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_note",
+          "type": "short_text",
+          "label": "Client Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "uploaded_by",
+          "type": "short_text",
+          "label": "Uploaded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checksum_label",
+          "type": "short_text",
+          "label": "Checksum Label",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Uploads",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:uploads",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Uploads by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:uploads",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Uploads",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:uploads",
+                "titleField": "upload_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "reviews",
+      "title": "Reviews",
+      "icon": "FileCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"reviews\" in FL-221 · Bookkeeping Client Document Requests.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Reviews",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-221-bookkeeping-client-docs-app",
+          "table": "reviews",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "review_code": "review_code",
+            "request_id": "request_id",
+            "upload_id": "upload_id",
+            "period_id": "period_id",
+            "client_id": "client_id",
+            "owner_user_id": "owner_user_id",
+            "decision": "decision",
+            "reviewer_name": "reviewer_name",
+            "review_note": "review_note",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "reviewed_at": "reviewed_at",
+            "follow_up_due_date": "follow_up_due_date"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-221 · Bookkeeping Client Document Requests application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Reviews",
+          "description": "Read-only reporting view bound to SQLite table \"reviews\" in FL-221 · Bookkeeping Client Document Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "review_code",
+          "type": "short_text",
+          "label": "Review Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "upload_id",
+          "type": "linked_record",
+          "label": "Upload",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:uploads",
+            "displayFieldIds": [
+              "upload_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "period_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision",
+          "type": "short_text",
+          "label": "Decision",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reviewer_name",
+          "type": "short_text",
+          "label": "Reviewer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "review_note",
+          "type": "short_text",
+          "label": "Review Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reviewed_at",
+          "type": "short_text",
+          "label": "Reviewed At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "follow_up_due_date",
+          "type": "date",
+          "label": "Follow Up Due Date",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Reviews",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reviews",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Reviews",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:reviews",
+                "titleField": "review_code",
+                "limit": 10,
+                "subtitleField": "decision"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-221-bookkeeping-client-docs-app",
+      "name": "FL-221 · Bookkeeping Client Document Requests",
+      "description": "Monthly bookkeeping client document checklists, strict period-bound statement uploads, unavailable-item explanations, bookkeeper review clearance, and indexed handover folder exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-221-bookkeeping-client-docs-forms",
+      "name": "FL-221 · Bookkeeping Client Document Requests Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-221 · Bookkeeping Client Document Requests's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-221-bookkeeping-client-docs-app",
+        "linkedSoftnAppId": "@packApp:fl-221-bookkeeping-client-docs-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "clients",
+          "displayName": "Clients",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "periods",
+          "displayName": "Periods",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "requirements",
+          "displayName": "Requirements",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "requests",
+          "displayName": "Requests",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "uploads",
+          "displayName": "Uploads",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "reviews",
+          "displayName": "Reviews",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_clients",
+          "kind": "chart",
+          "name": "Total Clients",
+          "spec": {
+            "formId": "@pack:clients",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_clients",
+          "kind": "chart",
+          "name": "Clients by Status",
+          "spec": {
+            "formId": "@pack:clients",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_periods",
+          "kind": "chart",
+          "name": "Total Periods",
+          "spec": {
+            "formId": "@pack:periods",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_periods",
+          "kind": "chart",
+          "name": "Periods by Status",
+          "spec": {
+            "formId": "@pack:periods",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_requirements",
+          "kind": "chart",
+          "name": "Total Requirements",
+          "spec": {
+            "formId": "@pack:requirements",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_requests",
+          "kind": "chart",
+          "name": "Total Requests",
+          "spec": {
+            "formId": "@pack:requests",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Clients",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Clients by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Periods",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Periods by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Requirements",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:requirements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Requests",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requirements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requirements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "uploads",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "uploads",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requirements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requirements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "uploads",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "uploads",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

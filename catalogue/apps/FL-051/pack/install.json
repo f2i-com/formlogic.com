@@ -1,1817 +1,1817 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-051-self-storage-unit-management",
-        "name": "FL-051 · Self-Storage Unit Management (SoftN + Reports)",
-        "description": "Self-storage facility operations with colour-coded aisle floor plan, tenant move-in drawer, vacancy matcher, occupied vs available area analytics, mandatory post-vacate cleaning check gate, recurring rent billing, and manual receipts. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-051",
-            "FL-051",
-            "storage facility",
-            "storage lockers",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "units",
-            "title": "Units",
-            "icon": "Warehouse",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"units\" in FL-051 · Self-Storage Unit Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Units",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-051-self-storage-unit-management-app",
-                    "table": "units",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "unit_code": "unit_code",
-                        "aisle_code": "aisle_code",
-                        "floor_level": "floor_level",
-                        "slot_order": "slot_order",
-                        "size_category": "size_category",
-                        "width_cm": "width_cm",
-                        "depth_cm": "depth_cm",
-                        "height_cm": "height_cm",
-                        "area_m2_x100": "area_m2_x100",
-                        "climate_controlled": "climate_controlled",
-                        "drive_up": "drive_up",
-                        "monthly_rate_cents": "monthly_rate_cents",
-                        "internal_cost_cents": "internal_cost_cents",
-                        "status": "status",
-                        "active_agreement_id": "active_agreement_id",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-051 · Self-Storage Unit Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Units",
-                    "description": "Read-only reporting view bound to SQLite table \"units\" in FL-051 · Self-Storage Unit Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_code",
-                    "type": "short_text",
-                    "label": "Unit Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "aisle_code",
-                    "type": "short_text",
-                    "label": "Aisle Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "floor_level",
-                    "type": "short_text",
-                    "label": "Floor Level",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "slot_order",
-                    "type": "number",
-                    "label": "Slot Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "size_category",
-                    "type": "short_text",
-                    "label": "Size Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "width_cm",
-                    "type": "number",
-                    "label": "Width Cm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "depth_cm",
-                    "type": "number",
-                    "label": "Depth Cm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "height_cm",
-                    "type": "number",
-                    "label": "Height Cm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "area_m2_x100",
-                    "type": "number",
-                    "label": "Area M2 X100",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "climate_controlled",
-                    "type": "number",
-                    "label": "Climate Controlled",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "drive_up",
-                    "type": "number",
-                    "label": "Drive Up",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "monthly_rate_cents",
-                    "type": "number",
-                    "label": "Monthly Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_cost_cents",
-                    "type": "number",
-                    "label": "Internal Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active_agreement_id",
-                    "type": "short_text",
-                    "label": "Active Agreement",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Units",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:units",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Units by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:units",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Units",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:units",
-                                "titleField": "unit_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "tenants",
-            "title": "Tenants",
-            "icon": "Warehouse",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"tenants\" in FL-051 · Self-Storage Unit Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Tenants",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-051-self-storage-unit-management-app",
-                    "table": "tenants",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "tenant_code": "tenant_code",
-                        "full_name": "full_name",
-                        "company_name": "company_name",
-                        "contact_phone": "contact_phone",
-                        "email": "email",
-                        "emergency_contact": "emergency_contact",
-                        "owner_user_id": "owner_user_id",
-                        "external_ref_id": "external_ref_id",
-                        "internal_lien_notes": "internal_lien_notes",
-                        "status": "status",
-                        "billing_address": "billing_address"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-051 · Self-Storage Unit Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Tenants",
-                    "description": "Read-only reporting view bound to SQLite table \"tenants\" in FL-051 · Self-Storage Unit Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tenant_code",
-                    "type": "short_text",
-                    "label": "Tenant Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "company_name",
-                    "type": "short_text",
-                    "label": "Company Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact",
-                    "type": "short_text",
-                    "label": "Emergency Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_lien_notes",
-                    "type": "long_text",
-                    "label": "Internal Lien Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_address",
-                    "type": "long_text",
-                    "label": "Billing Address",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Tenants",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tenants",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Tenants by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tenants",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Tenants",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:tenants",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "agreements",
-            "title": "Agreements",
-            "icon": "Warehouse",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"agreements\" in FL-051 · Self-Storage Unit Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Agreements",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-051-self-storage-unit-management-app",
-                    "table": "agreements",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "agreement_code": "agreement_code",
-                        "unit_id": "unit_id",
-                        "tenant_id": "tenant_id",
-                        "owner_user_id": "owner_user_id",
-                        "rental_period": "rental_period",
-                        "locked_period_rate_cents": "locked_period_rate_cents",
-                        "bond_cents": "bond_cents",
-                        "move_in_date": "move_in_date",
-                        "move_out_date": "move_out_date",
-                        "notice_date": "notice_date",
-                        "next_billing_date": "next_billing_date",
-                        "move_in_condition": "move_in_condition",
-                        "move_in_photo_url": "move_in_photo_url",
-                        "move_out_notes": "move_out_notes",
-                        "padlock_removed": "padlock_removed",
-                        "internal_lien_status": "internal_lien_status",
-                        "status": "status",
-                        "invoice_reference": "invoice_reference"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-051 · Self-Storage Unit Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Agreements",
-                    "description": "Read-only reporting view bound to SQLite table \"agreements\" in FL-051 · Self-Storage Unit Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agreement_code",
-                    "type": "short_text",
-                    "label": "Agreement Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_id",
-                    "type": "linked_record",
-                    "label": "Unit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:units",
-                        "displayFieldIds": [
-                            "unit_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "tenant_id",
-                    "type": "linked_record",
-                    "label": "Tenant",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:tenants",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rental_period",
-                    "type": "short_text",
-                    "label": "Rental Period",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_period_rate_cents",
-                    "type": "number",
-                    "label": "Locked Period Rate (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bond_cents",
-                    "type": "number",
-                    "label": "Bond (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "move_in_date",
-                    "type": "date",
-                    "label": "Move In Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "move_out_date",
-                    "type": "date",
-                    "label": "Move Out Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notice_date",
-                    "type": "date",
-                    "label": "Notice Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "next_billing_date",
-                    "type": "date",
-                    "label": "Next Billing Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "move_in_condition",
-                    "type": "short_text",
-                    "label": "Move In Condition",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "move_in_photo_url",
-                    "type": "url",
-                    "label": "Move In Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "move_out_notes",
-                    "type": "long_text",
-                    "label": "Move Out Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "padlock_removed",
-                    "type": "number",
-                    "label": "Padlock Removed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_lien_status",
-                    "type": "short_text",
-                    "label": "Internal Lien Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invoice_reference",
-                    "type": "short_text",
-                    "label": "Invoice Reference",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Agreements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:agreements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Agreements by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:agreements",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Agreements",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:agreements",
-                                "titleField": "agreement_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "inspections",
-            "title": "Inspections",
-            "icon": "Warehouse",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"inspections\" in FL-051 · Self-Storage Unit Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Inspections",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-051-self-storage-unit-management-app",
-                    "table": "inspections",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "unit_id": "unit_id",
-                        "agreement_id": "agreement_id",
-                        "inspection_type": "inspection_type",
-                        "status": "status",
-                        "swept_clean": "swept_clean",
-                        "door_latch_ok": "door_latch_ok",
-                        "pest_dry_ok": "pest_dry_ok",
-                        "lock_cleared": "lock_cleared",
-                        "inspector_name": "inspector_name",
-                        "condition_notes": "condition_notes",
-                        "photo_url": "photo_url",
-                        "completed_at": "completed_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-051 · Self-Storage Unit Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Inspections",
-                    "description": "Read-only reporting view bound to SQLite table \"inspections\" in FL-051 · Self-Storage Unit Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_id",
-                    "type": "linked_record",
-                    "label": "Unit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:units",
-                        "displayFieldIds": [
-                            "unit_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "agreement_id",
-                    "type": "linked_record",
-                    "label": "Agreement",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:agreements",
-                        "displayFieldIds": [
-                            "agreement_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "inspection_type",
-                    "type": "short_text",
-                    "label": "Inspection Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "swept_clean",
-                    "type": "number",
-                    "label": "Swept Clean",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "door_latch_ok",
-                    "type": "number",
-                    "label": "Door Latch Ok",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pest_dry_ok",
-                    "type": "number",
-                    "label": "Pest Dry Ok",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lock_cleared",
-                    "type": "number",
-                    "label": "Lock Cleared",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspector_name",
-                    "type": "short_text",
-                    "label": "Inspector Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_notes",
-                    "type": "long_text",
-                    "label": "Condition Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_url",
-                    "type": "url",
-                    "label": "Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Inspections",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:inspections",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Inspections by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:inspections",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Inspections",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:inspections",
-                                "titleField": "inspection_type",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "charges",
-            "title": "Charges",
-            "icon": "Warehouse",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-051 · Self-Storage Unit Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Charges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-051-self-storage-unit-management-app",
-                    "table": "charges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "agreement_id": "agreement_id",
-                        "unit_id": "unit_id",
-                        "tenant_id": "tenant_id",
-                        "charge_type": "charge_type",
-                        "period_start": "period_start",
-                        "period_end": "period_end",
-                        "description": "description",
-                        "amount_cents": "amount_cents",
-                        "internal_cost_cents": "internal_cost_cents",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-051 · Self-Storage Unit Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Charges",
-                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-051 · Self-Storage Unit Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agreement_id",
-                    "type": "linked_record",
-                    "label": "Agreement",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:agreements",
-                        "displayFieldIds": [
-                            "agreement_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "unit_id",
-                    "type": "linked_record",
-                    "label": "Unit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:units",
-                        "displayFieldIds": [
-                            "unit_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "tenant_id",
-                    "type": "linked_record",
-                    "label": "Tenant",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:tenants",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "charge_type",
-                    "type": "short_text",
-                    "label": "Charge Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "period_start",
-                    "type": "short_text",
-                    "label": "Period Start",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "period_end",
-                    "type": "short_text",
-                    "label": "Period End",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_cost_cents",
-                    "type": "number",
-                    "label": "Internal Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Charges by Charge Type",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "charge_type",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:charges",
-                                "titleField": "charge_type",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "receipts",
-            "title": "Receipts",
-            "icon": "Warehouse",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in FL-051 · Self-Storage Unit Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Receipts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-051-self-storage-unit-management-app",
-                    "table": "receipts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "receipt_number": "receipt_number",
-                        "agreement_id": "agreement_id",
-                        "tenant_id": "tenant_id",
-                        "charge_id": "charge_id",
-                        "receipt_date": "receipt_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-051 · Self-Storage Unit Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Receipts",
-                    "description": "Read-only reporting view bound to SQLite table \"receipts\" in FL-051 · Self-Storage Unit Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "receipt_number",
-                    "type": "short_text",
-                    "label": "Receipt Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "agreement_id",
-                    "type": "linked_record",
-                    "label": "Agreement",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:agreements",
-                        "displayFieldIds": [
-                            "agreement_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "tenant_id",
-                    "type": "linked_record",
-                    "label": "Tenant",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:tenants",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "charge_id",
-                    "type": "linked_record",
-                    "label": "Charge",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:charges",
-                        "displayFieldIds": [
-                            "charge_type",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "receipt_date",
-                    "type": "date",
-                    "label": "Receipt Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Receipts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:receipts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Receipts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:receipts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Receipts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:receipts",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-051-self-storage-unit-management-app",
-            "name": "FL-051 · Self-Storage Unit Management",
-            "description": "Self-storage facility operations with colour-coded aisle floor plan, tenant move-in drawer, vacancy matcher, occupied vs available area analytics, mandatory post-vacate cleaning check gate, recurring rent billing, and manual receipts.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-051-self-storage-unit-management-forms",
-            "name": "FL-051 · Self-Storage Unit Management Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-051 · Self-Storage Unit Management's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-051-self-storage-unit-management-app",
-                "linkedSoftnAppId": "@packApp:fl-051-self-storage-unit-management-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "units",
-                    "displayName": "Units",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "tenants",
-                    "displayName": "Tenants",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "agreements",
-                    "displayName": "Agreements",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "inspections",
-                    "displayName": "Inspections",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "charges",
-                    "displayName": "Charges",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "receipts",
-                    "displayName": "Receipts",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_units",
-                    "kind": "chart",
-                    "name": "Total Units",
-                    "spec": {
-                        "formId": "@pack:units",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_units",
-                    "kind": "chart",
-                    "name": "Units by Status",
-                    "spec": {
-                        "formId": "@pack:units",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_tenants",
-                    "kind": "chart",
-                    "name": "Total Tenants",
-                    "spec": {
-                        "formId": "@pack:tenants",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_tenants",
-                    "kind": "chart",
-                    "name": "Tenants by Status",
-                    "spec": {
-                        "formId": "@pack:tenants",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_agreements",
-                    "kind": "chart",
-                    "name": "Total Agreements",
-                    "spec": {
-                        "formId": "@pack:agreements",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_inspections",
-                    "kind": "chart",
-                    "name": "Total Inspections",
-                    "spec": {
-                        "formId": "@pack:inspections",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Units",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:units",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Units by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:units",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Tenants",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:tenants",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Tenants by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:tenants",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Agreements",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:agreements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Inspections",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:inspections",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "units",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "units",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tenants",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tenants",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "agreements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "agreements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "inspections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "inspections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "receipts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "receipts",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "units",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "units",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tenants",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tenants",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "agreements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "agreements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "inspections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "inspections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "receipts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "receipts",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-051-self-storage-unit-management",
+    "name": "FL-051 · Self-Storage Unit Management (SoftN + Reports)",
+    "description": "Self-storage facility operations with colour-coded aisle floor plan, tenant move-in drawer, vacancy matcher, occupied vs available area analytics, mandatory post-vacate cleaning check gate, recurring rent billing, and manual receipts. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-051",
+      "FL-051",
+      "storage facility",
+      "storage lockers",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "units",
+      "title": "Units",
+      "icon": "Warehouse",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"units\" in FL-051 · Self-Storage Unit Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Units",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-051-self-storage-unit-management-app",
+          "table": "units",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "unit_code": "unit_code",
+            "aisle_code": "aisle_code",
+            "floor_level": "floor_level",
+            "slot_order": "slot_order",
+            "size_category": "size_category",
+            "width_cm": "width_cm",
+            "depth_cm": "depth_cm",
+            "height_cm": "height_cm",
+            "area_m2_x100": "area_m2_x100",
+            "climate_controlled": "climate_controlled",
+            "drive_up": "drive_up",
+            "monthly_rate_cents": "monthly_rate_cents",
+            "internal_cost_cents": "internal_cost_cents",
+            "status": "status",
+            "active_agreement_id": "active_agreement_id",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-051 · Self-Storage Unit Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Units",
+          "description": "Read-only reporting view bound to SQLite table \"units\" in FL-051 · Self-Storage Unit Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_code",
+          "type": "short_text",
+          "label": "Unit Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "aisle_code",
+          "type": "short_text",
+          "label": "Aisle Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "floor_level",
+          "type": "short_text",
+          "label": "Floor Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "slot_order",
+          "type": "number",
+          "label": "Slot Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "size_category",
+          "type": "short_text",
+          "label": "Size Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "width_cm",
+          "type": "number",
+          "label": "Width Cm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "depth_cm",
+          "type": "number",
+          "label": "Depth Cm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "height_cm",
+          "type": "number",
+          "label": "Height Cm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "area_m2_x100",
+          "type": "number",
+          "label": "Area M2 X100",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "climate_controlled",
+          "type": "number",
+          "label": "Climate Controlled",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "drive_up",
+          "type": "number",
+          "label": "Drive Up",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "monthly_rate_cents",
+          "type": "number",
+          "label": "Monthly Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active_agreement_id",
+          "type": "short_text",
+          "label": "Active Agreement",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Units",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:units",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Units by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:units",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Units",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:units",
+                "titleField": "unit_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "tenants",
+      "title": "Tenants",
+      "icon": "Warehouse",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"tenants\" in FL-051 · Self-Storage Unit Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Tenants",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-051-self-storage-unit-management-app",
+          "table": "tenants",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "tenant_code": "tenant_code",
+            "full_name": "full_name",
+            "company_name": "company_name",
+            "contact_phone": "contact_phone",
+            "email": "email",
+            "emergency_contact": "emergency_contact",
+            "owner_user_id": "owner_user_id",
+            "external_ref_id": "external_ref_id",
+            "internal_lien_notes": "internal_lien_notes",
+            "status": "status",
+            "billing_address": "billing_address"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-051 · Self-Storage Unit Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Tenants",
+          "description": "Read-only reporting view bound to SQLite table \"tenants\" in FL-051 · Self-Storage Unit Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tenant_code",
+          "type": "short_text",
+          "label": "Tenant Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "company_name",
+          "type": "short_text",
+          "label": "Company Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact",
+          "type": "short_text",
+          "label": "Emergency Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_lien_notes",
+          "type": "long_text",
+          "label": "Internal Lien Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_address",
+          "type": "long_text",
+          "label": "Billing Address",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Tenants",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tenants",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Tenants by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tenants",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Tenants",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:tenants",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "agreements",
+      "title": "Agreements",
+      "icon": "Warehouse",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"agreements\" in FL-051 · Self-Storage Unit Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Agreements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-051-self-storage-unit-management-app",
+          "table": "agreements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "agreement_code": "agreement_code",
+            "unit_id": "unit_id",
+            "tenant_id": "tenant_id",
+            "owner_user_id": "owner_user_id",
+            "rental_period": "rental_period",
+            "locked_period_rate_cents": "locked_period_rate_cents",
+            "bond_cents": "bond_cents",
+            "move_in_date": "move_in_date",
+            "move_out_date": "move_out_date",
+            "notice_date": "notice_date",
+            "next_billing_date": "next_billing_date",
+            "move_in_condition": "move_in_condition",
+            "move_in_photo_url": "move_in_photo_url",
+            "move_out_notes": "move_out_notes",
+            "padlock_removed": "padlock_removed",
+            "internal_lien_status": "internal_lien_status",
+            "status": "status",
+            "invoice_reference": "invoice_reference"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-051 · Self-Storage Unit Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Agreements",
+          "description": "Read-only reporting view bound to SQLite table \"agreements\" in FL-051 · Self-Storage Unit Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agreement_code",
+          "type": "short_text",
+          "label": "Agreement Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit_id",
+          "type": "linked_record",
+          "label": "Unit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:units",
+            "displayFieldIds": [
+              "unit_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "tenant_id",
+          "type": "linked_record",
+          "label": "Tenant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tenants",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rental_period",
+          "type": "short_text",
+          "label": "Rental Period",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_period_rate_cents",
+          "type": "number",
+          "label": "Locked Period Rate (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bond_cents",
+          "type": "number",
+          "label": "Bond (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "move_in_date",
+          "type": "date",
+          "label": "Move In Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "move_out_date",
+          "type": "date",
+          "label": "Move Out Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notice_date",
+          "type": "date",
+          "label": "Notice Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "next_billing_date",
+          "type": "date",
+          "label": "Next Billing Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "move_in_condition",
+          "type": "short_text",
+          "label": "Move In Condition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "move_in_photo_url",
+          "type": "url",
+          "label": "Move In Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "move_out_notes",
+          "type": "long_text",
+          "label": "Move Out Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "padlock_removed",
+          "type": "number",
+          "label": "Padlock Removed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_lien_status",
+          "type": "short_text",
+          "label": "Internal Lien Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_reference",
+          "type": "short_text",
+          "label": "Invoice Reference",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Agreements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:agreements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Agreements by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:agreements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Agreements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:agreements",
+                "titleField": "agreement_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "inspections",
+      "title": "Inspections",
+      "icon": "Warehouse",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"inspections\" in FL-051 · Self-Storage Unit Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Inspections",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-051-self-storage-unit-management-app",
+          "table": "inspections",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "unit_id": "unit_id",
+            "agreement_id": "agreement_id",
+            "inspection_type": "inspection_type",
+            "status": "status",
+            "swept_clean": "swept_clean",
+            "door_latch_ok": "door_latch_ok",
+            "pest_dry_ok": "pest_dry_ok",
+            "lock_cleared": "lock_cleared",
+            "inspector_name": "inspector_name",
+            "condition_notes": "condition_notes",
+            "photo_url": "photo_url",
+            "completed_at": "completed_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-051 · Self-Storage Unit Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Inspections",
+          "description": "Read-only reporting view bound to SQLite table \"inspections\" in FL-051 · Self-Storage Unit Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_id",
+          "type": "linked_record",
+          "label": "Unit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:units",
+            "displayFieldIds": [
+              "unit_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "agreement_id",
+          "type": "linked_record",
+          "label": "Agreement",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:agreements",
+            "displayFieldIds": [
+              "agreement_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "inspection_type",
+          "type": "short_text",
+          "label": "Inspection Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "swept_clean",
+          "type": "number",
+          "label": "Swept Clean",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "door_latch_ok",
+          "type": "number",
+          "label": "Door Latch Ok",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pest_dry_ok",
+          "type": "number",
+          "label": "Pest Dry Ok",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lock_cleared",
+          "type": "number",
+          "label": "Lock Cleared",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspector_name",
+          "type": "short_text",
+          "label": "Inspector Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_notes",
+          "type": "long_text",
+          "label": "Condition Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Inspections",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:inspections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Inspections by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:inspections",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Inspections",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:inspections",
+                "titleField": "inspection_type",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "charges",
+      "title": "Charges",
+      "icon": "Warehouse",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-051 · Self-Storage Unit Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-051-self-storage-unit-management-app",
+          "table": "charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "agreement_id": "agreement_id",
+            "unit_id": "unit_id",
+            "tenant_id": "tenant_id",
+            "charge_type": "charge_type",
+            "period_start": "period_start",
+            "period_end": "period_end",
+            "description": "description",
+            "amount_cents": "amount_cents",
+            "internal_cost_cents": "internal_cost_cents",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-051 · Self-Storage Unit Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Charges",
+          "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-051 · Self-Storage Unit Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agreement_id",
+          "type": "linked_record",
+          "label": "Agreement",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:agreements",
+            "displayFieldIds": [
+              "agreement_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "unit_id",
+          "type": "linked_record",
+          "label": "Unit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:units",
+            "displayFieldIds": [
+              "unit_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "tenant_id",
+          "type": "linked_record",
+          "label": "Tenant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tenants",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "charge_type",
+          "type": "short_text",
+          "label": "Charge Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_start",
+          "type": "short_text",
+          "label": "Period Start",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_end",
+          "type": "short_text",
+          "label": "Period End",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Charges by Charge Type",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "charge_type",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:charges",
+                "titleField": "charge_type",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "receipts",
+      "title": "Receipts",
+      "icon": "Warehouse",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in FL-051 · Self-Storage Unit Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Receipts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-051-self-storage-unit-management-app",
+          "table": "receipts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "receipt_number": "receipt_number",
+            "agreement_id": "agreement_id",
+            "tenant_id": "tenant_id",
+            "charge_id": "charge_id",
+            "receipt_date": "receipt_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-051 · Self-Storage Unit Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Receipts",
+          "description": "Read-only reporting view bound to SQLite table \"receipts\" in FL-051 · Self-Storage Unit Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "receipt_number",
+          "type": "short_text",
+          "label": "Receipt Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "agreement_id",
+          "type": "linked_record",
+          "label": "Agreement",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:agreements",
+            "displayFieldIds": [
+              "agreement_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "tenant_id",
+          "type": "linked_record",
+          "label": "Tenant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tenants",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "charge_id",
+          "type": "linked_record",
+          "label": "Charge",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:charges",
+            "displayFieldIds": [
+              "charge_type",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "receipt_date",
+          "type": "date",
+          "label": "Receipt Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Receipts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:receipts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Receipts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:receipts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Receipts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:receipts",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-051-self-storage-unit-management-app",
+      "name": "FL-051 · Self-Storage Unit Management",
+      "description": "Self-storage facility operations with colour-coded aisle floor plan, tenant move-in drawer, vacancy matcher, occupied vs available area analytics, mandatory post-vacate cleaning check gate, recurring rent billing, and manual receipts.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-051-self-storage-unit-management-forms",
+      "name": "FL-051 · Self-Storage Unit Management Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-051 · Self-Storage Unit Management's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-051-self-storage-unit-management-app",
+        "linkedSoftnAppId": "@packApp:fl-051-self-storage-unit-management-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "units",
+          "displayName": "Units",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "tenants",
+          "displayName": "Tenants",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "agreements",
+          "displayName": "Agreements",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "inspections",
+          "displayName": "Inspections",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "charges",
+          "displayName": "Charges",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "receipts",
+          "displayName": "Receipts",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_units",
+          "kind": "chart",
+          "name": "Total Units",
+          "spec": {
+            "formId": "@pack:units",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_units",
+          "kind": "chart",
+          "name": "Units by Status",
+          "spec": {
+            "formId": "@pack:units",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_tenants",
+          "kind": "chart",
+          "name": "Total Tenants",
+          "spec": {
+            "formId": "@pack:tenants",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_tenants",
+          "kind": "chart",
+          "name": "Tenants by Status",
+          "spec": {
+            "formId": "@pack:tenants",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_agreements",
+          "kind": "chart",
+          "name": "Total Agreements",
+          "spec": {
+            "formId": "@pack:agreements",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_inspections",
+          "kind": "chart",
+          "name": "Total Inspections",
+          "spec": {
+            "formId": "@pack:inspections",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Units",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:units",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Units by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:units",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Tenants",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:tenants",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Tenants by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:tenants",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Agreements",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:agreements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Inspections",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:inspections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "units",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "units",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tenants",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tenants",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "agreements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "agreements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "units",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "units",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tenants",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tenants",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "agreements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "agreements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
