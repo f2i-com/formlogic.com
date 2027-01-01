@@ -13,11 +13,11 @@
     "fundraising pledges",
     "sponsor benefits"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-189-fundraising-pledges-benefits.softn",
-  "softnArchiveSha256": "c91bf753269dc6ca9989c8198f0477fd4f752159223c0f330ae918189669d672",
+  "softnArchiveSha256": "f2b9d43af2736e9c085e6c087e80aa54088de559b65cd833c5e39724ba8641ce",
   "softnPackAppId": "fl-189-fundraising-pledges-benefits-app",
   "formsPackAppId": "fl-189-fundraising-pledges-benefits-forms",
   "priceCents": 0,

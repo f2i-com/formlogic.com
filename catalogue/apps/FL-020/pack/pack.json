@@ -11,11 +11,11 @@
     "fencing contractor",
     "gate estimator"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-020-fence-installation-quotes.softn",
-  "softnArchiveSha256": "c1c7026a9bd6fb342e44f53468f1c62d4b4ba0aba263ca3b5dff0b6369063de4",
+  "softnArchiveSha256": "d893059f60304fce8adbf5701c9f877e0f74963d86c710e862ebd3a8dd5fd9bd",
   "softnPackAppId": "fl-020-fence-installation-quotes-app",
   "formsPackAppId": "fl-020-fence-installation-quotes-forms",
   "priceCents": 0,

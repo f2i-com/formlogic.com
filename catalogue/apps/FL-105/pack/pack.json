@@ -11,11 +11,11 @@
     "hive register",
     "honey lots"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-105-beekeeping-apiary-honey.softn",
-  "softnArchiveSha256": "d468c2a4e364893a45ace09829ffc4d0eaf7d2d66c42dc127996f1fde9ed7b62",
+  "softnArchiveSha256": "61159a2e302e2ab9f9251c4ec2e9e27730d918acba27a5d437d1279fcaf5ede6",
   "softnPackAppId": "fl-105-beekeeping-apiary-honey-app",
   "formsPackAppId": "fl-105-beekeeping-apiary-honey-forms",
   "priceCents": 0,
