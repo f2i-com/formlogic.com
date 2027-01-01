@@ -11,11 +11,11 @@
     "dog hotel",
     "cat boarding"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-131-pet-boarding-kennel.softn",
-  "softnArchiveSha256": "2d0223b5bb24134df00ab428ca3f6382155da7f07905b86efab2d65bff88bb19",
+  "softnArchiveSha256": "c633bb7a101245c8927cb177c2b623a220e9ecd7a6fc9f0c7f3becf96f910d2c",
   "softnPackAppId": "fl-131-pet-boarding-kennel-app",
   "formsPackAppId": "fl-131-pet-boarding-kennel-forms",
   "priceCents": 0,

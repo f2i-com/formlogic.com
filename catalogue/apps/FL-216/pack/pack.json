@@ -11,11 +11,11 @@
     "uat",
     "software sign-off"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-216-uat-release-decisions.softn",
-  "softnArchiveSha256": "9d7bd1e8d4d490bbc70fbf88e6e32119e425c306bb3be93b98d31469ca05a9bc",
+  "softnArchiveSha256": "b16d0d14a1d0d2e174aebcff316dc09d723091ffc0d48659f6a407a2ada4bc6a",
   "softnPackAppId": "fl-216-uat-release-decisions-app",
   "formsPackAppId": "fl-216-uat-release-decisions-forms",
   "priceCents": 0,

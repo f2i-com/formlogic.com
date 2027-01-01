@@ -1,1998 +1,1998 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-131-pet-boarding-kennel",
-        "name": "FL-131 · Pet Boarding Kennel & Cattery Reservations (SoftN + Reports)",
-        "description": "Pet boarding kennel and cattery reservation manager featuring a visual kennel plan and printable boarding cards, strict same-household enclosure sharing rules blocking unrelated pet overlaps, arrival belongings checklists, append-only feeding and medication care logs, mandatory empty-enclosure turnover tracking before returning enclosures to the available pool, manual payment recording, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-131",
-            "FL-131",
-            "dog hotel",
-            "cat boarding",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "owners",
-            "title": "Owners",
-            "icon": "PawPrint",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"owners\" in FL-131 · Pet Boarding Kennel & Cattery Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Owners",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-131-pet-boarding-kennel-app",
-                    "table": "owners",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "owner_code": "owner_code",
-                        "household_name": "household_name",
-                        "primary_contact_name": "primary_contact_name",
-                        "vet_clinic_name": "vet_clinic_name",
-                        "vet_phone": "vet_phone",
-                        "owner_user_id": "owner_user_id",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "emergency_contact": "emergency_contact",
-                        "internal_owner_notes": "internal_owner_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-131 · Pet Boarding Kennel & Cattery Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Owners",
-                    "description": "Read-only reporting view bound to SQLite table \"owners\" in FL-131 · Pet Boarding Kennel & Cattery Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_code",
-                    "type": "short_text",
-                    "label": "Owner Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "household_name",
-                    "type": "short_text",
-                    "label": "Household Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "primary_contact_name",
-                    "type": "short_text",
-                    "label": "Primary Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vet_clinic_name",
-                    "type": "short_text",
-                    "label": "Vet Clinic Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vet_phone",
-                    "type": "phone",
-                    "label": "Vet Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact",
-                    "type": "short_text",
-                    "label": "Emergency Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_owner_notes",
-                    "type": "long_text",
-                    "label": "Internal Owner Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Owners",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:owners",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Owners by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:owners",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Owners",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:owners",
-                                "titleField": "owner_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "pets",
-            "title": "Pets",
-            "icon": "PawPrint",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"pets\" in FL-131 · Pet Boarding Kennel & Cattery Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Pets",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-131-pet-boarding-kennel-app",
-                    "table": "pets",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "pet_code": "pet_code",
-                        "owner_id": "owner_id",
-                        "owner_user_id": "owner_user_id",
-                        "name": "name",
-                        "species": "species",
-                        "breed": "breed",
-                        "size_class": "size_class",
-                        "weight_tenths": "weight_tenths",
-                        "vaccination_expiry": "vaccination_expiry",
-                        "feeding_instructions": "feeding_instructions",
-                        "medication_notes": "medication_notes",
-                        "behaviour_notes": "behaviour_notes",
-                        "profile_url": "profile_url",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-131 · Pet Boarding Kennel & Cattery Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Pets",
-                    "description": "Read-only reporting view bound to SQLite table \"pets\" in FL-131 · Pet Boarding Kennel & Cattery Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pet_code",
-                    "type": "short_text",
-                    "label": "Pet Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_id",
-                    "type": "short_text",
-                    "label": "Owner",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "species",
-                    "type": "short_text",
-                    "label": "Species",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "breed",
-                    "type": "short_text",
-                    "label": "Breed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "size_class",
-                    "type": "short_text",
-                    "label": "Size Class",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weight_tenths",
-                    "type": "number",
-                    "label": "Weight Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vaccination_expiry",
-                    "type": "date",
-                    "label": "Vaccination Expiry",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "feeding_instructions",
-                    "type": "short_text",
-                    "label": "Feeding Instructions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "medication_notes",
-                    "type": "long_text",
-                    "label": "Medication Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "behaviour_notes",
-                    "type": "long_text",
-                    "label": "Behaviour Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "profile_url",
-                    "type": "url",
-                    "label": "Profile URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Pets",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:pets",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Pets by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:pets",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Pets",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:pets",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "enclosures",
-            "title": "Enclosures",
-            "icon": "PawPrint",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"enclosures\" in FL-131 · Pet Boarding Kennel & Cattery Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Enclosures",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-131-pet-boarding-kennel-app",
-                    "table": "enclosures",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "enclosure_code": "enclosure_code",
-                        "name": "name",
-                        "wing": "wing",
-                        "species": "species",
-                        "size_class": "size_class",
-                        "allow_household_sharing": "allow_household_sharing",
-                        "max_household_pets": "max_household_pets",
-                        "turnover_status": "turnover_status",
-                        "nightly_rate_cents": "nightly_rate_cents",
-                        "internal_cost_per_night_cents": "internal_cost_per_night_cents",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-131 · Pet Boarding Kennel & Cattery Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Enclosures",
-                    "description": "Read-only reporting view bound to SQLite table \"enclosures\" in FL-131 · Pet Boarding Kennel & Cattery Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "enclosure_code",
-                    "type": "short_text",
-                    "label": "Enclosure Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "wing",
-                    "type": "short_text",
-                    "label": "Wing",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "species",
-                    "type": "short_text",
-                    "label": "Species",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "size_class",
-                    "type": "short_text",
-                    "label": "Size Class",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "allow_household_sharing",
-                    "type": "number",
-                    "label": "Allow Household Sharing",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_household_pets",
-                    "type": "number",
-                    "label": "Max Household Pets",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "turnover_status",
-                    "type": "short_text",
-                    "label": "Turnover Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "nightly_rate_cents",
-                    "type": "number",
-                    "label": "Nightly Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_cost_per_night_cents",
-                    "type": "number",
-                    "label": "Internal Cost Per Night (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Enclosures",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:enclosures",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Enclosures by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:enclosures",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Enclosures",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:enclosures",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "stays",
-            "title": "Stays",
-            "icon": "PawPrint",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"stays\" in FL-131 · Pet Boarding Kennel & Cattery Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Stays",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-131-pet-boarding-kennel-app",
-                    "table": "stays",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "stay_code": "stay_code",
-                        "owner_id": "owner_id",
-                        "pet_id": "pet_id",
-                        "enclosure_id": "enclosure_id",
-                        "owner_user_id": "owner_user_id",
-                        "check_in_date": "check_in_date",
-                        "check_out_date": "check_out_date",
-                        "nights": "nights",
-                        "checked_in_at": "checked_in_at",
-                        "checked_out_at": "checked_out_at",
-                        "status": "status",
-                        "is_sibling_rate": "is_sibling_rate",
-                        "nightly_rate_cents": "nightly_rate_cents",
-                        "total_charge_cents": "total_charge_cents",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "owner_instructions": "owner_instructions",
-                        "diet_snapshot": "diet_snapshot",
-                        "medication_snapshot": "medication_snapshot",
-                        "cancel_reason": "cancel_reason",
-                        "last_fed_at": "last_fed_at",
-                        "last_meds_at": "last_meds_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-131 · Pet Boarding Kennel & Cattery Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Stays",
-                    "description": "Read-only reporting view bound to SQLite table \"stays\" in FL-131 · Pet Boarding Kennel & Cattery Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stay_code",
-                    "type": "short_text",
-                    "label": "Stay Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_id",
-                    "type": "short_text",
-                    "label": "Owner",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pet_id",
-                    "type": "linked_record",
-                    "label": "Pet",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:pets",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "enclosure_id",
-                    "type": "linked_record",
-                    "label": "Enclosure",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:enclosures",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "check_in_date",
-                    "type": "date",
-                    "label": "Check In Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "check_out_date",
-                    "type": "date",
-                    "label": "Check Out Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "nights",
-                    "type": "number",
-                    "label": "Nights",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_in_at",
-                    "type": "short_text",
-                    "label": "Checked In At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_out_at",
-                    "type": "short_text",
-                    "label": "Checked Out At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_sibling_rate",
-                    "type": "number",
-                    "label": "Is Sibling Rate",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "nightly_rate_cents",
-                    "type": "number",
-                    "label": "Nightly Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_charge_cents",
-                    "type": "number",
-                    "label": "Total Charge (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_instructions",
-                    "type": "short_text",
-                    "label": "Owner Instructions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "diet_snapshot",
-                    "type": "short_text",
-                    "label": "Diet Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "medication_snapshot",
-                    "type": "short_text",
-                    "label": "Medication Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_fed_at",
-                    "type": "short_text",
-                    "label": "Last Fed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_meds_at",
-                    "type": "short_text",
-                    "label": "Last Meds At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Stays",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stays",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Stays by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stays",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Stays",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:stays",
-                                "titleField": "stay_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "belongings",
-            "title": "Belongings",
-            "icon": "PawPrint",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"belongings\" in FL-131 · Pet Boarding Kennel & Cattery Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Belongings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-131-pet-boarding-kennel-app",
-                    "table": "belongings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "stay_id": "stay_id",
-                        "owner_id": "owner_id",
-                        "pet_id": "pet_id",
-                        "owner_user_id": "owner_user_id",
-                        "item_label": "item_label",
-                        "category": "category",
-                        "quantity": "quantity",
-                        "condition_notes": "condition_notes",
-                        "returned": "returned",
-                        "returned_at": "returned_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-131 · Pet Boarding Kennel & Cattery Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Belongings",
-                    "description": "Read-only reporting view bound to SQLite table \"belongings\" in FL-131 · Pet Boarding Kennel & Cattery Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stay_id",
-                    "type": "linked_record",
-                    "label": "Stay",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:stays",
-                        "displayFieldIds": [
-                            "stay_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_id",
-                    "type": "short_text",
-                    "label": "Owner",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pet_id",
-                    "type": "linked_record",
-                    "label": "Pet",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:pets",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "item_label",
-                    "type": "short_text",
-                    "label": "Item Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_notes",
-                    "type": "long_text",
-                    "label": "Condition Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "returned",
-                    "type": "number",
-                    "label": "Returned",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "returned_at",
-                    "type": "short_text",
-                    "label": "Returned At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Belongings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:belongings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Belongings by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:belongings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Belongings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:belongings",
-                                "titleField": "item_label",
-                                "limit": 10,
-                                "subtitleField": "category"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "turnovers",
-            "title": "Turnovers",
-            "icon": "PawPrint",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"turnovers\" in FL-131 · Pet Boarding Kennel & Cattery Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Turnovers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-131-pet-boarding-kennel-app",
-                    "table": "turnovers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "turnover_code": "turnover_code",
-                        "enclosure_id": "enclosure_id",
-                        "previous_stay_id": "previous_stay_id",
-                        "completed_date": "completed_date",
-                        "completed_by": "completed_by",
-                        "sanitised": "sanitised",
-                        "bedding_changed": "bedding_changed",
-                        "bowls_cleaned": "bowls_cleaned",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-131 · Pet Boarding Kennel & Cattery Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Turnovers",
-                    "description": "Read-only reporting view bound to SQLite table \"turnovers\" in FL-131 · Pet Boarding Kennel & Cattery Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "turnover_code",
-                    "type": "short_text",
-                    "label": "Turnover Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "enclosure_id",
-                    "type": "linked_record",
-                    "label": "Enclosure",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:enclosures",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "previous_stay_id",
-                    "type": "short_text",
-                    "label": "Previous Stay",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_by",
-                    "type": "short_text",
-                    "label": "Completed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sanitised",
-                    "type": "number",
-                    "label": "Sanitised",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bedding_changed",
-                    "type": "number",
-                    "label": "Bedding Changed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bowls_cleaned",
-                    "type": "number",
-                    "label": "Bowls Cleaned",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Turnovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:turnovers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Turnovers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:turnovers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Turnovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:turnovers",
-                                "titleField": "turnover_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "care-logs",
-            "title": "Care Logs",
-            "icon": "PawPrint",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"care_logs\" in FL-131 · Pet Boarding Kennel & Cattery Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Care Logs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-131-pet-boarding-kennel-app",
-                    "table": "care_logs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "stay_id": "stay_id",
-                        "owner_id": "owner_id",
-                        "pet_id": "pet_id",
-                        "owner_user_id": "owner_user_id",
-                        "log_type": "log_type",
-                        "log_date": "log_date",
-                        "notes": "notes",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-131 · Pet Boarding Kennel & Cattery Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Care Logs",
-                    "description": "Read-only reporting view bound to SQLite table \"care_logs\" in FL-131 · Pet Boarding Kennel & Cattery Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stay_id",
-                    "type": "linked_record",
-                    "label": "Stay",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:stays",
-                        "displayFieldIds": [
-                            "stay_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_id",
-                    "type": "short_text",
-                    "label": "Owner",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pet_id",
-                    "type": "linked_record",
-                    "label": "Pet",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:pets",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "log_type",
-                    "type": "short_text",
-                    "label": "Log Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "log_date",
-                    "type": "date",
-                    "label": "Log Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Care Logs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:care-logs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Care Logs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:care-logs",
-                                "titleField": "log_type",
-                                "limit": 10,
-                                "subtitleField": "log_date"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-131-pet-boarding-kennel-app",
-            "name": "FL-131 · Pet Boarding Kennel & Cattery Reservations",
-            "description": "Pet boarding kennel and cattery reservation manager featuring a visual kennel plan and printable boarding cards, strict same-household enclosure sharing rules blocking unrelated pet overlaps, arrival belongings checklists, append-only feeding and medication care logs, mandatory empty-enclosure turnover tracking before returning enclosures to the available pool, manual payment recording, and formula-safe CSV exports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-131-pet-boarding-kennel-forms",
-            "name": "FL-131 · Pet Boarding Kennel & Cattery Reservations Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-131 · Pet Boarding Kennel & Cattery Reservations's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-131-pet-boarding-kennel-app",
-                "linkedSoftnAppId": "@packApp:fl-131-pet-boarding-kennel-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "owners",
-                    "displayName": "Owners",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "pets",
-                    "displayName": "Pets",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "enclosures",
-                    "displayName": "Enclosures",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "stays",
-                    "displayName": "Stays",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "belongings",
-                    "displayName": "Belongings",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "turnovers",
-                    "displayName": "Turnovers",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "care-logs",
-                    "displayName": "Care Logs",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_owners",
-                    "kind": "chart",
-                    "name": "Total Owners",
-                    "spec": {
-                        "formId": "@pack:owners",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_owners",
-                    "kind": "chart",
-                    "name": "Owners by Status",
-                    "spec": {
-                        "formId": "@pack:owners",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_pets",
-                    "kind": "chart",
-                    "name": "Total Pets",
-                    "spec": {
-                        "formId": "@pack:pets",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_pets",
-                    "kind": "chart",
-                    "name": "Pets by Status",
-                    "spec": {
-                        "formId": "@pack:pets",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_enclosures",
-                    "kind": "chart",
-                    "name": "Total Enclosures",
-                    "spec": {
-                        "formId": "@pack:enclosures",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_stays",
-                    "kind": "chart",
-                    "name": "Total Stays",
-                    "spec": {
-                        "formId": "@pack:stays",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Owners",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:owners",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Owners by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:owners",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Pets",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:pets",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Pets by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:pets",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Enclosures",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:enclosures",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Stays",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:stays",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "owners",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "owners",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "pets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "pets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "enclosures",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "enclosures",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stays",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stays",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "belongings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "belongings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "turnovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "turnovers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "care-logs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "care-logs",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "owners",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "owners",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "pets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "pets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "enclosures",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "enclosures",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stays",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stays",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "belongings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "belongings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "turnovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "turnovers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "care-logs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "care-logs",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-131-pet-boarding-kennel",
+    "name": "FL-131 · Pet Boarding Kennel & Cattery Reservations (SoftN + Reports)",
+    "description": "Pet boarding kennel and cattery reservation manager featuring a visual kennel plan and printable boarding cards, strict same-household enclosure sharing rules blocking unrelated pet overlaps, arrival belongings checklists, append-only feeding and medication care logs, mandatory empty-enclosure turnover tracking before returning enclosures to the available pool, manual payment recording, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-131",
+      "FL-131",
+      "dog hotel",
+      "cat boarding",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "owners",
+      "title": "Owners",
+      "icon": "PawPrint",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"owners\" in FL-131 · Pet Boarding Kennel & Cattery Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Owners",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-131-pet-boarding-kennel-app",
+          "table": "owners",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "owner_code": "owner_code",
+            "household_name": "household_name",
+            "primary_contact_name": "primary_contact_name",
+            "vet_clinic_name": "vet_clinic_name",
+            "vet_phone": "vet_phone",
+            "owner_user_id": "owner_user_id",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "emergency_contact": "emergency_contact",
+            "internal_owner_notes": "internal_owner_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-131 · Pet Boarding Kennel & Cattery Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Owners",
+          "description": "Read-only reporting view bound to SQLite table \"owners\" in FL-131 · Pet Boarding Kennel & Cattery Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_code",
+          "type": "short_text",
+          "label": "Owner Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "household_name",
+          "type": "short_text",
+          "label": "Household Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "primary_contact_name",
+          "type": "short_text",
+          "label": "Primary Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vet_clinic_name",
+          "type": "short_text",
+          "label": "Vet Clinic Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vet_phone",
+          "type": "phone",
+          "label": "Vet Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact",
+          "type": "short_text",
+          "label": "Emergency Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_owner_notes",
+          "type": "long_text",
+          "label": "Internal Owner Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Owners",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:owners",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Owners by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:owners",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Owners",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:owners",
+                "titleField": "owner_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "pets",
+      "title": "Pets",
+      "icon": "PawPrint",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"pets\" in FL-131 · Pet Boarding Kennel & Cattery Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Pets",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-131-pet-boarding-kennel-app",
+          "table": "pets",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "pet_code": "pet_code",
+            "owner_id": "owner_id",
+            "owner_user_id": "owner_user_id",
+            "name": "name",
+            "species": "species",
+            "breed": "breed",
+            "size_class": "size_class",
+            "weight_tenths": "weight_tenths",
+            "vaccination_expiry": "vaccination_expiry",
+            "feeding_instructions": "feeding_instructions",
+            "medication_notes": "medication_notes",
+            "behaviour_notes": "behaviour_notes",
+            "profile_url": "profile_url",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-131 · Pet Boarding Kennel & Cattery Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Pets",
+          "description": "Read-only reporting view bound to SQLite table \"pets\" in FL-131 · Pet Boarding Kennel & Cattery Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pet_code",
+          "type": "short_text",
+          "label": "Pet Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_id",
+          "type": "short_text",
+          "label": "Owner",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "species",
+          "type": "short_text",
+          "label": "Species",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "breed",
+          "type": "short_text",
+          "label": "Breed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "size_class",
+          "type": "short_text",
+          "label": "Size Class",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weight_tenths",
+          "type": "number",
+          "label": "Weight Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vaccination_expiry",
+          "type": "date",
+          "label": "Vaccination Expiry",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "feeding_instructions",
+          "type": "short_text",
+          "label": "Feeding Instructions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "medication_notes",
+          "type": "long_text",
+          "label": "Medication Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "behaviour_notes",
+          "type": "long_text",
+          "label": "Behaviour Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "profile_url",
+          "type": "url",
+          "label": "Profile URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Pets",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:pets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Pets by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:pets",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Pets",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:pets",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "enclosures",
+      "title": "Enclosures",
+      "icon": "PawPrint",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"enclosures\" in FL-131 · Pet Boarding Kennel & Cattery Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Enclosures",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-131-pet-boarding-kennel-app",
+          "table": "enclosures",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "enclosure_code": "enclosure_code",
+            "name": "name",
+            "wing": "wing",
+            "species": "species",
+            "size_class": "size_class",
+            "allow_household_sharing": "allow_household_sharing",
+            "max_household_pets": "max_household_pets",
+            "turnover_status": "turnover_status",
+            "nightly_rate_cents": "nightly_rate_cents",
+            "internal_cost_per_night_cents": "internal_cost_per_night_cents",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-131 · Pet Boarding Kennel & Cattery Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Enclosures",
+          "description": "Read-only reporting view bound to SQLite table \"enclosures\" in FL-131 · Pet Boarding Kennel & Cattery Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "enclosure_code",
+          "type": "short_text",
+          "label": "Enclosure Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "wing",
+          "type": "short_text",
+          "label": "Wing",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "species",
+          "type": "short_text",
+          "label": "Species",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "size_class",
+          "type": "short_text",
+          "label": "Size Class",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "allow_household_sharing",
+          "type": "number",
+          "label": "Allow Household Sharing",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_household_pets",
+          "type": "number",
+          "label": "Max Household Pets",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "turnover_status",
+          "type": "short_text",
+          "label": "Turnover Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "nightly_rate_cents",
+          "type": "number",
+          "label": "Nightly Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_per_night_cents",
+          "type": "number",
+          "label": "Internal Cost Per Night (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Enclosures",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:enclosures",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Enclosures by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:enclosures",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Enclosures",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:enclosures",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "stays",
+      "title": "Stays",
+      "icon": "PawPrint",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"stays\" in FL-131 · Pet Boarding Kennel & Cattery Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Stays",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-131-pet-boarding-kennel-app",
+          "table": "stays",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "stay_code": "stay_code",
+            "owner_id": "owner_id",
+            "pet_id": "pet_id",
+            "enclosure_id": "enclosure_id",
+            "owner_user_id": "owner_user_id",
+            "check_in_date": "check_in_date",
+            "check_out_date": "check_out_date",
+            "nights": "nights",
+            "checked_in_at": "checked_in_at",
+            "checked_out_at": "checked_out_at",
+            "status": "status",
+            "is_sibling_rate": "is_sibling_rate",
+            "nightly_rate_cents": "nightly_rate_cents",
+            "total_charge_cents": "total_charge_cents",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "owner_instructions": "owner_instructions",
+            "diet_snapshot": "diet_snapshot",
+            "medication_snapshot": "medication_snapshot",
+            "cancel_reason": "cancel_reason",
+            "last_fed_at": "last_fed_at",
+            "last_meds_at": "last_meds_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-131 · Pet Boarding Kennel & Cattery Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Stays",
+          "description": "Read-only reporting view bound to SQLite table \"stays\" in FL-131 · Pet Boarding Kennel & Cattery Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stay_code",
+          "type": "short_text",
+          "label": "Stay Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_id",
+          "type": "short_text",
+          "label": "Owner",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pet_id",
+          "type": "linked_record",
+          "label": "Pet",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:pets",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "enclosure_id",
+          "type": "linked_record",
+          "label": "Enclosure",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:enclosures",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "check_in_date",
+          "type": "date",
+          "label": "Check In Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "check_out_date",
+          "type": "date",
+          "label": "Check Out Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "nights",
+          "type": "number",
+          "label": "Nights",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_in_at",
+          "type": "short_text",
+          "label": "Checked In At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_out_at",
+          "type": "short_text",
+          "label": "Checked Out At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_sibling_rate",
+          "type": "number",
+          "label": "Is Sibling Rate",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "nightly_rate_cents",
+          "type": "number",
+          "label": "Nightly Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_charge_cents",
+          "type": "number",
+          "label": "Total Charge (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_instructions",
+          "type": "short_text",
+          "label": "Owner Instructions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "diet_snapshot",
+          "type": "short_text",
+          "label": "Diet Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "medication_snapshot",
+          "type": "short_text",
+          "label": "Medication Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_fed_at",
+          "type": "short_text",
+          "label": "Last Fed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_meds_at",
+          "type": "short_text",
+          "label": "Last Meds At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Stays",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stays",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Stays by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stays",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Stays",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:stays",
+                "titleField": "stay_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "belongings",
+      "title": "Belongings",
+      "icon": "PawPrint",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"belongings\" in FL-131 · Pet Boarding Kennel & Cattery Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Belongings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-131-pet-boarding-kennel-app",
+          "table": "belongings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "stay_id": "stay_id",
+            "owner_id": "owner_id",
+            "pet_id": "pet_id",
+            "owner_user_id": "owner_user_id",
+            "item_label": "item_label",
+            "category": "category",
+            "quantity": "quantity",
+            "condition_notes": "condition_notes",
+            "returned": "returned",
+            "returned_at": "returned_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-131 · Pet Boarding Kennel & Cattery Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Belongings",
+          "description": "Read-only reporting view bound to SQLite table \"belongings\" in FL-131 · Pet Boarding Kennel & Cattery Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stay_id",
+          "type": "linked_record",
+          "label": "Stay",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:stays",
+            "displayFieldIds": [
+              "stay_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_id",
+          "type": "short_text",
+          "label": "Owner",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pet_id",
+          "type": "linked_record",
+          "label": "Pet",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:pets",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_label",
+          "type": "short_text",
+          "label": "Item Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_notes",
+          "type": "long_text",
+          "label": "Condition Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned",
+          "type": "number",
+          "label": "Returned",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_at",
+          "type": "short_text",
+          "label": "Returned At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Belongings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:belongings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Belongings by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:belongings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Belongings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:belongings",
+                "titleField": "item_label",
+                "limit": 10,
+                "subtitleField": "category"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "turnovers",
+      "title": "Turnovers",
+      "icon": "PawPrint",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"turnovers\" in FL-131 · Pet Boarding Kennel & Cattery Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Turnovers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-131-pet-boarding-kennel-app",
+          "table": "turnovers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "turnover_code": "turnover_code",
+            "enclosure_id": "enclosure_id",
+            "previous_stay_id": "previous_stay_id",
+            "completed_date": "completed_date",
+            "completed_by": "completed_by",
+            "sanitised": "sanitised",
+            "bedding_changed": "bedding_changed",
+            "bowls_cleaned": "bowls_cleaned",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-131 · Pet Boarding Kennel & Cattery Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Turnovers",
+          "description": "Read-only reporting view bound to SQLite table \"turnovers\" in FL-131 · Pet Boarding Kennel & Cattery Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "turnover_code",
+          "type": "short_text",
+          "label": "Turnover Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "enclosure_id",
+          "type": "linked_record",
+          "label": "Enclosure",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:enclosures",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "previous_stay_id",
+          "type": "short_text",
+          "label": "Previous Stay",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "completed_by",
+          "type": "short_text",
+          "label": "Completed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sanitised",
+          "type": "number",
+          "label": "Sanitised",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bedding_changed",
+          "type": "number",
+          "label": "Bedding Changed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bowls_cleaned",
+          "type": "number",
+          "label": "Bowls Cleaned",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Turnovers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:turnovers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Turnovers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:turnovers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Turnovers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:turnovers",
+                "titleField": "turnover_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "care-logs",
+      "title": "Care Logs",
+      "icon": "PawPrint",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"care_logs\" in FL-131 · Pet Boarding Kennel & Cattery Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Care Logs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-131-pet-boarding-kennel-app",
+          "table": "care_logs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "stay_id": "stay_id",
+            "owner_id": "owner_id",
+            "pet_id": "pet_id",
+            "owner_user_id": "owner_user_id",
+            "log_type": "log_type",
+            "log_date": "log_date",
+            "notes": "notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-131 · Pet Boarding Kennel & Cattery Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Care Logs",
+          "description": "Read-only reporting view bound to SQLite table \"care_logs\" in FL-131 · Pet Boarding Kennel & Cattery Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stay_id",
+          "type": "linked_record",
+          "label": "Stay",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:stays",
+            "displayFieldIds": [
+              "stay_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_id",
+          "type": "short_text",
+          "label": "Owner",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pet_id",
+          "type": "linked_record",
+          "label": "Pet",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:pets",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "log_type",
+          "type": "short_text",
+          "label": "Log Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "log_date",
+          "type": "date",
+          "label": "Log Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Care Logs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:care-logs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Care Logs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:care-logs",
+                "titleField": "log_type",
+                "limit": 10,
+                "subtitleField": "log_date"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-131-pet-boarding-kennel-app",
+      "name": "FL-131 · Pet Boarding Kennel & Cattery Reservations",
+      "description": "Pet boarding kennel and cattery reservation manager featuring a visual kennel plan and printable boarding cards, strict same-household enclosure sharing rules blocking unrelated pet overlaps, arrival belongings checklists, append-only feeding and medication care logs, mandatory empty-enclosure turnover tracking before returning enclosures to the available pool, manual payment recording, and formula-safe CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-131-pet-boarding-kennel-forms",
+      "name": "FL-131 · Pet Boarding Kennel & Cattery Reservations Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-131 · Pet Boarding Kennel & Cattery Reservations's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-131-pet-boarding-kennel-app",
+        "linkedSoftnAppId": "@packApp:fl-131-pet-boarding-kennel-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "owners",
+          "displayName": "Owners",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "pets",
+          "displayName": "Pets",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "enclosures",
+          "displayName": "Enclosures",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "stays",
+          "displayName": "Stays",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "belongings",
+          "displayName": "Belongings",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "turnovers",
+          "displayName": "Turnovers",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "care-logs",
+          "displayName": "Care Logs",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_owners",
+          "kind": "chart",
+          "name": "Total Owners",
+          "spec": {
+            "formId": "@pack:owners",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_owners",
+          "kind": "chart",
+          "name": "Owners by Status",
+          "spec": {
+            "formId": "@pack:owners",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_pets",
+          "kind": "chart",
+          "name": "Total Pets",
+          "spec": {
+            "formId": "@pack:pets",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_pets",
+          "kind": "chart",
+          "name": "Pets by Status",
+          "spec": {
+            "formId": "@pack:pets",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_enclosures",
+          "kind": "chart",
+          "name": "Total Enclosures",
+          "spec": {
+            "formId": "@pack:enclosures",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_stays",
+          "kind": "chart",
+          "name": "Total Stays",
+          "spec": {
+            "formId": "@pack:stays",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Owners",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:owners",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Owners by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:owners",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Pets",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:pets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Pets by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:pets",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Enclosures",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:enclosures",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Stays",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:stays",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "owners",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "owners",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "pets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "pets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "enclosures",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "enclosures",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stays",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stays",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "belongings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "belongings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "turnovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "turnovers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "care-logs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "care-logs",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "owners",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "owners",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "pets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "pets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "enclosures",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "enclosures",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stays",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stays",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "belongings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "belongings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "turnovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "turnovers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "care-logs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "care-logs",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

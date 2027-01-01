@@ -11,11 +11,11 @@
     "rv upgrades",
     "camper fitout"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-046-caravan-service-accessories.softn",
-  "softnArchiveSha256": "6501543d52a85e7186b39bc15f24d9c006a49529caf6f964ff1199020973b9ae",
+  "softnArchiveSha256": "675d2e0fff994f55064ab204d47215d59e1b4eb52ecf7d55aeeb4ceaaf5ae4a5",
   "softnPackAppId": "fl-046-caravan-service-accessories-app",
   "formsPackAppId": "fl-046-caravan-service-accessories-forms",
   "priceCents": 0,
