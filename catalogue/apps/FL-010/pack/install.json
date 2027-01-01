@@ -1,2135 +1,2135 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-010-musical-instrument-rental",
-        "name": "FL-010 · Musical Instrument Rental & Repairs (SoftN + Reports)",
-        "description": "School band and family musical instrument rental management with serialised instrument tracking, size-upgrade swaps preserving contract history, workshop repairs with zero-second-fee repair loaners, separate repair/damage billing, manual counter payments, and printable/CSV term-end school collection lists. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-010",
-            "FL-010",
-            "school band",
-            "instrument lease",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "schools",
-            "title": "Schools",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"schools\" in FL-010 · Musical Instrument Rental & Repairs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Schools",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-010-musical-instrument-rental-app",
-                    "table": "schools",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "code": "code",
-                        "name": "name",
-                        "suburb": "suburb",
-                        "state": "state",
-                        "band_coordinator": "band_coordinator",
-                        "coordinator_phone": "coordinator_phone",
-                        "collection_day_note": "collection_day_note",
-                        "active": "active",
-                        "collection_contact_email": "collection_contact_email"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "state"
-                },
-                "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Schools",
-                    "description": "Read-only reporting view bound to SQLite table \"schools\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "code",
-                    "type": "short_text",
-                    "label": "Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "state",
-                    "type": "short_text",
-                    "label": "State",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "band_coordinator",
-                    "type": "short_text",
-                    "label": "Band Coordinator",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "coordinator_phone",
-                    "type": "phone",
-                    "label": "Coordinator Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collection_day_note",
-                    "type": "short_text",
-                    "label": "Collection Day Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active",
-                    "type": "number",
-                    "label": "Active",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collection_contact_email",
-                    "type": "email",
-                    "label": "Collection Contact Email",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Schools",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:schools",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Schools by State",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:schools",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "state",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Schools",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:schools",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "code"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "accounts",
-            "title": "Accounts",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"accounts\" in FL-010 · Musical Instrument Rental & Repairs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Accounts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-010-musical-instrument-rental-app",
-                    "table": "accounts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "account_code": "account_code",
-                        "account_type": "account_type",
-                        "school_id": "school_id",
-                        "account_holder_name": "account_holder_name",
-                        "contact_phone": "contact_phone",
-                        "billing_email": "billing_email",
-                        "owner_user_id": "owner_user_id",
-                        "active": "active"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Accounts",
-                    "description": "Read-only reporting view bound to SQLite table \"accounts\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "account_code",
-                    "type": "short_text",
-                    "label": "Account Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "account_type",
-                    "type": "short_text",
-                    "label": "Account Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "school_id",
-                    "type": "linked_record",
-                    "label": "School",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:schools",
-                        "displayFieldIds": [
-                            "name",
-                            "code"
-                        ]
-                    }
-                },
-                {
-                    "id": "account_holder_name",
-                    "type": "short_text",
-                    "label": "Account Holder Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_email",
-                    "type": "email",
-                    "label": "Billing Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active",
-                    "type": "number",
-                    "label": "Active",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Accounts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:accounts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Accounts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:accounts",
-                                "titleField": "account_code",
-                                "limit": 10,
-                                "subtitleField": "account_type"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "instruments",
-            "title": "Instruments",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"instruments\" in FL-010 · Musical Instrument Rental & Repairs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Instruments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-010-musical-instrument-rental-app",
-                    "table": "instruments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "asset_tag": "asset_tag",
-                        "serial_number": "serial_number",
-                        "external_ref_id": "external_ref_id",
-                        "family": "family",
-                        "instrument_type": "instrument_type",
-                        "brand_model": "brand_model",
-                        "size_spec": "size_spec",
-                        "accessories_included": "accessories_included",
-                        "term_rate_cents": "term_rate_cents",
-                        "monthly_rate_cents": "monthly_rate_cents",
-                        "bond_cents": "bond_cents",
-                        "condition_grade": "condition_grade",
-                        "status": "status",
-                        "notes": "notes",
-                        "last_service_date": "last_service_date"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Instruments",
-                    "description": "Read-only reporting view bound to SQLite table \"instruments\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "asset_tag",
-                    "type": "short_text",
-                    "label": "Asset Tag",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "serial_number",
-                    "type": "short_text",
-                    "label": "Serial Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "family",
-                    "type": "short_text",
-                    "label": "Family",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "instrument_type",
-                    "type": "short_text",
-                    "label": "Instrument Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "brand_model",
-                    "type": "short_text",
-                    "label": "Brand Model",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "size_spec",
-                    "type": "short_text",
-                    "label": "Size Spec",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accessories_included",
-                    "type": "short_text",
-                    "label": "Accessories Included",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "term_rate_cents",
-                    "type": "number",
-                    "label": "Term Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "monthly_rate_cents",
-                    "type": "number",
-                    "label": "Monthly Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bond_cents",
-                    "type": "number",
-                    "label": "Bond (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_grade",
-                    "type": "short_text",
-                    "label": "Condition Grade",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_service_date",
-                    "type": "date",
-                    "label": "Last Service Date",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Instruments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:instruments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Instruments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:instruments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Instruments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:instruments",
-                                "titleField": "serial_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "rentals",
-            "title": "Rentals",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"rentals\" in FL-010 · Musical Instrument Rental & Repairs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Rentals",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-010-musical-instrument-rental-app",
-                    "table": "rentals",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "rental_code": "rental_code",
-                        "account_id": "account_id",
-                        "school_id": "school_id",
-                        "student_name": "student_name",
-                        "student_year_level": "student_year_level",
-                        "instrument_id": "instrument_id",
-                        "loaner_instrument_id": "loaner_instrument_id",
-                        "term_label": "term_label",
-                        "billing_cycle": "billing_cycle",
-                        "start_date": "start_date",
-                        "term_end_date": "term_end_date",
-                        "rate_cents": "rate_cents",
-                        "bond_cents": "bond_cents",
-                        "bond_collected_cents": "bond_collected_cents",
-                        "status": "status",
-                        "return_condition": "return_condition",
-                        "returned_at": "returned_at",
-                        "notes": "notes",
-                        "created_by": "created_by",
-                        "collection_status": "collection_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Rentals",
-                    "description": "Read-only reporting view bound to SQLite table \"rentals\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rental_code",
-                    "type": "short_text",
-                    "label": "Rental Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "account_id",
-                    "type": "linked_record",
-                    "label": "Account",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:accounts",
-                        "displayFieldIds": [
-                            "account_code",
-                            "account_type"
-                        ]
-                    }
-                },
-                {
-                    "id": "school_id",
-                    "type": "linked_record",
-                    "label": "School",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:schools",
-                        "displayFieldIds": [
-                            "name",
-                            "code"
-                        ]
-                    }
-                },
-                {
-                    "id": "student_name",
-                    "type": "short_text",
-                    "label": "Student Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "student_year_level",
-                    "type": "short_text",
-                    "label": "Student Year Level",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "instrument_id",
-                    "type": "linked_record",
-                    "label": "Instrument",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:instruments",
-                        "displayFieldIds": [
-                            "serial_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "loaner_instrument_id",
-                    "type": "number",
-                    "label": "Loaner Instrument",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "term_label",
-                    "type": "short_text",
-                    "label": "Term Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_cycle",
-                    "type": "short_text",
-                    "label": "Billing Cycle",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "term_end_date",
-                    "type": "date",
-                    "label": "Term End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "rate_cents",
-                    "type": "number",
-                    "label": "Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bond_cents",
-                    "type": "number",
-                    "label": "Bond (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bond_collected_cents",
-                    "type": "number",
-                    "label": "Bond Collected (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_condition",
-                    "type": "short_text",
-                    "label": "Return Condition",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "returned_at",
-                    "type": "short_text",
-                    "label": "Returned At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "created_by",
-                    "type": "short_text",
-                    "label": "Created By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collection_status",
-                    "type": "short_text",
-                    "label": "Collection Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Rentals",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rentals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Rentals by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rentals",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Rentals",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:rentals",
-                                "titleField": "rental_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "repairs",
-            "title": "Repairs",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"repairs\" in FL-010 · Musical Instrument Rental & Repairs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Repairs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-010-musical-instrument-rental-app",
-                    "table": "repairs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "repair_code": "repair_code",
-                        "instrument_id": "instrument_id",
-                        "rental_id": "rental_id",
-                        "loaner_instrument_id": "loaner_instrument_id",
-                        "fault_summary": "fault_summary",
-                        "technician_name": "technician_name",
-                        "opened_date": "opened_date",
-                        "estimated_ready_date": "estimated_ready_date",
-                        "completed_date": "completed_date",
-                        "repair_fee_cents": "repair_fee_cents",
-                        "bill_to_customer": "bill_to_customer",
-                        "status": "status",
-                        "bench_notes": "bench_notes",
-                        "created_by": "created_by",
-                        "parts_used": "parts_used"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Repairs",
-                    "description": "Read-only reporting view bound to SQLite table \"repairs\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "repair_code",
-                    "type": "short_text",
-                    "label": "Repair Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "instrument_id",
-                    "type": "linked_record",
-                    "label": "Instrument",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:instruments",
-                        "displayFieldIds": [
-                            "serial_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "rental_id",
-                    "type": "linked_record",
-                    "label": "Rental",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:rentals",
-                        "displayFieldIds": [
-                            "rental_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "loaner_instrument_id",
-                    "type": "number",
-                    "label": "Loaner Instrument",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fault_summary",
-                    "type": "long_text",
-                    "label": "Fault Summary",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "technician_name",
-                    "type": "short_text",
-                    "label": "Technician Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "opened_date",
-                    "type": "date",
-                    "label": "Opened Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_ready_date",
-                    "type": "date",
-                    "label": "Estimated Ready Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "repair_fee_cents",
-                    "type": "number",
-                    "label": "Repair Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bill_to_customer",
-                    "type": "number",
-                    "label": "Bill To Customer",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bench_notes",
-                    "type": "long_text",
-                    "label": "Bench Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "created_by",
-                    "type": "short_text",
-                    "label": "Created By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "parts_used",
-                    "type": "short_text",
-                    "label": "Parts Used",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Repairs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:repairs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Repairs by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:repairs",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Repairs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:repairs",
-                                "titleField": "repair_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "swaps",
-            "title": "Swaps",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"swaps\" in FL-010 · Musical Instrument Rental & Repairs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Swaps",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-010-musical-instrument-rental-app",
-                    "table": "swaps",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "swap_code": "swap_code",
-                        "rental_id": "rental_id",
-                        "repair_id": "repair_id",
-                        "swap_type": "swap_type",
-                        "outgoing_instrument_id": "outgoing_instrument_id",
-                        "incoming_instrument_id": "incoming_instrument_id",
-                        "swap_date": "swap_date",
-                        "reason": "reason",
-                        "additional_rental_fee_cents": "additional_rental_fee_cents",
-                        "preserves_rental_history": "preserves_rental_history",
-                        "checklist_json": "checklist_json",
-                        "processed_by": "processed_by",
-                        "accessory_handover_note": "accessory_handover_note"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Swaps",
-                    "description": "Read-only reporting view bound to SQLite table \"swaps\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "swap_code",
-                    "type": "short_text",
-                    "label": "Swap Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "rental_id",
-                    "type": "linked_record",
-                    "label": "Rental",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rentals",
-                        "displayFieldIds": [
-                            "rental_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "repair_id",
-                    "type": "linked_record",
-                    "label": "Repair",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:repairs",
-                        "displayFieldIds": [
-                            "repair_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "swap_type",
-                    "type": "short_text",
-                    "label": "Swap Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outgoing_instrument_id",
-                    "type": "number",
-                    "label": "Outgoing Instrument",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "incoming_instrument_id",
-                    "type": "number",
-                    "label": "Incoming Instrument",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "swap_date",
-                    "type": "date",
-                    "label": "Swap Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "additional_rental_fee_cents",
-                    "type": "number",
-                    "label": "Additional Rental Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preserves_rental_history",
-                    "type": "number",
-                    "label": "Preserves Rental History",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checklist_json",
-                    "type": "long_text",
-                    "label": "Checklist Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "processed_by",
-                    "type": "short_text",
-                    "label": "Processed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accessory_handover_note",
-                    "type": "short_text",
-                    "label": "Accessory Handover Note",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Swaps",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:swaps",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Swaps",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:swaps",
-                                "titleField": "swap_code",
-                                "limit": 10,
-                                "subtitleField": "swap_type"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "charges",
-            "title": "Charges",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-010 · Musical Instrument Rental & Repairs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Charges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-010-musical-instrument-rental-app",
-                    "table": "charges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "rental_id": "rental_id",
-                        "repair_id": "repair_id",
-                        "swap_id": "swap_id",
-                        "charge_category": "charge_category",
-                        "description": "description",
-                        "quantity": "quantity",
-                        "unit_amount_cents": "unit_amount_cents",
-                        "total_cents": "total_cents",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "created_by": "created_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Charges",
-                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rental_id",
-                    "type": "linked_record",
-                    "label": "Rental",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rentals",
-                        "displayFieldIds": [
-                            "rental_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "repair_id",
-                    "type": "linked_record",
-                    "label": "Repair",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:repairs",
-                        "displayFieldIds": [
-                            "repair_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "swap_id",
-                    "type": "linked_record",
-                    "label": "Swap",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:swaps",
-                        "displayFieldIds": [
-                            "swap_code",
-                            "swap_type"
-                        ]
-                    }
-                },
-                {
-                    "id": "charge_category",
-                    "type": "short_text",
-                    "label": "Charge Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_amount_cents",
-                    "type": "number",
-                    "label": "Unit Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "created_by",
-                    "type": "short_text",
-                    "label": "Created By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Charges by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:charges",
-                                "titleField": "charge_category",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Music",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-010 · Musical Instrument Rental & Repairs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-010-musical-instrument-rental-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "rental_id": "rental_id",
-                        "allocation": "allocation",
-                        "method": "method",
-                        "amount_cents": "amount_cents",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rental_id",
-                    "type": "linked_record",
-                    "label": "Rental",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rentals",
-                        "displayFieldIds": [
-                            "rental_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "allocation",
-                    "type": "short_text",
-                    "label": "Allocation",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-010-musical-instrument-rental-app",
-            "name": "FL-010 · Musical Instrument Rental & Repairs",
-            "description": "School band and family musical instrument rental management with serialised instrument tracking, size-upgrade swaps preserving contract history, workshop repairs with zero-second-fee repair loaners, separate repair/damage billing, manual counter payments, and printable/CSV term-end school collection lists.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-010-musical-instrument-rental-forms",
-            "name": "FL-010 · Musical Instrument Rental & Repairs Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-010 · Musical Instrument Rental & Repairs's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-010-musical-instrument-rental-app",
-                "linkedSoftnAppId": "@packApp:fl-010-musical-instrument-rental-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "schools",
-                    "displayName": "Schools",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "accounts",
-                    "displayName": "Accounts",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "instruments",
-                    "displayName": "Instruments",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "rentals",
-                    "displayName": "Rentals",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "repairs",
-                    "displayName": "Repairs",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "swaps",
-                    "displayName": "Swaps",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "charges",
-                    "displayName": "Charges",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_schools",
-                    "kind": "chart",
-                    "name": "Total Schools",
-                    "spec": {
-                        "formId": "@pack:schools",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_schools",
-                    "kind": "chart",
-                    "name": "Schools by State",
-                    "spec": {
-                        "formId": "@pack:schools",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "state",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_accounts",
-                    "kind": "chart",
-                    "name": "Total Accounts",
-                    "spec": {
-                        "formId": "@pack:accounts",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "kpi_instruments",
-                    "kind": "chart",
-                    "name": "Total Instruments",
-                    "spec": {
-                        "formId": "@pack:instruments",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_rentals",
-                    "kind": "chart",
-                    "name": "Total Rentals",
-                    "spec": {
-                        "formId": "@pack:rentals",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Schools",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:schools",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Schools by State",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:schools",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "state",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Accounts",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:accounts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Instruments",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:instruments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Rentals",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:rentals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "schools",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "schools",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "instruments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "instruments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rentals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rentals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "repairs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "repairs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "swaps",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "swaps",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "schools",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "schools",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "instruments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "instruments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rentals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rentals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "repairs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "repairs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "swaps",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "swaps",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-010-musical-instrument-rental",
+    "name": "FL-010 · Musical Instrument Rental & Repairs (SoftN + Reports)",
+    "description": "School band and family musical instrument rental management with serialised instrument tracking, size-upgrade swaps preserving contract history, workshop repairs with zero-second-fee repair loaners, separate repair/damage billing, manual counter payments, and printable/CSV term-end school collection lists. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-010",
+      "FL-010",
+      "school band",
+      "instrument lease",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "schools",
+      "title": "Schools",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"schools\" in FL-010 · Musical Instrument Rental & Repairs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Schools",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-010-musical-instrument-rental-app",
+          "table": "schools",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "code": "code",
+            "name": "name",
+            "suburb": "suburb",
+            "state": "state",
+            "band_coordinator": "band_coordinator",
+            "coordinator_phone": "coordinator_phone",
+            "collection_day_note": "collection_day_note",
+            "active": "active",
+            "collection_contact_email": "collection_contact_email"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "state"
+        },
+        "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Schools",
+          "description": "Read-only reporting view bound to SQLite table \"schools\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "code",
+          "type": "short_text",
+          "label": "Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "state",
+          "type": "short_text",
+          "label": "State",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "band_coordinator",
+          "type": "short_text",
+          "label": "Band Coordinator",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "coordinator_phone",
+          "type": "phone",
+          "label": "Coordinator Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collection_day_note",
+          "type": "short_text",
+          "label": "Collection Day Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active",
+          "type": "number",
+          "label": "Active",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collection_contact_email",
+          "type": "email",
+          "label": "Collection Contact Email",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Schools",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:schools",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Schools by State",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:schools",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "state",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Schools",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:schools",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "code"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "accounts",
+      "title": "Accounts",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"accounts\" in FL-010 · Musical Instrument Rental & Repairs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Accounts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-010-musical-instrument-rental-app",
+          "table": "accounts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "account_code": "account_code",
+            "account_type": "account_type",
+            "school_id": "school_id",
+            "account_holder_name": "account_holder_name",
+            "contact_phone": "contact_phone",
+            "billing_email": "billing_email",
+            "owner_user_id": "owner_user_id",
+            "active": "active"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Accounts",
+          "description": "Read-only reporting view bound to SQLite table \"accounts\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "account_code",
+          "type": "short_text",
+          "label": "Account Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "account_type",
+          "type": "short_text",
+          "label": "Account Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "school_id",
+          "type": "linked_record",
+          "label": "School",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:schools",
+            "displayFieldIds": [
+              "name",
+              "code"
+            ]
+          }
+        },
+        {
+          "id": "account_holder_name",
+          "type": "short_text",
+          "label": "Account Holder Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_email",
+          "type": "email",
+          "label": "Billing Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active",
+          "type": "number",
+          "label": "Active",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Accounts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:accounts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Accounts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:accounts",
+                "titleField": "account_code",
+                "limit": 10,
+                "subtitleField": "account_type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "instruments",
+      "title": "Instruments",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"instruments\" in FL-010 · Musical Instrument Rental & Repairs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Instruments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-010-musical-instrument-rental-app",
+          "table": "instruments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "asset_tag": "asset_tag",
+            "serial_number": "serial_number",
+            "external_ref_id": "external_ref_id",
+            "family": "family",
+            "instrument_type": "instrument_type",
+            "brand_model": "brand_model",
+            "size_spec": "size_spec",
+            "accessories_included": "accessories_included",
+            "term_rate_cents": "term_rate_cents",
+            "monthly_rate_cents": "monthly_rate_cents",
+            "bond_cents": "bond_cents",
+            "condition_grade": "condition_grade",
+            "status": "status",
+            "notes": "notes",
+            "last_service_date": "last_service_date"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Instruments",
+          "description": "Read-only reporting view bound to SQLite table \"instruments\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "asset_tag",
+          "type": "short_text",
+          "label": "Asset Tag",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "serial_number",
+          "type": "short_text",
+          "label": "Serial Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "family",
+          "type": "short_text",
+          "label": "Family",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "instrument_type",
+          "type": "short_text",
+          "label": "Instrument Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "brand_model",
+          "type": "short_text",
+          "label": "Brand Model",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "size_spec",
+          "type": "short_text",
+          "label": "Size Spec",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accessories_included",
+          "type": "short_text",
+          "label": "Accessories Included",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "term_rate_cents",
+          "type": "number",
+          "label": "Term Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "monthly_rate_cents",
+          "type": "number",
+          "label": "Monthly Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bond_cents",
+          "type": "number",
+          "label": "Bond (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_grade",
+          "type": "short_text",
+          "label": "Condition Grade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_service_date",
+          "type": "date",
+          "label": "Last Service Date",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Instruments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:instruments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Instruments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:instruments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Instruments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:instruments",
+                "titleField": "serial_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rentals",
+      "title": "Rentals",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rentals\" in FL-010 · Musical Instrument Rental & Repairs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rentals",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-010-musical-instrument-rental-app",
+          "table": "rentals",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "rental_code": "rental_code",
+            "account_id": "account_id",
+            "school_id": "school_id",
+            "student_name": "student_name",
+            "student_year_level": "student_year_level",
+            "instrument_id": "instrument_id",
+            "loaner_instrument_id": "loaner_instrument_id",
+            "term_label": "term_label",
+            "billing_cycle": "billing_cycle",
+            "start_date": "start_date",
+            "term_end_date": "term_end_date",
+            "rate_cents": "rate_cents",
+            "bond_cents": "bond_cents",
+            "bond_collected_cents": "bond_collected_cents",
+            "status": "status",
+            "return_condition": "return_condition",
+            "returned_at": "returned_at",
+            "notes": "notes",
+            "created_by": "created_by",
+            "collection_status": "collection_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rentals",
+          "description": "Read-only reporting view bound to SQLite table \"rentals\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rental_code",
+          "type": "short_text",
+          "label": "Rental Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "account_id",
+          "type": "linked_record",
+          "label": "Account",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:accounts",
+            "displayFieldIds": [
+              "account_code",
+              "account_type"
+            ]
+          }
+        },
+        {
+          "id": "school_id",
+          "type": "linked_record",
+          "label": "School",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:schools",
+            "displayFieldIds": [
+              "name",
+              "code"
+            ]
+          }
+        },
+        {
+          "id": "student_name",
+          "type": "short_text",
+          "label": "Student Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "student_year_level",
+          "type": "short_text",
+          "label": "Student Year Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "instrument_id",
+          "type": "linked_record",
+          "label": "Instrument",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:instruments",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "loaner_instrument_id",
+          "type": "number",
+          "label": "Loaner Instrument",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "term_label",
+          "type": "short_text",
+          "label": "Term Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_cycle",
+          "type": "short_text",
+          "label": "Billing Cycle",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "term_end_date",
+          "type": "date",
+          "label": "Term End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "rate_cents",
+          "type": "number",
+          "label": "Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bond_cents",
+          "type": "number",
+          "label": "Bond (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bond_collected_cents",
+          "type": "number",
+          "label": "Bond Collected (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_condition",
+          "type": "short_text",
+          "label": "Return Condition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_at",
+          "type": "short_text",
+          "label": "Returned At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collection_status",
+          "type": "short_text",
+          "label": "Collection Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rentals",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rentals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rentals by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rentals",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rentals",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rentals",
+                "titleField": "rental_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "repairs",
+      "title": "Repairs",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"repairs\" in FL-010 · Musical Instrument Rental & Repairs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Repairs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-010-musical-instrument-rental-app",
+          "table": "repairs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "repair_code": "repair_code",
+            "instrument_id": "instrument_id",
+            "rental_id": "rental_id",
+            "loaner_instrument_id": "loaner_instrument_id",
+            "fault_summary": "fault_summary",
+            "technician_name": "technician_name",
+            "opened_date": "opened_date",
+            "estimated_ready_date": "estimated_ready_date",
+            "completed_date": "completed_date",
+            "repair_fee_cents": "repair_fee_cents",
+            "bill_to_customer": "bill_to_customer",
+            "status": "status",
+            "bench_notes": "bench_notes",
+            "created_by": "created_by",
+            "parts_used": "parts_used"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Repairs",
+          "description": "Read-only reporting view bound to SQLite table \"repairs\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "repair_code",
+          "type": "short_text",
+          "label": "Repair Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "instrument_id",
+          "type": "linked_record",
+          "label": "Instrument",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:instruments",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "rental_id",
+          "type": "linked_record",
+          "label": "Rental",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:rentals",
+            "displayFieldIds": [
+              "rental_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "loaner_instrument_id",
+          "type": "number",
+          "label": "Loaner Instrument",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fault_summary",
+          "type": "long_text",
+          "label": "Fault Summary",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "technician_name",
+          "type": "short_text",
+          "label": "Technician Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "opened_date",
+          "type": "date",
+          "label": "Opened Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "estimated_ready_date",
+          "type": "date",
+          "label": "Estimated Ready Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "repair_fee_cents",
+          "type": "number",
+          "label": "Repair Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bill_to_customer",
+          "type": "number",
+          "label": "Bill To Customer",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bench_notes",
+          "type": "long_text",
+          "label": "Bench Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "parts_used",
+          "type": "short_text",
+          "label": "Parts Used",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Repairs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:repairs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Repairs by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:repairs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Repairs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:repairs",
+                "titleField": "repair_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "swaps",
+      "title": "Swaps",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"swaps\" in FL-010 · Musical Instrument Rental & Repairs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Swaps",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-010-musical-instrument-rental-app",
+          "table": "swaps",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "swap_code": "swap_code",
+            "rental_id": "rental_id",
+            "repair_id": "repair_id",
+            "swap_type": "swap_type",
+            "outgoing_instrument_id": "outgoing_instrument_id",
+            "incoming_instrument_id": "incoming_instrument_id",
+            "swap_date": "swap_date",
+            "reason": "reason",
+            "additional_rental_fee_cents": "additional_rental_fee_cents",
+            "preserves_rental_history": "preserves_rental_history",
+            "checklist_json": "checklist_json",
+            "processed_by": "processed_by",
+            "accessory_handover_note": "accessory_handover_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Swaps",
+          "description": "Read-only reporting view bound to SQLite table \"swaps\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "swap_code",
+          "type": "short_text",
+          "label": "Swap Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "rental_id",
+          "type": "linked_record",
+          "label": "Rental",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rentals",
+            "displayFieldIds": [
+              "rental_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "repair_id",
+          "type": "linked_record",
+          "label": "Repair",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:repairs",
+            "displayFieldIds": [
+              "repair_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "swap_type",
+          "type": "short_text",
+          "label": "Swap Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outgoing_instrument_id",
+          "type": "number",
+          "label": "Outgoing Instrument",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "incoming_instrument_id",
+          "type": "number",
+          "label": "Incoming Instrument",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "swap_date",
+          "type": "date",
+          "label": "Swap Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "additional_rental_fee_cents",
+          "type": "number",
+          "label": "Additional Rental Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preserves_rental_history",
+          "type": "number",
+          "label": "Preserves Rental History",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checklist_json",
+          "type": "long_text",
+          "label": "Checklist Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "processed_by",
+          "type": "short_text",
+          "label": "Processed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accessory_handover_note",
+          "type": "short_text",
+          "label": "Accessory Handover Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Swaps",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:swaps",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Swaps",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:swaps",
+                "titleField": "swap_code",
+                "limit": 10,
+                "subtitleField": "swap_type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "charges",
+      "title": "Charges",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-010 · Musical Instrument Rental & Repairs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-010-musical-instrument-rental-app",
+          "table": "charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "rental_id": "rental_id",
+            "repair_id": "repair_id",
+            "swap_id": "swap_id",
+            "charge_category": "charge_category",
+            "description": "description",
+            "quantity": "quantity",
+            "unit_amount_cents": "unit_amount_cents",
+            "total_cents": "total_cents",
+            "status": "status",
+            "void_reason": "void_reason",
+            "created_by": "created_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Charges",
+          "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rental_id",
+          "type": "linked_record",
+          "label": "Rental",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rentals",
+            "displayFieldIds": [
+              "rental_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "repair_id",
+          "type": "linked_record",
+          "label": "Repair",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:repairs",
+            "displayFieldIds": [
+              "repair_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "swap_id",
+          "type": "linked_record",
+          "label": "Swap",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:swaps",
+            "displayFieldIds": [
+              "swap_code",
+              "swap_type"
+            ]
+          }
+        },
+        {
+          "id": "charge_category",
+          "type": "short_text",
+          "label": "Charge Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_amount_cents",
+          "type": "number",
+          "label": "Unit Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Charges by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:charges",
+                "titleField": "charge_category",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Music",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-010 · Musical Instrument Rental & Repairs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-010-musical-instrument-rental-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "rental_id": "rental_id",
+            "allocation": "allocation",
+            "method": "method",
+            "amount_cents": "amount_cents",
+            "reference": "reference",
+            "notes": "notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-010 · Musical Instrument Rental & Repairs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-010 · Musical Instrument Rental & Repairs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rental_id",
+          "type": "linked_record",
+          "label": "Rental",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rentals",
+            "displayFieldIds": [
+              "rental_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "allocation",
+          "type": "short_text",
+          "label": "Allocation",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-010-musical-instrument-rental-app",
+      "name": "FL-010 · Musical Instrument Rental & Repairs",
+      "description": "School band and family musical instrument rental management with serialised instrument tracking, size-upgrade swaps preserving contract history, workshop repairs with zero-second-fee repair loaners, separate repair/damage billing, manual counter payments, and printable/CSV term-end school collection lists.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-010-musical-instrument-rental-forms",
+      "name": "FL-010 · Musical Instrument Rental & Repairs Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-010 · Musical Instrument Rental & Repairs's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-010-musical-instrument-rental-app",
+        "linkedSoftnAppId": "@packApp:fl-010-musical-instrument-rental-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "schools",
+          "displayName": "Schools",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "accounts",
+          "displayName": "Accounts",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "instruments",
+          "displayName": "Instruments",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rentals",
+          "displayName": "Rentals",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "repairs",
+          "displayName": "Repairs",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "swaps",
+          "displayName": "Swaps",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "charges",
+          "displayName": "Charges",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_schools",
+          "kind": "chart",
+          "name": "Total Schools",
+          "spec": {
+            "formId": "@pack:schools",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_schools",
+          "kind": "chart",
+          "name": "Schools by State",
+          "spec": {
+            "formId": "@pack:schools",
+            "viz": "bar",
+            "groupBy": {
+              "field": "state",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_accounts",
+          "kind": "chart",
+          "name": "Total Accounts",
+          "spec": {
+            "formId": "@pack:accounts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "kpi_instruments",
+          "kind": "chart",
+          "name": "Total Instruments",
+          "spec": {
+            "formId": "@pack:instruments",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_rentals",
+          "kind": "chart",
+          "name": "Total Rentals",
+          "spec": {
+            "formId": "@pack:rentals",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Schools",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:schools",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Schools by State",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:schools",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "state",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Accounts",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:accounts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Instruments",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:instruments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Rentals",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:rentals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "schools",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "schools",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "instruments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "instruments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rentals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rentals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "repairs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "repairs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "swaps",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "swaps",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "schools",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "schools",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "instruments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "instruments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rentals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rentals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "repairs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "repairs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "swaps",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "swaps",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -11,11 +11,11 @@
     "school band",
     "instrument lease"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-010-musical-instrument-rental.softn",
-  "softnArchiveSha256": "293715b17b6953aeb529d72012900e24c940623b2a275b9dc6f056e4de3d9e24",
+  "softnArchiveSha256": "f481667bc326259d793a887b2d3a718924127db87dfec4a00ae215f1d167a025",
   "softnPackAppId": "fl-010-musical-instrument-rental-app",
   "formsPackAppId": "fl-010-musical-instrument-rental-forms",
   "priceCents": 0,
