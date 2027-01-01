@@ -11,11 +11,11 @@
     "csv migration",
     "spreadsheet import"
   ],
-  "version": "2.0.0",
+  "version": "2.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-217-data-import-reconciliation.softn",
-  "softnArchiveSha256": "ec08ebe1ddec306f824a8feaac7fb4485a829b0d991b37b2873a99de91573d83",
+  "softnArchiveSha256": "5ffbe75c61acae144d94909cb8aa27160b38efb32101e3c8494bb40c0475ad47",
   "softnPackAppId": "fl-217-data-import-reconciliation-app",
   "formsPackAppId": "fl-217-data-import-reconciliation-forms",
   "priceCents": 0,

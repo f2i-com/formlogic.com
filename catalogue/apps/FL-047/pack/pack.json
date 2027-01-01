@@ -11,11 +11,11 @@
     "boat mooring",
     "slip rental"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-047-marina-berth-allocation.softn",
-  "softnArchiveSha256": "d15d09fcd09f7175885377cd3def6f7fea7ce2848948390a91e73920f46be261",
+  "softnArchiveSha256": "b0ce8ca7e26115f16f4ad3aea35a4099eb76fc393cfa65ca3ed5a19b2ad608a0",
   "softnPackAppId": "fl-047-marina-berth-allocation-app",
   "formsPackAppId": "fl-047-marina-berth-allocation-forms",
   "priceCents": 0,

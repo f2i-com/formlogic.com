@@ -1,2013 +1,2013 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-047-marina-berth-allocation",
-        "name": "FL-047 · Marina Berth Allocation & Visitor Stays (SoftN + Reports)",
-        "description": "Interactive marina berth plan, vessel dimension matching (excluding berths narrower, shorter, or shallower than the vessel), permanent tenant allocations with temporary berth moves preserving home berths, visitor arrival instructions, overstay tracking, and separated berthage vs utility billing. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-047",
-            "FL-047",
-            "boat mooring",
-            "slip rental",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "berths",
-            "title": "Berths",
-            "icon": "Anchor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"berths\" in FL-047 · Marina Berth Allocation & Visitor Stays.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Berths",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-047-marina-berth-allocation-app",
-                    "table": "berths",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "berth_code": "berth_code",
-                        "pier_arm": "pier_arm",
-                        "finger_side": "finger_side",
-                        "max_length_cm": "max_length_cm",
-                        "max_beam_cm": "max_beam_cm",
-                        "min_depth_cm": "min_depth_cm",
-                        "power_amps": "power_amps",
-                        "visitor_nightly_rate_cents": "visitor_nightly_rate_cents",
-                        "internal_maintenance_cost_cents": "internal_maintenance_cost_cents",
-                        "status": "status",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-047 · Marina Berth Allocation & Visitor Stays application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Berths",
-                    "description": "Read-only reporting view bound to SQLite table \"berths\" in FL-047 · Marina Berth Allocation & Visitor Stays. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "berth_code",
-                    "type": "short_text",
-                    "label": "Berth Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pier_arm",
-                    "type": "short_text",
-                    "label": "Pier Arm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "finger_side",
-                    "type": "short_text",
-                    "label": "Finger Side",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_length_cm",
-                    "type": "number",
-                    "label": "Max Length Cm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "max_beam_cm",
-                    "type": "number",
-                    "label": "Max Beam Cm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "min_depth_cm",
-                    "type": "number",
-                    "label": "Min Depth Cm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "power_amps",
-                    "type": "number",
-                    "label": "Power Amps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visitor_nightly_rate_cents",
-                    "type": "number",
-                    "label": "Visitor Nightly Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_maintenance_cost_cents",
-                    "type": "number",
-                    "label": "Internal Maintenance Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Berths",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:berths",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Berths by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:berths",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Berths",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:berths",
-                                "titleField": "berth_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "vessels",
-            "title": "Vessels",
-            "icon": "Anchor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"vessels\" in FL-047 · Marina Berth Allocation & Visitor Stays.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Vessels",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-047-marina-berth-allocation-app",
-                    "table": "vessels",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "vessel_name": "vessel_name",
-                        "rego_number": "rego_number",
-                        "hin_number": "hin_number",
-                        "hull_type": "hull_type",
-                        "length_cm": "length_cm",
-                        "beam_cm": "beam_cm",
-                        "draft_cm": "draft_cm",
-                        "owner_name": "owner_name",
-                        "owner_phone": "owner_phone",
-                        "owner_user_id": "owner_user_id",
-                        "insurer_policy_ref": "insurer_policy_ref",
-                        "photo_url": "photo_url",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-047 · Marina Berth Allocation & Visitor Stays application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Vessels",
-                    "description": "Read-only reporting view bound to SQLite table \"vessels\" in FL-047 · Marina Berth Allocation & Visitor Stays. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vessel_name",
-                    "type": "short_text",
-                    "label": "Vessel Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "rego_number",
-                    "type": "short_text",
-                    "label": "Rego Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hin_number",
-                    "type": "short_text",
-                    "label": "Hin Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hull_type",
-                    "type": "short_text",
-                    "label": "Hull Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "length_cm",
-                    "type": "number",
-                    "label": "Length Cm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "beam_cm",
-                    "type": "number",
-                    "label": "Beam Cm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "draft_cm",
-                    "type": "number",
-                    "label": "Draft Cm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_name",
-                    "type": "short_text",
-                    "label": "Owner Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_phone",
-                    "type": "phone",
-                    "label": "Owner Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "insurer_policy_ref",
-                    "type": "short_text",
-                    "label": "Insurer Policy Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_url",
-                    "type": "url",
-                    "label": "Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Vessels",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vessels",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Vessels by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vessels",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Vessels",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:vessels",
-                                "titleField": "rego_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "occupants",
-            "title": "Occupants",
-            "icon": "Anchor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"occupants\" in FL-047 · Marina Berth Allocation & Visitor Stays.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Occupants",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-047-marina-berth-allocation-app",
-                    "table": "occupants",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "vessel_id": "vessel_id",
-                        "home_berth_id": "home_berth_id",
-                        "current_berth_id": "current_berth_id",
-                        "owner_user_id": "owner_user_id",
-                        "lease_start_date": "lease_start_date",
-                        "lease_end_date": "lease_end_date",
-                        "monthly_fee_cents": "monthly_fee_cents",
-                        "away_from_date": "away_from_date",
-                        "away_until_date": "away_until_date",
-                        "status": "status",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-047 · Marina Berth Allocation & Visitor Stays application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Occupants",
-                    "description": "Read-only reporting view bound to SQLite table \"occupants\" in FL-047 · Marina Berth Allocation & Visitor Stays. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vessel_id",
-                    "type": "linked_record",
-                    "label": "Vessel",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vessels",
-                        "displayFieldIds": [
-                            "rego_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "home_berth_id",
-                    "type": "short_text",
-                    "label": "Home Berth",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "current_berth_id",
-                    "type": "short_text",
-                    "label": "Current Berth",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lease_start_date",
-                    "type": "date",
-                    "label": "Lease Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "lease_end_date",
-                    "type": "date",
-                    "label": "Lease End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "monthly_fee_cents",
-                    "type": "number",
-                    "label": "Monthly Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "away_from_date",
-                    "type": "date",
-                    "label": "Away From Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "away_until_date",
-                    "type": "date",
-                    "label": "Away Until Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Occupants",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:occupants",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Occupants by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:occupants",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Occupants",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:occupants",
-                                "titleField": "lease_start_date",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "reservations",
-            "title": "Reservations",
-            "icon": "Anchor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"reservations\" in FL-047 · Marina Berth Allocation & Visitor Stays.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Reservations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-047-marina-berth-allocation-app",
-                    "table": "reservations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_code": "booking_code",
-                        "berth_id": "berth_id",
-                        "vessel_id": "vessel_id",
-                        "owner_user_id": "owner_user_id",
-                        "arrival_date": "arrival_date",
-                        "departure_date": "departure_date",
-                        "nights": "nights",
-                        "nightly_rate_cents": "nightly_rate_cents",
-                        "berthage_total_cents": "berthage_total_cents",
-                        "arrival_instructions": "arrival_instructions",
-                        "requested_services_json": "requested_services_json",
-                        "checked_in_at": "checked_in_at",
-                        "departed_at": "departed_at",
-                        "status": "status",
-                        "closure_reason": "closure_reason",
-                        "overstay_extra_nights": "overstay_extra_nights",
-                        "overstay_notes": "overstay_notes",
-                        "internal_utility_cost_cents": "internal_utility_cost_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-047 · Marina Berth Allocation & Visitor Stays application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Reservations",
-                    "description": "Read-only reporting view bound to SQLite table \"reservations\" in FL-047 · Marina Berth Allocation & Visitor Stays. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_code",
-                    "type": "short_text",
-                    "label": "Booking Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "berth_id",
-                    "type": "linked_record",
-                    "label": "Berth",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:berths",
-                        "displayFieldIds": [
-                            "berth_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "vessel_id",
-                    "type": "linked_record",
-                    "label": "Vessel",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vessels",
-                        "displayFieldIds": [
-                            "rego_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "arrival_date",
-                    "type": "date",
-                    "label": "Arrival Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "departure_date",
-                    "type": "date",
-                    "label": "Departure Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "nights",
-                    "type": "number",
-                    "label": "Nights",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "nightly_rate_cents",
-                    "type": "number",
-                    "label": "Nightly Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "berthage_total_cents",
-                    "type": "number",
-                    "label": "Berthage Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "arrival_instructions",
-                    "type": "short_text",
-                    "label": "Arrival Instructions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_services_json",
-                    "type": "long_text",
-                    "label": "Requested Services Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_in_at",
-                    "type": "short_text",
-                    "label": "Checked In At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "departed_at",
-                    "type": "short_text",
-                    "label": "Departed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "closure_reason",
-                    "type": "long_text",
-                    "label": "Closure Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "overstay_extra_nights",
-                    "type": "number",
-                    "label": "Overstay Extra Nights",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "overstay_notes",
-                    "type": "long_text",
-                    "label": "Overstay Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_utility_cost_cents",
-                    "type": "number",
-                    "label": "Internal Utility Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Reservations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reservations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Reservations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reservations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Reservations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:reservations",
-                                "titleField": "booking_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "moves",
-            "title": "Moves",
-            "icon": "Anchor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"moves\" in FL-047 · Marina Berth Allocation & Visitor Stays.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Moves",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-047-marina-berth-allocation-app",
-                    "table": "moves",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "occupant_id": "occupant_id",
-                        "reservation_id": "reservation_id",
-                        "vessel_id": "vessel_id",
-                        "from_berth_id": "from_berth_id",
-                        "to_berth_id": "to_berth_id",
-                        "owner_user_id": "owner_user_id",
-                        "move_date": "move_date",
-                        "expected_return_date": "expected_return_date",
-                        "returned_date": "returned_date",
-                        "reason": "reason",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-047 · Marina Berth Allocation & Visitor Stays application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Moves",
-                    "description": "Read-only reporting view bound to SQLite table \"moves\" in FL-047 · Marina Berth Allocation & Visitor Stays. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "occupant_id",
-                    "type": "linked_record",
-                    "label": "Occupant",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:occupants",
-                        "displayFieldIds": [
-                            "lease_start_date",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "reservation_id",
-                    "type": "linked_record",
-                    "label": "Reservation",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:reservations",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "vessel_id",
-                    "type": "linked_record",
-                    "label": "Vessel",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vessels",
-                        "displayFieldIds": [
-                            "rego_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "from_berth_id",
-                    "type": "short_text",
-                    "label": "From Berth",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "to_berth_id",
-                    "type": "short_text",
-                    "label": "To Berth",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "move_date",
-                    "type": "date",
-                    "label": "Move Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "expected_return_date",
-                    "type": "date",
-                    "label": "Expected Return Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "returned_date",
-                    "type": "date",
-                    "label": "Returned Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Moves",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:moves",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Moves by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:moves",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Moves",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:moves",
-                                "titleField": "move_date",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "services",
-            "title": "Services",
-            "icon": "Anchor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"services\" in FL-047 · Marina Berth Allocation & Visitor Stays.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Services",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-047-marina-berth-allocation-app",
-                    "table": "services",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "reservation_id": "reservation_id",
-                        "owner_user_id": "owner_user_id",
-                        "service_type": "service_type",
-                        "charge_bucket": "charge_bucket",
-                        "description": "description",
-                        "quantity": "quantity",
-                        "unit_price_cents": "unit_price_cents",
-                        "amount_cents": "amount_cents",
-                        "internal_cost_cents": "internal_cost_cents",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-047 · Marina Berth Allocation & Visitor Stays application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Services",
-                    "description": "Read-only reporting view bound to SQLite table \"services\" in FL-047 · Marina Berth Allocation & Visitor Stays. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reservation_id",
-                    "type": "linked_record",
-                    "label": "Reservation",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:reservations",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_type",
-                    "type": "short_text",
-                    "label": "Service Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_bucket",
-                    "type": "short_text",
-                    "label": "Charge Bucket",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_cents",
-                    "type": "number",
-                    "label": "Unit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_cost_cents",
-                    "type": "number",
-                    "label": "Internal Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Services",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:services",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Services by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:services",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Services",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:services",
-                                "titleField": "service_type",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "stay-payments",
-            "title": "Stay Payments",
-            "icon": "Anchor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"stay_payments\" in FL-047 · Marina Berth Allocation & Visitor Stays.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Stay Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-047-marina-berth-allocation-app",
-                    "table": "stay_payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "reservation_id": "reservation_id",
-                        "owner_user_id": "owner_user_id",
-                        "bucket": "bucket",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-047 · Marina Berth Allocation & Visitor Stays application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Stay Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"stay_payments\" in FL-047 · Marina Berth Allocation & Visitor Stays. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reservation_id",
-                    "type": "linked_record",
-                    "label": "Reservation",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:reservations",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bucket",
-                    "type": "short_text",
-                    "label": "Bucket",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Stay Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stay-payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Stay Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stay-payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Stay Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:stay-payments",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-047-marina-berth-allocation-app",
-            "name": "FL-047 · Marina Berth Allocation & Visitor Stays",
-            "description": "Interactive marina berth plan, vessel dimension matching (excluding berths narrower, shorter, or shallower than the vessel), permanent tenant allocations with temporary berth moves preserving home berths, visitor arrival instructions, overstay tracking, and separated berthage vs utility billing.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-047-marina-berth-allocation-forms",
-            "name": "FL-047 · Marina Berth Allocation & Visitor Stays Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-047 · Marina Berth Allocation & Visitor Stays's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-047-marina-berth-allocation-app",
-                "linkedSoftnAppId": "@packApp:fl-047-marina-berth-allocation-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "berths",
-                    "displayName": "Berths",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "vessels",
-                    "displayName": "Vessels",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "occupants",
-                    "displayName": "Occupants",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "reservations",
-                    "displayName": "Reservations",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "moves",
-                    "displayName": "Moves",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "services",
-                    "displayName": "Services",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "stay-payments",
-                    "displayName": "Stay Payments",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_berths",
-                    "kind": "chart",
-                    "name": "Total Berths",
-                    "spec": {
-                        "formId": "@pack:berths",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_berths",
-                    "kind": "chart",
-                    "name": "Berths by Status",
-                    "spec": {
-                        "formId": "@pack:berths",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_vessels",
-                    "kind": "chart",
-                    "name": "Total Vessels",
-                    "spec": {
-                        "formId": "@pack:vessels",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_vessels",
-                    "kind": "chart",
-                    "name": "Vessels by Status",
-                    "spec": {
-                        "formId": "@pack:vessels",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_occupants",
-                    "kind": "chart",
-                    "name": "Total Occupants",
-                    "spec": {
-                        "formId": "@pack:occupants",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_reservations",
-                    "kind": "chart",
-                    "name": "Total Reservations",
-                    "spec": {
-                        "formId": "@pack:reservations",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Berths",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:berths",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Berths by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:berths",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Vessels",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:vessels",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Vessels by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:vessels",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Occupants",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:occupants",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Reservations",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:reservations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "berths",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "berths",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vessels",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vessels",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "occupants",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "occupants",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reservations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reservations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "moves",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "moves",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stay-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stay-payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "berths",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "berths",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vessels",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vessels",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "occupants",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "occupants",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reservations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reservations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "moves",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "moves",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stay-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stay-payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-047-marina-berth-allocation",
+    "name": "FL-047 · Marina Berth Allocation & Visitor Stays (SoftN + Reports)",
+    "description": "Interactive marina berth plan, vessel dimension matching (excluding berths narrower, shorter, or shallower than the vessel), permanent tenant allocations with temporary berth moves preserving home berths, visitor arrival instructions, overstay tracking, and separated berthage vs utility billing. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-047",
+      "FL-047",
+      "boat mooring",
+      "slip rental",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "berths",
+      "title": "Berths",
+      "icon": "Anchor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"berths\" in FL-047 · Marina Berth Allocation & Visitor Stays.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Berths",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-047-marina-berth-allocation-app",
+          "table": "berths",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "berth_code": "berth_code",
+            "pier_arm": "pier_arm",
+            "finger_side": "finger_side",
+            "max_length_cm": "max_length_cm",
+            "max_beam_cm": "max_beam_cm",
+            "min_depth_cm": "min_depth_cm",
+            "power_amps": "power_amps",
+            "visitor_nightly_rate_cents": "visitor_nightly_rate_cents",
+            "internal_maintenance_cost_cents": "internal_maintenance_cost_cents",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-047 · Marina Berth Allocation & Visitor Stays application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Berths",
+          "description": "Read-only reporting view bound to SQLite table \"berths\" in FL-047 · Marina Berth Allocation & Visitor Stays. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "berth_code",
+          "type": "short_text",
+          "label": "Berth Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pier_arm",
+          "type": "short_text",
+          "label": "Pier Arm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finger_side",
+          "type": "short_text",
+          "label": "Finger Side",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_length_cm",
+          "type": "number",
+          "label": "Max Length Cm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "max_beam_cm",
+          "type": "number",
+          "label": "Max Beam Cm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "min_depth_cm",
+          "type": "number",
+          "label": "Min Depth Cm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "power_amps",
+          "type": "number",
+          "label": "Power Amps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visitor_nightly_rate_cents",
+          "type": "number",
+          "label": "Visitor Nightly Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_maintenance_cost_cents",
+          "type": "number",
+          "label": "Internal Maintenance Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Berths",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:berths",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Berths by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:berths",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Berths",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:berths",
+                "titleField": "berth_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "vessels",
+      "title": "Vessels",
+      "icon": "Anchor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"vessels\" in FL-047 · Marina Berth Allocation & Visitor Stays.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Vessels",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-047-marina-berth-allocation-app",
+          "table": "vessels",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "vessel_name": "vessel_name",
+            "rego_number": "rego_number",
+            "hin_number": "hin_number",
+            "hull_type": "hull_type",
+            "length_cm": "length_cm",
+            "beam_cm": "beam_cm",
+            "draft_cm": "draft_cm",
+            "owner_name": "owner_name",
+            "owner_phone": "owner_phone",
+            "owner_user_id": "owner_user_id",
+            "insurer_policy_ref": "insurer_policy_ref",
+            "photo_url": "photo_url",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-047 · Marina Berth Allocation & Visitor Stays application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Vessels",
+          "description": "Read-only reporting view bound to SQLite table \"vessels\" in FL-047 · Marina Berth Allocation & Visitor Stays. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vessel_name",
+          "type": "short_text",
+          "label": "Vessel Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "rego_number",
+          "type": "short_text",
+          "label": "Rego Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hin_number",
+          "type": "short_text",
+          "label": "Hin Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hull_type",
+          "type": "short_text",
+          "label": "Hull Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "length_cm",
+          "type": "number",
+          "label": "Length Cm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "beam_cm",
+          "type": "number",
+          "label": "Beam Cm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "draft_cm",
+          "type": "number",
+          "label": "Draft Cm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_name",
+          "type": "short_text",
+          "label": "Owner Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_phone",
+          "type": "phone",
+          "label": "Owner Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "insurer_policy_ref",
+          "type": "short_text",
+          "label": "Insurer Policy Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Vessels",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vessels",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Vessels by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vessels",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Vessels",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:vessels",
+                "titleField": "rego_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "occupants",
+      "title": "Occupants",
+      "icon": "Anchor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"occupants\" in FL-047 · Marina Berth Allocation & Visitor Stays.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Occupants",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-047-marina-berth-allocation-app",
+          "table": "occupants",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "vessel_id": "vessel_id",
+            "home_berth_id": "home_berth_id",
+            "current_berth_id": "current_berth_id",
+            "owner_user_id": "owner_user_id",
+            "lease_start_date": "lease_start_date",
+            "lease_end_date": "lease_end_date",
+            "monthly_fee_cents": "monthly_fee_cents",
+            "away_from_date": "away_from_date",
+            "away_until_date": "away_until_date",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-047 · Marina Berth Allocation & Visitor Stays application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Occupants",
+          "description": "Read-only reporting view bound to SQLite table \"occupants\" in FL-047 · Marina Berth Allocation & Visitor Stays. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vessel_id",
+          "type": "linked_record",
+          "label": "Vessel",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vessels",
+            "displayFieldIds": [
+              "rego_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "home_berth_id",
+          "type": "short_text",
+          "label": "Home Berth",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "current_berth_id",
+          "type": "short_text",
+          "label": "Current Berth",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lease_start_date",
+          "type": "date",
+          "label": "Lease Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "lease_end_date",
+          "type": "date",
+          "label": "Lease End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "monthly_fee_cents",
+          "type": "number",
+          "label": "Monthly Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "away_from_date",
+          "type": "date",
+          "label": "Away From Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "away_until_date",
+          "type": "date",
+          "label": "Away Until Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Occupants",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:occupants",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Occupants by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:occupants",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Occupants",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:occupants",
+                "titleField": "lease_start_date",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "reservations",
+      "title": "Reservations",
+      "icon": "Anchor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"reservations\" in FL-047 · Marina Berth Allocation & Visitor Stays.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Reservations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-047-marina-berth-allocation-app",
+          "table": "reservations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_code": "booking_code",
+            "berth_id": "berth_id",
+            "vessel_id": "vessel_id",
+            "owner_user_id": "owner_user_id",
+            "arrival_date": "arrival_date",
+            "departure_date": "departure_date",
+            "nights": "nights",
+            "nightly_rate_cents": "nightly_rate_cents",
+            "berthage_total_cents": "berthage_total_cents",
+            "arrival_instructions": "arrival_instructions",
+            "requested_services_json": "requested_services_json",
+            "checked_in_at": "checked_in_at",
+            "departed_at": "departed_at",
+            "status": "status",
+            "closure_reason": "closure_reason",
+            "overstay_extra_nights": "overstay_extra_nights",
+            "overstay_notes": "overstay_notes",
+            "internal_utility_cost_cents": "internal_utility_cost_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-047 · Marina Berth Allocation & Visitor Stays application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Reservations",
+          "description": "Read-only reporting view bound to SQLite table \"reservations\" in FL-047 · Marina Berth Allocation & Visitor Stays. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_code",
+          "type": "short_text",
+          "label": "Booking Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "berth_id",
+          "type": "linked_record",
+          "label": "Berth",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:berths",
+            "displayFieldIds": [
+              "berth_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "vessel_id",
+          "type": "linked_record",
+          "label": "Vessel",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vessels",
+            "displayFieldIds": [
+              "rego_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "arrival_date",
+          "type": "date",
+          "label": "Arrival Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "departure_date",
+          "type": "date",
+          "label": "Departure Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "nights",
+          "type": "number",
+          "label": "Nights",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "nightly_rate_cents",
+          "type": "number",
+          "label": "Nightly Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "berthage_total_cents",
+          "type": "number",
+          "label": "Berthage Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "arrival_instructions",
+          "type": "short_text",
+          "label": "Arrival Instructions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requested_services_json",
+          "type": "long_text",
+          "label": "Requested Services Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_in_at",
+          "type": "short_text",
+          "label": "Checked In At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "departed_at",
+          "type": "short_text",
+          "label": "Departed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closure_reason",
+          "type": "long_text",
+          "label": "Closure Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overstay_extra_nights",
+          "type": "number",
+          "label": "Overstay Extra Nights",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overstay_notes",
+          "type": "long_text",
+          "label": "Overstay Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_utility_cost_cents",
+          "type": "number",
+          "label": "Internal Utility Cost (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Reservations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reservations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Reservations by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reservations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Reservations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:reservations",
+                "titleField": "booking_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "moves",
+      "title": "Moves",
+      "icon": "Anchor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"moves\" in FL-047 · Marina Berth Allocation & Visitor Stays.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Moves",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-047-marina-berth-allocation-app",
+          "table": "moves",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "occupant_id": "occupant_id",
+            "reservation_id": "reservation_id",
+            "vessel_id": "vessel_id",
+            "from_berth_id": "from_berth_id",
+            "to_berth_id": "to_berth_id",
+            "owner_user_id": "owner_user_id",
+            "move_date": "move_date",
+            "expected_return_date": "expected_return_date",
+            "returned_date": "returned_date",
+            "reason": "reason",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-047 · Marina Berth Allocation & Visitor Stays application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Moves",
+          "description": "Read-only reporting view bound to SQLite table \"moves\" in FL-047 · Marina Berth Allocation & Visitor Stays. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "occupant_id",
+          "type": "linked_record",
+          "label": "Occupant",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:occupants",
+            "displayFieldIds": [
+              "lease_start_date",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "reservation_id",
+          "type": "linked_record",
+          "label": "Reservation",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:reservations",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "vessel_id",
+          "type": "linked_record",
+          "label": "Vessel",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vessels",
+            "displayFieldIds": [
+              "rego_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "from_berth_id",
+          "type": "short_text",
+          "label": "From Berth",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "to_berth_id",
+          "type": "short_text",
+          "label": "To Berth",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "move_date",
+          "type": "date",
+          "label": "Move Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expected_return_date",
+          "type": "date",
+          "label": "Expected Return Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "returned_date",
+          "type": "date",
+          "label": "Returned Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Moves",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:moves",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Moves by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:moves",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Moves",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:moves",
+                "titleField": "move_date",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "services",
+      "title": "Services",
+      "icon": "Anchor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"services\" in FL-047 · Marina Berth Allocation & Visitor Stays.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Services",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-047-marina-berth-allocation-app",
+          "table": "services",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "reservation_id": "reservation_id",
+            "owner_user_id": "owner_user_id",
+            "service_type": "service_type",
+            "charge_bucket": "charge_bucket",
+            "description": "description",
+            "quantity": "quantity",
+            "unit_price_cents": "unit_price_cents",
+            "amount_cents": "amount_cents",
+            "internal_cost_cents": "internal_cost_cents",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-047 · Marina Berth Allocation & Visitor Stays application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Services",
+          "description": "Read-only reporting view bound to SQLite table \"services\" in FL-047 · Marina Berth Allocation & Visitor Stays. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reservation_id",
+          "type": "linked_record",
+          "label": "Reservation",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:reservations",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_type",
+          "type": "short_text",
+          "label": "Service Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "charge_bucket",
+          "type": "short_text",
+          "label": "Charge Bucket",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents",
+          "type": "number",
+          "label": "Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Services",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:services",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Services by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:services",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Services",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:services",
+                "titleField": "service_type",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "stay-payments",
+      "title": "Stay Payments",
+      "icon": "Anchor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"stay_payments\" in FL-047 · Marina Berth Allocation & Visitor Stays.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Stay Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-047-marina-berth-allocation-app",
+          "table": "stay_payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "reservation_id": "reservation_id",
+            "owner_user_id": "owner_user_id",
+            "bucket": "bucket",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-047 · Marina Berth Allocation & Visitor Stays application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Stay Payments",
+          "description": "Read-only reporting view bound to SQLite table \"stay_payments\" in FL-047 · Marina Berth Allocation & Visitor Stays. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reservation_id",
+          "type": "linked_record",
+          "label": "Reservation",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:reservations",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bucket",
+          "type": "short_text",
+          "label": "Bucket",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Stay Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stay-payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Stay Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stay-payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Stay Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:stay-payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-047-marina-berth-allocation-app",
+      "name": "FL-047 · Marina Berth Allocation & Visitor Stays",
+      "description": "Interactive marina berth plan, vessel dimension matching (excluding berths narrower, shorter, or shallower than the vessel), permanent tenant allocations with temporary berth moves preserving home berths, visitor arrival instructions, overstay tracking, and separated berthage vs utility billing.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-047-marina-berth-allocation-forms",
+      "name": "FL-047 · Marina Berth Allocation & Visitor Stays Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-047 · Marina Berth Allocation & Visitor Stays's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-047-marina-berth-allocation-app",
+        "linkedSoftnAppId": "@packApp:fl-047-marina-berth-allocation-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "berths",
+          "displayName": "Berths",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "vessels",
+          "displayName": "Vessels",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "occupants",
+          "displayName": "Occupants",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "reservations",
+          "displayName": "Reservations",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "moves",
+          "displayName": "Moves",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "services",
+          "displayName": "Services",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "stay-payments",
+          "displayName": "Stay Payments",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_berths",
+          "kind": "chart",
+          "name": "Total Berths",
+          "spec": {
+            "formId": "@pack:berths",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_berths",
+          "kind": "chart",
+          "name": "Berths by Status",
+          "spec": {
+            "formId": "@pack:berths",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_vessels",
+          "kind": "chart",
+          "name": "Total Vessels",
+          "spec": {
+            "formId": "@pack:vessels",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_vessels",
+          "kind": "chart",
+          "name": "Vessels by Status",
+          "spec": {
+            "formId": "@pack:vessels",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_occupants",
+          "kind": "chart",
+          "name": "Total Occupants",
+          "spec": {
+            "formId": "@pack:occupants",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_reservations",
+          "kind": "chart",
+          "name": "Total Reservations",
+          "spec": {
+            "formId": "@pack:reservations",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Berths",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:berths",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Berths by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:berths",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Vessels",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:vessels",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Vessels by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:vessels",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Occupants",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:occupants",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Reservations",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:reservations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "berths",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "berths",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vessels",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vessels",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "occupants",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "occupants",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reservations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reservations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "moves",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "moves",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stay-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stay-payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "berths",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "berths",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vessels",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vessels",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "occupants",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "occupants",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reservations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reservations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "moves",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "moves",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stay-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stay-payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
