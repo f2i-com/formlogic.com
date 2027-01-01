@@ -11,11 +11,11 @@
     "layaway",
     "part payments"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-090-local-shop-layby.softn",
-  "softnArchiveSha256": "14b5e754e2264fcb35ce9ca519d785acd84e83d4f34048f298947ad3fed8bc14",
+  "softnArchiveSha256": "b36bebe20dabd4350dc445b55678d6e4b11f9ff9fe871810476985f7c6185596",
   "softnPackAppId": "fl-090-local-shop-layby-app",
   "formsPackAppId": "fl-090-local-shop-layby-forms",
   "priceCents": 0,

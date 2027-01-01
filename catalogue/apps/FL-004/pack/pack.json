@@ -11,11 +11,11 @@
     "wardrobe rental",
     "fancy dress"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-004-costume-hire.softn",
-  "softnArchiveSha256": "72c11af782f129e154e2c46e8fa0f7ef2b964fcb64fdbdf9eaba7607a57d2376",
+  "softnArchiveSha256": "f10a78b233a18f765a5cdf972463a1be01b1ca8f45a13a58626793433a3e36d0",
   "softnPackAppId": "fl-004-costume-hire-app",
   "formsPackAppId": "fl-004-costume-hire-forms",
   "priceCents": 0,
