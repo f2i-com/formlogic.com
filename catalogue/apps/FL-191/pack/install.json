@@ -1,2232 +1,2232 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-191-wedding-seating-guests",
-        "name": "Wedding Seating & Guest Responses (SoftN + Reports)",
-        "description": "Collect attendance by household, record meal choices and seating preferences, arrange confirmed guests on an interactive visual floor plan, and generate venue table counts and catering summaries with private planning notes excluded. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-191",
-            "FL-191",
-            "wedding planner",
-            "RSVP seating",
-            "floor plan",
-            "catering summary",
-            "guest responses",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "meals",
-            "title": "Meals",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"meals\" in Wedding Seating & Guest Responses.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Meals",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-191-wedding-seating-guests-app",
-                    "table": "meals",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "meal_code": "meal_code",
-                        "name": "name",
-                        "course_type": "course_type",
-                        "dietary_tags": "dietary_tags",
-                        "description": "description",
-                        "unit_cost_cents": "unit_cost_cents",
-                        "sort_order": "sort_order",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Meals",
-                    "description": "Read-only reporting view bound to SQLite table \"meals\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meal_code",
-                    "type": "short_text",
-                    "label": "Meal Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "course_type",
-                    "type": "short_text",
-                    "label": "Course Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dietary_tags",
-                    "type": "short_text",
-                    "label": "Dietary Tags",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_cost_cents",
-                    "type": "number",
-                    "label": "Unit Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Meals",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:meals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Meals by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:meals",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Meals",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:meals",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "households",
-            "title": "Households",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"households\" in Wedding Seating & Guest Responses.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Households",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-191-wedding-seating-guests-app",
-                    "table": "households",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "household_code": "household_code",
-                        "household_name": "household_name",
-                        "invitation_group": "invitation_group",
-                        "invited_count": "invited_count",
-                        "seating_preference": "seating_preference",
-                        "owner_user_id": "owner_user_id",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "postal_address": "postal_address",
-                        "rsvp_url": "rsvp_url",
-                        "private_planning_notes": "private_planning_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Households",
-                    "description": "Read-only reporting view bound to SQLite table \"households\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "household_code",
-                    "type": "short_text",
-                    "label": "Household Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "household_name",
-                    "type": "short_text",
-                    "label": "Household Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "invitation_group",
-                    "type": "short_text",
-                    "label": "Invitation Group",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invited_count",
-                    "type": "number",
-                    "label": "Invited Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seating_preference",
-                    "type": "short_text",
-                    "label": "Seating Preference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "postal_address",
-                    "type": "long_text",
-                    "label": "Postal Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rsvp_url",
-                    "type": "url",
-                    "label": "Rsvp URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "private_planning_notes",
-                    "type": "long_text",
-                    "label": "Private Planning Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Households",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:households",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Households by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:households",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Households",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:households",
-                                "titleField": "household_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "guests",
-            "title": "Guests",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"guests\" in Wedding Seating & Guest Responses.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Guests",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-191-wedding-seating-guests-app",
-                    "table": "guests",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "guest_code": "guest_code",
-                        "household_id": "household_id",
-                        "owner_user_id": "owner_user_id",
-                        "full_name": "full_name",
-                        "guest_type": "guest_type",
-                        "age_group": "age_group",
-                        "rsvp_status": "rsvp_status",
-                        "meal_id": "meal_id",
-                        "dietary_requirements": "dietary_requirements",
-                        "accessibility_notes": "accessibility_notes",
-                        "seating_notes": "seating_notes",
-                        "private_planning_notes": "private_planning_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "meal_confirmed_at": "meal_confirmed_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Guests",
-                    "description": "Read-only reporting view bound to SQLite table \"guests\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_code",
-                    "type": "short_text",
-                    "label": "Guest Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "household_id",
-                    "type": "linked_record",
-                    "label": "Household",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:households",
-                        "displayFieldIds": [
-                            "household_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_type",
-                    "type": "short_text",
-                    "label": "Guest Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "age_group",
-                    "type": "short_text",
-                    "label": "Age Group",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rsvp_status",
-                    "type": "short_text",
-                    "label": "Rsvp Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meal_id",
-                    "type": "linked_record",
-                    "label": "Meal",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:meals",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "dietary_requirements",
-                    "type": "short_text",
-                    "label": "Dietary Requirements",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accessibility_notes",
-                    "type": "long_text",
-                    "label": "Accessibility Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seating_notes",
-                    "type": "long_text",
-                    "label": "Seating Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "private_planning_notes",
-                    "type": "long_text",
-                    "label": "Private Planning Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meal_confirmed_at",
-                    "type": "short_text",
-                    "label": "Meal Confirmed At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Guests",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:guests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Guests by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:guests",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Guests",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:guests",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "responses",
-            "title": "Responses",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"responses\" in Wedding Seating & Guest Responses.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Responses",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-191-wedding-seating-guests-app",
-                    "table": "responses",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "response_code": "response_code",
-                        "household_id": "household_id",
-                        "guest_id": "guest_id",
-                        "owner_user_id": "owner_user_id",
-                        "previous_rsvp": "previous_rsvp",
-                        "new_rsvp": "new_rsvp",
-                        "meal_id": "meal_id",
-                        "dietary_requirements": "dietary_requirements",
-                        "seat_released": "seat_released",
-                        "released_table_name": "released_table_name",
-                        "released_seat_number": "released_seat_number",
-                        "response_date": "response_date",
-                        "responded_by": "responded_by",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Responses",
-                    "description": "Read-only reporting view bound to SQLite table \"responses\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "response_code",
-                    "type": "short_text",
-                    "label": "Response Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "household_id",
-                    "type": "linked_record",
-                    "label": "Household",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:households",
-                        "displayFieldIds": [
-                            "household_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "guest_id",
-                    "type": "linked_record",
-                    "label": "Guest",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:guests",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "previous_rsvp",
-                    "type": "short_text",
-                    "label": "Previous Rsvp",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "new_rsvp",
-                    "type": "short_text",
-                    "label": "New Rsvp",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "meal_id",
-                    "type": "linked_record",
-                    "label": "Meal",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:meals",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "dietary_requirements",
-                    "type": "short_text",
-                    "label": "Dietary Requirements",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seat_released",
-                    "type": "number",
-                    "label": "Seat Released",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_table_name",
-                    "type": "short_text",
-                    "label": "Released Table Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_seat_number",
-                    "type": "number",
-                    "label": "Released Seat Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "response_date",
-                    "type": "date",
-                    "label": "Response Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "responded_by",
-                    "type": "short_text",
-                    "label": "Responded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Responses",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:responses",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Responses by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:responses",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Responses",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:responses",
-                                "titleField": "response_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "tables",
-            "title": "Tables",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"tables\" in Wedding Seating & Guest Responses.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Tables",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-191-wedding-seating-guests-app",
-                    "table": "tables",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "table_code": "table_code",
-                        "name": "name",
-                        "shape": "shape",
-                        "zone": "zone",
-                        "capacity": "capacity",
-                        "pos_x": "pos_x",
-                        "pos_y": "pos_y",
-                        "diameter_dm": "diameter_dm",
-                        "notes": "notes",
-                        "private_planning_notes": "private_planning_notes",
-                        "status": "status",
-                        "vip_priority": "vip_priority"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Tables",
-                    "description": "Read-only reporting view bound to SQLite table \"tables\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "table_code",
-                    "type": "short_text",
-                    "label": "Table Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shape",
-                    "type": "short_text",
-                    "label": "Shape",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "zone",
-                    "type": "short_text",
-                    "label": "Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity",
-                    "type": "number",
-                    "label": "Capacity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pos_x",
-                    "type": "number",
-                    "label": "Pos X",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pos_y",
-                    "type": "number",
-                    "label": "Pos Y",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "diameter_dm",
-                    "type": "number",
-                    "label": "Diameter Dm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "private_planning_notes",
-                    "type": "long_text",
-                    "label": "Private Planning Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vip_priority",
-                    "type": "number",
-                    "label": "Vip Priority",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Tables",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tables",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Tables by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tables",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Tables",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:tables",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "seats",
-            "title": "Seats",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"seats\" in Wedding Seating & Guest Responses.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Seats",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-191-wedding-seating-guests-app",
-                    "table": "seats",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "seat_code": "seat_code",
-                        "table_id": "table_id",
-                        "guest_id": "guest_id",
-                        "household_id": "household_id",
-                        "owner_user_id": "owner_user_id",
-                        "seat_number": "seat_number",
-                        "seat_notes": "seat_notes",
-                        "released_reason": "released_reason",
-                        "released_at": "released_at",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Seats",
-                    "description": "Read-only reporting view bound to SQLite table \"seats\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seat_code",
-                    "type": "short_text",
-                    "label": "Seat Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "table_id",
-                    "type": "linked_record",
-                    "label": "Table",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:tables",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "guest_id",
-                    "type": "linked_record",
-                    "label": "Guest",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:guests",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "household_id",
-                    "type": "linked_record",
-                    "label": "Household",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:households",
-                        "displayFieldIds": [
-                            "household_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seat_number",
-                    "type": "number",
-                    "label": "Seat Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "seat_notes",
-                    "type": "long_text",
-                    "label": "Seat Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_reason",
-                    "type": "long_text",
-                    "label": "Released Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_at",
-                    "type": "short_text",
-                    "label": "Released At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Seats",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:seats",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Seats by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:seats",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Seats",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:seats",
-                                "titleField": "seat_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "venue-snapshots",
-            "title": "Venue Snapshots",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"venue_snapshots\" in Wedding Seating & Guest Responses.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Venue Snapshots",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-191-wedding-seating-guests-app",
-                    "table": "venue_snapshots",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "snapshot_code": "snapshot_code",
-                        "label": "label",
-                        "snapshot_date": "snapshot_date",
-                        "confirmed_guests": "confirmed_guests",
-                        "seated_guests": "seated_guests",
-                        "unseated_guests": "unseated_guests",
-                        "declined_guests": "declined_guests",
-                        "meal_totals_json": "meal_totals_json",
-                        "table_counts_json": "table_counts_json",
-                        "dietary_summary_json": "dietary_summary_json",
-                        "checksum_sha256": "checksum_sha256",
-                        "created_by": "created_by",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Venue Snapshots",
-                    "description": "Read-only reporting view bound to SQLite table \"venue_snapshots\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "snapshot_code",
-                    "type": "short_text",
-                    "label": "Snapshot Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "label",
-                    "type": "short_text",
-                    "label": "Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "snapshot_date",
-                    "type": "date",
-                    "label": "Snapshot Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "confirmed_guests",
-                    "type": "number",
-                    "label": "Confirmed Guests",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seated_guests",
-                    "type": "number",
-                    "label": "Seated Guests",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unseated_guests",
-                    "type": "number",
-                    "label": "Unseated Guests",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "declined_guests",
-                    "type": "number",
-                    "label": "Declined Guests",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meal_totals_json",
-                    "type": "long_text",
-                    "label": "Meal Totals Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "table_counts_json",
-                    "type": "long_text",
-                    "label": "Table Counts Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dietary_summary_json",
-                    "type": "long_text",
-                    "label": "Dietary Summary Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checksum_sha256",
-                    "type": "short_text",
-                    "label": "Checksum Sha256",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "created_by",
-                    "type": "short_text",
-                    "label": "Created By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Venue Snapshots",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:venue-snapshots",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Venue Snapshots by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:venue-snapshots",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Venue Snapshots",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:venue-snapshots",
-                                "titleField": "snapshot_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "catering-payments",
-            "title": "Catering Payments",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"catering_payments\" in Wedding Seating & Guest Responses.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Catering Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-191-wedding-seating-guests-app",
-                    "table": "catering_payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payment_code": "payment_code",
-                        "vendor_name": "vendor_name",
-                        "milestone_label": "milestone_label",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "paid_cents": "paid_cents",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "bank_remittance_notes": "bank_remittance_notes",
-                        "notes": "notes",
-                        "void_reason": "void_reason",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Catering Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"catering_payments\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_code",
-                    "type": "short_text",
-                    "label": "Payment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "vendor_name",
-                    "type": "short_text",
-                    "label": "Vendor Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "milestone_label",
-                    "type": "short_text",
-                    "label": "Milestone Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_remittance_notes",
-                    "type": "long_text",
-                    "label": "Bank Remittance Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Catering Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:catering-payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Catering Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:catering-payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Catering Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:catering-payments",
-                                "titleField": "payment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-191-wedding-seating-guests-app",
-            "name": "Wedding Seating & Guest Responses",
-            "description": "Collect attendance by household, record meal choices and seating preferences, arrange confirmed guests on an interactive visual floor plan, and generate venue table counts and catering summaries with private planning notes excluded.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-191-wedding-seating-guests-forms",
-            "name": "Wedding Seating & Guest Responses Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to Wedding Seating & Guest Responses's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-191-wedding-seating-guests-app",
-                "linkedSoftnAppId": "@packApp:fl-191-wedding-seating-guests-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "meals",
-                    "displayName": "Meals",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "households",
-                    "displayName": "Households",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "guests",
-                    "displayName": "Guests",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "responses",
-                    "displayName": "Responses",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "tables",
-                    "displayName": "Tables",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "seats",
-                    "displayName": "Seats",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "venue-snapshots",
-                    "displayName": "Venue Snapshots",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "catering-payments",
-                    "displayName": "Catering Payments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_meals",
-                    "kind": "chart",
-                    "name": "Total Meals",
-                    "spec": {
-                        "formId": "@pack:meals",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_meals",
-                    "kind": "chart",
-                    "name": "Meals by Status",
-                    "spec": {
-                        "formId": "@pack:meals",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_households",
-                    "kind": "chart",
-                    "name": "Total Households",
-                    "spec": {
-                        "formId": "@pack:households",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_households",
-                    "kind": "chart",
-                    "name": "Households by Status",
-                    "spec": {
-                        "formId": "@pack:households",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_guests",
-                    "kind": "chart",
-                    "name": "Total Guests",
-                    "spec": {
-                        "formId": "@pack:guests",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_responses",
-                    "kind": "chart",
-                    "name": "Total Responses",
-                    "spec": {
-                        "formId": "@pack:responses",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Meals",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:meals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Meals by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:meals",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Households",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:households",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Households by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:households",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Guests",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:guests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Responses",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:responses",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "meals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "meals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "responses",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "responses",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tables",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tables",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "seats",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "seats",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "venue-snapshots",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "venue-snapshots",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "catering-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "catering-payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "meals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "meals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "responses",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "responses",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tables",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tables",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "seats",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "seats",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "venue-snapshots",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "venue-snapshots",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "catering-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "catering-payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-191-wedding-seating-guests",
+    "name": "Wedding Seating & Guest Responses (SoftN + Reports)",
+    "description": "Collect attendance by household, record meal choices and seating preferences, arrange confirmed guests on an interactive visual floor plan, and generate venue table counts and catering summaries with private planning notes excluded. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-191",
+      "FL-191",
+      "wedding planner",
+      "RSVP seating",
+      "floor plan",
+      "catering summary",
+      "guest responses",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "meals",
+      "title": "Meals",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"meals\" in Wedding Seating & Guest Responses.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Meals",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-191-wedding-seating-guests-app",
+          "table": "meals",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "meal_code": "meal_code",
+            "name": "name",
+            "course_type": "course_type",
+            "dietary_tags": "dietary_tags",
+            "description": "description",
+            "unit_cost_cents": "unit_cost_cents",
+            "sort_order": "sort_order",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Meals",
+          "description": "Read-only reporting view bound to SQLite table \"meals\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meal_code",
+          "type": "short_text",
+          "label": "Meal Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "course_type",
+          "type": "short_text",
+          "label": "Course Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dietary_tags",
+          "type": "short_text",
+          "label": "Dietary Tags",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_cost_cents",
+          "type": "number",
+          "label": "Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Meals",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:meals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Meals by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:meals",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Meals",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:meals",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "households",
+      "title": "Households",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"households\" in Wedding Seating & Guest Responses.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Households",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-191-wedding-seating-guests-app",
+          "table": "households",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "household_code": "household_code",
+            "household_name": "household_name",
+            "invitation_group": "invitation_group",
+            "invited_count": "invited_count",
+            "seating_preference": "seating_preference",
+            "owner_user_id": "owner_user_id",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "postal_address": "postal_address",
+            "rsvp_url": "rsvp_url",
+            "private_planning_notes": "private_planning_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Households",
+          "description": "Read-only reporting view bound to SQLite table \"households\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "household_code",
+          "type": "short_text",
+          "label": "Household Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "household_name",
+          "type": "short_text",
+          "label": "Household Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "invitation_group",
+          "type": "short_text",
+          "label": "Invitation Group",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invited_count",
+          "type": "number",
+          "label": "Invited Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seating_preference",
+          "type": "short_text",
+          "label": "Seating Preference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "postal_address",
+          "type": "long_text",
+          "label": "Postal Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rsvp_url",
+          "type": "url",
+          "label": "Rsvp URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_planning_notes",
+          "type": "long_text",
+          "label": "Private Planning Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Households",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:households",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Households by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:households",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Households",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:households",
+                "titleField": "household_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "guests",
+      "title": "Guests",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"guests\" in Wedding Seating & Guest Responses.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Guests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-191-wedding-seating-guests-app",
+          "table": "guests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "guest_code": "guest_code",
+            "household_id": "household_id",
+            "owner_user_id": "owner_user_id",
+            "full_name": "full_name",
+            "guest_type": "guest_type",
+            "age_group": "age_group",
+            "rsvp_status": "rsvp_status",
+            "meal_id": "meal_id",
+            "dietary_requirements": "dietary_requirements",
+            "accessibility_notes": "accessibility_notes",
+            "seating_notes": "seating_notes",
+            "private_planning_notes": "private_planning_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "meal_confirmed_at": "meal_confirmed_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Guests",
+          "description": "Read-only reporting view bound to SQLite table \"guests\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guest_code",
+          "type": "short_text",
+          "label": "Guest Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "household_id",
+          "type": "linked_record",
+          "label": "Household",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:households",
+            "displayFieldIds": [
+              "household_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "guest_type",
+          "type": "short_text",
+          "label": "Guest Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "age_group",
+          "type": "short_text",
+          "label": "Age Group",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rsvp_status",
+          "type": "short_text",
+          "label": "Rsvp Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meal_id",
+          "type": "linked_record",
+          "label": "Meal",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:meals",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "dietary_requirements",
+          "type": "short_text",
+          "label": "Dietary Requirements",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accessibility_notes",
+          "type": "long_text",
+          "label": "Accessibility Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seating_notes",
+          "type": "long_text",
+          "label": "Seating Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_planning_notes",
+          "type": "long_text",
+          "label": "Private Planning Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meal_confirmed_at",
+          "type": "short_text",
+          "label": "Meal Confirmed At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Guests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:guests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Guests by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:guests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Guests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:guests",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "responses",
+      "title": "Responses",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"responses\" in Wedding Seating & Guest Responses.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Responses",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-191-wedding-seating-guests-app",
+          "table": "responses",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "response_code": "response_code",
+            "household_id": "household_id",
+            "guest_id": "guest_id",
+            "owner_user_id": "owner_user_id",
+            "previous_rsvp": "previous_rsvp",
+            "new_rsvp": "new_rsvp",
+            "meal_id": "meal_id",
+            "dietary_requirements": "dietary_requirements",
+            "seat_released": "seat_released",
+            "released_table_name": "released_table_name",
+            "released_seat_number": "released_seat_number",
+            "response_date": "response_date",
+            "responded_by": "responded_by",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Responses",
+          "description": "Read-only reporting view bound to SQLite table \"responses\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "response_code",
+          "type": "short_text",
+          "label": "Response Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "household_id",
+          "type": "linked_record",
+          "label": "Household",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:households",
+            "displayFieldIds": [
+              "household_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "guest_id",
+          "type": "linked_record",
+          "label": "Guest",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:guests",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_rsvp",
+          "type": "short_text",
+          "label": "Previous Rsvp",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "new_rsvp",
+          "type": "short_text",
+          "label": "New Rsvp",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "meal_id",
+          "type": "linked_record",
+          "label": "Meal",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:meals",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "dietary_requirements",
+          "type": "short_text",
+          "label": "Dietary Requirements",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seat_released",
+          "type": "number",
+          "label": "Seat Released",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_table_name",
+          "type": "short_text",
+          "label": "Released Table Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_seat_number",
+          "type": "number",
+          "label": "Released Seat Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "response_date",
+          "type": "date",
+          "label": "Response Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "responded_by",
+          "type": "short_text",
+          "label": "Responded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Responses",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:responses",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Responses by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:responses",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Responses",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:responses",
+                "titleField": "response_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "tables",
+      "title": "Tables",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"tables\" in Wedding Seating & Guest Responses.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Tables",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-191-wedding-seating-guests-app",
+          "table": "tables",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "table_code": "table_code",
+            "name": "name",
+            "shape": "shape",
+            "zone": "zone",
+            "capacity": "capacity",
+            "pos_x": "pos_x",
+            "pos_y": "pos_y",
+            "diameter_dm": "diameter_dm",
+            "notes": "notes",
+            "private_planning_notes": "private_planning_notes",
+            "status": "status",
+            "vip_priority": "vip_priority"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Tables",
+          "description": "Read-only reporting view bound to SQLite table \"tables\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "table_code",
+          "type": "short_text",
+          "label": "Table Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shape",
+          "type": "short_text",
+          "label": "Shape",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "zone",
+          "type": "short_text",
+          "label": "Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity",
+          "type": "number",
+          "label": "Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pos_x",
+          "type": "number",
+          "label": "Pos X",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pos_y",
+          "type": "number",
+          "label": "Pos Y",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "diameter_dm",
+          "type": "number",
+          "label": "Diameter Dm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_planning_notes",
+          "type": "long_text",
+          "label": "Private Planning Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vip_priority",
+          "type": "number",
+          "label": "Vip Priority",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Tables",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tables",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Tables by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tables",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Tables",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:tables",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "seats",
+      "title": "Seats",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"seats\" in Wedding Seating & Guest Responses.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Seats",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-191-wedding-seating-guests-app",
+          "table": "seats",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "seat_code": "seat_code",
+            "table_id": "table_id",
+            "guest_id": "guest_id",
+            "household_id": "household_id",
+            "owner_user_id": "owner_user_id",
+            "seat_number": "seat_number",
+            "seat_notes": "seat_notes",
+            "released_reason": "released_reason",
+            "released_at": "released_at",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Seats",
+          "description": "Read-only reporting view bound to SQLite table \"seats\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seat_code",
+          "type": "short_text",
+          "label": "Seat Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "table_id",
+          "type": "linked_record",
+          "label": "Table",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tables",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "guest_id",
+          "type": "linked_record",
+          "label": "Guest",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:guests",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "household_id",
+          "type": "linked_record",
+          "label": "Household",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:households",
+            "displayFieldIds": [
+              "household_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seat_number",
+          "type": "number",
+          "label": "Seat Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "seat_notes",
+          "type": "long_text",
+          "label": "Seat Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_reason",
+          "type": "long_text",
+          "label": "Released Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_at",
+          "type": "short_text",
+          "label": "Released At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Seats",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:seats",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Seats by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:seats",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Seats",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:seats",
+                "titleField": "seat_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "venue-snapshots",
+      "title": "Venue Snapshots",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"venue_snapshots\" in Wedding Seating & Guest Responses.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Venue Snapshots",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-191-wedding-seating-guests-app",
+          "table": "venue_snapshots",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "snapshot_code": "snapshot_code",
+            "label": "label",
+            "snapshot_date": "snapshot_date",
+            "confirmed_guests": "confirmed_guests",
+            "seated_guests": "seated_guests",
+            "unseated_guests": "unseated_guests",
+            "declined_guests": "declined_guests",
+            "meal_totals_json": "meal_totals_json",
+            "table_counts_json": "table_counts_json",
+            "dietary_summary_json": "dietary_summary_json",
+            "checksum_sha256": "checksum_sha256",
+            "created_by": "created_by",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Venue Snapshots",
+          "description": "Read-only reporting view bound to SQLite table \"venue_snapshots\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_code",
+          "type": "short_text",
+          "label": "Snapshot Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "label",
+          "type": "short_text",
+          "label": "Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_date",
+          "type": "date",
+          "label": "Snapshot Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "confirmed_guests",
+          "type": "number",
+          "label": "Confirmed Guests",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seated_guests",
+          "type": "number",
+          "label": "Seated Guests",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unseated_guests",
+          "type": "number",
+          "label": "Unseated Guests",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "declined_guests",
+          "type": "number",
+          "label": "Declined Guests",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meal_totals_json",
+          "type": "long_text",
+          "label": "Meal Totals Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "table_counts_json",
+          "type": "long_text",
+          "label": "Table Counts Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dietary_summary_json",
+          "type": "long_text",
+          "label": "Dietary Summary Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checksum_sha256",
+          "type": "short_text",
+          "label": "Checksum Sha256",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Venue Snapshots",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:venue-snapshots",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Venue Snapshots by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:venue-snapshots",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Venue Snapshots",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:venue-snapshots",
+                "titleField": "snapshot_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "catering-payments",
+      "title": "Catering Payments",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"catering_payments\" in Wedding Seating & Guest Responses.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Catering Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-191-wedding-seating-guests-app",
+          "table": "catering_payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payment_code": "payment_code",
+            "vendor_name": "vendor_name",
+            "milestone_label": "milestone_label",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "paid_cents": "paid_cents",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "bank_remittance_notes": "bank_remittance_notes",
+            "notes": "notes",
+            "void_reason": "void_reason",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Wedding Seating & Guest Responses application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Catering Payments",
+          "description": "Read-only reporting view bound to SQLite table \"catering_payments\" in Wedding Seating & Guest Responses. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_code",
+          "type": "short_text",
+          "label": "Payment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "vendor_name",
+          "type": "short_text",
+          "label": "Vendor Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "milestone_label",
+          "type": "short_text",
+          "label": "Milestone Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_remittance_notes",
+          "type": "long_text",
+          "label": "Bank Remittance Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Catering Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:catering-payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Catering Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:catering-payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Catering Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:catering-payments",
+                "titleField": "payment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-191-wedding-seating-guests-app",
+      "name": "Wedding Seating & Guest Responses",
+      "description": "Collect attendance by household, record meal choices and seating preferences, arrange confirmed guests on an interactive visual floor plan, and generate venue table counts and catering summaries with private planning notes excluded.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-191-wedding-seating-guests-forms",
+      "name": "Wedding Seating & Guest Responses Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to Wedding Seating & Guest Responses's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-191-wedding-seating-guests-app",
+        "linkedSoftnAppId": "@packApp:fl-191-wedding-seating-guests-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "meals",
+          "displayName": "Meals",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "households",
+          "displayName": "Households",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "guests",
+          "displayName": "Guests",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "responses",
+          "displayName": "Responses",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "tables",
+          "displayName": "Tables",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "seats",
+          "displayName": "Seats",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "venue-snapshots",
+          "displayName": "Venue Snapshots",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "catering-payments",
+          "displayName": "Catering Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_meals",
+          "kind": "chart",
+          "name": "Total Meals",
+          "spec": {
+            "formId": "@pack:meals",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_meals",
+          "kind": "chart",
+          "name": "Meals by Status",
+          "spec": {
+            "formId": "@pack:meals",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_households",
+          "kind": "chart",
+          "name": "Total Households",
+          "spec": {
+            "formId": "@pack:households",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_households",
+          "kind": "chart",
+          "name": "Households by Status",
+          "spec": {
+            "formId": "@pack:households",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_guests",
+          "kind": "chart",
+          "name": "Total Guests",
+          "spec": {
+            "formId": "@pack:guests",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_responses",
+          "kind": "chart",
+          "name": "Total Responses",
+          "spec": {
+            "formId": "@pack:responses",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Meals",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:meals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Meals by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:meals",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Households",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:households",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Households by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:households",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Guests",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:guests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Responses",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:responses",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "meals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "meals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "households",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "households",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tables",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tables",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "seats",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "seats",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "venue-snapshots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "venue-snapshots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "catering-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "catering-payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "meals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "meals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "households",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "households",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tables",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tables",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "seats",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "seats",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "venue-snapshots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "venue-snapshots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "catering-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "catering-payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

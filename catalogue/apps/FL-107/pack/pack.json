@@ -11,11 +11,11 @@
     "egg producer",
     "carton tracking"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-107-farm-gate-egg-sales.softn",
-  "softnArchiveSha256": "5e485d4c957c7246a6649780d8910a14480e1f61d1274074856d8f18c818a163",
+  "softnArchiveSha256": "3eb4e428813009ec49da5bd78cae0d0f07a7f76474bc77ce543cfecd502345a2",
   "softnPackAppId": "fl-107-farm-gate-egg-sales-app",
   "formsPackAppId": "fl-107-farm-gate-egg-sales-forms",
   "priceCents": 0,

@@ -14,11 +14,11 @@
     "catering summary",
     "guest responses"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-191-wedding-seating-guests.softn",
-  "softnArchiveSha256": "166983738d5fb0e025bc0642b2beb7b399173f383f2ea43a0f44ba6d56dd6715",
+  "softnArchiveSha256": "4c8a67d56a620ee746aa5699e16eccf93855a340b907d4729139a187714c89c4",
   "softnPackAppId": "fl-191-wedding-seating-guests-app",
   "formsPackAppId": "fl-191-wedding-seating-guests-forms",
   "priceCents": 0,

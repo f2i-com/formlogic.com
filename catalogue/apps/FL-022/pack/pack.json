@@ -11,11 +11,11 @@
     "drawing control",
     "transmittals"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-022-architectural-drawing-register.softn",
-  "softnArchiveSha256": "05f877f13dbb7b81452db2450b10983fc898633173868ad1b2de048a23748702",
+  "softnArchiveSha256": "0d58dc2a3973e8fd26b1e96fea2093779654cd5e1663653e7c0cdb0eb0e24712",
   "softnPackAppId": "fl-022-architectural-drawing-register-app",
   "formsPackAppId": "fl-022-architectural-drawing-register-forms",
   "priceCents": 0,
