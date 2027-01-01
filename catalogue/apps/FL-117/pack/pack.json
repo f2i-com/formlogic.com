@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-117-heavy-equipment-standby.softn",
-  "softnArchiveSha256": "05627f59507f1814b24dc32de60b4c713feae118ae3bf1bb547214fa7e1c123a",
+  "softnArchiveSha256": "67b0f569697e811ef750f99cac4653f84fc3daf7e875facb50931ba32d883ab6",
   "softnPackAppId": "fl-117-heavy-equipment-standby-app",
   "formsPackAppId": "fl-117-heavy-equipment-standby-forms",
   "priceCents": 0,

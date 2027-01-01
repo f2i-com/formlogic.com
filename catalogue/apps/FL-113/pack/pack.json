@@ -20,7 +20,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-113-mining-component-rebuilds.softn",
-  "softnArchiveSha256": "864ed9492cb6a74267ac8076b22df24677ee92c19f5adc0979e9d8cf498016ae",
+  "softnArchiveSha256": "e4233df12a1ad8ebb906e9241536d136aa6ff221592ffa03cf61717837d21ef6",
   "softnPackAppId": "fl-113-mining-component-rebuilds-app",
   "formsPackAppId": "fl-113-mining-component-rebuilds-forms",
   "priceCents": 0,

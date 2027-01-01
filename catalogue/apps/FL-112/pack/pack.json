@@ -20,7 +20,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-112-quarry-weighbridge-dockets.softn",
-  "softnArchiveSha256": "97c1b800e981255834b26f69b5b6932cd2838bef9e802dbc847e3a12440b3f3c",
+  "softnArchiveSha256": "ed804529ee0891bb3f5e3bbe071c5c1bf6d9b30ab3fdf3403950c808ac3f2915",
   "softnPackAppId": "fl-112-quarry-weighbridge-dockets-app",
   "formsPackAppId": "fl-112-quarry-weighbridge-dockets-forms",
   "priceCents": 0,

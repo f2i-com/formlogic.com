@@ -20,7 +20,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-111-mine-shift-handover.softn",
-  "softnArchiveSha256": "ba81df26d193810d8e504a74bb1a52b3de436ccc10766a042410dfdc84a3f071",
+  "softnArchiveSha256": "2000d21980067cf20b9c5228951d808941d252b7eaf99832e615b20c7f8f0433",
   "softnPackAppId": "fl-111-mine-shift-handover-app",
   "formsPackAppId": "fl-111-mine-shift-handover-forms",
   "priceCents": 0,
