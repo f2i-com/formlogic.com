@@ -15,11 +15,11 @@
     "loaner devices",
     "fault tracing"
   ],
-  "version": "1.1.0",
+  "version": "1.2.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-219-meeting-room-av-checks.softn",
-  "softnArchiveSha256": "b5131ec06bec85543ee1af86ceccc6a81483af2c0a7d394c7d17d180c4ff6500",
+  "softnArchiveSha256": "7e787f4f037073b50308e99f3f9ba0f045752b5bfa7edf977bcb67a391673ed2",
   "softnPackAppId": "fl-219-meeting-room-av-checks-app",
   "formsPackAppId": "fl-219-meeting-room-av-checks-forms",
   "priceCents": 0,

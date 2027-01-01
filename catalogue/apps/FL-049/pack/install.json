@@ -1,2187 +1,2187 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-049-vehicle-auction-intake",
-        "name": "FL-049 · Vehicle Auction Intake & Lot Release (SoftN + Reports)",
-        "description": "Australian motor auction house intake, numbered inspection sheets, reserve management, clerk bid capture, below-reserve vendor approval gate, manual settlement ledger, and verified collection gate pass release. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-049",
-            "FL-049",
-            "auction house",
-            "vehicle consignment",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "auction-sessions",
-            "title": "Auction Sessions",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"auction_sessions\" in FL-049 · Vehicle Auction Intake & Lot Release.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Auction Sessions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-049-vehicle-auction-intake-app",
-                    "table": "auction_sessions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "session_code": "session_code",
-                        "title": "title",
-                        "auction_date": "auction_date",
-                        "location": "location",
-                        "auctioneer_name": "auctioneer_name",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-049 · Vehicle Auction Intake & Lot Release application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Auction Sessions",
-                    "description": "Read-only reporting view bound to SQLite table \"auction_sessions\" in FL-049 · Vehicle Auction Intake & Lot Release. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_code",
-                    "type": "short_text",
-                    "label": "Session Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "auction_date",
-                    "type": "date",
-                    "label": "Auction Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "location",
-                    "type": "short_text",
-                    "label": "Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "auctioneer_name",
-                    "type": "short_text",
-                    "label": "Auctioneer Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Auction Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:auction-sessions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Auction Sessions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:auction-sessions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Auction Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:auction-sessions",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "vendors",
-            "title": "Vendors",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"vendors\" in FL-049 · Vehicle Auction Intake & Lot Release.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Vendors",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-049-vehicle-auction-intake-app",
-                    "table": "vendors",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "vendor_code": "vendor_code",
-                        "vendor_name": "vendor_name",
-                        "contact_name": "contact_name",
-                        "contact_phone": "contact_phone",
-                        "contact_email": "contact_email",
-                        "abn": "abn",
-                        "bsb_account_masked": "bsb_account_masked",
-                        "default_commission_bps": "default_commission_bps",
-                        "owner_user_id": "owner_user_id",
-                        "status": "status",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-049 · Vehicle Auction Intake & Lot Release application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Vendors",
-                    "description": "Read-only reporting view bound to SQLite table \"vendors\" in FL-049 · Vehicle Auction Intake & Lot Release. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vendor_code",
-                    "type": "short_text",
-                    "label": "Vendor Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "vendor_name",
-                    "type": "short_text",
-                    "label": "Vendor Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "abn",
-                    "type": "short_text",
-                    "label": "ABN",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bsb_account_masked",
-                    "type": "short_text",
-                    "label": "Bsb Account Masked",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_commission_bps",
-                    "type": "number",
-                    "label": "Default Commission Bps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Vendors",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vendors",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Vendors by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vendors",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Vendors",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:vendors",
-                                "titleField": "vendor_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "lots",
-            "title": "Lots",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"lots\" in FL-049 · Vehicle Auction Intake & Lot Release.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Lots",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-049-vehicle-auction-intake-app",
-                    "table": "lots",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "lot_number": "lot_number",
-                        "lot_order": "lot_order",
-                        "session_id": "session_id",
-                        "vendor_id": "vendor_id",
-                        "owner_user_id": "owner_user_id",
-                        "external_ref_id": "external_ref_id",
-                        "rego_plate": "rego_plate",
-                        "vin": "vin",
-                        "year": "year",
-                        "make": "make",
-                        "model": "model",
-                        "variant": "variant",
-                        "body_type": "body_type",
-                        "colour": "colour",
-                        "odometer_km": "odometer_km",
-                        "transmission": "transmission",
-                        "fuel_type": "fuel_type",
-                        "keys_count": "keys_count",
-                        "service_books": "service_books",
-                        "ppsr_clear": "ppsr_clear",
-                        "exterior_grade": "exterior_grade",
-                        "interior_grade": "interior_grade",
-                        "mechanical_notes": "mechanical_notes",
-                        "inspection_photo_url": "inspection_photo_url",
-                        "reserve_cents": "reserve_cents",
-                        "wholesale_valuation_cents": "wholesale_valuation_cents",
-                        "buyers_premium_bps_snapshot": "buyers_premium_bps_snapshot",
-                        "buyer_admin_fee_cents_snapshot": "buyer_admin_fee_cents_snapshot",
-                        "vendor_commission_bps_snapshot": "vendor_commission_bps_snapshot",
-                        "gst_percent_snapshot": "gst_percent_snapshot",
-                        "status": "status",
-                        "high_bid_cents": "high_bid_cents",
-                        "high_bid_id": "high_bid_id",
-                        "high_bidder_paddle": "high_bidder_paddle",
-                        "high_bidder_name": "high_bidder_name",
-                        "hammer_cents": "hammer_cents",
-                        "buyers_premium_cents": "buyers_premium_cents",
-                        "buyer_admin_fee_cents": "buyer_admin_fee_cents",
-                        "total_buyer_payable_cents": "total_buyer_payable_cents",
-                        "gst_cents": "gst_cents",
-                        "vendor_commission_cents": "vendor_commission_cents",
-                        "vendor_net_proceeds_cents": "vendor_net_proceeds_cents",
-                        "paid_cents": "paid_cents",
-                        "outstanding_cents": "outstanding_cents",
-                        "invoice_reference": "invoice_reference",
-                        "collection_authority_name": "collection_authority_name",
-                        "collection_authority_ref": "collection_authority_ref",
-                        "withdrawn_reason": "withdrawn_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-049 · Vehicle Auction Intake & Lot Release application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Lots",
-                    "description": "Read-only reporting view bound to SQLite table \"lots\" in FL-049 · Vehicle Auction Intake & Lot Release. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lot_number",
-                    "type": "short_text",
-                    "label": "Lot Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "lot_order",
-                    "type": "number",
-                    "label": "Lot Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:auction-sessions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "vendor_id",
-                    "type": "linked_record",
-                    "label": "Vendor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vendors",
-                        "displayFieldIds": [
-                            "vendor_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rego_plate",
-                    "type": "short_text",
-                    "label": "Rego Plate",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "vin",
-                    "type": "short_text",
-                    "label": "Vin",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "year",
-                    "type": "number",
-                    "label": "Year",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "make",
-                    "type": "short_text",
-                    "label": "Make",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "model",
-                    "type": "short_text",
-                    "label": "Model",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "variant",
-                    "type": "short_text",
-                    "label": "Variant",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "body_type",
-                    "type": "short_text",
-                    "label": "Body Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "colour",
-                    "type": "short_text",
-                    "label": "Colour",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "odometer_km",
-                    "type": "number",
-                    "label": "Odometer Km",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transmission",
-                    "type": "short_text",
-                    "label": "Transmission",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fuel_type",
-                    "type": "short_text",
-                    "label": "Fuel Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "keys_count",
-                    "type": "number",
-                    "label": "Keys Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_books",
-                    "type": "number",
-                    "label": "Service Books",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ppsr_clear",
-                    "type": "number",
-                    "label": "Ppsr Clear",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exterior_grade",
-                    "type": "short_text",
-                    "label": "Exterior Grade",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "interior_grade",
-                    "type": "short_text",
-                    "label": "Interior Grade",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "mechanical_notes",
-                    "type": "long_text",
-                    "label": "Mechanical Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspection_photo_url",
-                    "type": "url",
-                    "label": "Inspection Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reserve_cents",
-                    "type": "number",
-                    "label": "Reserve (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wholesale_valuation_cents",
-                    "type": "number",
-                    "label": "Wholesale Valuation (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "buyers_premium_bps_snapshot",
-                    "type": "number",
-                    "label": "Buyers Premium Bps Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "buyer_admin_fee_cents_snapshot",
-                    "type": "number",
-                    "label": "Buyer Admin Fee (Cents) Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vendor_commission_bps_snapshot",
-                    "type": "number",
-                    "label": "Vendor Commission Bps Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_percent_snapshot",
-                    "type": "number",
-                    "label": "GST Percent Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "high_bid_cents",
-                    "type": "number",
-                    "label": "High Bid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "high_bid_id",
-                    "type": "short_text",
-                    "label": "High Bid",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "high_bidder_paddle",
-                    "type": "short_text",
-                    "label": "High Bidder Paddle",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "high_bidder_name",
-                    "type": "short_text",
-                    "label": "High Bidder Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hammer_cents",
-                    "type": "number",
-                    "label": "Hammer (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "buyers_premium_cents",
-                    "type": "number",
-                    "label": "Buyers Premium (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "buyer_admin_fee_cents",
-                    "type": "number",
-                    "label": "Buyer Admin Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_buyer_payable_cents",
-                    "type": "number",
-                    "label": "Total Buyer Payable (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vendor_commission_cents",
-                    "type": "number",
-                    "label": "Vendor Commission (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vendor_net_proceeds_cents",
-                    "type": "number",
-                    "label": "Vendor Net Proceeds (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outstanding_cents",
-                    "type": "number",
-                    "label": "Outstanding (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invoice_reference",
-                    "type": "short_text",
-                    "label": "Invoice Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collection_authority_name",
-                    "type": "short_text",
-                    "label": "Collection Authority Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collection_authority_ref",
-                    "type": "short_text",
-                    "label": "Collection Authority Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "withdrawn_reason",
-                    "type": "long_text",
-                    "label": "Withdrawn Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Lots",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:lots",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Lots by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:lots",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Lots",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:lots",
-                                "titleField": "lot_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "bids",
-            "title": "Bids",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bids\" in FL-049 · Vehicle Auction Intake & Lot Release.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bids",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-049-vehicle-auction-intake-app",
-                    "table": "bids",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "lot_id": "lot_id",
-                        "owner_user_id": "owner_user_id",
-                        "bid_sequence": "bid_sequence",
-                        "bidder_paddle": "bidder_paddle",
-                        "bidder_name": "bidder_name",
-                        "bidder_phone": "bidder_phone",
-                        "amount_cents": "amount_cents",
-                        "channel": "channel",
-                        "is_winning": "is_winning",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-049 · Vehicle Auction Intake & Lot Release application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bids",
-                    "description": "Read-only reporting view bound to SQLite table \"bids\" in FL-049 · Vehicle Auction Intake & Lot Release. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lot_id",
-                    "type": "linked_record",
-                    "label": "Lot",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:lots",
-                        "displayFieldIds": [
-                            "lot_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bid_sequence",
-                    "type": "number",
-                    "label": "Bid Sequence",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bidder_paddle",
-                    "type": "short_text",
-                    "label": "Bidder Paddle",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bidder_name",
-                    "type": "short_text",
-                    "label": "Bidder Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bidder_phone",
-                    "type": "phone",
-                    "label": "Bidder Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "channel",
-                    "type": "short_text",
-                    "label": "Channel",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_winning",
-                    "type": "number",
-                    "label": "Is Winning",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bids",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bids",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bids",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bids",
-                                "titleField": "bid_sequence",
-                                "limit": 10,
-                                "subtitleField": "bidder_paddle"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "approvals",
-            "title": "Approvals",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-049 · Vehicle Auction Intake & Lot Release.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Approvals",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-049-vehicle-auction-intake-app",
-                    "table": "approvals",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "lot_id": "lot_id",
-                        "bid_id": "bid_id",
-                        "vendor_id": "vendor_id",
-                        "owner_user_id": "owner_user_id",
-                        "bid_cents": "bid_cents",
-                        "reserve_cents": "reserve_cents",
-                        "shortfall_cents": "shortfall_cents",
-                        "status": "status",
-                        "requested_by": "requested_by",
-                        "requested_at": "requested_at",
-                        "decided_by": "decided_by",
-                        "decided_by_name": "decided_by_name",
-                        "decided_at": "decided_at",
-                        "decision_note": "decision_note"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-049 · Vehicle Auction Intake & Lot Release application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Approvals",
-                    "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-049 · Vehicle Auction Intake & Lot Release. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lot_id",
-                    "type": "linked_record",
-                    "label": "Lot",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:lots",
-                        "displayFieldIds": [
-                            "lot_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "bid_id",
-                    "type": "linked_record",
-                    "label": "Bid",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bids",
-                        "displayFieldIds": [
-                            "bid_sequence",
-                            "bidder_paddle"
-                        ]
-                    }
-                },
-                {
-                    "id": "vendor_id",
-                    "type": "linked_record",
-                    "label": "Vendor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vendors",
-                        "displayFieldIds": [
-                            "vendor_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bid_cents",
-                    "type": "number",
-                    "label": "Bid (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reserve_cents",
-                    "type": "number",
-                    "label": "Reserve (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shortfall_cents",
-                    "type": "number",
-                    "label": "Shortfall (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_by",
-                    "type": "short_text",
-                    "label": "Requested By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_at",
-                    "type": "short_text",
-                    "label": "Requested At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_by",
-                    "type": "short_text",
-                    "label": "Decided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_by_name",
-                    "type": "short_text",
-                    "label": "Decided By Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_at",
-                    "type": "short_text",
-                    "label": "Decided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision_note",
-                    "type": "short_text",
-                    "label": "Decision Note",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Approvals",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:approvals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Approvals by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:approvals",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Approvals",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:approvals",
-                                "titleField": "requested_at",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "settlements",
-            "title": "Settlements",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"settlements\" in FL-049 · Vehicle Auction Intake & Lot Release.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Settlements",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-049-vehicle-auction-intake-app",
-                    "table": "settlements",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "lot_id": "lot_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "payer_name": "payer_name",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at",
-                        "voided_by": "voided_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-049 · Vehicle Auction Intake & Lot Release application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Settlements",
-                    "description": "Read-only reporting view bound to SQLite table \"settlements\" in FL-049 · Vehicle Auction Intake & Lot Release. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lot_id",
-                    "type": "linked_record",
-                    "label": "Lot",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:lots",
-                        "displayFieldIds": [
-                            "lot_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payer_name",
-                    "type": "short_text",
-                    "label": "Payer Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Settlements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:settlements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Settlements by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:settlements",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Settlements",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:settlements",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "passes",
-            "title": "Passes",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"passes\" in FL-049 · Vehicle Auction Intake & Lot Release.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Passes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-049-vehicle-auction-intake-app",
-                    "table": "passes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "pass_number": "pass_number",
-                        "lot_id": "lot_id",
-                        "owner_user_id": "owner_user_id",
-                        "release_date": "release_date",
-                        "collector_name": "collector_name",
-                        "collector_id_type": "collector_id_type",
-                        "collector_id_ref": "collector_id_ref",
-                        "carrier_rego": "carrier_rego",
-                        "odometer_at_release_km": "odometer_at_release_km",
-                        "keys_handed_over": "keys_handed_over",
-                        "authority_verified": "authority_verified",
-                        "settlement_verified": "settlement_verified",
-                        "vendor_approval_verified": "vendor_approval_verified",
-                        "issued_by": "issued_by",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-049 · Vehicle Auction Intake & Lot Release application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Passes",
-                    "description": "Read-only reporting view bound to SQLite table \"passes\" in FL-049 · Vehicle Auction Intake & Lot Release. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pass_number",
-                    "type": "short_text",
-                    "label": "Pass Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "lot_id",
-                    "type": "linked_record",
-                    "label": "Lot",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:lots",
-                        "displayFieldIds": [
-                            "lot_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "release_date",
-                    "type": "date",
-                    "label": "Release Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "collector_name",
-                    "type": "short_text",
-                    "label": "Collector Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "collector_id_type",
-                    "type": "short_text",
-                    "label": "Collector Id Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collector_id_ref",
-                    "type": "short_text",
-                    "label": "Collector Id Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "carrier_rego",
-                    "type": "short_text",
-                    "label": "Carrier Rego",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "odometer_at_release_km",
-                    "type": "number",
-                    "label": "Odometer At Release Km",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "keys_handed_over",
-                    "type": "number",
-                    "label": "Keys Handed Over",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "authority_verified",
-                    "type": "number",
-                    "label": "Authority Verified",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "settlement_verified",
-                    "type": "number",
-                    "label": "Settlement Verified",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vendor_approval_verified",
-                    "type": "number",
-                    "label": "Vendor Approval Verified",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_by",
-                    "type": "short_text",
-                    "label": "Issued By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Passes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:passes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Passes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:passes",
-                                "titleField": "pass_number",
-                                "limit": 10,
-                                "subtitleField": "release_date"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-049-vehicle-auction-intake-app",
-            "name": "FL-049 · Vehicle Auction Intake & Lot Release",
-            "description": "Australian motor auction house intake, numbered inspection sheets, reserve management, clerk bid capture, below-reserve vendor approval gate, manual settlement ledger, and verified collection gate pass release.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-049-vehicle-auction-intake-forms",
-            "name": "FL-049 · Vehicle Auction Intake & Lot Release Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-049 · Vehicle Auction Intake & Lot Release's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-049-vehicle-auction-intake-app",
-                "linkedSoftnAppId": "@packApp:fl-049-vehicle-auction-intake-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "auction-sessions",
-                    "displayName": "Auction Sessions",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "vendors",
-                    "displayName": "Vendors",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "lots",
-                    "displayName": "Lots",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "bids",
-                    "displayName": "Bids",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "approvals",
-                    "displayName": "Approvals",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "settlements",
-                    "displayName": "Settlements",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "passes",
-                    "displayName": "Passes",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_auction_sessions",
-                    "kind": "chart",
-                    "name": "Total Auction Sessions",
-                    "spec": {
-                        "formId": "@pack:auction-sessions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_auction_sessions",
-                    "kind": "chart",
-                    "name": "Auction Sessions by Status",
-                    "spec": {
-                        "formId": "@pack:auction-sessions",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_vendors",
-                    "kind": "chart",
-                    "name": "Total Vendors",
-                    "spec": {
-                        "formId": "@pack:vendors",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_vendors",
-                    "kind": "chart",
-                    "name": "Vendors by Status",
-                    "spec": {
-                        "formId": "@pack:vendors",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_lots",
-                    "kind": "chart",
-                    "name": "Total Lots",
-                    "spec": {
-                        "formId": "@pack:lots",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_bids",
-                    "kind": "chart",
-                    "name": "Total Bids",
-                    "spec": {
-                        "formId": "@pack:bids",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Auction Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:auction-sessions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Auction Sessions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:auction-sessions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Vendors",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:vendors",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Vendors by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:vendors",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Lots",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:lots",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Bids",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:bids",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "auction-sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "auction-sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vendors",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vendors",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "lots",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "lots",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bids",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bids",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "settlements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "settlements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "passes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "passes",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "auction-sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "auction-sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vendors",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vendors",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "lots",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "lots",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bids",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bids",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "settlements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "settlements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "passes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "passes",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-049-vehicle-auction-intake",
+    "name": "FL-049 · Vehicle Auction Intake & Lot Release (SoftN + Reports)",
+    "description": "Australian motor auction house intake, numbered inspection sheets, reserve management, clerk bid capture, below-reserve vendor approval gate, manual settlement ledger, and verified collection gate pass release. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-049",
+      "FL-049",
+      "auction house",
+      "vehicle consignment",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "auction-sessions",
+      "title": "Auction Sessions",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"auction_sessions\" in FL-049 · Vehicle Auction Intake & Lot Release.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Auction Sessions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-049-vehicle-auction-intake-app",
+          "table": "auction_sessions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "session_code": "session_code",
+            "title": "title",
+            "auction_date": "auction_date",
+            "location": "location",
+            "auctioneer_name": "auctioneer_name",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-049 · Vehicle Auction Intake & Lot Release application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Auction Sessions",
+          "description": "Read-only reporting view bound to SQLite table \"auction_sessions\" in FL-049 · Vehicle Auction Intake & Lot Release. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_code",
+          "type": "short_text",
+          "label": "Session Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "auction_date",
+          "type": "date",
+          "label": "Auction Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "location",
+          "type": "short_text",
+          "label": "Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "auctioneer_name",
+          "type": "short_text",
+          "label": "Auctioneer Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Auction Sessions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:auction-sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Auction Sessions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:auction-sessions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Auction Sessions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:auction-sessions",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "vendors",
+      "title": "Vendors",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"vendors\" in FL-049 · Vehicle Auction Intake & Lot Release.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Vendors",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-049-vehicle-auction-intake-app",
+          "table": "vendors",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "vendor_code": "vendor_code",
+            "vendor_name": "vendor_name",
+            "contact_name": "contact_name",
+            "contact_phone": "contact_phone",
+            "contact_email": "contact_email",
+            "abn": "abn",
+            "bsb_account_masked": "bsb_account_masked",
+            "default_commission_bps": "default_commission_bps",
+            "owner_user_id": "owner_user_id",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-049 · Vehicle Auction Intake & Lot Release application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Vendors",
+          "description": "Read-only reporting view bound to SQLite table \"vendors\" in FL-049 · Vehicle Auction Intake & Lot Release. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vendor_code",
+          "type": "short_text",
+          "label": "Vendor Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "vendor_name",
+          "type": "short_text",
+          "label": "Vendor Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "abn",
+          "type": "short_text",
+          "label": "ABN",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bsb_account_masked",
+          "type": "short_text",
+          "label": "Bsb Account Masked",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_commission_bps",
+          "type": "number",
+          "label": "Default Commission Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Vendors",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vendors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Vendors by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vendors",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Vendors",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:vendors",
+                "titleField": "vendor_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "lots",
+      "title": "Lots",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"lots\" in FL-049 · Vehicle Auction Intake & Lot Release.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Lots",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-049-vehicle-auction-intake-app",
+          "table": "lots",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "lot_number": "lot_number",
+            "lot_order": "lot_order",
+            "session_id": "session_id",
+            "vendor_id": "vendor_id",
+            "owner_user_id": "owner_user_id",
+            "external_ref_id": "external_ref_id",
+            "rego_plate": "rego_plate",
+            "vin": "vin",
+            "year": "year",
+            "make": "make",
+            "model": "model",
+            "variant": "variant",
+            "body_type": "body_type",
+            "colour": "colour",
+            "odometer_km": "odometer_km",
+            "transmission": "transmission",
+            "fuel_type": "fuel_type",
+            "keys_count": "keys_count",
+            "service_books": "service_books",
+            "ppsr_clear": "ppsr_clear",
+            "exterior_grade": "exterior_grade",
+            "interior_grade": "interior_grade",
+            "mechanical_notes": "mechanical_notes",
+            "inspection_photo_url": "inspection_photo_url",
+            "reserve_cents": "reserve_cents",
+            "wholesale_valuation_cents": "wholesale_valuation_cents",
+            "buyers_premium_bps_snapshot": "buyers_premium_bps_snapshot",
+            "buyer_admin_fee_cents_snapshot": "buyer_admin_fee_cents_snapshot",
+            "vendor_commission_bps_snapshot": "vendor_commission_bps_snapshot",
+            "gst_percent_snapshot": "gst_percent_snapshot",
+            "status": "status",
+            "high_bid_cents": "high_bid_cents",
+            "high_bid_id": "high_bid_id",
+            "high_bidder_paddle": "high_bidder_paddle",
+            "high_bidder_name": "high_bidder_name",
+            "hammer_cents": "hammer_cents",
+            "buyers_premium_cents": "buyers_premium_cents",
+            "buyer_admin_fee_cents": "buyer_admin_fee_cents",
+            "total_buyer_payable_cents": "total_buyer_payable_cents",
+            "gst_cents": "gst_cents",
+            "vendor_commission_cents": "vendor_commission_cents",
+            "vendor_net_proceeds_cents": "vendor_net_proceeds_cents",
+            "paid_cents": "paid_cents",
+            "outstanding_cents": "outstanding_cents",
+            "invoice_reference": "invoice_reference",
+            "collection_authority_name": "collection_authority_name",
+            "collection_authority_ref": "collection_authority_ref",
+            "withdrawn_reason": "withdrawn_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-049 · Vehicle Auction Intake & Lot Release application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Lots",
+          "description": "Read-only reporting view bound to SQLite table \"lots\" in FL-049 · Vehicle Auction Intake & Lot Release. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lot_number",
+          "type": "short_text",
+          "label": "Lot Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "lot_order",
+          "type": "number",
+          "label": "Lot Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:auction-sessions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "vendor_id",
+          "type": "linked_record",
+          "label": "Vendor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vendors",
+            "displayFieldIds": [
+              "vendor_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rego_plate",
+          "type": "short_text",
+          "label": "Rego Plate",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "vin",
+          "type": "short_text",
+          "label": "Vin",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "year",
+          "type": "number",
+          "label": "Year",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "make",
+          "type": "short_text",
+          "label": "Make",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "model",
+          "type": "short_text",
+          "label": "Model",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "variant",
+          "type": "short_text",
+          "label": "Variant",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "body_type",
+          "type": "short_text",
+          "label": "Body Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "colour",
+          "type": "short_text",
+          "label": "Colour",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "odometer_km",
+          "type": "number",
+          "label": "Odometer Km",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transmission",
+          "type": "short_text",
+          "label": "Transmission",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fuel_type",
+          "type": "short_text",
+          "label": "Fuel Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "keys_count",
+          "type": "number",
+          "label": "Keys Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_books",
+          "type": "number",
+          "label": "Service Books",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ppsr_clear",
+          "type": "number",
+          "label": "Ppsr Clear",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exterior_grade",
+          "type": "short_text",
+          "label": "Exterior Grade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "interior_grade",
+          "type": "short_text",
+          "label": "Interior Grade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mechanical_notes",
+          "type": "long_text",
+          "label": "Mechanical Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspection_photo_url",
+          "type": "url",
+          "label": "Inspection Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reserve_cents",
+          "type": "number",
+          "label": "Reserve (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wholesale_valuation_cents",
+          "type": "number",
+          "label": "Wholesale Valuation (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "buyers_premium_bps_snapshot",
+          "type": "number",
+          "label": "Buyers Premium Bps Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "buyer_admin_fee_cents_snapshot",
+          "type": "number",
+          "label": "Buyer Admin Fee (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vendor_commission_bps_snapshot",
+          "type": "number",
+          "label": "Vendor Commission Bps Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_percent_snapshot",
+          "type": "number",
+          "label": "GST Percent Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "high_bid_cents",
+          "type": "number",
+          "label": "High Bid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "high_bid_id",
+          "type": "short_text",
+          "label": "High Bid",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "high_bidder_paddle",
+          "type": "short_text",
+          "label": "High Bidder Paddle",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "high_bidder_name",
+          "type": "short_text",
+          "label": "High Bidder Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hammer_cents",
+          "type": "number",
+          "label": "Hammer (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "buyers_premium_cents",
+          "type": "number",
+          "label": "Buyers Premium (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "buyer_admin_fee_cents",
+          "type": "number",
+          "label": "Buyer Admin Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_buyer_payable_cents",
+          "type": "number",
+          "label": "Total Buyer Payable (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vendor_commission_cents",
+          "type": "number",
+          "label": "Vendor Commission (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vendor_net_proceeds_cents",
+          "type": "number",
+          "label": "Vendor Net Proceeds (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outstanding_cents",
+          "type": "number",
+          "label": "Outstanding (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_reference",
+          "type": "short_text",
+          "label": "Invoice Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collection_authority_name",
+          "type": "short_text",
+          "label": "Collection Authority Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collection_authority_ref",
+          "type": "short_text",
+          "label": "Collection Authority Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "withdrawn_reason",
+          "type": "long_text",
+          "label": "Withdrawn Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Lots",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:lots",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Lots by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:lots",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Lots",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:lots",
+                "titleField": "lot_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bids",
+      "title": "Bids",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bids\" in FL-049 · Vehicle Auction Intake & Lot Release.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bids",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-049-vehicle-auction-intake-app",
+          "table": "bids",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "lot_id": "lot_id",
+            "owner_user_id": "owner_user_id",
+            "bid_sequence": "bid_sequence",
+            "bidder_paddle": "bidder_paddle",
+            "bidder_name": "bidder_name",
+            "bidder_phone": "bidder_phone",
+            "amount_cents": "amount_cents",
+            "channel": "channel",
+            "is_winning": "is_winning",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-049 · Vehicle Auction Intake & Lot Release application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bids",
+          "description": "Read-only reporting view bound to SQLite table \"bids\" in FL-049 · Vehicle Auction Intake & Lot Release. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lot_id",
+          "type": "linked_record",
+          "label": "Lot",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:lots",
+            "displayFieldIds": [
+              "lot_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bid_sequence",
+          "type": "number",
+          "label": "Bid Sequence",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bidder_paddle",
+          "type": "short_text",
+          "label": "Bidder Paddle",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bidder_name",
+          "type": "short_text",
+          "label": "Bidder Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bidder_phone",
+          "type": "phone",
+          "label": "Bidder Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "channel",
+          "type": "short_text",
+          "label": "Channel",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_winning",
+          "type": "number",
+          "label": "Is Winning",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bids",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bids",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bids",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bids",
+                "titleField": "bid_sequence",
+                "limit": 10,
+                "subtitleField": "bidder_paddle"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "approvals",
+      "title": "Approvals",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-049 · Vehicle Auction Intake & Lot Release.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Approvals",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-049-vehicle-auction-intake-app",
+          "table": "approvals",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "lot_id": "lot_id",
+            "bid_id": "bid_id",
+            "vendor_id": "vendor_id",
+            "owner_user_id": "owner_user_id",
+            "bid_cents": "bid_cents",
+            "reserve_cents": "reserve_cents",
+            "shortfall_cents": "shortfall_cents",
+            "status": "status",
+            "requested_by": "requested_by",
+            "requested_at": "requested_at",
+            "decided_by": "decided_by",
+            "decided_by_name": "decided_by_name",
+            "decided_at": "decided_at",
+            "decision_note": "decision_note"
+          },
+          "createdAtColumn": null,
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-049 · Vehicle Auction Intake & Lot Release application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Approvals",
+          "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-049 · Vehicle Auction Intake & Lot Release. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lot_id",
+          "type": "linked_record",
+          "label": "Lot",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:lots",
+            "displayFieldIds": [
+              "lot_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "bid_id",
+          "type": "linked_record",
+          "label": "Bid",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bids",
+            "displayFieldIds": [
+              "bid_sequence",
+              "bidder_paddle"
+            ]
+          }
+        },
+        {
+          "id": "vendor_id",
+          "type": "linked_record",
+          "label": "Vendor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vendors",
+            "displayFieldIds": [
+              "vendor_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bid_cents",
+          "type": "number",
+          "label": "Bid (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reserve_cents",
+          "type": "number",
+          "label": "Reserve (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shortfall_cents",
+          "type": "number",
+          "label": "Shortfall (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requested_by",
+          "type": "short_text",
+          "label": "Requested By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requested_at",
+          "type": "short_text",
+          "label": "Requested At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "decided_by",
+          "type": "short_text",
+          "label": "Decided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_by_name",
+          "type": "short_text",
+          "label": "Decided By Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_at",
+          "type": "short_text",
+          "label": "Decided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_note",
+          "type": "short_text",
+          "label": "Decision Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Approvals",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Approvals by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Approvals",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:approvals",
+                "titleField": "requested_at",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "settlements",
+      "title": "Settlements",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"settlements\" in FL-049 · Vehicle Auction Intake & Lot Release.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Settlements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-049-vehicle-auction-intake-app",
+          "table": "settlements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "lot_id": "lot_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "payer_name": "payer_name",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at",
+            "voided_by": "voided_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-049 · Vehicle Auction Intake & Lot Release application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Settlements",
+          "description": "Read-only reporting view bound to SQLite table \"settlements\" in FL-049 · Vehicle Auction Intake & Lot Release. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lot_id",
+          "type": "linked_record",
+          "label": "Lot",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:lots",
+            "displayFieldIds": [
+              "lot_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payer_name",
+          "type": "short_text",
+          "label": "Payer Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Settlements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:settlements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Settlements by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:settlements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Settlements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:settlements",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "passes",
+      "title": "Passes",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"passes\" in FL-049 · Vehicle Auction Intake & Lot Release.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Passes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-049-vehicle-auction-intake-app",
+          "table": "passes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "pass_number": "pass_number",
+            "lot_id": "lot_id",
+            "owner_user_id": "owner_user_id",
+            "release_date": "release_date",
+            "collector_name": "collector_name",
+            "collector_id_type": "collector_id_type",
+            "collector_id_ref": "collector_id_ref",
+            "carrier_rego": "carrier_rego",
+            "odometer_at_release_km": "odometer_at_release_km",
+            "keys_handed_over": "keys_handed_over",
+            "authority_verified": "authority_verified",
+            "settlement_verified": "settlement_verified",
+            "vendor_approval_verified": "vendor_approval_verified",
+            "issued_by": "issued_by",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-049 · Vehicle Auction Intake & Lot Release application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Passes",
+          "description": "Read-only reporting view bound to SQLite table \"passes\" in FL-049 · Vehicle Auction Intake & Lot Release. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pass_number",
+          "type": "short_text",
+          "label": "Pass Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "lot_id",
+          "type": "linked_record",
+          "label": "Lot",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:lots",
+            "displayFieldIds": [
+              "lot_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "release_date",
+          "type": "date",
+          "label": "Release Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "collector_name",
+          "type": "short_text",
+          "label": "Collector Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "collector_id_type",
+          "type": "short_text",
+          "label": "Collector Id Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collector_id_ref",
+          "type": "short_text",
+          "label": "Collector Id Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "carrier_rego",
+          "type": "short_text",
+          "label": "Carrier Rego",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "odometer_at_release_km",
+          "type": "number",
+          "label": "Odometer At Release Km",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "keys_handed_over",
+          "type": "number",
+          "label": "Keys Handed Over",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "authority_verified",
+          "type": "number",
+          "label": "Authority Verified",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "settlement_verified",
+          "type": "number",
+          "label": "Settlement Verified",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vendor_approval_verified",
+          "type": "number",
+          "label": "Vendor Approval Verified",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_by",
+          "type": "short_text",
+          "label": "Issued By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Passes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:passes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Passes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:passes",
+                "titleField": "pass_number",
+                "limit": 10,
+                "subtitleField": "release_date"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-049-vehicle-auction-intake-app",
+      "name": "FL-049 · Vehicle Auction Intake & Lot Release",
+      "description": "Australian motor auction house intake, numbered inspection sheets, reserve management, clerk bid capture, below-reserve vendor approval gate, manual settlement ledger, and verified collection gate pass release.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-049-vehicle-auction-intake-forms",
+      "name": "FL-049 · Vehicle Auction Intake & Lot Release Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-049 · Vehicle Auction Intake & Lot Release's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-049-vehicle-auction-intake-app",
+        "linkedSoftnAppId": "@packApp:fl-049-vehicle-auction-intake-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "auction-sessions",
+          "displayName": "Auction Sessions",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "vendors",
+          "displayName": "Vendors",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "lots",
+          "displayName": "Lots",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bids",
+          "displayName": "Bids",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "approvals",
+          "displayName": "Approvals",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "settlements",
+          "displayName": "Settlements",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "passes",
+          "displayName": "Passes",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_auction_sessions",
+          "kind": "chart",
+          "name": "Total Auction Sessions",
+          "spec": {
+            "formId": "@pack:auction-sessions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_auction_sessions",
+          "kind": "chart",
+          "name": "Auction Sessions by Status",
+          "spec": {
+            "formId": "@pack:auction-sessions",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_vendors",
+          "kind": "chart",
+          "name": "Total Vendors",
+          "spec": {
+            "formId": "@pack:vendors",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_vendors",
+          "kind": "chart",
+          "name": "Vendors by Status",
+          "spec": {
+            "formId": "@pack:vendors",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_lots",
+          "kind": "chart",
+          "name": "Total Lots",
+          "spec": {
+            "formId": "@pack:lots",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_bids",
+          "kind": "chart",
+          "name": "Total Bids",
+          "spec": {
+            "formId": "@pack:bids",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Auction Sessions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:auction-sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Auction Sessions by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:auction-sessions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Vendors",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:vendors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Vendors by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:vendors",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Lots",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:lots",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Bids",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:bids",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "auction-sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "auction-sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vendors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vendors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "lots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "lots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bids",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bids",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "settlements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "settlements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "passes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "passes",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "auction-sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "auction-sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vendors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vendors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "lots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "lots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bids",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bids",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "settlements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "settlements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "passes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "passes",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

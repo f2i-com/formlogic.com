@@ -11,11 +11,11 @@
     "rescue shelter",
     "foster carers"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-134-animal-rescue-foster.softn",
-  "softnArchiveSha256": "fbfc561b89293453c4d5c1af7bedb6e2e6d1b3459b515706ef37162663e1506d",
+  "softnArchiveSha256": "2ee507b5f51fa30495d8cb151d87774c62c8435ceff28417932782878210253d",
   "softnPackAppId": "fl-134-animal-rescue-foster-app",
   "formsPackAppId": "fl-134-animal-rescue-foster-forms",
   "priceCents": 0,

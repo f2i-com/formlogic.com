@@ -11,11 +11,11 @@
     "auction house",
     "vehicle consignment"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-049-vehicle-auction-intake.softn",
-  "softnArchiveSha256": "7aa03e0b9e264b78a0eae326067b4dd16c44bebbbdbb4f029624351a5684583e",
+  "softnArchiveSha256": "61c2e2a072d106225663129f4cac6b400f7c85c7431b347fdf8d744ab396203e",
   "softnPackAppId": "fl-049-vehicle-auction-intake-app",
   "formsPackAppId": "fl-049-vehicle-auction-intake-forms",
   "priceCents": 0,
