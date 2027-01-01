@@ -11,11 +11,11 @@
     "turnaround planning",
     "maintenance kits"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-120-industrial-shutdown-kitting.softn",
-  "softnArchiveSha256": "347e4a3713523ccfba68a3da3b2a9f370a4da4210cd9b641acfc5afa718c876c",
+  "softnArchiveSha256": "7dac66fe6681c7712aad17d745f1f6a57263129f6ca9a251a6bab91bbfb147cc",
   "softnPackAppId": "fl-120-industrial-shutdown-kitting-app",
   "formsPackAppId": "fl-120-industrial-shutdown-kitting-forms",
   "priceCents": 0,

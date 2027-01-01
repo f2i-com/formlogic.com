@@ -11,11 +11,11 @@
     "podcast studio",
     "show notes"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-204-podcast-production.softn",
-  "softnArchiveSha256": "1225086d502af863cccef3ad28b262a23318b0b7f704e6075d9c4de58d7df940",
+  "softnArchiveSha256": "ba8fbdf3ec2188718a2165aa526ced009f0ed5665c42deefaceb9d0e85e78c80",
   "softnPackAppId": "fl-204-podcast-production-app",
   "formsPackAppId": "fl-204-podcast-production-forms",
   "priceCents": 0,
