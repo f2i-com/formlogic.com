@@ -11,11 +11,11 @@
     "driving school",
     "learner lessons"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-162-driving-lesson-packages.softn",
-  "softnArchiveSha256": "7e632ac1509c580f4c584ee071491b2cea729b289e2a86bc9d55d17dbdf7918f",
+  "softnArchiveSha256": "6ed07634fb9b3adcc7f7600ad2d68a7411a10eeec71bbde1402d6ec754d9b5ca",
   "softnPackAppId": "fl-162-driving-lesson-packages-app",
   "formsPackAppId": "fl-162-driving-lesson-packages-forms",
   "priceCents": 0,

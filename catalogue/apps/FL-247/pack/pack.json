@@ -16,11 +16,11 @@
     "repairs",
     "inspections"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-247-customer-warranty-returns.softn",
-  "softnArchiveSha256": "fac76a68b12d2742b9632ccbd855fcbce48fe8bca84b602828db01b04962372a",
+  "softnArchiveSha256": "9d124423c1f7b2c367ff17344561a9b90c9fcb07101e160dda955020810b7e06",
   "softnPackAppId": "fl-247-customer-warranty-returns-app",
   "formsPackAppId": "fl-247-customer-warranty-returns-forms",
   "priceCents": 0,

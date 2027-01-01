@@ -1,2215 +1,2215 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-162-driving-lesson-packages",
-        "name": "FL-162 · Driving Instructor Lesson Packages (SoftN + Reports)",
-        "description": "Driving instructor lesson package manager featuring a Daily Run List and Minutes Ledger screen, exact integer-minute deductions ensuring a 90-minute lesson deducts strictly 90 minutes from a five-hour package, pickup location scheduling with configurable travel buffers and dual-control vehicle non-overlap, shared learner practice notes, low-balance reorder alerts, manual payment tracking, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-162",
-            "FL-162",
-            "driving school",
-            "learner lessons",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "locations",
-            "title": "Locations",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"locations\" in FL-162 · Driving Instructor Lesson Packages.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Locations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-162-driving-lesson-packages-app",
-                    "table": "locations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "location_code": "location_code",
-                        "name": "name",
-                        "suburb": "suburb",
-                        "address_line": "address_line",
-                        "zone_label": "zone_label",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Locations",
-                    "description": "Read-only reporting view bound to SQLite table \"locations\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "location_code",
-                    "type": "short_text",
-                    "label": "Location Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "address_line",
-                    "type": "long_text",
-                    "label": "Address Line",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_label",
-                    "type": "short_text",
-                    "label": "Zone Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Locations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:locations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Locations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:locations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Locations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:locations",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "vehicles",
-            "title": "Vehicles",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in FL-162 · Driving Instructor Lesson Packages.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Vehicles",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-162-driving-lesson-packages-app",
-                    "table": "vehicles",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "vehicle_code": "vehicle_code",
-                        "name": "name",
-                        "registration": "registration",
-                        "transmission": "transmission",
-                        "instructor_name": "instructor_name",
-                        "dual_control": "dual_control",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Vehicles",
-                    "description": "Read-only reporting view bound to SQLite table \"vehicles\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_code",
-                    "type": "short_text",
-                    "label": "Vehicle Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "registration",
-                    "type": "short_text",
-                    "label": "Registration",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transmission",
-                    "type": "short_text",
-                    "label": "Transmission",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "instructor_name",
-                    "type": "short_text",
-                    "label": "Instructor Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dual_control",
-                    "type": "number",
-                    "label": "Dual Control",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Vehicles",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Vehicles by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Vehicles",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:vehicles",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "learners",
-            "title": "Learners",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"learners\" in FL-162 · Driving Instructor Lesson Packages.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Learners",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-162-driving-lesson-packages-app",
-                    "table": "learners",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "learner_code": "learner_code",
-                        "full_name": "full_name",
-                        "licence_number": "licence_number",
-                        "transmission_pref": "transmission_pref",
-                        "test_ready_date": "test_ready_date",
-                        "default_location_id": "default_location_id",
-                        "owner_user_id": "owner_user_id",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "guardian_contact": "guardian_contact",
-                        "portfolio_url": "portfolio_url",
-                        "internal_learner_notes": "internal_learner_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Learners",
-                    "description": "Read-only reporting view bound to SQLite table \"learners\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "learner_code",
-                    "type": "short_text",
-                    "label": "Learner Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "licence_number",
-                    "type": "short_text",
-                    "label": "Licence Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transmission_pref",
-                    "type": "short_text",
-                    "label": "Transmission Pref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "test_ready_date",
-                    "type": "date",
-                    "label": "Test Ready Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_location_id",
-                    "type": "short_text",
-                    "label": "Default Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guardian_contact",
-                    "type": "short_text",
-                    "label": "Guardian Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "portfolio_url",
-                    "type": "url",
-                    "label": "Portfolio URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_learner_notes",
-                    "type": "long_text",
-                    "label": "Internal Learner Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Learners",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:learners",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Learners by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:learners",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Learners",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:learners",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "packages",
-            "title": "Packages",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"packages\" in FL-162 · Driving Instructor Lesson Packages.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Packages",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-162-driving-lesson-packages-app",
-                    "table": "packages",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "package_code": "package_code",
-                        "learner_id": "learner_id",
-                        "owner_user_id": "owner_user_id",
-                        "title": "title",
-                        "purchased_minutes": "purchased_minutes",
-                        "used_minutes": "used_minutes",
-                        "reserved_minutes": "reserved_minutes",
-                        "purchase_date": "purchase_date",
-                        "expiry_date": "expiry_date",
-                        "price_cents": "price_cents",
-                        "status": "status",
-                        "cancel_reason": "cancel_reason",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Packages",
-                    "description": "Read-only reporting view bound to SQLite table \"packages\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "package_code",
-                    "type": "short_text",
-                    "label": "Package Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "learner_id",
-                    "type": "linked_record",
-                    "label": "Learner",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:learners",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "purchased_minutes",
-                    "type": "number",
-                    "label": "Purchased Minutes",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "used_minutes",
-                    "type": "number",
-                    "label": "Used Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reserved_minutes",
-                    "type": "number",
-                    "label": "Reserved Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "purchase_date",
-                    "type": "date",
-                    "label": "Purchase Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "expiry_date",
-                    "type": "date",
-                    "label": "Expiry Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "price_cents",
-                    "type": "number",
-                    "label": "Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Packages",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:packages",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Packages by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:packages",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Packages",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:packages",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "lessons",
-            "title": "Lessons",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"lessons\" in FL-162 · Driving Instructor Lesson Packages.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Lessons",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-162-driving-lesson-packages-app",
-                    "table": "lessons",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "lesson_code": "lesson_code",
-                        "learner_id": "learner_id",
-                        "package_id": "package_id",
-                        "vehicle_id": "vehicle_id",
-                        "pickup_location_id": "pickup_location_id",
-                        "dropoff_location_id": "dropoff_location_id",
-                        "owner_user_id": "owner_user_id",
-                        "lesson_date": "lesson_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "planned_minutes": "planned_minutes",
-                        "actual_minutes": "actual_minutes",
-                        "travel_buffer_minutes": "travel_buffer_minutes",
-                        "distance_tenths": "distance_tenths",
-                        "status": "status",
-                        "cancel_reason": "cancel_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Lessons",
-                    "description": "Read-only reporting view bound to SQLite table \"lessons\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lesson_code",
-                    "type": "short_text",
-                    "label": "Lesson Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "learner_id",
-                    "type": "linked_record",
-                    "label": "Learner",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:learners",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "package_id",
-                    "type": "linked_record",
-                    "label": "Package",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:packages",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "pickup_location_id",
-                    "type": "short_text",
-                    "label": "Pickup Location",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "dropoff_location_id",
-                    "type": "short_text",
-                    "label": "Dropoff Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lesson_date",
-                    "type": "date",
-                    "label": "Lesson Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "planned_minutes",
-                    "type": "number",
-                    "label": "Planned Minutes",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "actual_minutes",
-                    "type": "number",
-                    "label": "Actual Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "travel_buffer_minutes",
-                    "type": "number",
-                    "label": "Travel Buffer Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "distance_tenths",
-                    "type": "number",
-                    "label": "Distance Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Lessons",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:lessons",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Lessons by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:lessons",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Lessons",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:lessons",
-                                "titleField": "lesson_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "entries",
-            "title": "Entries",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"entries\" in FL-162 · Driving Instructor Lesson Packages.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Entries",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-162-driving-lesson-packages-app",
-                    "table": "entries",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "entry_code": "entry_code",
-                        "package_id": "package_id",
-                        "learner_id": "learner_id",
-                        "lesson_id": "lesson_id",
-                        "owner_user_id": "owner_user_id",
-                        "entry_date": "entry_date",
-                        "entry_type": "entry_type",
-                        "minutes_delta": "minutes_delta",
-                        "balance_after_minutes": "balance_after_minutes",
-                        "reason": "reason",
-                        "recorded_by": "recorded_by",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Entries",
-                    "description": "Read-only reporting view bound to SQLite table \"entries\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_code",
-                    "type": "short_text",
-                    "label": "Entry Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "package_id",
-                    "type": "linked_record",
-                    "label": "Package",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:packages",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "learner_id",
-                    "type": "linked_record",
-                    "label": "Learner",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:learners",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "lesson_id",
-                    "type": "linked_record",
-                    "label": "Lesson",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:lessons",
-                        "displayFieldIds": [
-                            "lesson_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_date",
-                    "type": "date",
-                    "label": "Entry Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_type",
-                    "type": "short_text",
-                    "label": "Entry Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "minutes_delta",
-                    "type": "number",
-                    "label": "Minutes Delta",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "balance_after_minutes",
-                    "type": "number",
-                    "label": "Balance After Minutes",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Entries",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:entries",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Entries by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:entries",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Entries",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:entries",
-                                "titleField": "entry_date",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "notes",
-            "title": "Notes",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"notes\" in FL-162 · Driving Instructor Lesson Packages.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Notes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-162-driving-lesson-packages-app",
-                    "table": "notes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "note_code": "note_code",
-                        "learner_id": "learner_id",
-                        "lesson_id": "lesson_id",
-                        "owner_user_id": "owner_user_id",
-                        "note_date": "note_date",
-                        "skill_area": "skill_area",
-                        "readiness_rating": "readiness_rating",
-                        "shared_note": "shared_note",
-                        "instructor_private_note": "instructor_private_note",
-                        "recorded_by": "recorded_by",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Notes",
-                    "description": "Read-only reporting view bound to SQLite table \"notes\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "note_code",
-                    "type": "short_text",
-                    "label": "Note Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "learner_id",
-                    "type": "linked_record",
-                    "label": "Learner",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:learners",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "lesson_id",
-                    "type": "linked_record",
-                    "label": "Lesson",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:lessons",
-                        "displayFieldIds": [
-                            "lesson_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "note_date",
-                    "type": "date",
-                    "label": "Note Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "skill_area",
-                    "type": "short_text",
-                    "label": "Skill Area",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "readiness_rating",
-                    "type": "number",
-                    "label": "Readiness Rating",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shared_note",
-                    "type": "short_text",
-                    "label": "Shared Note",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "instructor_private_note",
-                    "type": "short_text",
-                    "label": "Instructor Private Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Notes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:notes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Notes by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:notes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Notes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:notes",
-                                "titleField": "note_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-162 · Driving Instructor Lesson Packages.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-162-driving-lesson-packages-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payment_code": "payment_code",
-                        "learner_id": "learner_id",
-                        "package_id": "package_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_code",
-                    "type": "short_text",
-                    "label": "Payment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "learner_id",
-                    "type": "linked_record",
-                    "label": "Learner",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:learners",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "package_id",
-                    "type": "linked_record",
-                    "label": "Package",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:packages",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "payment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-162-driving-lesson-packages-app",
-            "name": "FL-162 · Driving Instructor Lesson Packages",
-            "description": "Driving instructor lesson package manager featuring a Daily Run List and Minutes Ledger screen, exact integer-minute deductions ensuring a 90-minute lesson deducts strictly 90 minutes from a five-hour package, pickup location scheduling with configurable travel buffers and dual-control vehicle non-overlap, shared learner practice notes, low-balance reorder alerts, manual payment tracking, and formula-safe CSV exports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-162-driving-lesson-packages-forms",
-            "name": "FL-162 · Driving Instructor Lesson Packages Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-162 · Driving Instructor Lesson Packages's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-162-driving-lesson-packages-app",
-                "linkedSoftnAppId": "@packApp:fl-162-driving-lesson-packages-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "locations",
-                    "displayName": "Locations",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "vehicles",
-                    "displayName": "Vehicles",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "learners",
-                    "displayName": "Learners",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "packages",
-                    "displayName": "Packages",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "lessons",
-                    "displayName": "Lessons",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "entries",
-                    "displayName": "Entries",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "notes",
-                    "displayName": "Notes",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_locations",
-                    "kind": "chart",
-                    "name": "Total Locations",
-                    "spec": {
-                        "formId": "@pack:locations",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_locations",
-                    "kind": "chart",
-                    "name": "Locations by Status",
-                    "spec": {
-                        "formId": "@pack:locations",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_vehicles",
-                    "kind": "chart",
-                    "name": "Total Vehicles",
-                    "spec": {
-                        "formId": "@pack:vehicles",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_vehicles",
-                    "kind": "chart",
-                    "name": "Vehicles by Status",
-                    "spec": {
-                        "formId": "@pack:vehicles",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_learners",
-                    "kind": "chart",
-                    "name": "Total Learners",
-                    "spec": {
-                        "formId": "@pack:learners",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_packages",
-                    "kind": "chart",
-                    "name": "Total Packages",
-                    "spec": {
-                        "formId": "@pack:packages",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Locations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:locations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Locations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:locations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Vehicles",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Vehicles by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Learners",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:learners",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Packages",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:packages",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "locations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "locations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "learners",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "learners",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "packages",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "packages",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "lessons",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "lessons",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "entries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "entries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "locations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "locations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "learners",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "learners",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "packages",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "packages",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "lessons",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "lessons",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "entries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "entries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-162-driving-lesson-packages",
+    "name": "FL-162 · Driving Instructor Lesson Packages (SoftN + Reports)",
+    "description": "Driving instructor lesson package manager featuring a Daily Run List and Minutes Ledger screen, exact integer-minute deductions ensuring a 90-minute lesson deducts strictly 90 minutes from a five-hour package, pickup location scheduling with configurable travel buffers and dual-control vehicle non-overlap, shared learner practice notes, low-balance reorder alerts, manual payment tracking, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-162",
+      "FL-162",
+      "driving school",
+      "learner lessons",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "locations",
+      "title": "Locations",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"locations\" in FL-162 · Driving Instructor Lesson Packages.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Locations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-162-driving-lesson-packages-app",
+          "table": "locations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "location_code": "location_code",
+            "name": "name",
+            "suburb": "suburb",
+            "address_line": "address_line",
+            "zone_label": "zone_label",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Locations",
+          "description": "Read-only reporting view bound to SQLite table \"locations\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location_code",
+          "type": "short_text",
+          "label": "Location Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "address_line",
+          "type": "long_text",
+          "label": "Address Line",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "zone_label",
+          "type": "short_text",
+          "label": "Zone Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Locations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:locations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Locations by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:locations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Locations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:locations",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "vehicles",
+      "title": "Vehicles",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in FL-162 · Driving Instructor Lesson Packages.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Vehicles",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-162-driving-lesson-packages-app",
+          "table": "vehicles",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "vehicle_code": "vehicle_code",
+            "name": "name",
+            "registration": "registration",
+            "transmission": "transmission",
+            "instructor_name": "instructor_name",
+            "dual_control": "dual_control",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Vehicles",
+          "description": "Read-only reporting view bound to SQLite table \"vehicles\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_code",
+          "type": "short_text",
+          "label": "Vehicle Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "registration",
+          "type": "short_text",
+          "label": "Registration",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transmission",
+          "type": "short_text",
+          "label": "Transmission",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "instructor_name",
+          "type": "short_text",
+          "label": "Instructor Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dual_control",
+          "type": "number",
+          "label": "Dual Control",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Vehicles by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:vehicles",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "learners",
+      "title": "Learners",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"learners\" in FL-162 · Driving Instructor Lesson Packages.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Learners",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-162-driving-lesson-packages-app",
+          "table": "learners",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "learner_code": "learner_code",
+            "full_name": "full_name",
+            "licence_number": "licence_number",
+            "transmission_pref": "transmission_pref",
+            "test_ready_date": "test_ready_date",
+            "default_location_id": "default_location_id",
+            "owner_user_id": "owner_user_id",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "guardian_contact": "guardian_contact",
+            "portfolio_url": "portfolio_url",
+            "internal_learner_notes": "internal_learner_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Learners",
+          "description": "Read-only reporting view bound to SQLite table \"learners\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "learner_code",
+          "type": "short_text",
+          "label": "Learner Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "licence_number",
+          "type": "short_text",
+          "label": "Licence Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transmission_pref",
+          "type": "short_text",
+          "label": "Transmission Pref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "test_ready_date",
+          "type": "date",
+          "label": "Test Ready Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_location_id",
+          "type": "short_text",
+          "label": "Default Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guardian_contact",
+          "type": "short_text",
+          "label": "Guardian Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "portfolio_url",
+          "type": "url",
+          "label": "Portfolio URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_learner_notes",
+          "type": "long_text",
+          "label": "Internal Learner Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Learners",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:learners",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Learners by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:learners",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Learners",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:learners",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "packages",
+      "title": "Packages",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"packages\" in FL-162 · Driving Instructor Lesson Packages.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Packages",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-162-driving-lesson-packages-app",
+          "table": "packages",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "package_code": "package_code",
+            "learner_id": "learner_id",
+            "owner_user_id": "owner_user_id",
+            "title": "title",
+            "purchased_minutes": "purchased_minutes",
+            "used_minutes": "used_minutes",
+            "reserved_minutes": "reserved_minutes",
+            "purchase_date": "purchase_date",
+            "expiry_date": "expiry_date",
+            "price_cents": "price_cents",
+            "status": "status",
+            "cancel_reason": "cancel_reason",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Packages",
+          "description": "Read-only reporting view bound to SQLite table \"packages\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "package_code",
+          "type": "short_text",
+          "label": "Package Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "learner_id",
+          "type": "linked_record",
+          "label": "Learner",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:learners",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "purchased_minutes",
+          "type": "number",
+          "label": "Purchased Minutes",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "used_minutes",
+          "type": "number",
+          "label": "Used Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reserved_minutes",
+          "type": "number",
+          "label": "Reserved Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "purchase_date",
+          "type": "date",
+          "label": "Purchase Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expiry_date",
+          "type": "date",
+          "label": "Expiry Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "price_cents",
+          "type": "number",
+          "label": "Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Packages",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Packages by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Packages",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:packages",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "lessons",
+      "title": "Lessons",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"lessons\" in FL-162 · Driving Instructor Lesson Packages.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Lessons",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-162-driving-lesson-packages-app",
+          "table": "lessons",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "lesson_code": "lesson_code",
+            "learner_id": "learner_id",
+            "package_id": "package_id",
+            "vehicle_id": "vehicle_id",
+            "pickup_location_id": "pickup_location_id",
+            "dropoff_location_id": "dropoff_location_id",
+            "owner_user_id": "owner_user_id",
+            "lesson_date": "lesson_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "planned_minutes": "planned_minutes",
+            "actual_minutes": "actual_minutes",
+            "travel_buffer_minutes": "travel_buffer_minutes",
+            "distance_tenths": "distance_tenths",
+            "status": "status",
+            "cancel_reason": "cancel_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Lessons",
+          "description": "Read-only reporting view bound to SQLite table \"lessons\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lesson_code",
+          "type": "short_text",
+          "label": "Lesson Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "learner_id",
+          "type": "linked_record",
+          "label": "Learner",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:learners",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "package_id",
+          "type": "linked_record",
+          "label": "Package",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:packages",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "pickup_location_id",
+          "type": "short_text",
+          "label": "Pickup Location",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "dropoff_location_id",
+          "type": "short_text",
+          "label": "Dropoff Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lesson_date",
+          "type": "date",
+          "label": "Lesson Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "planned_minutes",
+          "type": "number",
+          "label": "Planned Minutes",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "actual_minutes",
+          "type": "number",
+          "label": "Actual Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "travel_buffer_minutes",
+          "type": "number",
+          "label": "Travel Buffer Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "distance_tenths",
+          "type": "number",
+          "label": "Distance Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Lessons",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:lessons",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Lessons by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:lessons",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Lessons",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:lessons",
+                "titleField": "lesson_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "entries",
+      "title": "Entries",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"entries\" in FL-162 · Driving Instructor Lesson Packages.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Entries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-162-driving-lesson-packages-app",
+          "table": "entries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "entry_code": "entry_code",
+            "package_id": "package_id",
+            "learner_id": "learner_id",
+            "lesson_id": "lesson_id",
+            "owner_user_id": "owner_user_id",
+            "entry_date": "entry_date",
+            "entry_type": "entry_type",
+            "minutes_delta": "minutes_delta",
+            "balance_after_minutes": "balance_after_minutes",
+            "reason": "reason",
+            "recorded_by": "recorded_by",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Entries",
+          "description": "Read-only reporting view bound to SQLite table \"entries\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entry_code",
+          "type": "short_text",
+          "label": "Entry Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "package_id",
+          "type": "linked_record",
+          "label": "Package",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:packages",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "learner_id",
+          "type": "linked_record",
+          "label": "Learner",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:learners",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "lesson_id",
+          "type": "linked_record",
+          "label": "Lesson",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:lessons",
+            "displayFieldIds": [
+              "lesson_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entry_date",
+          "type": "date",
+          "label": "Entry Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "entry_type",
+          "type": "short_text",
+          "label": "Entry Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "minutes_delta",
+          "type": "number",
+          "label": "Minutes Delta",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "balance_after_minutes",
+          "type": "number",
+          "label": "Balance After Minutes",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Entries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:entries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Entries by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:entries",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Entries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:entries",
+                "titleField": "entry_date",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "notes",
+      "title": "Notes",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"notes\" in FL-162 · Driving Instructor Lesson Packages.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Notes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-162-driving-lesson-packages-app",
+          "table": "notes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "note_code": "note_code",
+            "learner_id": "learner_id",
+            "lesson_id": "lesson_id",
+            "owner_user_id": "owner_user_id",
+            "note_date": "note_date",
+            "skill_area": "skill_area",
+            "readiness_rating": "readiness_rating",
+            "shared_note": "shared_note",
+            "instructor_private_note": "instructor_private_note",
+            "recorded_by": "recorded_by",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Notes",
+          "description": "Read-only reporting view bound to SQLite table \"notes\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "note_code",
+          "type": "short_text",
+          "label": "Note Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "learner_id",
+          "type": "linked_record",
+          "label": "Learner",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:learners",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "lesson_id",
+          "type": "linked_record",
+          "label": "Lesson",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:lessons",
+            "displayFieldIds": [
+              "lesson_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "note_date",
+          "type": "date",
+          "label": "Note Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "skill_area",
+          "type": "short_text",
+          "label": "Skill Area",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "readiness_rating",
+          "type": "number",
+          "label": "Readiness Rating",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shared_note",
+          "type": "short_text",
+          "label": "Shared Note",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "instructor_private_note",
+          "type": "short_text",
+          "label": "Instructor Private Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Notes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:notes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Notes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:notes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Notes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:notes",
+                "titleField": "note_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-162 · Driving Instructor Lesson Packages.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-162-driving-lesson-packages-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payment_code": "payment_code",
+            "learner_id": "learner_id",
+            "package_id": "package_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-162 · Driving Instructor Lesson Packages application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-162 · Driving Instructor Lesson Packages. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_code",
+          "type": "short_text",
+          "label": "Payment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "learner_id",
+          "type": "linked_record",
+          "label": "Learner",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:learners",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "package_id",
+          "type": "linked_record",
+          "label": "Package",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:packages",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "payment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-162-driving-lesson-packages-app",
+      "name": "FL-162 · Driving Instructor Lesson Packages",
+      "description": "Driving instructor lesson package manager featuring a Daily Run List and Minutes Ledger screen, exact integer-minute deductions ensuring a 90-minute lesson deducts strictly 90 minutes from a five-hour package, pickup location scheduling with configurable travel buffers and dual-control vehicle non-overlap, shared learner practice notes, low-balance reorder alerts, manual payment tracking, and formula-safe CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-162-driving-lesson-packages-forms",
+      "name": "FL-162 · Driving Instructor Lesson Packages Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-162 · Driving Instructor Lesson Packages's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-162-driving-lesson-packages-app",
+        "linkedSoftnAppId": "@packApp:fl-162-driving-lesson-packages-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "locations",
+          "displayName": "Locations",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "vehicles",
+          "displayName": "Vehicles",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "learners",
+          "displayName": "Learners",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "packages",
+          "displayName": "Packages",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "lessons",
+          "displayName": "Lessons",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "entries",
+          "displayName": "Entries",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "notes",
+          "displayName": "Notes",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_locations",
+          "kind": "chart",
+          "name": "Total Locations",
+          "spec": {
+            "formId": "@pack:locations",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_locations",
+          "kind": "chart",
+          "name": "Locations by Status",
+          "spec": {
+            "formId": "@pack:locations",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_vehicles",
+          "kind": "chart",
+          "name": "Total Vehicles",
+          "spec": {
+            "formId": "@pack:vehicles",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_vehicles",
+          "kind": "chart",
+          "name": "Vehicles by Status",
+          "spec": {
+            "formId": "@pack:vehicles",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_learners",
+          "kind": "chart",
+          "name": "Total Learners",
+          "spec": {
+            "formId": "@pack:learners",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_packages",
+          "kind": "chart",
+          "name": "Total Packages",
+          "spec": {
+            "formId": "@pack:packages",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Locations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:locations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Locations by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:locations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Vehicles",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Vehicles by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Learners",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:learners",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Packages",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "locations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "locations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "learners",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "learners",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "lessons",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "lessons",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "locations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "locations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "learners",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "learners",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "lessons",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "lessons",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -1,2227 +1,2227 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-079-food-truck-pitch-prep",
-        "name": "FL-079 · Food Truck Pitch & Prep Planning (SoftN + Reports)",
-        "description": "Plan food truck trading locations, forecast covers into prep-sheet ingredient quantities, track actual sales and leftover stock transfers, and keep margins strictly separate across multiple pitches on the same day. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-079",
-            "FL-079",
-            "mobile catering",
-            "food van",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "trucks",
-            "title": "Trucks",
-            "icon": "Truck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"trucks\" in FL-079 · Food Truck Pitch & Prep Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Trucks",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
-                    "table": "trucks",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "truck_code": "truck_code",
-                        "truck_name": "truck_name",
-                        "rego_plate": "rego_plate",
-                        "max_covers_per_shift": "max_covers_per_shift",
-                        "generator_kva": "generator_kva",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Trucks",
-                    "description": "Read-only reporting view bound to SQLite table \"trucks\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "truck_code",
-                    "type": "short_text",
-                    "label": "Truck Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "truck_name",
-                    "type": "short_text",
-                    "label": "Truck Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "rego_plate",
-                    "type": "short_text",
-                    "label": "Rego Plate",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_covers_per_shift",
-                    "type": "number",
-                    "label": "Max Covers Per Shift",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "generator_kva",
-                    "type": "short_text",
-                    "label": "Generator Kva",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Trucks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:trucks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Trucks by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:trucks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Trucks",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:trucks",
-                                "titleField": "truck_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "pitches",
-            "title": "Pitches",
-            "icon": "Truck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"pitches\" in FL-079 · Food Truck Pitch & Prep Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Pitches",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
-                    "table": "pitches",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "pitch_code": "pitch_code",
-                        "pitch_name": "pitch_name",
-                        "suburb": "suburb",
-                        "address": "address",
-                        "organiser_name": "organiser_name",
-                        "organiser_email": "organiser_email",
-                        "organiser_phone": "organiser_phone",
-                        "default_pitch_fee_cents": "default_pitch_fee_cents",
-                        "default_travel_km": "default_travel_km",
-                        "default_travel_cost_cents": "default_travel_cost_cents",
-                        "power_available": "power_available",
-                        "council_permit_ref": "council_permit_ref",
-                        "owner_user_id": "owner_user_id",
-                        "internal_site_notes": "internal_site_notes",
-                        "status": "status",
-                        "site_map_url": "site_map_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Pitches",
-                    "description": "Read-only reporting view bound to SQLite table \"pitches\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pitch_code",
-                    "type": "short_text",
-                    "label": "Pitch Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pitch_name",
-                    "type": "short_text",
-                    "label": "Pitch Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "address",
-                    "type": "long_text",
-                    "label": "Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "organiser_name",
-                    "type": "short_text",
-                    "label": "Organiser Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "organiser_email",
-                    "type": "email",
-                    "label": "Organiser Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "organiser_phone",
-                    "type": "phone",
-                    "label": "Organiser Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_pitch_fee_cents",
-                    "type": "number",
-                    "label": "Default Pitch Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_travel_km",
-                    "type": "number",
-                    "label": "Default Travel Km",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_travel_cost_cents",
-                    "type": "number",
-                    "label": "Default Travel Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "power_available",
-                    "type": "number",
-                    "label": "Power Available",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "council_permit_ref",
-                    "type": "short_text",
-                    "label": "Council Permit Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_site_notes",
-                    "type": "long_text",
-                    "label": "Internal Site Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_map_url",
-                    "type": "url",
-                    "label": "Site Map URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Pitches",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:pitches",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Pitches by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:pitches",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Pitches",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:pitches",
-                                "titleField": "pitch_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "menu-items",
-            "title": "Menu Items",
-            "icon": "Truck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"menu_items\" in FL-079 · Food Truck Pitch & Prep Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Menu Items",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
-                    "table": "menu_items",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "sku": "sku",
-                        "item_name": "item_name",
-                        "category": "category",
-                        "unit_price_cents": "unit_price_cents",
-                        "unit_cogs_cents": "unit_cogs_cents",
-                        "gst_taxable": "gst_taxable",
-                        "allergens": "allergens",
-                        "internal_prep_notes": "internal_prep_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Menu Items",
-                    "description": "Read-only reporting view bound to SQLite table \"menu_items\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sku",
-                    "type": "short_text",
-                    "label": "SKU",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "item_name",
-                    "type": "short_text",
-                    "label": "Item Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_cents",
-                    "type": "number",
-                    "label": "Unit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_cogs_cents",
-                    "type": "number",
-                    "label": "Unit Cogs (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_taxable",
-                    "type": "number",
-                    "label": "GST Taxable",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "allergens",
-                    "type": "short_text",
-                    "label": "Allergens",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_prep_notes",
-                    "type": "long_text",
-                    "label": "Internal Prep Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Menu Items",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:menu-items",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Menu Items by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:menu-items",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Menu Items",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:menu-items",
-                                "titleField": "sku",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "recipes",
-            "title": "Recipes",
-            "icon": "Truck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"recipes\" in FL-079 · Food Truck Pitch & Prep Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Recipes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
-                    "table": "recipes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "menu_item_id": "menu_item_id",
-                        "ingredient_name": "ingredient_name",
-                        "grams_per_portion": "grams_per_portion",
-                        "storage_zone": "storage_zone",
-                        "prep_step": "prep_step"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Recipes",
-                    "description": "Read-only reporting view bound to SQLite table \"recipes\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "menu_item_id",
-                    "type": "linked_record",
-                    "label": "Menu Item",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:menu-items",
-                        "displayFieldIds": [
-                            "sku",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "ingredient_name",
-                    "type": "short_text",
-                    "label": "Ingredient Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "grams_per_portion",
-                    "type": "number",
-                    "label": "Grams Per Portion",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "storage_zone",
-                    "type": "short_text",
-                    "label": "Storage Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "prep_step",
-                    "type": "short_text",
-                    "label": "Prep Step",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Recipes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:recipes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Recipes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:recipes",
-                                "titleField": "ingredient_name",
-                                "limit": 10,
-                                "subtitleField": "grams_per_portion"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "shifts",
-            "title": "Shifts",
-            "icon": "Truck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"shifts\" in FL-079 · Food Truck Pitch & Prep Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Shifts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
-                    "table": "shifts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "shift_ref": "shift_ref",
-                        "truck_id": "truck_id",
-                        "pitch_id": "pitch_id",
-                        "owner_user_id": "owner_user_id",
-                        "service_date": "service_date",
-                        "shift_label": "shift_label",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "expected_covers": "expected_covers",
-                        "pitch_fee_cents": "pitch_fee_cents",
-                        "travel_cost_cents": "travel_cost_cents",
-                        "crew_labour_cents": "crew_labour_cents",
-                        "gst_percent_snapshot": "gst_percent_snapshot",
-                        "status": "status",
-                        "fridge_temp_c": "fridge_temp_c",
-                        "hot_hold_temp_c": "hot_hold_temp_c",
-                        "crew_notes": "crew_notes",
-                        "internal_owner_notes": "internal_owner_notes",
-                        "permit_document_url": "permit_document_url",
-                        "invoice_ref": "invoice_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Shifts",
-                    "description": "Read-only reporting view bound to SQLite table \"shifts\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_ref",
-                    "type": "short_text",
-                    "label": "Shift Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "truck_id",
-                    "type": "linked_record",
-                    "label": "Truck",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:trucks",
-                        "displayFieldIds": [
-                            "truck_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "pitch_id",
-                    "type": "linked_record",
-                    "label": "Pitch",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:pitches",
-                        "displayFieldIds": [
-                            "pitch_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_date",
-                    "type": "date",
-                    "label": "Service Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_label",
-                    "type": "short_text",
-                    "label": "Shift Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "expected_covers",
-                    "type": "number",
-                    "label": "Expected Covers",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pitch_fee_cents",
-                    "type": "number",
-                    "label": "Pitch Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "travel_cost_cents",
-                    "type": "number",
-                    "label": "Travel Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "crew_labour_cents",
-                    "type": "number",
-                    "label": "Crew Labour (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_percent_snapshot",
-                    "type": "number",
-                    "label": "GST Percent Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fridge_temp_c",
-                    "type": "short_text",
-                    "label": "Fridge Temp C",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hot_hold_temp_c",
-                    "type": "short_text",
-                    "label": "Hot Hold Temp C",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "crew_notes",
-                    "type": "long_text",
-                    "label": "Crew Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_owner_notes",
-                    "type": "long_text",
-                    "label": "Internal Owner Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "permit_document_url",
-                    "type": "url",
-                    "label": "Permit Document URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invoice_ref",
-                    "type": "short_text",
-                    "label": "Invoice Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Shifts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:shifts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Shifts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:shifts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Shifts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:shifts",
-                                "titleField": "shift_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "forecasts",
-            "title": "Forecasts",
-            "icon": "Truck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"forecasts\" in FL-079 · Food Truck Pitch & Prep Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Forecasts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
-                    "table": "forecasts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "shift_id": "shift_id",
-                        "menu_item_id": "menu_item_id",
-                        "forecast_portions": "forecast_portions",
-                        "loaded_portions": "loaded_portions",
-                        "transferred_in_portions": "transferred_in_portions",
-                        "locked_unit_price_cents": "locked_unit_price_cents",
-                        "locked_unit_cogs_cents": "locked_unit_cogs_cents",
-                        "locked_gst_taxable": "locked_gst_taxable"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Forecasts",
-                    "description": "Read-only reporting view bound to SQLite table \"forecasts\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_id",
-                    "type": "linked_record",
-                    "label": "Shift",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:shifts",
-                        "displayFieldIds": [
-                            "shift_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "menu_item_id",
-                    "type": "linked_record",
-                    "label": "Menu Item",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:menu-items",
-                        "displayFieldIds": [
-                            "sku",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "forecast_portions",
-                    "type": "number",
-                    "label": "Forecast Portions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "loaded_portions",
-                    "type": "number",
-                    "label": "Loaded Portions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transferred_in_portions",
-                    "type": "number",
-                    "label": "Transferred In Portions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_unit_price_cents",
-                    "type": "number",
-                    "label": "Locked Unit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_unit_cogs_cents",
-                    "type": "number",
-                    "label": "Locked Unit Cogs (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_gst_taxable",
-                    "type": "number",
-                    "label": "Locked GST Taxable",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Forecasts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:forecasts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Forecasts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:forecasts",
-                                "titleField": "forecast_portions",
-                                "limit": 10,
-                                "subtitleField": "loaded_portions"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "sales",
-            "title": "Sales",
-            "icon": "Truck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sales\" in FL-079 · Food Truck Pitch & Prep Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sales",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
-                    "table": "sales",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "shift_id": "shift_id",
-                        "menu_item_id": "menu_item_id",
-                        "portions_sold": "portions_sold",
-                        "locked_unit_price_cents": "locked_unit_price_cents",
-                        "locked_unit_cogs_cents": "locked_unit_cogs_cents",
-                        "gross_revenue_cents": "gross_revenue_cents",
-                        "gst_cents": "gst_cents",
-                        "cogs_cents": "cogs_cents",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sales",
-                    "description": "Read-only reporting view bound to SQLite table \"sales\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_id",
-                    "type": "linked_record",
-                    "label": "Shift",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:shifts",
-                        "displayFieldIds": [
-                            "shift_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "menu_item_id",
-                    "type": "linked_record",
-                    "label": "Menu Item",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:menu-items",
-                        "displayFieldIds": [
-                            "sku",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "portions_sold",
-                    "type": "number",
-                    "label": "Portions Sold",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_unit_price_cents",
-                    "type": "number",
-                    "label": "Locked Unit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_unit_cogs_cents",
-                    "type": "number",
-                    "label": "Locked Unit Cogs (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gross_revenue_cents",
-                    "type": "number",
-                    "label": "Gross Revenue (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cogs_cents",
-                    "type": "number",
-                    "label": "Cogs (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sales",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sales",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sales",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sales",
-                                "titleField": "portions_sold",
-                                "limit": 10,
-                                "subtitleField": "locked_unit_price_cents"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "leftovers",
-            "title": "Leftovers",
-            "icon": "Truck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"leftovers\" in FL-079 · Food Truck Pitch & Prep Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Leftovers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
-                    "table": "leftovers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "shift_id": "shift_id",
-                        "menu_item_id": "menu_item_id",
-                        "leftover_portions": "leftover_portions",
-                        "disposition": "disposition",
-                        "target_shift_id": "target_shift_id",
-                        "waste_cogs_cents": "waste_cogs_cents",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Leftovers",
-                    "description": "Read-only reporting view bound to SQLite table \"leftovers\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_id",
-                    "type": "linked_record",
-                    "label": "Shift",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:shifts",
-                        "displayFieldIds": [
-                            "shift_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "menu_item_id",
-                    "type": "linked_record",
-                    "label": "Menu Item",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:menu-items",
-                        "displayFieldIds": [
-                            "sku",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "leftover_portions",
-                    "type": "number",
-                    "label": "Leftover Portions",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "disposition",
-                    "type": "short_text",
-                    "label": "Disposition",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_shift_id",
-                    "type": "short_text",
-                    "label": "Target Shift",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "waste_cogs_cents",
-                    "type": "number",
-                    "label": "Waste Cogs (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Leftovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:leftovers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Leftovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:leftovers",
-                                "titleField": "leftover_portions",
-                                "limit": 10,
-                                "subtitleField": "disposition"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Truck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-079 · Food Truck Pitch & Prep Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "shift_id": "shift_id",
-                        "pitch_id": "pitch_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference_no": "reference_no",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_id",
-                    "type": "linked_record",
-                    "label": "Shift",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:shifts",
-                        "displayFieldIds": [
-                            "shift_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "pitch_id",
-                    "type": "linked_record",
-                    "label": "Pitch",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:pitches",
-                        "displayFieldIds": [
-                            "pitch_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_no",
-                    "type": "short_text",
-                    "label": "Reference No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference_no",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-079-food-truck-pitch-prep-app",
-            "name": "FL-079 · Food Truck Pitch & Prep Planning",
-            "description": "Plan food truck trading locations, forecast covers into prep-sheet ingredient quantities, track actual sales and leftover stock transfers, and keep margins strictly separate across multiple pitches on the same day.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-079-food-truck-pitch-prep-forms",
-            "name": "FL-079 · Food Truck Pitch & Prep Planning Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-079 · Food Truck Pitch & Prep Planning's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-079-food-truck-pitch-prep-app",
-                "linkedSoftnAppId": "@packApp:fl-079-food-truck-pitch-prep-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "trucks",
-                    "displayName": "Trucks",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "pitches",
-                    "displayName": "Pitches",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "menu-items",
-                    "displayName": "Menu Items",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "recipes",
-                    "displayName": "Recipes",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "shifts",
-                    "displayName": "Shifts",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "forecasts",
-                    "displayName": "Forecasts",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "sales",
-                    "displayName": "Sales",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "leftovers",
-                    "displayName": "Leftovers",
-                    "sortOrder": 7,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 8,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_trucks",
-                    "kind": "chart",
-                    "name": "Total Trucks",
-                    "spec": {
-                        "formId": "@pack:trucks",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_trucks",
-                    "kind": "chart",
-                    "name": "Trucks by Status",
-                    "spec": {
-                        "formId": "@pack:trucks",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_pitches",
-                    "kind": "chart",
-                    "name": "Total Pitches",
-                    "spec": {
-                        "formId": "@pack:pitches",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_pitches",
-                    "kind": "chart",
-                    "name": "Pitches by Status",
-                    "spec": {
-                        "formId": "@pack:pitches",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_menu_items",
-                    "kind": "chart",
-                    "name": "Total Menu Items",
-                    "spec": {
-                        "formId": "@pack:menu-items",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_recipes",
-                    "kind": "chart",
-                    "name": "Total Recipes",
-                    "spec": {
-                        "formId": "@pack:recipes",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Trucks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:trucks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Trucks by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:trucks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Pitches",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:pitches",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Pitches by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:pitches",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Menu Items",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:menu-items",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Recipes",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:recipes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "trucks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "trucks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "pitches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "pitches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "menu-items",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "menu-items",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "recipes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "recipes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "shifts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "shifts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "forecasts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "forecasts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sales",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sales",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "leftovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "leftovers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "trucks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "trucks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "pitches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "pitches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "menu-items",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "menu-items",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "recipes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "recipes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "shifts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "shifts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "forecasts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "forecasts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sales",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sales",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "leftovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "leftovers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-079-food-truck-pitch-prep",
+    "name": "FL-079 · Food Truck Pitch & Prep Planning (SoftN + Reports)",
+    "description": "Plan food truck trading locations, forecast covers into prep-sheet ingredient quantities, track actual sales and leftover stock transfers, and keep margins strictly separate across multiple pitches on the same day. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-079",
+      "FL-079",
+      "mobile catering",
+      "food van",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "trucks",
+      "title": "Trucks",
+      "icon": "Truck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"trucks\" in FL-079 · Food Truck Pitch & Prep Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Trucks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
+          "table": "trucks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "truck_code": "truck_code",
+            "truck_name": "truck_name",
+            "rego_plate": "rego_plate",
+            "max_covers_per_shift": "max_covers_per_shift",
+            "generator_kva": "generator_kva",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Trucks",
+          "description": "Read-only reporting view bound to SQLite table \"trucks\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "truck_code",
+          "type": "short_text",
+          "label": "Truck Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "truck_name",
+          "type": "short_text",
+          "label": "Truck Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "rego_plate",
+          "type": "short_text",
+          "label": "Rego Plate",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_covers_per_shift",
+          "type": "number",
+          "label": "Max Covers Per Shift",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "generator_kva",
+          "type": "short_text",
+          "label": "Generator Kva",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Trucks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:trucks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Trucks by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:trucks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Trucks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:trucks",
+                "titleField": "truck_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "pitches",
+      "title": "Pitches",
+      "icon": "Truck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"pitches\" in FL-079 · Food Truck Pitch & Prep Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Pitches",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
+          "table": "pitches",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "pitch_code": "pitch_code",
+            "pitch_name": "pitch_name",
+            "suburb": "suburb",
+            "address": "address",
+            "organiser_name": "organiser_name",
+            "organiser_email": "organiser_email",
+            "organiser_phone": "organiser_phone",
+            "default_pitch_fee_cents": "default_pitch_fee_cents",
+            "default_travel_km": "default_travel_km",
+            "default_travel_cost_cents": "default_travel_cost_cents",
+            "power_available": "power_available",
+            "council_permit_ref": "council_permit_ref",
+            "owner_user_id": "owner_user_id",
+            "internal_site_notes": "internal_site_notes",
+            "status": "status",
+            "site_map_url": "site_map_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Pitches",
+          "description": "Read-only reporting view bound to SQLite table \"pitches\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pitch_code",
+          "type": "short_text",
+          "label": "Pitch Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pitch_name",
+          "type": "short_text",
+          "label": "Pitch Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "address",
+          "type": "long_text",
+          "label": "Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "organiser_name",
+          "type": "short_text",
+          "label": "Organiser Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "organiser_email",
+          "type": "email",
+          "label": "Organiser Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "organiser_phone",
+          "type": "phone",
+          "label": "Organiser Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_pitch_fee_cents",
+          "type": "number",
+          "label": "Default Pitch Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_travel_km",
+          "type": "number",
+          "label": "Default Travel Km",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_travel_cost_cents",
+          "type": "number",
+          "label": "Default Travel Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "power_available",
+          "type": "number",
+          "label": "Power Available",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "council_permit_ref",
+          "type": "short_text",
+          "label": "Council Permit Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_site_notes",
+          "type": "long_text",
+          "label": "Internal Site Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_map_url",
+          "type": "url",
+          "label": "Site Map URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Pitches",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:pitches",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Pitches by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:pitches",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Pitches",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:pitches",
+                "titleField": "pitch_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "menu-items",
+      "title": "Menu Items",
+      "icon": "Truck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"menu_items\" in FL-079 · Food Truck Pitch & Prep Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Menu Items",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
+          "table": "menu_items",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "sku": "sku",
+            "item_name": "item_name",
+            "category": "category",
+            "unit_price_cents": "unit_price_cents",
+            "unit_cogs_cents": "unit_cogs_cents",
+            "gst_taxable": "gst_taxable",
+            "allergens": "allergens",
+            "internal_prep_notes": "internal_prep_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Menu Items",
+          "description": "Read-only reporting view bound to SQLite table \"menu_items\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sku",
+          "type": "short_text",
+          "label": "SKU",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "item_name",
+          "type": "short_text",
+          "label": "Item Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents",
+          "type": "number",
+          "label": "Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_cogs_cents",
+          "type": "number",
+          "label": "Unit Cogs (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_taxable",
+          "type": "number",
+          "label": "GST Taxable",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "allergens",
+          "type": "short_text",
+          "label": "Allergens",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_prep_notes",
+          "type": "long_text",
+          "label": "Internal Prep Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Menu Items",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:menu-items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Menu Items by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:menu-items",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Menu Items",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:menu-items",
+                "titleField": "sku",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "recipes",
+      "title": "Recipes",
+      "icon": "Truck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"recipes\" in FL-079 · Food Truck Pitch & Prep Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Recipes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
+          "table": "recipes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "menu_item_id": "menu_item_id",
+            "ingredient_name": "ingredient_name",
+            "grams_per_portion": "grams_per_portion",
+            "storage_zone": "storage_zone",
+            "prep_step": "prep_step"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Recipes",
+          "description": "Read-only reporting view bound to SQLite table \"recipes\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "menu_item_id",
+          "type": "linked_record",
+          "label": "Menu Item",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:menu-items",
+            "displayFieldIds": [
+              "sku",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "ingredient_name",
+          "type": "short_text",
+          "label": "Ingredient Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "grams_per_portion",
+          "type": "number",
+          "label": "Grams Per Portion",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "storage_zone",
+          "type": "short_text",
+          "label": "Storage Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "prep_step",
+          "type": "short_text",
+          "label": "Prep Step",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Recipes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:recipes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Recipes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:recipes",
+                "titleField": "ingredient_name",
+                "limit": 10,
+                "subtitleField": "grams_per_portion"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "shifts",
+      "title": "Shifts",
+      "icon": "Truck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"shifts\" in FL-079 · Food Truck Pitch & Prep Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Shifts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
+          "table": "shifts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "shift_ref": "shift_ref",
+            "truck_id": "truck_id",
+            "pitch_id": "pitch_id",
+            "owner_user_id": "owner_user_id",
+            "service_date": "service_date",
+            "shift_label": "shift_label",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "expected_covers": "expected_covers",
+            "pitch_fee_cents": "pitch_fee_cents",
+            "travel_cost_cents": "travel_cost_cents",
+            "crew_labour_cents": "crew_labour_cents",
+            "gst_percent_snapshot": "gst_percent_snapshot",
+            "status": "status",
+            "fridge_temp_c": "fridge_temp_c",
+            "hot_hold_temp_c": "hot_hold_temp_c",
+            "crew_notes": "crew_notes",
+            "internal_owner_notes": "internal_owner_notes",
+            "permit_document_url": "permit_document_url",
+            "invoice_ref": "invoice_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Shifts",
+          "description": "Read-only reporting view bound to SQLite table \"shifts\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shift_ref",
+          "type": "short_text",
+          "label": "Shift Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "truck_id",
+          "type": "linked_record",
+          "label": "Truck",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:trucks",
+            "displayFieldIds": [
+              "truck_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "pitch_id",
+          "type": "linked_record",
+          "label": "Pitch",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:pitches",
+            "displayFieldIds": [
+              "pitch_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_date",
+          "type": "date",
+          "label": "Service Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shift_label",
+          "type": "short_text",
+          "label": "Shift Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expected_covers",
+          "type": "number",
+          "label": "Expected Covers",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pitch_fee_cents",
+          "type": "number",
+          "label": "Pitch Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "travel_cost_cents",
+          "type": "number",
+          "label": "Travel Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "crew_labour_cents",
+          "type": "number",
+          "label": "Crew Labour (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_percent_snapshot",
+          "type": "number",
+          "label": "GST Percent Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fridge_temp_c",
+          "type": "short_text",
+          "label": "Fridge Temp C",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hot_hold_temp_c",
+          "type": "short_text",
+          "label": "Hot Hold Temp C",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "crew_notes",
+          "type": "long_text",
+          "label": "Crew Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_owner_notes",
+          "type": "long_text",
+          "label": "Internal Owner Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "permit_document_url",
+          "type": "url",
+          "label": "Permit Document URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_ref",
+          "type": "short_text",
+          "label": "Invoice Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Shifts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:shifts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Shifts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:shifts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Shifts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:shifts",
+                "titleField": "shift_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "forecasts",
+      "title": "Forecasts",
+      "icon": "Truck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"forecasts\" in FL-079 · Food Truck Pitch & Prep Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Forecasts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
+          "table": "forecasts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "shift_id": "shift_id",
+            "menu_item_id": "menu_item_id",
+            "forecast_portions": "forecast_portions",
+            "loaded_portions": "loaded_portions",
+            "transferred_in_portions": "transferred_in_portions",
+            "locked_unit_price_cents": "locked_unit_price_cents",
+            "locked_unit_cogs_cents": "locked_unit_cogs_cents",
+            "locked_gst_taxable": "locked_gst_taxable"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Forecasts",
+          "description": "Read-only reporting view bound to SQLite table \"forecasts\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shift_id",
+          "type": "linked_record",
+          "label": "Shift",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:shifts",
+            "displayFieldIds": [
+              "shift_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "menu_item_id",
+          "type": "linked_record",
+          "label": "Menu Item",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:menu-items",
+            "displayFieldIds": [
+              "sku",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "forecast_portions",
+          "type": "number",
+          "label": "Forecast Portions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "loaded_portions",
+          "type": "number",
+          "label": "Loaded Portions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transferred_in_portions",
+          "type": "number",
+          "label": "Transferred In Portions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_unit_price_cents",
+          "type": "number",
+          "label": "Locked Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_unit_cogs_cents",
+          "type": "number",
+          "label": "Locked Unit Cogs (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_gst_taxable",
+          "type": "number",
+          "label": "Locked GST Taxable",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Forecasts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:forecasts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Forecasts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:forecasts",
+                "titleField": "forecast_portions",
+                "limit": 10,
+                "subtitleField": "loaded_portions"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sales",
+      "title": "Sales",
+      "icon": "Truck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sales\" in FL-079 · Food Truck Pitch & Prep Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sales",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
+          "table": "sales",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "shift_id": "shift_id",
+            "menu_item_id": "menu_item_id",
+            "portions_sold": "portions_sold",
+            "locked_unit_price_cents": "locked_unit_price_cents",
+            "locked_unit_cogs_cents": "locked_unit_cogs_cents",
+            "gross_revenue_cents": "gross_revenue_cents",
+            "gst_cents": "gst_cents",
+            "cogs_cents": "cogs_cents",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sales",
+          "description": "Read-only reporting view bound to SQLite table \"sales\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shift_id",
+          "type": "linked_record",
+          "label": "Shift",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:shifts",
+            "displayFieldIds": [
+              "shift_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "menu_item_id",
+          "type": "linked_record",
+          "label": "Menu Item",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:menu-items",
+            "displayFieldIds": [
+              "sku",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "portions_sold",
+          "type": "number",
+          "label": "Portions Sold",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_unit_price_cents",
+          "type": "number",
+          "label": "Locked Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_unit_cogs_cents",
+          "type": "number",
+          "label": "Locked Unit Cogs (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gross_revenue_cents",
+          "type": "number",
+          "label": "Gross Revenue (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cogs_cents",
+          "type": "number",
+          "label": "Cogs (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sales",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sales",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sales",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sales",
+                "titleField": "portions_sold",
+                "limit": 10,
+                "subtitleField": "locked_unit_price_cents"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "leftovers",
+      "title": "Leftovers",
+      "icon": "Truck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"leftovers\" in FL-079 · Food Truck Pitch & Prep Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Leftovers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
+          "table": "leftovers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "shift_id": "shift_id",
+            "menu_item_id": "menu_item_id",
+            "leftover_portions": "leftover_portions",
+            "disposition": "disposition",
+            "target_shift_id": "target_shift_id",
+            "waste_cogs_cents": "waste_cogs_cents",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Leftovers",
+          "description": "Read-only reporting view bound to SQLite table \"leftovers\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shift_id",
+          "type": "linked_record",
+          "label": "Shift",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:shifts",
+            "displayFieldIds": [
+              "shift_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "menu_item_id",
+          "type": "linked_record",
+          "label": "Menu Item",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:menu-items",
+            "displayFieldIds": [
+              "sku",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "leftover_portions",
+          "type": "number",
+          "label": "Leftover Portions",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "disposition",
+          "type": "short_text",
+          "label": "Disposition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_shift_id",
+          "type": "short_text",
+          "label": "Target Shift",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waste_cogs_cents",
+          "type": "number",
+          "label": "Waste Cogs (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Leftovers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:leftovers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Leftovers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:leftovers",
+                "titleField": "leftover_portions",
+                "limit": 10,
+                "subtitleField": "disposition"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Truck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-079 · Food Truck Pitch & Prep Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-079-food-truck-pitch-prep-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "shift_id": "shift_id",
+            "pitch_id": "pitch_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference_no": "reference_no",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-079 · Food Truck Pitch & Prep Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-079 · Food Truck Pitch & Prep Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shift_id",
+          "type": "linked_record",
+          "label": "Shift",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:shifts",
+            "displayFieldIds": [
+              "shift_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "pitch_id",
+          "type": "linked_record",
+          "label": "Pitch",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:pitches",
+            "displayFieldIds": [
+              "pitch_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_no",
+          "type": "short_text",
+          "label": "Reference No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference_no",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-079-food-truck-pitch-prep-app",
+      "name": "FL-079 · Food Truck Pitch & Prep Planning",
+      "description": "Plan food truck trading locations, forecast covers into prep-sheet ingredient quantities, track actual sales and leftover stock transfers, and keep margins strictly separate across multiple pitches on the same day.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-079-food-truck-pitch-prep-forms",
+      "name": "FL-079 · Food Truck Pitch & Prep Planning Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-079 · Food Truck Pitch & Prep Planning's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-079-food-truck-pitch-prep-app",
+        "linkedSoftnAppId": "@packApp:fl-079-food-truck-pitch-prep-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "trucks",
+          "displayName": "Trucks",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "pitches",
+          "displayName": "Pitches",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "menu-items",
+          "displayName": "Menu Items",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "recipes",
+          "displayName": "Recipes",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "shifts",
+          "displayName": "Shifts",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "forecasts",
+          "displayName": "Forecasts",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sales",
+          "displayName": "Sales",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "leftovers",
+          "displayName": "Leftovers",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 8,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_trucks",
+          "kind": "chart",
+          "name": "Total Trucks",
+          "spec": {
+            "formId": "@pack:trucks",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_trucks",
+          "kind": "chart",
+          "name": "Trucks by Status",
+          "spec": {
+            "formId": "@pack:trucks",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_pitches",
+          "kind": "chart",
+          "name": "Total Pitches",
+          "spec": {
+            "formId": "@pack:pitches",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_pitches",
+          "kind": "chart",
+          "name": "Pitches by Status",
+          "spec": {
+            "formId": "@pack:pitches",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_menu_items",
+          "kind": "chart",
+          "name": "Total Menu Items",
+          "spec": {
+            "formId": "@pack:menu-items",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_recipes",
+          "kind": "chart",
+          "name": "Total Recipes",
+          "spec": {
+            "formId": "@pack:recipes",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Trucks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:trucks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Trucks by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:trucks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Pitches",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:pitches",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Pitches by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:pitches",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Menu Items",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:menu-items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Recipes",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:recipes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "trucks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "trucks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "pitches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "pitches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "menu-items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "menu-items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "recipes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "recipes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "shifts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "shifts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "forecasts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "forecasts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sales",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sales",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "leftovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "leftovers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "trucks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "trucks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "pitches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "pitches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "menu-items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "menu-items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "recipes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "recipes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "shifts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "shifts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "forecasts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "forecasts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sales",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sales",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "leftovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "leftovers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

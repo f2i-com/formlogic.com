@@ -11,11 +11,11 @@
     "mobile catering",
     "food van"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-079-food-truck-pitch-prep.softn",
-  "softnArchiveSha256": "f681f1109a36cac0dec1744f90114c3310a4589f480a984043639330cf2be2d2",
+  "softnArchiveSha256": "8e905c2a7ff100dce56341580ff9416f70ca6a588e4a9c99d4a9213310d63481",
   "softnPackAppId": "fl-079-food-truck-pitch-prep-app",
   "formsPackAppId": "fl-079-food-truck-pitch-prep-forms",
   "priceCents": 0,
