@@ -11,11 +11,11 @@
     "cargo claims",
     "delivery discrepancies"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-040-freight-damage-claims.softn",
-  "softnArchiveSha256": "cfdeda096a295217486e33d503d7c4a77399066a852a7f59b99b93b84dac0d88",
+  "softnArchiveSha256": "317ed81be192cb58e09c819a0b9bace73e4fcc395d17fd6510d92abb6e1fb7a0",
   "softnPackAppId": "fl-040-freight-damage-claims-app",
   "formsPackAppId": "fl-040-freight-damage-claims-forms",
   "priceCents": 0,

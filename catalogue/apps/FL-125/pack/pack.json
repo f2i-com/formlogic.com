@@ -11,11 +11,11 @@
     "water sampling",
     "field samples"
   ],
-  "version": "1.0.3",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-125-environmental-sample-custody.softn",
-  "softnArchiveSha256": "3ca3191816a9b0f8d96f18aed6057a5bd3e34b538c0a355fee9c8535c6cbfab7",
+  "softnArchiveSha256": "59bd36f7a2e8e3e81a9c631390929cdb7651e1ebc004724e0e75c89d627c5519",
   "softnPackAppId": "fl-125-environmental-sample-custody-app",
   "formsPackAppId": "fl-125-environmental-sample-custody-forms",
   "priceCents": 0,

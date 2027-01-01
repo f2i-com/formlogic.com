@@ -14,11 +14,11 @@
     "flatplan",
     "publishing"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-209-advertising-insertion-orders.softn",
-  "softnArchiveSha256": "496250d695c101944c8eafe973f9f47a8d4c80e8e924d9c16c7012175fb32b80",
+  "softnArchiveSha256": "046b148c5e8a3003146fa4b1d8a7dc5c1b961452b92a68284ce9814e55dae4c2",
   "softnPackAppId": "fl-209-advertising-insertion-orders-app",
   "formsPackAppId": "fl-209-advertising-insertion-orders-forms",
   "priceCents": 0,

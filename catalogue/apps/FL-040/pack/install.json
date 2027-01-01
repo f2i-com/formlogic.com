@@ -1,1909 +1,1909 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-040-freight-damage-claims",
-        "name": "FL-040 · Freight Damage & Shortage Claims (SoftN + Reports)",
-        "description": "Receiving dock discrepancy logging, damage photo evidence checklists, carrier settlement offers, and freight recovery ledger separating replacement stock cartons ($0 cash) from cash payouts and credit notes. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-040",
-            "FL-040",
-            "cargo claims",
-            "delivery discrepancies",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "deliveries",
-            "title": "Deliveries",
-            "icon": "PackageX",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"deliveries\" in FL-040 · Freight Damage & Shortage Claims.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Deliveries",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-040-freight-damage-claims-app",
-                    "table": "deliveries",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "docket_number": "docket_number",
-                        "docket_number_norm": "docket_number_norm",
-                        "connote_number": "connote_number",
-                        "carrier_name": "carrier_name",
-                        "carrier_norm": "carrier_norm",
-                        "supplier_name": "supplier_name",
-                        "depot_location": "depot_location",
-                        "received_date": "received_date",
-                        "receiver_name": "receiver_name",
-                        "owner_user_id": "owner_user_id",
-                        "expected_cartons": "expected_cartons",
-                        "received_cartons": "received_cartons",
-                        "damaged_cartons": "damaged_cartons",
-                        "pod_signed_claused": "pod_signed_claused",
-                        "pod_photo_url": "pod_photo_url",
-                        "receiving_notes": "receiving_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-040 · Freight Damage & Shortage Claims application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Deliveries",
-                    "description": "Read-only reporting view bound to SQLite table \"deliveries\" in FL-040 · Freight Damage & Shortage Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "docket_number",
-                    "type": "short_text",
-                    "label": "Docket Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "docket_number_norm",
-                    "type": "short_text",
-                    "label": "Docket Number Norm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "connote_number",
-                    "type": "short_text",
-                    "label": "Connote Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "carrier_name",
-                    "type": "short_text",
-                    "label": "Carrier Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "carrier_norm",
-                    "type": "short_text",
-                    "label": "Carrier Norm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_name",
-                    "type": "short_text",
-                    "label": "Supplier Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "depot_location",
-                    "type": "short_text",
-                    "label": "Depot Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "received_date",
-                    "type": "date",
-                    "label": "Received Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "receiver_name",
-                    "type": "short_text",
-                    "label": "Receiver Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "expected_cartons",
-                    "type": "number",
-                    "label": "Expected Cartons",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "received_cartons",
-                    "type": "number",
-                    "label": "Received Cartons",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "damaged_cartons",
-                    "type": "number",
-                    "label": "Damaged Cartons",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pod_signed_claused",
-                    "type": "number",
-                    "label": "Pod Signed Claused",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pod_photo_url",
-                    "type": "url",
-                    "label": "Pod Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "receiving_notes",
-                    "type": "long_text",
-                    "label": "Receiving Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Deliveries",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:deliveries",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Deliveries by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:deliveries",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Deliveries",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:deliveries",
-                                "titleField": "docket_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "claims",
-            "title": "Claims",
-            "icon": "PackageX",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"claims\" in FL-040 · Freight Damage & Shortage Claims.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Claims",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-040-freight-damage-claims-app",
-                    "table": "claims",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "claim_code": "claim_code",
-                        "delivery_id": "delivery_id",
-                        "owner_user_id": "owner_user_id",
-                        "carrier_name": "carrier_name",
-                        "carrier_claim_ref": "carrier_claim_ref",
-                        "claim_category": "claim_category",
-                        "claim_type": "claim_type",
-                        "lodged_date": "lodged_date",
-                        "sla_due_date": "sla_due_date",
-                        "contact_name": "contact_name",
-                        "contact_phone": "contact_phone",
-                        "internal_liability_notes": "internal_liability_notes",
-                        "status": "status",
-                        "closure_reason": "closure_reason",
-                        "insurer_ref": "insurer_ref",
-                        "internal_carrier_recovery_cents": "internal_carrier_recovery_cents",
-                        "external_ref_id": "external_ref_id"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-040 · Freight Damage & Shortage Claims application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Claims",
-                    "description": "Read-only reporting view bound to SQLite table \"claims\" in FL-040 · Freight Damage & Shortage Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "claim_code",
-                    "type": "short_text",
-                    "label": "Claim Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_id",
-                    "type": "linked_record",
-                    "label": "Delivery",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:deliveries",
-                        "displayFieldIds": [
-                            "docket_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "carrier_name",
-                    "type": "short_text",
-                    "label": "Carrier Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "carrier_claim_ref",
-                    "type": "short_text",
-                    "label": "Carrier Claim Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "claim_category",
-                    "type": "short_text",
-                    "label": "Claim Category",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "claim_type",
-                    "type": "short_text",
-                    "label": "Claim Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "lodged_date",
-                    "type": "date",
-                    "label": "Lodged Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sla_due_date",
-                    "type": "date",
-                    "label": "Sla Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_liability_notes",
-                    "type": "long_text",
-                    "label": "Internal Liability Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "closure_reason",
-                    "type": "long_text",
-                    "label": "Closure Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "insurer_ref",
-                    "type": "short_text",
-                    "label": "Insurer Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_carrier_recovery_cents",
-                    "type": "number",
-                    "label": "Internal Carrier Recovery (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Claims",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:claims",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Claims by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:claims",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Claims",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:claims",
-                                "titleField": "claim_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "discrepancies",
-            "title": "Discrepancies",
-            "icon": "PackageX",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"discrepancies\" in FL-040 · Freight Damage & Shortage Claims.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Discrepancies",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-040-freight-damage-claims-app",
-                    "table": "discrepancies",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "claim_id": "claim_id",
-                        "delivery_id": "delivery_id",
-                        "owner_user_id": "owner_user_id",
-                        "sku_code": "sku_code",
-                        "item_description": "item_description",
-                        "unit_label": "unit_label",
-                        "discrepancy_type": "discrepancy_type",
-                        "expected_qty": "expected_qty",
-                        "actual_good_qty": "actual_good_qty",
-                        "discrepant_qty": "discrepant_qty",
-                        "unit_value_cents": "unit_value_cents",
-                        "claimed_value_cents": "claimed_value_cents",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-040 · Freight Damage & Shortage Claims application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Discrepancies",
-                    "description": "Read-only reporting view bound to SQLite table \"discrepancies\" in FL-040 · Freight Damage & Shortage Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "claim_id",
-                    "type": "linked_record",
-                    "label": "Claim",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:claims",
-                        "displayFieldIds": [
-                            "claim_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "delivery_id",
-                    "type": "linked_record",
-                    "label": "Delivery",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:deliveries",
-                        "displayFieldIds": [
-                            "docket_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sku_code",
-                    "type": "short_text",
-                    "label": "SKU Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "item_description",
-                    "type": "long_text",
-                    "label": "Item Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "discrepancy_type",
-                    "type": "short_text",
-                    "label": "Discrepancy Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "expected_qty",
-                    "type": "number",
-                    "label": "Expected Qty",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "actual_good_qty",
-                    "type": "number",
-                    "label": "Actual Good Qty",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "discrepant_qty",
-                    "type": "number",
-                    "label": "Discrepant Qty",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_value_cents",
-                    "type": "number",
-                    "label": "Unit Value (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "claimed_value_cents",
-                    "type": "number",
-                    "label": "Claimed Value (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Discrepancies",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:discrepancies",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Discrepancies by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:discrepancies",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Discrepancies",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:discrepancies",
-                                "titleField": "sku_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "evidence",
-            "title": "Evidence",
-            "icon": "PackageX",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"evidence\" in FL-040 · Freight Damage & Shortage Claims.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Evidence",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-040-freight-damage-claims-app",
-                    "table": "evidence",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "claim_id": "claim_id",
-                        "owner_user_id": "owner_user_id",
-                        "evidence_type": "evidence_type",
-                        "title": "title",
-                        "required_flag": "required_flag",
-                        "status": "status",
-                        "photo_url": "photo_url",
-                        "file_ref": "file_ref",
-                        "captured_by": "captured_by",
-                        "captured_at": "captured_at",
-                        "requested_due_date": "requested_due_date",
-                        "notes": "notes",
-                        "request_notes": "request_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-040 · Freight Damage & Shortage Claims application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Evidence",
-                    "description": "Read-only reporting view bound to SQLite table \"evidence\" in FL-040 · Freight Damage & Shortage Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "claim_id",
-                    "type": "linked_record",
-                    "label": "Claim",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:claims",
-                        "displayFieldIds": [
-                            "claim_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "evidence_type",
-                    "type": "long_text",
-                    "label": "Evidence Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "required_flag",
-                    "type": "number",
-                    "label": "Required Flag",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_url",
-                    "type": "url",
-                    "label": "Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "file_ref",
-                    "type": "short_text",
-                    "label": "File Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "captured_by",
-                    "type": "short_text",
-                    "label": "Captured By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "captured_at",
-                    "type": "short_text",
-                    "label": "Captured At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_due_date",
-                    "type": "date",
-                    "label": "Requested Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "request_notes",
-                    "type": "long_text",
-                    "label": "Request Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Evidence",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:evidence",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Evidence by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:evidence",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Evidence",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:evidence",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "offers",
-            "title": "Offers",
-            "icon": "PackageX",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"offers\" in FL-040 · Freight Damage & Shortage Claims.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Offers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-040-freight-damage-claims-app",
-                    "table": "offers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "claim_id": "claim_id",
-                        "owner_user_id": "owner_user_id",
-                        "offer_ref": "offer_ref",
-                        "carrier_name": "carrier_name",
-                        "offer_type": "offer_type",
-                        "offered_cash_cents": "offered_cash_cents",
-                        "offered_replacement_qty": "offered_replacement_qty",
-                        "offer_date": "offer_date",
-                        "expiry_date": "expiry_date",
-                        "status": "status",
-                        "decision_reason": "decision_reason",
-                        "decided_by": "decided_by",
-                        "decided_at": "decided_at",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-040 · Freight Damage & Shortage Claims application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Offers",
-                    "description": "Read-only reporting view bound to SQLite table \"offers\" in FL-040 · Freight Damage & Shortage Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "claim_id",
-                    "type": "linked_record",
-                    "label": "Claim",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:claims",
-                        "displayFieldIds": [
-                            "claim_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "offer_ref",
-                    "type": "short_text",
-                    "label": "Offer Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "carrier_name",
-                    "type": "short_text",
-                    "label": "Carrier Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "offer_type",
-                    "type": "short_text",
-                    "label": "Offer Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "offered_cash_cents",
-                    "type": "number",
-                    "label": "Offered Cash (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "offered_replacement_qty",
-                    "type": "number",
-                    "label": "Offered Replacement Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "offer_date",
-                    "type": "date",
-                    "label": "Offer Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "expiry_date",
-                    "type": "date",
-                    "label": "Expiry Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision_reason",
-                    "type": "long_text",
-                    "label": "Decision Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_by",
-                    "type": "short_text",
-                    "label": "Decided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_at",
-                    "type": "short_text",
-                    "label": "Decided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Offers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:offers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Offers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:offers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Offers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:offers",
-                                "titleField": "offer_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "recoveries",
-            "title": "Recoveries",
-            "icon": "PackageX",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"recoveries\" in FL-040 · Freight Damage & Shortage Claims.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Recoveries",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-040-freight-damage-claims-app",
-                    "table": "recoveries",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "claim_id": "claim_id",
-                        "discrepancy_id": "discrepancy_id",
-                        "offer_id": "offer_id",
-                        "owner_user_id": "owner_user_id",
-                        "recovery_type": "recovery_type",
-                        "recovery_date": "recovery_date",
-                        "replacement_qty": "replacement_qty",
-                        "stock_value_cents": "stock_value_cents",
-                        "cash_amount_cents": "cash_amount_cents",
-                        "payment_method": "payment_method",
-                        "reference_number": "reference_number",
-                        "carrier_name": "carrier_name",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-040 · Freight Damage & Shortage Claims application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Recoveries",
-                    "description": "Read-only reporting view bound to SQLite table \"recoveries\" in FL-040 · Freight Damage & Shortage Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "claim_id",
-                    "type": "linked_record",
-                    "label": "Claim",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:claims",
-                        "displayFieldIds": [
-                            "claim_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "discrepancy_id",
-                    "type": "linked_record",
-                    "label": "Discrepancy",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:discrepancies",
-                        "displayFieldIds": [
-                            "sku_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "offer_id",
-                    "type": "linked_record",
-                    "label": "Offer",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:offers",
-                        "displayFieldIds": [
-                            "offer_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recovery_type",
-                    "type": "short_text",
-                    "label": "Recovery Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recovery_date",
-                    "type": "date",
-                    "label": "Recovery Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "replacement_qty",
-                    "type": "number",
-                    "label": "Replacement Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stock_value_cents",
-                    "type": "number",
-                    "label": "Stock Value (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cash_amount_cents",
-                    "type": "number",
-                    "label": "Cash Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_number",
-                    "type": "short_text",
-                    "label": "Reference Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "carrier_name",
-                    "type": "short_text",
-                    "label": "Carrier Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Recoveries",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:recoveries",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Recoveries by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:recoveries",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Recoveries",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:recoveries",
-                                "titleField": "reference_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-040-freight-damage-claims-app",
-            "name": "FL-040 · Freight Damage & Shortage Claims",
-            "description": "Receiving dock discrepancy logging, damage photo evidence checklists, carrier settlement offers, and freight recovery ledger separating replacement stock cartons ($0 cash) from cash payouts and credit notes.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-040-freight-damage-claims-forms",
-            "name": "FL-040 · Freight Damage & Shortage Claims Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-040 · Freight Damage & Shortage Claims's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-040-freight-damage-claims-app",
-                "linkedSoftnAppId": "@packApp:fl-040-freight-damage-claims-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "deliveries",
-                    "displayName": "Deliveries",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "claims",
-                    "displayName": "Claims",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "discrepancies",
-                    "displayName": "Discrepancies",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "evidence",
-                    "displayName": "Evidence",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "offers",
-                    "displayName": "Offers",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "recoveries",
-                    "displayName": "Recoveries",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_deliveries",
-                    "kind": "chart",
-                    "name": "Total Deliveries",
-                    "spec": {
-                        "formId": "@pack:deliveries",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_deliveries",
-                    "kind": "chart",
-                    "name": "Deliveries by Status",
-                    "spec": {
-                        "formId": "@pack:deliveries",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_claims",
-                    "kind": "chart",
-                    "name": "Total Claims",
-                    "spec": {
-                        "formId": "@pack:claims",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_claims",
-                    "kind": "chart",
-                    "name": "Claims by Status",
-                    "spec": {
-                        "formId": "@pack:claims",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_discrepancies",
-                    "kind": "chart",
-                    "name": "Total Discrepancies",
-                    "spec": {
-                        "formId": "@pack:discrepancies",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_evidence",
-                    "kind": "chart",
-                    "name": "Total Evidence",
-                    "spec": {
-                        "formId": "@pack:evidence",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Deliveries",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:deliveries",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Deliveries by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:deliveries",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Claims",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:claims",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Claims by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:claims",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Discrepancies",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:discrepancies",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Evidence",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:evidence",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "deliveries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "deliveries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "claims",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "claims",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "discrepancies",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "discrepancies",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "evidence",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "evidence",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "offers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "offers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "recoveries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "recoveries",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "deliveries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "deliveries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "claims",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "claims",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "discrepancies",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "discrepancies",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "evidence",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "evidence",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "offers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "offers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "recoveries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "recoveries",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-040-freight-damage-claims",
+    "name": "FL-040 · Freight Damage & Shortage Claims (SoftN + Reports)",
+    "description": "Receiving dock discrepancy logging, damage photo evidence checklists, carrier settlement offers, and freight recovery ledger separating replacement stock cartons ($0 cash) from cash payouts and credit notes. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-040",
+      "FL-040",
+      "cargo claims",
+      "delivery discrepancies",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "deliveries",
+      "title": "Deliveries",
+      "icon": "PackageX",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"deliveries\" in FL-040 · Freight Damage & Shortage Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Deliveries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-040-freight-damage-claims-app",
+          "table": "deliveries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "docket_number": "docket_number",
+            "docket_number_norm": "docket_number_norm",
+            "connote_number": "connote_number",
+            "carrier_name": "carrier_name",
+            "carrier_norm": "carrier_norm",
+            "supplier_name": "supplier_name",
+            "depot_location": "depot_location",
+            "received_date": "received_date",
+            "receiver_name": "receiver_name",
+            "owner_user_id": "owner_user_id",
+            "expected_cartons": "expected_cartons",
+            "received_cartons": "received_cartons",
+            "damaged_cartons": "damaged_cartons",
+            "pod_signed_claused": "pod_signed_claused",
+            "pod_photo_url": "pod_photo_url",
+            "receiving_notes": "receiving_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-040 · Freight Damage & Shortage Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Deliveries",
+          "description": "Read-only reporting view bound to SQLite table \"deliveries\" in FL-040 · Freight Damage & Shortage Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "docket_number",
+          "type": "short_text",
+          "label": "Docket Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "docket_number_norm",
+          "type": "short_text",
+          "label": "Docket Number Norm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "connote_number",
+          "type": "short_text",
+          "label": "Connote Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "carrier_name",
+          "type": "short_text",
+          "label": "Carrier Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "carrier_norm",
+          "type": "short_text",
+          "label": "Carrier Norm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "supplier_name",
+          "type": "short_text",
+          "label": "Supplier Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "depot_location",
+          "type": "short_text",
+          "label": "Depot Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "received_date",
+          "type": "date",
+          "label": "Received Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "receiver_name",
+          "type": "short_text",
+          "label": "Receiver Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "expected_cartons",
+          "type": "number",
+          "label": "Expected Cartons",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "received_cartons",
+          "type": "number",
+          "label": "Received Cartons",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "damaged_cartons",
+          "type": "number",
+          "label": "Damaged Cartons",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pod_signed_claused",
+          "type": "number",
+          "label": "Pod Signed Claused",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pod_photo_url",
+          "type": "url",
+          "label": "Pod Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "receiving_notes",
+          "type": "long_text",
+          "label": "Receiving Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Deliveries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:deliveries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Deliveries by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:deliveries",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Deliveries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:deliveries",
+                "titleField": "docket_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "claims",
+      "title": "Claims",
+      "icon": "PackageX",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"claims\" in FL-040 · Freight Damage & Shortage Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Claims",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-040-freight-damage-claims-app",
+          "table": "claims",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "claim_code": "claim_code",
+            "delivery_id": "delivery_id",
+            "owner_user_id": "owner_user_id",
+            "carrier_name": "carrier_name",
+            "carrier_claim_ref": "carrier_claim_ref",
+            "claim_category": "claim_category",
+            "claim_type": "claim_type",
+            "lodged_date": "lodged_date",
+            "sla_due_date": "sla_due_date",
+            "contact_name": "contact_name",
+            "contact_phone": "contact_phone",
+            "internal_liability_notes": "internal_liability_notes",
+            "status": "status",
+            "closure_reason": "closure_reason",
+            "insurer_ref": "insurer_ref",
+            "internal_carrier_recovery_cents": "internal_carrier_recovery_cents",
+            "external_ref_id": "external_ref_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-040 · Freight Damage & Shortage Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Claims",
+          "description": "Read-only reporting view bound to SQLite table \"claims\" in FL-040 · Freight Damage & Shortage Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_code",
+          "type": "short_text",
+          "label": "Claim Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "delivery_id",
+          "type": "linked_record",
+          "label": "Delivery",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:deliveries",
+            "displayFieldIds": [
+              "docket_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "carrier_name",
+          "type": "short_text",
+          "label": "Carrier Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "carrier_claim_ref",
+          "type": "short_text",
+          "label": "Carrier Claim Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_category",
+          "type": "short_text",
+          "label": "Claim Category",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "claim_type",
+          "type": "short_text",
+          "label": "Claim Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "lodged_date",
+          "type": "date",
+          "label": "Lodged Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sla_due_date",
+          "type": "date",
+          "label": "Sla Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_liability_notes",
+          "type": "long_text",
+          "label": "Internal Liability Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closure_reason",
+          "type": "long_text",
+          "label": "Closure Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "insurer_ref",
+          "type": "short_text",
+          "label": "Insurer Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_carrier_recovery_cents",
+          "type": "number",
+          "label": "Internal Carrier Recovery (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Claims",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:claims",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Claims by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:claims",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Claims",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:claims",
+                "titleField": "claim_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "discrepancies",
+      "title": "Discrepancies",
+      "icon": "PackageX",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"discrepancies\" in FL-040 · Freight Damage & Shortage Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Discrepancies",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-040-freight-damage-claims-app",
+          "table": "discrepancies",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "claim_id": "claim_id",
+            "delivery_id": "delivery_id",
+            "owner_user_id": "owner_user_id",
+            "sku_code": "sku_code",
+            "item_description": "item_description",
+            "unit_label": "unit_label",
+            "discrepancy_type": "discrepancy_type",
+            "expected_qty": "expected_qty",
+            "actual_good_qty": "actual_good_qty",
+            "discrepant_qty": "discrepant_qty",
+            "unit_value_cents": "unit_value_cents",
+            "claimed_value_cents": "claimed_value_cents",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-040 · Freight Damage & Shortage Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Discrepancies",
+          "description": "Read-only reporting view bound to SQLite table \"discrepancies\" in FL-040 · Freight Damage & Shortage Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_id",
+          "type": "linked_record",
+          "label": "Claim",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:claims",
+            "displayFieldIds": [
+              "claim_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "delivery_id",
+          "type": "linked_record",
+          "label": "Delivery",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:deliveries",
+            "displayFieldIds": [
+              "docket_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sku_code",
+          "type": "short_text",
+          "label": "SKU Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_description",
+          "type": "long_text",
+          "label": "Item Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "discrepancy_type",
+          "type": "short_text",
+          "label": "Discrepancy Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expected_qty",
+          "type": "number",
+          "label": "Expected Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "actual_good_qty",
+          "type": "number",
+          "label": "Actual Good Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "discrepant_qty",
+          "type": "number",
+          "label": "Discrepant Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit_value_cents",
+          "type": "number",
+          "label": "Unit Value (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "claimed_value_cents",
+          "type": "number",
+          "label": "Claimed Value (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Discrepancies",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:discrepancies",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Discrepancies by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:discrepancies",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Discrepancies",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:discrepancies",
+                "titleField": "sku_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "evidence",
+      "title": "Evidence",
+      "icon": "PackageX",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"evidence\" in FL-040 · Freight Damage & Shortage Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Evidence",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-040-freight-damage-claims-app",
+          "table": "evidence",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "claim_id": "claim_id",
+            "owner_user_id": "owner_user_id",
+            "evidence_type": "evidence_type",
+            "title": "title",
+            "required_flag": "required_flag",
+            "status": "status",
+            "photo_url": "photo_url",
+            "file_ref": "file_ref",
+            "captured_by": "captured_by",
+            "captured_at": "captured_at",
+            "requested_due_date": "requested_due_date",
+            "notes": "notes",
+            "request_notes": "request_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-040 · Freight Damage & Shortage Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Evidence",
+          "description": "Read-only reporting view bound to SQLite table \"evidence\" in FL-040 · Freight Damage & Shortage Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_id",
+          "type": "linked_record",
+          "label": "Claim",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:claims",
+            "displayFieldIds": [
+              "claim_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_type",
+          "type": "long_text",
+          "label": "Evidence Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "required_flag",
+          "type": "number",
+          "label": "Required Flag",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "file_ref",
+          "type": "short_text",
+          "label": "File Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "captured_by",
+          "type": "short_text",
+          "label": "Captured By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "captured_at",
+          "type": "short_text",
+          "label": "Captured At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requested_due_date",
+          "type": "date",
+          "label": "Requested Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_notes",
+          "type": "long_text",
+          "label": "Request Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Evidence",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:evidence",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Evidence by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:evidence",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Evidence",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:evidence",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "offers",
+      "title": "Offers",
+      "icon": "PackageX",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"offers\" in FL-040 · Freight Damage & Shortage Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Offers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-040-freight-damage-claims-app",
+          "table": "offers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "claim_id": "claim_id",
+            "owner_user_id": "owner_user_id",
+            "offer_ref": "offer_ref",
+            "carrier_name": "carrier_name",
+            "offer_type": "offer_type",
+            "offered_cash_cents": "offered_cash_cents",
+            "offered_replacement_qty": "offered_replacement_qty",
+            "offer_date": "offer_date",
+            "expiry_date": "expiry_date",
+            "status": "status",
+            "decision_reason": "decision_reason",
+            "decided_by": "decided_by",
+            "decided_at": "decided_at",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-040 · Freight Damage & Shortage Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Offers",
+          "description": "Read-only reporting view bound to SQLite table \"offers\" in FL-040 · Freight Damage & Shortage Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_id",
+          "type": "linked_record",
+          "label": "Claim",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:claims",
+            "displayFieldIds": [
+              "claim_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "offer_ref",
+          "type": "short_text",
+          "label": "Offer Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "carrier_name",
+          "type": "short_text",
+          "label": "Carrier Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "offer_type",
+          "type": "short_text",
+          "label": "Offer Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "offered_cash_cents",
+          "type": "number",
+          "label": "Offered Cash (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "offered_replacement_qty",
+          "type": "number",
+          "label": "Offered Replacement Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "offer_date",
+          "type": "date",
+          "label": "Offer Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expiry_date",
+          "type": "date",
+          "label": "Expiry Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_reason",
+          "type": "long_text",
+          "label": "Decision Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_by",
+          "type": "short_text",
+          "label": "Decided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_at",
+          "type": "short_text",
+          "label": "Decided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Offers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:offers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Offers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:offers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Offers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:offers",
+                "titleField": "offer_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "recoveries",
+      "title": "Recoveries",
+      "icon": "PackageX",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"recoveries\" in FL-040 · Freight Damage & Shortage Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Recoveries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-040-freight-damage-claims-app",
+          "table": "recoveries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "claim_id": "claim_id",
+            "discrepancy_id": "discrepancy_id",
+            "offer_id": "offer_id",
+            "owner_user_id": "owner_user_id",
+            "recovery_type": "recovery_type",
+            "recovery_date": "recovery_date",
+            "replacement_qty": "replacement_qty",
+            "stock_value_cents": "stock_value_cents",
+            "cash_amount_cents": "cash_amount_cents",
+            "payment_method": "payment_method",
+            "reference_number": "reference_number",
+            "carrier_name": "carrier_name",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-040 · Freight Damage & Shortage Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Recoveries",
+          "description": "Read-only reporting view bound to SQLite table \"recoveries\" in FL-040 · Freight Damage & Shortage Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_id",
+          "type": "linked_record",
+          "label": "Claim",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:claims",
+            "displayFieldIds": [
+              "claim_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "discrepancy_id",
+          "type": "linked_record",
+          "label": "Discrepancy",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:discrepancies",
+            "displayFieldIds": [
+              "sku_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "offer_id",
+          "type": "linked_record",
+          "label": "Offer",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:offers",
+            "displayFieldIds": [
+              "offer_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recovery_type",
+          "type": "short_text",
+          "label": "Recovery Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recovery_date",
+          "type": "date",
+          "label": "Recovery Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "replacement_qty",
+          "type": "number",
+          "label": "Replacement Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stock_value_cents",
+          "type": "number",
+          "label": "Stock Value (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cash_amount_cents",
+          "type": "number",
+          "label": "Cash Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_number",
+          "type": "short_text",
+          "label": "Reference Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "carrier_name",
+          "type": "short_text",
+          "label": "Carrier Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Recoveries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:recoveries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Recoveries by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:recoveries",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Recoveries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:recoveries",
+                "titleField": "reference_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-040-freight-damage-claims-app",
+      "name": "FL-040 · Freight Damage & Shortage Claims",
+      "description": "Receiving dock discrepancy logging, damage photo evidence checklists, carrier settlement offers, and freight recovery ledger separating replacement stock cartons ($0 cash) from cash payouts and credit notes.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-040-freight-damage-claims-forms",
+      "name": "FL-040 · Freight Damage & Shortage Claims Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-040 · Freight Damage & Shortage Claims's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-040-freight-damage-claims-app",
+        "linkedSoftnAppId": "@packApp:fl-040-freight-damage-claims-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "deliveries",
+          "displayName": "Deliveries",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "claims",
+          "displayName": "Claims",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "discrepancies",
+          "displayName": "Discrepancies",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "evidence",
+          "displayName": "Evidence",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "offers",
+          "displayName": "Offers",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "recoveries",
+          "displayName": "Recoveries",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_deliveries",
+          "kind": "chart",
+          "name": "Total Deliveries",
+          "spec": {
+            "formId": "@pack:deliveries",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_deliveries",
+          "kind": "chart",
+          "name": "Deliveries by Status",
+          "spec": {
+            "formId": "@pack:deliveries",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_claims",
+          "kind": "chart",
+          "name": "Total Claims",
+          "spec": {
+            "formId": "@pack:claims",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_claims",
+          "kind": "chart",
+          "name": "Claims by Status",
+          "spec": {
+            "formId": "@pack:claims",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_discrepancies",
+          "kind": "chart",
+          "name": "Total Discrepancies",
+          "spec": {
+            "formId": "@pack:discrepancies",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_evidence",
+          "kind": "chart",
+          "name": "Total Evidence",
+          "spec": {
+            "formId": "@pack:evidence",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Deliveries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:deliveries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Deliveries by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:deliveries",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Claims",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:claims",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Claims by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:claims",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Discrepancies",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:discrepancies",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Evidence",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:evidence",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "deliveries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "deliveries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "discrepancies",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "discrepancies",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "recoveries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "recoveries",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "deliveries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "deliveries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "discrepancies",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "discrepancies",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "recoveries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "recoveries",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -4,7 +4,7 @@
     "id": "fl-125-environmental-sample-custody",
     "name": "FL-125 · Environmental Sample Collection & Custody (SoftN + Reports)",
     "description": "Field sampling and chain-of-custody ledger where environmental officers log sampling sites, field trips, samples, assigned containers, custody handovers and laboratory intake receipts, ensuring any missing container remains flagged when the rest of a shipment arrives and cannot be silently closed. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.3",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-125",
