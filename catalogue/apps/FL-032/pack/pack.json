@@ -11,11 +11,11 @@
     "dumpster rental",
     "skip delivery"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-032-skip-bin-hire.softn",
-  "softnArchiveSha256": "13677f3da9a16e8fee13343a68b24285c82347e4757cf1064dced11dec75b545",
+  "softnArchiveSha256": "18602c040eb18c4e4898e40e447e3297d1d7cff303f82d943506e81c3c501b8b",
   "softnPackAppId": "fl-032-skip-bin-hire-app",
   "formsPackAppId": "fl-032-skip-bin-hire-forms",
   "priceCents": 0,

@@ -13,11 +13,11 @@
     "signage proofs",
     "proof approvals"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-201-printing-signage-proofs.softn",
-  "softnArchiveSha256": "15ffe6a8e9c3511959fe5e5f4acba6f4fa3ab784286c0a14861e3cc2c3934ce7",
+  "softnArchiveSha256": "4fad86531c629adffb0fdaeeca00d85db4991bf0e810a9f13637ab2b1378409e",
   "softnPackAppId": "fl-201-printing-signage-proofs-app",
   "formsPackAppId": "fl-201-printing-signage-proofs-forms",
   "priceCents": 0,

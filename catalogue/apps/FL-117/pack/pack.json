@@ -11,11 +11,11 @@
     "downtime log",
     "delay codes"
   ],
-  "version": "1.0.3",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-117-heavy-equipment-standby.softn",
-  "softnArchiveSha256": "9c479193f081f84f9973c7c8b1445f6f0cd393a343a4b727ae0e165517f5feb0",
+  "softnArchiveSha256": "05627f59507f1814b24dc32de60b4c713feae118ae3bf1bb547214fa7e1c123a",
   "softnPackAppId": "fl-117-heavy-equipment-standby-app",
   "formsPackAppId": "fl-117-heavy-equipment-standby-forms",
   "priceCents": 0,
