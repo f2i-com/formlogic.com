@@ -102,9 +102,11 @@ final class QuarryDemoTest extends TestCase
                 $exportedCents += (int) str_replace('.', '', $columns[13]);
             }
             self::assertSame($totals['billed_total_cents'], $exportedCents);
+            // The sample's orders are dated around today, and a docket cannot be older than its order.
+            $ordered = array_column($call('orders', $b)['orders'], 'order_date', 'id')['demo_ord_1'];
             $ticket = $sandbox->handleBackendRequest($catalog, $sandbox->createSession($catalog)['token'], [
                 'method' => 'POST', 'path' => '/api/dockets', 'headers' => ['idempotency-key' => 'quarry-demo-rounding'],
-                'body' => ['order_id' => 'demo_ord_1', 'truck_id' => 'demo_trk_1', 'dispatch_date' => '2026-11-12',
+                'body' => ['order_id' => 'demo_ord_1', 'truck_id' => 'demo_trk_1', 'dispatch_date' => $ordered,
                     'gross_kg' => 14201, 'tare_kg' => 13200, 'reading_source' => 'manual_entry'],
             ]);
             self::assertSame(201, $ticket['status']);
