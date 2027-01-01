@@ -11,11 +11,11 @@
     "roof replacement",
     "roofing supplies"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-027-roofing-quotes.softn",
-  "softnArchiveSha256": "53e93c8ab58101be9c6a94da9b3510688e3570322720a02b568ee62048677713",
+  "softnArchiveSha256": "1282273ba7acca3f6fec2cedaac68aac395dbc518710cd547567adcbb875fa7c",
   "softnPackAppId": "fl-027-roofing-quotes-app",
   "formsPackAppId": "fl-027-roofing-quotes-forms",
   "priceCents": 0,
