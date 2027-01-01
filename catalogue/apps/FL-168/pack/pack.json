@@ -11,11 +11,11 @@
     "uniform shop",
     "school clothing"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-168-school-uniform-orders.softn",
-  "softnArchiveSha256": "76cffa3f1df46c34ce1921b46e0278cc6569ba6d8bbc78bc30ec8876ea351c12",
+  "softnArchiveSha256": "e3f5e3857a49e0fc843e5e91248dbf27285ac7bb523042b2924abf202e2a1bf5",
   "softnPackAppId": "fl-168-school-uniform-orders-app",
   "formsPackAppId": "fl-168-school-uniform-orders-forms",
   "priceCents": 0,

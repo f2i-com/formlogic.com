@@ -11,11 +11,11 @@
     "second-hand shop",
     "resale commission"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-084-consignment-store-payouts.softn",
-  "softnArchiveSha256": "ab598242b1f61d0afb2c28104b9855193ffe6524cf5083a19e63f689f538e57c",
+  "softnArchiveSha256": "52ee8627c9d917da1432fb165a00546b9567fa7a93df5a9432b8f4f9a3b664f5",
   "softnPackAppId": "fl-084-consignment-store-payouts-app",
   "formsPackAppId": "fl-084-consignment-store-payouts-forms",
   "priceCents": 0,

@@ -1,2184 +1,2184 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-084-consignment-store-payouts",
-        "name": "FL-084 · Consignment Store Sales & Seller Payouts (SoftN + Reports)",
-        "description": "Consignment item tagging with locked commission schedules, markdown approvals, point-of-sale and customer returns excluding refunded items from unpaid settlements, consignor statements with goods due for collection, and manual seller payouts. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-084",
-            "FL-084",
-            "second-hand shop",
-            "resale commission",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "agreements",
-            "title": "Agreements",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"agreements\" in FL-084 · Consignment Store Sales & Seller Payouts.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Agreements",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-084-consignment-store-payouts-app",
-                    "table": "agreements",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "tier_code": "tier_code",
-                        "name": "name",
-                        "min_price_cents": "min_price_cents",
-                        "max_price_cents": "max_price_cents",
-                        "store_commission_pct": "store_commission_pct",
-                        "listing_fee_cents": "listing_fee_cents",
-                        "consignment_days": "consignment_days",
-                        "markdown_after_days": "markdown_after_days",
-                        "markdown_pct": "markdown_pct",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-084 · Consignment Store Sales & Seller Payouts application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Agreements",
-                    "description": "Read-only reporting view bound to SQLite table \"agreements\" in FL-084 · Consignment Store Sales & Seller Payouts. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tier_code",
-                    "type": "short_text",
-                    "label": "Tier Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "min_price_cents",
-                    "type": "number",
-                    "label": "Min Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_price_cents",
-                    "type": "number",
-                    "label": "Max Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "store_commission_pct",
-                    "type": "number",
-                    "label": "Store Commission Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "listing_fee_cents",
-                    "type": "number",
-                    "label": "Listing Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "consignment_days",
-                    "type": "number",
-                    "label": "Consignment Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "markdown_after_days",
-                    "type": "number",
-                    "label": "Markdown After Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "markdown_pct",
-                    "type": "number",
-                    "label": "Markdown Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Agreements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:agreements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Agreements by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:agreements",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Agreements",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:agreements",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "consignors",
-            "title": "Consignors",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"consignors\" in FL-084 · Consignment Store Sales & Seller Payouts.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Consignors",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-084-consignment-store-payouts-app",
-                    "table": "consignors",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "consignor_code": "consignor_code",
-                        "full_name": "full_name",
-                        "email": "email",
-                        "phone": "phone",
-                        "owner_user_id": "owner_user_id",
-                        "default_agreement_id": "default_agreement_id",
-                        "payout_method": "payout_method",
-                        "bank_account_name": "bank_account_name",
-                        "bank_bsb": "bank_bsb",
-                        "bank_account_number": "bank_account_number",
-                        "internal_valuation_notes": "internal_valuation_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-084 · Consignment Store Sales & Seller Payouts application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Consignors",
-                    "description": "Read-only reporting view bound to SQLite table \"consignors\" in FL-084 · Consignment Store Sales & Seller Payouts. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "consignor_code",
-                    "type": "short_text",
-                    "label": "Consignor Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_agreement_id",
-                    "type": "short_text",
-                    "label": "Default Agreement",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payout_method",
-                    "type": "short_text",
-                    "label": "Payout Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_account_name",
-                    "type": "short_text",
-                    "label": "Bank Account Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_bsb",
-                    "type": "short_text",
-                    "label": "Bank Bsb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_account_number",
-                    "type": "short_text",
-                    "label": "Bank Account Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_valuation_notes",
-                    "type": "long_text",
-                    "label": "Internal Valuation Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Consignors",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:consignors",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Consignors by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:consignors",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Consignors",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:consignors",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "items",
-            "title": "Items",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"items\" in FL-084 · Consignment Store Sales & Seller Payouts.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Items",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-084-consignment-store-payouts-app",
-                    "table": "items",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "tag_code": "tag_code",
-                        "consignor_id": "consignor_id",
-                        "agreement_id": "agreement_id",
-                        "owner_user_id": "owner_user_id",
-                        "external_ref_id": "external_ref_id",
-                        "title": "title",
-                        "brand": "brand",
-                        "category": "category",
-                        "size_label": "size_label",
-                        "condition_grade": "condition_grade",
-                        "intake_date": "intake_date",
-                        "expiry_date": "expiry_date",
-                        "initial_price_cents": "initial_price_cents",
-                        "current_price_cents": "current_price_cents",
-                        "minimum_reserve_cents": "minimum_reserve_cents",
-                        "store_commission_pct_snapshot": "store_commission_pct_snapshot",
-                        "listing_fee_cents_snapshot": "listing_fee_cents_snapshot",
-                        "estimated_wholesale_cents": "estimated_wholesale_cents",
-                        "internal_valuation_notes": "internal_valuation_notes",
-                        "photo_url": "photo_url",
-                        "markdown_approved_by": "markdown_approved_by",
-                        "markdown_approved_at": "markdown_approved_at",
-                        "markdown_notes": "markdown_notes",
-                        "status": "status",
-                        "collection_notified_at": "collection_notified_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-084 · Consignment Store Sales & Seller Payouts application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Items",
-                    "description": "Read-only reporting view bound to SQLite table \"items\" in FL-084 · Consignment Store Sales & Seller Payouts. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tag_code",
-                    "type": "short_text",
-                    "label": "Tag Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "consignor_id",
-                    "type": "linked_record",
-                    "label": "Consignor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:consignors",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "agreement_id",
-                    "type": "linked_record",
-                    "label": "Agreement",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:agreements",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "brand",
-                    "type": "short_text",
-                    "label": "Brand",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "size_label",
-                    "type": "short_text",
-                    "label": "Size Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_grade",
-                    "type": "short_text",
-                    "label": "Condition Grade",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "intake_date",
-                    "type": "date",
-                    "label": "Intake Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "expiry_date",
-                    "type": "date",
-                    "label": "Expiry Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "initial_price_cents",
-                    "type": "number",
-                    "label": "Initial Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "current_price_cents",
-                    "type": "number",
-                    "label": "Current Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "minimum_reserve_cents",
-                    "type": "number",
-                    "label": "Minimum Reserve (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "store_commission_pct_snapshot",
-                    "type": "number",
-                    "label": "Store Commission Pct Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "listing_fee_cents_snapshot",
-                    "type": "number",
-                    "label": "Listing Fee (Cents) Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_wholesale_cents",
-                    "type": "number",
-                    "label": "Estimated Wholesale (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_valuation_notes",
-                    "type": "long_text",
-                    "label": "Internal Valuation Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_url",
-                    "type": "url",
-                    "label": "Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "markdown_approved_by",
-                    "type": "short_text",
-                    "label": "Markdown Approved By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "markdown_approved_at",
-                    "type": "short_text",
-                    "label": "Markdown Approved At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "markdown_notes",
-                    "type": "long_text",
-                    "label": "Markdown Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collection_notified_at",
-                    "type": "short_text",
-                    "label": "Collection Notified At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Items",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:items",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Items by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:items",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Items",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:items",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "sales",
-            "title": "Sales",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sales\" in FL-084 · Consignment Store Sales & Seller Payouts.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sales",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-084-consignment-store-payouts-app",
-                    "table": "sales",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "sale_code": "sale_code",
-                        "item_id": "item_id",
-                        "consignor_id": "consignor_id",
-                        "owner_user_id": "owner_user_id",
-                        "sale_date": "sale_date",
-                        "buyer_reference": "buyer_reference",
-                        "payment_method": "payment_method",
-                        "gross_sale_cents": "gross_sale_cents",
-                        "gst_percent_snapshot": "gst_percent_snapshot",
-                        "gst_cents": "gst_cents",
-                        "store_commission_pct_snapshot": "store_commission_pct_snapshot",
-                        "store_commission_cents": "store_commission_cents",
-                        "listing_fee_deduction_cents": "listing_fee_deduction_cents",
-                        "seller_proceeds_cents": "seller_proceeds_cents",
-                        "return_window_ends_date": "return_window_ends_date",
-                        "settlement_id": "settlement_id",
-                        "status": "status",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-084 · Consignment Store Sales & Seller Payouts application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sales",
-                    "description": "Read-only reporting view bound to SQLite table \"sales\" in FL-084 · Consignment Store Sales & Seller Payouts. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sale_code",
-                    "type": "short_text",
-                    "label": "Sale Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "item_id",
-                    "type": "linked_record",
-                    "label": "Item",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:items",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "consignor_id",
-                    "type": "linked_record",
-                    "label": "Consignor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:consignors",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sale_date",
-                    "type": "date",
-                    "label": "Sale Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "buyer_reference",
-                    "type": "short_text",
-                    "label": "Buyer Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gross_sale_cents",
-                    "type": "number",
-                    "label": "Gross Sale (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_percent_snapshot",
-                    "type": "number",
-                    "label": "GST Percent Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "store_commission_pct_snapshot",
-                    "type": "number",
-                    "label": "Store Commission Pct Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "store_commission_cents",
-                    "type": "number",
-                    "label": "Store Commission (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "listing_fee_deduction_cents",
-                    "type": "number",
-                    "label": "Listing Fee Deduction (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seller_proceeds_cents",
-                    "type": "number",
-                    "label": "Seller Proceeds (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_window_ends_date",
-                    "type": "date",
-                    "label": "Return Window Ends Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "settlement_id",
-                    "type": "short_text",
-                    "label": "Settlement",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sales",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sales",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sales by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sales",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sales",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sales",
-                                "titleField": "sale_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "returns",
-            "title": "Returns",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"returns\" in FL-084 · Consignment Store Sales & Seller Payouts.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Returns",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-084-consignment-store-payouts-app",
-                    "table": "returns",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "return_code": "return_code",
-                        "sale_id": "sale_id",
-                        "item_id": "item_id",
-                        "consignor_id": "consignor_id",
-                        "owner_user_id": "owner_user_id",
-                        "return_date": "return_date",
-                        "reason": "reason",
-                        "disposition": "disposition",
-                        "refund_amount_cents": "refund_amount_cents",
-                        "clawback_seller_cents": "clawback_seller_cents",
-                        "clawback_applied_payout_id": "clawback_applied_payout_id",
-                        "processed_by": "processed_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-084 · Consignment Store Sales & Seller Payouts application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Returns",
-                    "description": "Read-only reporting view bound to SQLite table \"returns\" in FL-084 · Consignment Store Sales & Seller Payouts. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_code",
-                    "type": "short_text",
-                    "label": "Return Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sale_id",
-                    "type": "linked_record",
-                    "label": "Sale",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sales",
-                        "displayFieldIds": [
-                            "sale_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "item_id",
-                    "type": "linked_record",
-                    "label": "Item",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:items",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "consignor_id",
-                    "type": "linked_record",
-                    "label": "Consignor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:consignors",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_date",
-                    "type": "date",
-                    "label": "Return Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "disposition",
-                    "type": "short_text",
-                    "label": "Disposition",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "refund_amount_cents",
-                    "type": "number",
-                    "label": "Refund Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "clawback_seller_cents",
-                    "type": "number",
-                    "label": "Clawback Seller (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "clawback_applied_payout_id",
-                    "type": "short_text",
-                    "label": "Clawback Applied Payout",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "processed_by",
-                    "type": "short_text",
-                    "label": "Processed By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Returns",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:returns",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Returns",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:returns",
-                                "titleField": "return_code",
-                                "limit": 10,
-                                "subtitleField": "return_date"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payouts",
-            "title": "Payouts",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payouts\" in FL-084 · Consignment Store Sales & Seller Payouts.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payouts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-084-consignment-store-payouts-app",
-                    "table": "payouts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payout_code": "payout_code",
-                        "consignor_id": "consignor_id",
-                        "owner_user_id": "owner_user_id",
-                        "period_start_date": "period_start_date",
-                        "period_end_date": "period_end_date",
-                        "payout_date": "payout_date",
-                        "items_count": "items_count",
-                        "gross_sales_cents": "gross_sales_cents",
-                        "store_commission_total_cents": "store_commission_total_cents",
-                        "listing_fees_total_cents": "listing_fees_total_cents",
-                        "clawback_deductions_cents": "clawback_deductions_cents",
-                        "net_payout_cents": "net_payout_cents",
-                        "paid_cents": "paid_cents",
-                        "outstanding_cents": "outstanding_cents",
-                        "status": "status",
-                        "payment_method": "payment_method",
-                        "payment_reference": "payment_reference",
-                        "statement_notes": "statement_notes",
-                        "void_reason": "void_reason",
-                        "invoice_reference": "invoice_reference",
-                        "approved_by": "approved_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-084 · Consignment Store Sales & Seller Payouts application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payouts",
-                    "description": "Read-only reporting view bound to SQLite table \"payouts\" in FL-084 · Consignment Store Sales & Seller Payouts. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payout_code",
-                    "type": "short_text",
-                    "label": "Payout Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "consignor_id",
-                    "type": "linked_record",
-                    "label": "Consignor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:consignors",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "period_start_date",
-                    "type": "date",
-                    "label": "Period Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "period_end_date",
-                    "type": "date",
-                    "label": "Period End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payout_date",
-                    "type": "date",
-                    "label": "Payout Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "items_count",
-                    "type": "number",
-                    "label": "Items Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gross_sales_cents",
-                    "type": "number",
-                    "label": "Gross Sales (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "store_commission_total_cents",
-                    "type": "number",
-                    "label": "Store Commission Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "listing_fees_total_cents",
-                    "type": "number",
-                    "label": "Listing Fees Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "clawback_deductions_cents",
-                    "type": "number",
-                    "label": "Clawback Deductions (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "net_payout_cents",
-                    "type": "number",
-                    "label": "Net Payout (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outstanding_cents",
-                    "type": "number",
-                    "label": "Outstanding (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_reference",
-                    "type": "short_text",
-                    "label": "Payment Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "statement_notes",
-                    "type": "long_text",
-                    "label": "Statement Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invoice_reference",
-                    "type": "short_text",
-                    "label": "Invoice Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_by",
-                    "type": "short_text",
-                    "label": "Approved By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payouts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payouts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payouts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payouts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payouts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payouts",
-                                "titleField": "payout_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payout-disbursements",
-            "title": "Payout Disbursements",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payout_disbursements\" in FL-084 · Consignment Store Sales & Seller Payouts.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payout Disbursements",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-084-consignment-store-payouts-app",
-                    "table": "payout_disbursements",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payout_id": "payout_id",
-                        "consignor_id": "consignor_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "disbursement_type": "disbursement_type",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at",
-                        "voided_by": "voided_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-084 · Consignment Store Sales & Seller Payouts application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payout Disbursements",
-                    "description": "Read-only reporting view bound to SQLite table \"payout_disbursements\" in FL-084 · Consignment Store Sales & Seller Payouts. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payout_id",
-                    "type": "linked_record",
-                    "label": "Payout",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:payouts",
-                        "displayFieldIds": [
-                            "payout_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "consignor_id",
-                    "type": "linked_record",
-                    "label": "Consignor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:consignors",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "disbursement_type",
-                    "type": "short_text",
-                    "label": "Disbursement Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payout Disbursements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payout-disbursements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payout Disbursements by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payout-disbursements",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payout Disbursements",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payout-disbursements",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-084-consignment-store-payouts-app",
-            "name": "FL-084 · Consignment Store Sales & Seller Payouts",
-            "description": "Consignment item tagging with locked commission schedules, markdown approvals, point-of-sale and customer returns excluding refunded items from unpaid settlements, consignor statements with goods due for collection, and manual seller payouts.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-084-consignment-store-payouts-forms",
-            "name": "FL-084 · Consignment Store Sales & Seller Payouts Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-084 · Consignment Store Sales & Seller Payouts's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-084-consignment-store-payouts-app",
-                "linkedSoftnAppId": "@packApp:fl-084-consignment-store-payouts-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "agreements",
-                    "displayName": "Agreements",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "consignors",
-                    "displayName": "Consignors",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "items",
-                    "displayName": "Items",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "sales",
-                    "displayName": "Sales",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "returns",
-                    "displayName": "Returns",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payouts",
-                    "displayName": "Payouts",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payout-disbursements",
-                    "displayName": "Payout Disbursements",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_agreements",
-                    "kind": "chart",
-                    "name": "Total Agreements",
-                    "spec": {
-                        "formId": "@pack:agreements",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_agreements",
-                    "kind": "chart",
-                    "name": "Agreements by Status",
-                    "spec": {
-                        "formId": "@pack:agreements",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_consignors",
-                    "kind": "chart",
-                    "name": "Total Consignors",
-                    "spec": {
-                        "formId": "@pack:consignors",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_consignors",
-                    "kind": "chart",
-                    "name": "Consignors by Status",
-                    "spec": {
-                        "formId": "@pack:consignors",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_items",
-                    "kind": "chart",
-                    "name": "Total Items",
-                    "spec": {
-                        "formId": "@pack:items",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_sales",
-                    "kind": "chart",
-                    "name": "Total Sales",
-                    "spec": {
-                        "formId": "@pack:sales",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Agreements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:agreements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Agreements by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:agreements",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Consignors",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:consignors",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Consignors by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:consignors",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Items",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:items",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Sales",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:sales",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "agreements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "agreements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "consignors",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "consignors",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "items",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "items",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sales",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sales",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "returns",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "returns",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payouts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payouts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payout-disbursements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payout-disbursements",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "agreements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "agreements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "consignors",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "consignors",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "items",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "items",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sales",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sales",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "returns",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "returns",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payouts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payouts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payout-disbursements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payout-disbursements",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-084-consignment-store-payouts",
+    "name": "FL-084 · Consignment Store Sales & Seller Payouts (SoftN + Reports)",
+    "description": "Consignment item tagging with locked commission schedules, markdown approvals, point-of-sale and customer returns excluding refunded items from unpaid settlements, consignor statements with goods due for collection, and manual seller payouts. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-084",
+      "FL-084",
+      "second-hand shop",
+      "resale commission",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "agreements",
+      "title": "Agreements",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"agreements\" in FL-084 · Consignment Store Sales & Seller Payouts.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Agreements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-084-consignment-store-payouts-app",
+          "table": "agreements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "tier_code": "tier_code",
+            "name": "name",
+            "min_price_cents": "min_price_cents",
+            "max_price_cents": "max_price_cents",
+            "store_commission_pct": "store_commission_pct",
+            "listing_fee_cents": "listing_fee_cents",
+            "consignment_days": "consignment_days",
+            "markdown_after_days": "markdown_after_days",
+            "markdown_pct": "markdown_pct",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-084 · Consignment Store Sales & Seller Payouts application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Agreements",
+          "description": "Read-only reporting view bound to SQLite table \"agreements\" in FL-084 · Consignment Store Sales & Seller Payouts. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tier_code",
+          "type": "short_text",
+          "label": "Tier Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "min_price_cents",
+          "type": "number",
+          "label": "Min Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_price_cents",
+          "type": "number",
+          "label": "Max Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "store_commission_pct",
+          "type": "number",
+          "label": "Store Commission Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "listing_fee_cents",
+          "type": "number",
+          "label": "Listing Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "consignment_days",
+          "type": "number",
+          "label": "Consignment Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "markdown_after_days",
+          "type": "number",
+          "label": "Markdown After Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "markdown_pct",
+          "type": "number",
+          "label": "Markdown Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Agreements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:agreements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Agreements by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:agreements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Agreements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:agreements",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "consignors",
+      "title": "Consignors",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"consignors\" in FL-084 · Consignment Store Sales & Seller Payouts.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Consignors",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-084-consignment-store-payouts-app",
+          "table": "consignors",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "consignor_code": "consignor_code",
+            "full_name": "full_name",
+            "email": "email",
+            "phone": "phone",
+            "owner_user_id": "owner_user_id",
+            "default_agreement_id": "default_agreement_id",
+            "payout_method": "payout_method",
+            "bank_account_name": "bank_account_name",
+            "bank_bsb": "bank_bsb",
+            "bank_account_number": "bank_account_number",
+            "internal_valuation_notes": "internal_valuation_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-084 · Consignment Store Sales & Seller Payouts application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Consignors",
+          "description": "Read-only reporting view bound to SQLite table \"consignors\" in FL-084 · Consignment Store Sales & Seller Payouts. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "consignor_code",
+          "type": "short_text",
+          "label": "Consignor Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_agreement_id",
+          "type": "short_text",
+          "label": "Default Agreement",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payout_method",
+          "type": "short_text",
+          "label": "Payout Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_account_name",
+          "type": "short_text",
+          "label": "Bank Account Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_bsb",
+          "type": "short_text",
+          "label": "Bank Bsb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_account_number",
+          "type": "short_text",
+          "label": "Bank Account Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_valuation_notes",
+          "type": "long_text",
+          "label": "Internal Valuation Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Consignors",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:consignors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Consignors by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:consignors",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Consignors",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:consignors",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "items",
+      "title": "Items",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"items\" in FL-084 · Consignment Store Sales & Seller Payouts.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Items",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-084-consignment-store-payouts-app",
+          "table": "items",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "tag_code": "tag_code",
+            "consignor_id": "consignor_id",
+            "agreement_id": "agreement_id",
+            "owner_user_id": "owner_user_id",
+            "external_ref_id": "external_ref_id",
+            "title": "title",
+            "brand": "brand",
+            "category": "category",
+            "size_label": "size_label",
+            "condition_grade": "condition_grade",
+            "intake_date": "intake_date",
+            "expiry_date": "expiry_date",
+            "initial_price_cents": "initial_price_cents",
+            "current_price_cents": "current_price_cents",
+            "minimum_reserve_cents": "minimum_reserve_cents",
+            "store_commission_pct_snapshot": "store_commission_pct_snapshot",
+            "listing_fee_cents_snapshot": "listing_fee_cents_snapshot",
+            "estimated_wholesale_cents": "estimated_wholesale_cents",
+            "internal_valuation_notes": "internal_valuation_notes",
+            "photo_url": "photo_url",
+            "markdown_approved_by": "markdown_approved_by",
+            "markdown_approved_at": "markdown_approved_at",
+            "markdown_notes": "markdown_notes",
+            "status": "status",
+            "collection_notified_at": "collection_notified_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-084 · Consignment Store Sales & Seller Payouts application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Items",
+          "description": "Read-only reporting view bound to SQLite table \"items\" in FL-084 · Consignment Store Sales & Seller Payouts. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tag_code",
+          "type": "short_text",
+          "label": "Tag Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "consignor_id",
+          "type": "linked_record",
+          "label": "Consignor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:consignors",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "agreement_id",
+          "type": "linked_record",
+          "label": "Agreement",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:agreements",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "brand",
+          "type": "short_text",
+          "label": "Brand",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "size_label",
+          "type": "short_text",
+          "label": "Size Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_grade",
+          "type": "short_text",
+          "label": "Condition Grade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "intake_date",
+          "type": "date",
+          "label": "Intake Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expiry_date",
+          "type": "date",
+          "label": "Expiry Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "initial_price_cents",
+          "type": "number",
+          "label": "Initial Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_price_cents",
+          "type": "number",
+          "label": "Current Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "minimum_reserve_cents",
+          "type": "number",
+          "label": "Minimum Reserve (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "store_commission_pct_snapshot",
+          "type": "number",
+          "label": "Store Commission Pct Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "listing_fee_cents_snapshot",
+          "type": "number",
+          "label": "Listing Fee (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_wholesale_cents",
+          "type": "number",
+          "label": "Estimated Wholesale (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_valuation_notes",
+          "type": "long_text",
+          "label": "Internal Valuation Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "markdown_approved_by",
+          "type": "short_text",
+          "label": "Markdown Approved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "markdown_approved_at",
+          "type": "short_text",
+          "label": "Markdown Approved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "markdown_notes",
+          "type": "long_text",
+          "label": "Markdown Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collection_notified_at",
+          "type": "short_text",
+          "label": "Collection Notified At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Items",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Items by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:items",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Items",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:items",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sales",
+      "title": "Sales",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sales\" in FL-084 · Consignment Store Sales & Seller Payouts.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sales",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-084-consignment-store-payouts-app",
+          "table": "sales",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "sale_code": "sale_code",
+            "item_id": "item_id",
+            "consignor_id": "consignor_id",
+            "owner_user_id": "owner_user_id",
+            "sale_date": "sale_date",
+            "buyer_reference": "buyer_reference",
+            "payment_method": "payment_method",
+            "gross_sale_cents": "gross_sale_cents",
+            "gst_percent_snapshot": "gst_percent_snapshot",
+            "gst_cents": "gst_cents",
+            "store_commission_pct_snapshot": "store_commission_pct_snapshot",
+            "store_commission_cents": "store_commission_cents",
+            "listing_fee_deduction_cents": "listing_fee_deduction_cents",
+            "seller_proceeds_cents": "seller_proceeds_cents",
+            "return_window_ends_date": "return_window_ends_date",
+            "settlement_id": "settlement_id",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-084 · Consignment Store Sales & Seller Payouts application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sales",
+          "description": "Read-only reporting view bound to SQLite table \"sales\" in FL-084 · Consignment Store Sales & Seller Payouts. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sale_code",
+          "type": "short_text",
+          "label": "Sale Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "item_id",
+          "type": "linked_record",
+          "label": "Item",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:items",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "consignor_id",
+          "type": "linked_record",
+          "label": "Consignor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:consignors",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sale_date",
+          "type": "date",
+          "label": "Sale Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "buyer_reference",
+          "type": "short_text",
+          "label": "Buyer Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gross_sale_cents",
+          "type": "number",
+          "label": "Gross Sale (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_percent_snapshot",
+          "type": "number",
+          "label": "GST Percent Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "store_commission_pct_snapshot",
+          "type": "number",
+          "label": "Store Commission Pct Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "store_commission_cents",
+          "type": "number",
+          "label": "Store Commission (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "listing_fee_deduction_cents",
+          "type": "number",
+          "label": "Listing Fee Deduction (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seller_proceeds_cents",
+          "type": "number",
+          "label": "Seller Proceeds (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_window_ends_date",
+          "type": "date",
+          "label": "Return Window Ends Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "settlement_id",
+          "type": "short_text",
+          "label": "Settlement",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sales",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sales",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sales by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sales",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sales",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sales",
+                "titleField": "sale_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "returns",
+      "title": "Returns",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"returns\" in FL-084 · Consignment Store Sales & Seller Payouts.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Returns",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-084-consignment-store-payouts-app",
+          "table": "returns",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "return_code": "return_code",
+            "sale_id": "sale_id",
+            "item_id": "item_id",
+            "consignor_id": "consignor_id",
+            "owner_user_id": "owner_user_id",
+            "return_date": "return_date",
+            "reason": "reason",
+            "disposition": "disposition",
+            "refund_amount_cents": "refund_amount_cents",
+            "clawback_seller_cents": "clawback_seller_cents",
+            "clawback_applied_payout_id": "clawback_applied_payout_id",
+            "processed_by": "processed_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-084 · Consignment Store Sales & Seller Payouts application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Returns",
+          "description": "Read-only reporting view bound to SQLite table \"returns\" in FL-084 · Consignment Store Sales & Seller Payouts. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_code",
+          "type": "short_text",
+          "label": "Return Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sale_id",
+          "type": "linked_record",
+          "label": "Sale",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sales",
+            "displayFieldIds": [
+              "sale_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "item_id",
+          "type": "linked_record",
+          "label": "Item",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:items",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "consignor_id",
+          "type": "linked_record",
+          "label": "Consignor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:consignors",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_date",
+          "type": "date",
+          "label": "Return Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "disposition",
+          "type": "short_text",
+          "label": "Disposition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "refund_amount_cents",
+          "type": "number",
+          "label": "Refund Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "clawback_seller_cents",
+          "type": "number",
+          "label": "Clawback Seller (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "clawback_applied_payout_id",
+          "type": "short_text",
+          "label": "Clawback Applied Payout",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "processed_by",
+          "type": "short_text",
+          "label": "Processed By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Returns",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:returns",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Returns",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:returns",
+                "titleField": "return_code",
+                "limit": 10,
+                "subtitleField": "return_date"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payouts",
+      "title": "Payouts",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payouts\" in FL-084 · Consignment Store Sales & Seller Payouts.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payouts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-084-consignment-store-payouts-app",
+          "table": "payouts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payout_code": "payout_code",
+            "consignor_id": "consignor_id",
+            "owner_user_id": "owner_user_id",
+            "period_start_date": "period_start_date",
+            "period_end_date": "period_end_date",
+            "payout_date": "payout_date",
+            "items_count": "items_count",
+            "gross_sales_cents": "gross_sales_cents",
+            "store_commission_total_cents": "store_commission_total_cents",
+            "listing_fees_total_cents": "listing_fees_total_cents",
+            "clawback_deductions_cents": "clawback_deductions_cents",
+            "net_payout_cents": "net_payout_cents",
+            "paid_cents": "paid_cents",
+            "outstanding_cents": "outstanding_cents",
+            "status": "status",
+            "payment_method": "payment_method",
+            "payment_reference": "payment_reference",
+            "statement_notes": "statement_notes",
+            "void_reason": "void_reason",
+            "invoice_reference": "invoice_reference",
+            "approved_by": "approved_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-084 · Consignment Store Sales & Seller Payouts application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payouts",
+          "description": "Read-only reporting view bound to SQLite table \"payouts\" in FL-084 · Consignment Store Sales & Seller Payouts. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payout_code",
+          "type": "short_text",
+          "label": "Payout Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "consignor_id",
+          "type": "linked_record",
+          "label": "Consignor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:consignors",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_start_date",
+          "type": "date",
+          "label": "Period Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_end_date",
+          "type": "date",
+          "label": "Period End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payout_date",
+          "type": "date",
+          "label": "Payout Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "items_count",
+          "type": "number",
+          "label": "Items Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gross_sales_cents",
+          "type": "number",
+          "label": "Gross Sales (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "store_commission_total_cents",
+          "type": "number",
+          "label": "Store Commission Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "listing_fees_total_cents",
+          "type": "number",
+          "label": "Listing Fees Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "clawback_deductions_cents",
+          "type": "number",
+          "label": "Clawback Deductions (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "net_payout_cents",
+          "type": "number",
+          "label": "Net Payout (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outstanding_cents",
+          "type": "number",
+          "label": "Outstanding (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_reference",
+          "type": "short_text",
+          "label": "Payment Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "statement_notes",
+          "type": "long_text",
+          "label": "Statement Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_reference",
+          "type": "short_text",
+          "label": "Invoice Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_by",
+          "type": "short_text",
+          "label": "Approved By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payouts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payouts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payouts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payouts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payouts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payouts",
+                "titleField": "payout_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payout-disbursements",
+      "title": "Payout Disbursements",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payout_disbursements\" in FL-084 · Consignment Store Sales & Seller Payouts.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payout Disbursements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-084-consignment-store-payouts-app",
+          "table": "payout_disbursements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payout_id": "payout_id",
+            "consignor_id": "consignor_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "disbursement_type": "disbursement_type",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at",
+            "voided_by": "voided_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-084 · Consignment Store Sales & Seller Payouts application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payout Disbursements",
+          "description": "Read-only reporting view bound to SQLite table \"payout_disbursements\" in FL-084 · Consignment Store Sales & Seller Payouts. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payout_id",
+          "type": "linked_record",
+          "label": "Payout",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:payouts",
+            "displayFieldIds": [
+              "payout_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "consignor_id",
+          "type": "linked_record",
+          "label": "Consignor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:consignors",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "disbursement_type",
+          "type": "short_text",
+          "label": "Disbursement Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payout Disbursements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payout-disbursements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payout Disbursements by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payout-disbursements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payout Disbursements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payout-disbursements",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-084-consignment-store-payouts-app",
+      "name": "FL-084 · Consignment Store Sales & Seller Payouts",
+      "description": "Consignment item tagging with locked commission schedules, markdown approvals, point-of-sale and customer returns excluding refunded items from unpaid settlements, consignor statements with goods due for collection, and manual seller payouts.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-084-consignment-store-payouts-forms",
+      "name": "FL-084 · Consignment Store Sales & Seller Payouts Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-084 · Consignment Store Sales & Seller Payouts's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-084-consignment-store-payouts-app",
+        "linkedSoftnAppId": "@packApp:fl-084-consignment-store-payouts-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "agreements",
+          "displayName": "Agreements",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "consignors",
+          "displayName": "Consignors",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "items",
+          "displayName": "Items",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sales",
+          "displayName": "Sales",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "returns",
+          "displayName": "Returns",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payouts",
+          "displayName": "Payouts",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payout-disbursements",
+          "displayName": "Payout Disbursements",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_agreements",
+          "kind": "chart",
+          "name": "Total Agreements",
+          "spec": {
+            "formId": "@pack:agreements",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_agreements",
+          "kind": "chart",
+          "name": "Agreements by Status",
+          "spec": {
+            "formId": "@pack:agreements",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_consignors",
+          "kind": "chart",
+          "name": "Total Consignors",
+          "spec": {
+            "formId": "@pack:consignors",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_consignors",
+          "kind": "chart",
+          "name": "Consignors by Status",
+          "spec": {
+            "formId": "@pack:consignors",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_items",
+          "kind": "chart",
+          "name": "Total Items",
+          "spec": {
+            "formId": "@pack:items",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_sales",
+          "kind": "chart",
+          "name": "Total Sales",
+          "spec": {
+            "formId": "@pack:sales",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Agreements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:agreements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Agreements by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:agreements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Consignors",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:consignors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Consignors by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:consignors",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Items",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Sales",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sales",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "agreements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "agreements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "consignors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "consignors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sales",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sales",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payouts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payouts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payout-disbursements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payout-disbursements",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "agreements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "agreements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "consignors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "consignors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sales",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sales",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payouts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payouts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payout-disbursements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payout-disbursements",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
