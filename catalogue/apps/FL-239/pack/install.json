@@ -1,2333 +1,2333 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-239-work-vehicle-pool",
-        "name": "Work Vehicle Pool Reservations (SoftN + Reports)",
-        "description": "Teams reserve shared work vehicles by depot, capacity and time. Reception records key issue, odometer readings and fuel status, flags late returns and affected bookings, and allocates actual kilometres to projects. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-239",
-            "FL-239",
-            "pool car",
-            "company vehicle booking",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "projects",
-            "title": "Projects",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"projects\" in Work Vehicle Pool Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Projects",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-239-work-vehicle-pool-app",
-                    "table": "projects",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "project_code": "project_code",
-                        "name": "name",
-                        "cost_centre": "cost_centre",
-                        "department": "department",
-                        "km_rate_cents": "km_rate_cents",
-                        "budget_km": "budget_km",
-                        "notes": "notes",
-                        "is_internal": "is_internal",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "client_ref": "client_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Work Vehicle Pool Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Projects",
-                    "description": "Read-only reporting view bound to SQLite table \"projects\" in Work Vehicle Pool Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "project_code",
-                    "type": "short_text",
-                    "label": "Project Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "cost_centre",
-                    "type": "short_text",
-                    "label": "Cost Centre",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "department",
-                    "type": "short_text",
-                    "label": "Department",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "km_rate_cents",
-                    "type": "number",
-                    "label": "Km Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "budget_km",
-                    "type": "number",
-                    "label": "Budget Km",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_ref",
-                    "type": "short_text",
-                    "label": "Client Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Projects",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:projects",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Projects by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:projects",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Projects",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:projects",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "drivers",
-            "title": "Drivers",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"drivers\" in Work Vehicle Pool Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Drivers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-239-work-vehicle-pool-app",
-                    "table": "drivers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "driver_code": "driver_code",
-                        "owner_user_id": "owner_user_id",
-                        "full_name": "full_name",
-                        "department": "department",
-                        "home_depot": "home_depot",
-                        "licence_class": "licence_class",
-                        "licence_verified": "licence_verified",
-                        "licence_expiry_date": "licence_expiry_date",
-                        "profile_url": "profile_url",
-                        "licence_number": "licence_number",
-                        "email": "email",
-                        "phone": "phone",
-                        "internal_notes": "internal_notes",
-                        "is_internal": "is_internal",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "preferred_vehicle_class": "preferred_vehicle_class"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Work Vehicle Pool Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Drivers",
-                    "description": "Read-only reporting view bound to SQLite table \"drivers\" in Work Vehicle Pool Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "driver_code",
-                    "type": "short_text",
-                    "label": "Driver Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "department",
-                    "type": "short_text",
-                    "label": "Department",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "home_depot",
-                    "type": "short_text",
-                    "label": "Home Depot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "licence_class",
-                    "type": "short_text",
-                    "label": "Licence Class",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "licence_verified",
-                    "type": "number",
-                    "label": "Licence Verified",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "licence_expiry_date",
-                    "type": "date",
-                    "label": "Licence Expiry Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "profile_url",
-                    "type": "url",
-                    "label": "Profile URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "licence_number",
-                    "type": "short_text",
-                    "label": "Licence Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_vehicle_class",
-                    "type": "short_text",
-                    "label": "Preferred Vehicle Class",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Drivers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:drivers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Drivers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:drivers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Drivers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:drivers",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "vehicles",
-            "title": "Vehicles",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in Work Vehicle Pool Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Vehicles",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-239-work-vehicle-pool-app",
-                    "table": "vehicles",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "vehicle_code": "vehicle_code",
-                        "registration_plate": "registration_plate",
-                        "name": "name",
-                        "vehicle_class": "vehicle_class",
-                        "depot_location": "depot_location",
-                        "seat_capacity": "seat_capacity",
-                        "fuel_type": "fuel_type",
-                        "transmission": "transmission",
-                        "current_odometer_km": "current_odometer_km",
-                        "current_fuel_pct": "current_fuel_pct",
-                        "key_tag_code": "key_tag_code",
-                        "physical_status": "physical_status",
-                        "active_booking_id": "active_booking_id",
-                        "maintenance_hold_reason": "maintenance_hold_reason",
-                        "spec_sheet_url": "spec_sheet_url",
-                        "lease_rate_cents": "lease_rate_cents",
-                        "insurance_excess_cents": "insurance_excess_cents",
-                        "internal_notes": "internal_notes",
-                        "is_internal": "is_internal",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "next_service_odometer_km": "next_service_odometer_km"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Work Vehicle Pool Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Vehicles",
-                    "description": "Read-only reporting view bound to SQLite table \"vehicles\" in Work Vehicle Pool Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_code",
-                    "type": "short_text",
-                    "label": "Vehicle Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "registration_plate",
-                    "type": "short_text",
-                    "label": "Registration Plate",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_class",
-                    "type": "short_text",
-                    "label": "Vehicle Class",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "depot_location",
-                    "type": "short_text",
-                    "label": "Depot Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seat_capacity",
-                    "type": "number",
-                    "label": "Seat Capacity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fuel_type",
-                    "type": "short_text",
-                    "label": "Fuel Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transmission",
-                    "type": "short_text",
-                    "label": "Transmission",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "current_odometer_km",
-                    "type": "number",
-                    "label": "Current Odometer Km",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "current_fuel_pct",
-                    "type": "number",
-                    "label": "Current Fuel Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "key_tag_code",
-                    "type": "short_text",
-                    "label": "Key Tag Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "physical_status",
-                    "type": "short_text",
-                    "label": "Physical Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active_booking_id",
-                    "type": "short_text",
-                    "label": "Active Booking",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "maintenance_hold_reason",
-                    "type": "long_text",
-                    "label": "Maintenance Hold Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "spec_sheet_url",
-                    "type": "url",
-                    "label": "Spec Sheet URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lease_rate_cents",
-                    "type": "number",
-                    "label": "Lease Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "insurance_excess_cents",
-                    "type": "number",
-                    "label": "Insurance Excess (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "next_service_odometer_km",
-                    "type": "number",
-                    "label": "Next Service Odometer Km",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Vehicles",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Vehicles by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Vehicles",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:vehicles",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "bookings",
-            "title": "Bookings",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in Work Vehicle Pool Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bookings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-239-work-vehicle-pool-app",
-                    "table": "bookings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_code": "booking_code",
-                        "vehicle_id": "vehicle_id",
-                        "driver_id": "driver_id",
-                        "project_id": "project_id",
-                        "depot_location": "depot_location",
-                        "passengers_count": "passengers_count",
-                        "booking_date": "booking_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "due_return_at": "due_return_at",
-                        "purpose": "purpose",
-                        "destination": "destination",
-                        "trip_brief_url": "trip_brief_url",
-                        "status": "status",
-                        "checked_out_at": "checked_out_at",
-                        "returned_at": "returned_at",
-                        "marked_late_at": "marked_late_at",
-                        "late_reason": "late_reason",
-                        "start_odometer_km": "start_odometer_km",
-                        "return_odometer_km": "return_odometer_km",
-                        "actual_km": "actual_km",
-                        "start_fuel_pct": "start_fuel_pct",
-                        "return_fuel_pct": "return_fuel_pct",
-                        "return_condition": "return_condition",
-                        "affected_by_late_booking_id": "affected_by_late_booking_id",
-                        "cancellation_reason": "cancellation_reason",
-                        "is_internal": "is_internal",
-                        "pre_archive_status": "pre_archive_status",
-                        "estimated_km": "estimated_km"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Work Vehicle Pool Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bookings",
-                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in Work Vehicle Pool Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_code",
-                    "type": "short_text",
-                    "label": "Booking Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "driver_id",
-                    "type": "linked_record",
-                    "label": "Driver",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:drivers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "project_id",
-                    "type": "linked_record",
-                    "label": "Project",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:projects",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "depot_location",
-                    "type": "short_text",
-                    "label": "Depot Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "passengers_count",
-                    "type": "number",
-                    "label": "Passengers Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_date",
-                    "type": "date",
-                    "label": "Booking Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_return_at",
-                    "type": "short_text",
-                    "label": "Due Return At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "purpose",
-                    "type": "short_text",
-                    "label": "Purpose",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "destination",
-                    "type": "short_text",
-                    "label": "Destination",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trip_brief_url",
-                    "type": "url",
-                    "label": "Trip Brief URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_out_at",
-                    "type": "short_text",
-                    "label": "Checked Out At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "returned_at",
-                    "type": "short_text",
-                    "label": "Returned At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "marked_late_at",
-                    "type": "short_text",
-                    "label": "Marked Late At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "late_reason",
-                    "type": "long_text",
-                    "label": "Late Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_odometer_km",
-                    "type": "number",
-                    "label": "Start Odometer Km",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_odometer_km",
-                    "type": "number",
-                    "label": "Return Odometer Km",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "actual_km",
-                    "type": "number",
-                    "label": "Actual Km",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_fuel_pct",
-                    "type": "number",
-                    "label": "Start Fuel Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_fuel_pct",
-                    "type": "number",
-                    "label": "Return Fuel Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_condition",
-                    "type": "short_text",
-                    "label": "Return Condition",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "affected_by_late_booking_id",
-                    "type": "short_text",
-                    "label": "Affected By Late Booking",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancellation_reason",
-                    "type": "long_text",
-                    "label": "Cancellation Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_km",
-                    "type": "number",
-                    "label": "Estimated Km",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Bookings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bookings",
-                                "titleField": "booking_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "handovers",
-            "title": "Handovers",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"handovers\" in Work Vehicle Pool Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Handovers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-239-work-vehicle-pool-app",
-                    "table": "handovers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "handover_code": "handover_code",
-                        "booking_id": "booking_id",
-                        "vehicle_id": "vehicle_id",
-                        "driver_id": "driver_id",
-                        "handover_type": "handover_type",
-                        "key_tag_code": "key_tag_code",
-                        "odometer_km": "odometer_km",
-                        "fuel_pct": "fuel_pct",
-                        "condition_grade": "condition_grade",
-                        "checklist_json": "checklist_json",
-                        "recorded_by": "recorded_by",
-                        "recorded_by_role": "recorded_by_role",
-                        "notes": "notes",
-                        "recorded_at": "recorded_at",
-                        "is_internal": "is_internal",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Work Vehicle Pool Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Handovers",
-                    "description": "Read-only reporting view bound to SQLite table \"handovers\" in Work Vehicle Pool Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_code",
-                    "type": "short_text",
-                    "label": "Handover Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "driver_id",
-                    "type": "linked_record",
-                    "label": "Driver",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:drivers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "handover_type",
-                    "type": "short_text",
-                    "label": "Handover Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "key_tag_code",
-                    "type": "short_text",
-                    "label": "Key Tag Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "odometer_km",
-                    "type": "number",
-                    "label": "Odometer Km",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "fuel_pct",
-                    "type": "number",
-                    "label": "Fuel Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_grade",
-                    "type": "short_text",
-                    "label": "Condition Grade",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checklist_json",
-                    "type": "long_text",
-                    "label": "Checklist Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by_role",
-                    "type": "short_text",
-                    "label": "Recorded By Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_at",
-                    "type": "short_text",
-                    "label": "Recorded At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Handovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:handovers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Handovers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:handovers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Handovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:handovers",
-                                "titleField": "handover_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "readings",
-            "title": "Readings",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"readings\" in Work Vehicle Pool Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Readings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-239-work-vehicle-pool-app",
-                    "table": "readings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "reading_code": "reading_code",
-                        "vehicle_id": "vehicle_id",
-                        "booking_id": "booking_id",
-                        "handover_id": "handover_id",
-                        "reading_type": "reading_type",
-                        "odometer_km": "odometer_km",
-                        "previous_odometer_km": "previous_odometer_km",
-                        "delta_km": "delta_km",
-                        "fuel_pct": "fuel_pct",
-                        "fuel_litres": "fuel_litres",
-                        "fuel_cost_cents": "fuel_cost_cents",
-                        "recorded_by": "recorded_by",
-                        "notes": "notes",
-                        "recorded_at": "recorded_at",
-                        "is_internal": "is_internal",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Work Vehicle Pool Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Readings",
-                    "description": "Read-only reporting view bound to SQLite table \"readings\" in Work Vehicle Pool Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reading_code",
-                    "type": "short_text",
-                    "label": "Reading Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "handover_id",
-                    "type": "linked_record",
-                    "label": "Handover",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:handovers",
-                        "displayFieldIds": [
-                            "handover_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "reading_type",
-                    "type": "short_text",
-                    "label": "Reading Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "odometer_km",
-                    "type": "number",
-                    "label": "Odometer Km",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "previous_odometer_km",
-                    "type": "number",
-                    "label": "Previous Odometer Km",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delta_km",
-                    "type": "number",
-                    "label": "Delta Km",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fuel_pct",
-                    "type": "number",
-                    "label": "Fuel Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fuel_litres",
-                    "type": "short_text",
-                    "label": "Fuel Litres",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fuel_cost_cents",
-                    "type": "number",
-                    "label": "Fuel Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_at",
-                    "type": "short_text",
-                    "label": "Recorded At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Readings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:readings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Readings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:readings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Readings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:readings",
-                                "titleField": "reading_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "incident-charges",
-            "title": "Incident Charges",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"incident_charges\" in Work Vehicle Pool Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Incident Charges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-239-work-vehicle-pool-app",
-                    "table": "incident_charges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "charge_code": "charge_code",
-                        "booking_id": "booking_id",
-                        "vehicle_id": "vehicle_id",
-                        "driver_id": "driver_id",
-                        "charge_type": "charge_type",
-                        "amount_cents": "amount_cents",
-                        "due_date": "due_date",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "invoice_ref": "invoice_ref",
-                        "notes": "notes",
-                        "void_reason": "void_reason",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Work Vehicle Pool Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Incident Charges",
-                    "description": "Read-only reporting view bound to SQLite table \"incident_charges\" in Work Vehicle Pool Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_code",
-                    "type": "short_text",
-                    "label": "Charge Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "driver_id",
-                    "type": "linked_record",
-                    "label": "Driver",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:drivers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "charge_type",
-                    "type": "short_text",
-                    "label": "Charge Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invoice_ref",
-                    "type": "short_text",
-                    "label": "Invoice Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Incident Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:incident-charges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Incident Charges by Charge Type",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:incident-charges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "charge_type",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Incident Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:incident-charges",
-                                "titleField": "charge_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-239-work-vehicle-pool-app",
-            "name": "Work Vehicle Pool Reservations",
-            "description": "Teams reserve shared work vehicles by depot, capacity and time. Reception records key issue, odometer readings and fuel status, flags late returns and affected bookings, and allocates actual kilometres to projects.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-239-work-vehicle-pool-forms",
-            "name": "Work Vehicle Pool Reservations Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to Work Vehicle Pool Reservations's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-239-work-vehicle-pool-app",
-                "linkedSoftnAppId": "@packApp:fl-239-work-vehicle-pool-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "projects",
-                    "displayName": "Projects",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "drivers",
-                    "displayName": "Drivers",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "vehicles",
-                    "displayName": "Vehicles",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "bookings",
-                    "displayName": "Bookings",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "handovers",
-                    "displayName": "Handovers",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "readings",
-                    "displayName": "Readings",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "incident-charges",
-                    "displayName": "Incident Charges",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_projects",
-                    "kind": "chart",
-                    "name": "Total Projects",
-                    "spec": {
-                        "formId": "@pack:projects",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_projects",
-                    "kind": "chart",
-                    "name": "Projects by Status",
-                    "spec": {
-                        "formId": "@pack:projects",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_drivers",
-                    "kind": "chart",
-                    "name": "Total Drivers",
-                    "spec": {
-                        "formId": "@pack:drivers",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_drivers",
-                    "kind": "chart",
-                    "name": "Drivers by Status",
-                    "spec": {
-                        "formId": "@pack:drivers",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_vehicles",
-                    "kind": "chart",
-                    "name": "Total Vehicles",
-                    "spec": {
-                        "formId": "@pack:vehicles",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_bookings",
-                    "kind": "chart",
-                    "name": "Total Bookings",
-                    "spec": {
-                        "formId": "@pack:bookings",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Projects",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:projects",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Projects by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:projects",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Drivers",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:drivers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Drivers by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:drivers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Vehicles",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Bookings",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "projects",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "projects",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "drivers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "drivers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "incident-charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "incident-charges",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "projects",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "projects",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "drivers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "drivers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "incident-charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "incident-charges",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-239-work-vehicle-pool",
+    "name": "Work Vehicle Pool Reservations (SoftN + Reports)",
+    "description": "Teams reserve shared work vehicles by depot, capacity and time. Reception records key issue, odometer readings and fuel status, flags late returns and affected bookings, and allocates actual kilometres to projects. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-239",
+      "FL-239",
+      "pool car",
+      "company vehicle booking",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "projects",
+      "title": "Projects",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"projects\" in Work Vehicle Pool Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Projects",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-239-work-vehicle-pool-app",
+          "table": "projects",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "project_code": "project_code",
+            "name": "name",
+            "cost_centre": "cost_centre",
+            "department": "department",
+            "km_rate_cents": "km_rate_cents",
+            "budget_km": "budget_km",
+            "notes": "notes",
+            "is_internal": "is_internal",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "client_ref": "client_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Work Vehicle Pool Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Projects",
+          "description": "Read-only reporting view bound to SQLite table \"projects\" in Work Vehicle Pool Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "project_code",
+          "type": "short_text",
+          "label": "Project Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cost_centre",
+          "type": "short_text",
+          "label": "Cost Centre",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "km_rate_cents",
+          "type": "number",
+          "label": "Km Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "budget_km",
+          "type": "number",
+          "label": "Budget Km",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_ref",
+          "type": "short_text",
+          "label": "Client Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Projects",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:projects",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Projects by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:projects",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Projects",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:projects",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "drivers",
+      "title": "Drivers",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"drivers\" in Work Vehicle Pool Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Drivers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-239-work-vehicle-pool-app",
+          "table": "drivers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "driver_code": "driver_code",
+            "owner_user_id": "owner_user_id",
+            "full_name": "full_name",
+            "department": "department",
+            "home_depot": "home_depot",
+            "licence_class": "licence_class",
+            "licence_verified": "licence_verified",
+            "licence_expiry_date": "licence_expiry_date",
+            "profile_url": "profile_url",
+            "licence_number": "licence_number",
+            "email": "email",
+            "phone": "phone",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "preferred_vehicle_class": "preferred_vehicle_class"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Work Vehicle Pool Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Drivers",
+          "description": "Read-only reporting view bound to SQLite table \"drivers\" in Work Vehicle Pool Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "driver_code",
+          "type": "short_text",
+          "label": "Driver Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "home_depot",
+          "type": "short_text",
+          "label": "Home Depot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "licence_class",
+          "type": "short_text",
+          "label": "Licence Class",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "licence_verified",
+          "type": "number",
+          "label": "Licence Verified",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "licence_expiry_date",
+          "type": "date",
+          "label": "Licence Expiry Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "profile_url",
+          "type": "url",
+          "label": "Profile URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "licence_number",
+          "type": "short_text",
+          "label": "Licence Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preferred_vehicle_class",
+          "type": "short_text",
+          "label": "Preferred Vehicle Class",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Drivers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:drivers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Drivers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:drivers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Drivers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:drivers",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "vehicles",
+      "title": "Vehicles",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in Work Vehicle Pool Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Vehicles",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-239-work-vehicle-pool-app",
+          "table": "vehicles",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "vehicle_code": "vehicle_code",
+            "registration_plate": "registration_plate",
+            "name": "name",
+            "vehicle_class": "vehicle_class",
+            "depot_location": "depot_location",
+            "seat_capacity": "seat_capacity",
+            "fuel_type": "fuel_type",
+            "transmission": "transmission",
+            "current_odometer_km": "current_odometer_km",
+            "current_fuel_pct": "current_fuel_pct",
+            "key_tag_code": "key_tag_code",
+            "physical_status": "physical_status",
+            "active_booking_id": "active_booking_id",
+            "maintenance_hold_reason": "maintenance_hold_reason",
+            "spec_sheet_url": "spec_sheet_url",
+            "lease_rate_cents": "lease_rate_cents",
+            "insurance_excess_cents": "insurance_excess_cents",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "next_service_odometer_km": "next_service_odometer_km"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Work Vehicle Pool Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Vehicles",
+          "description": "Read-only reporting view bound to SQLite table \"vehicles\" in Work Vehicle Pool Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_code",
+          "type": "short_text",
+          "label": "Vehicle Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "registration_plate",
+          "type": "short_text",
+          "label": "Registration Plate",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_class",
+          "type": "short_text",
+          "label": "Vehicle Class",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "depot_location",
+          "type": "short_text",
+          "label": "Depot Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seat_capacity",
+          "type": "number",
+          "label": "Seat Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fuel_type",
+          "type": "short_text",
+          "label": "Fuel Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transmission",
+          "type": "short_text",
+          "label": "Transmission",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_odometer_km",
+          "type": "number",
+          "label": "Current Odometer Km",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_fuel_pct",
+          "type": "number",
+          "label": "Current Fuel Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "key_tag_code",
+          "type": "short_text",
+          "label": "Key Tag Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "physical_status",
+          "type": "short_text",
+          "label": "Physical Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active_booking_id",
+          "type": "short_text",
+          "label": "Active Booking",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "maintenance_hold_reason",
+          "type": "long_text",
+          "label": "Maintenance Hold Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "spec_sheet_url",
+          "type": "url",
+          "label": "Spec Sheet URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lease_rate_cents",
+          "type": "number",
+          "label": "Lease Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "insurance_excess_cents",
+          "type": "number",
+          "label": "Insurance Excess (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "next_service_odometer_km",
+          "type": "number",
+          "label": "Next Service Odometer Km",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Vehicles by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:vehicles",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bookings",
+      "title": "Bookings",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in Work Vehicle Pool Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bookings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-239-work-vehicle-pool-app",
+          "table": "bookings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_code": "booking_code",
+            "vehicle_id": "vehicle_id",
+            "driver_id": "driver_id",
+            "project_id": "project_id",
+            "depot_location": "depot_location",
+            "passengers_count": "passengers_count",
+            "booking_date": "booking_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "due_return_at": "due_return_at",
+            "purpose": "purpose",
+            "destination": "destination",
+            "trip_brief_url": "trip_brief_url",
+            "status": "status",
+            "checked_out_at": "checked_out_at",
+            "returned_at": "returned_at",
+            "marked_late_at": "marked_late_at",
+            "late_reason": "late_reason",
+            "start_odometer_km": "start_odometer_km",
+            "return_odometer_km": "return_odometer_km",
+            "actual_km": "actual_km",
+            "start_fuel_pct": "start_fuel_pct",
+            "return_fuel_pct": "return_fuel_pct",
+            "return_condition": "return_condition",
+            "affected_by_late_booking_id": "affected_by_late_booking_id",
+            "cancellation_reason": "cancellation_reason",
+            "is_internal": "is_internal",
+            "pre_archive_status": "pre_archive_status",
+            "estimated_km": "estimated_km"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Work Vehicle Pool Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bookings",
+          "description": "Read-only reporting view bound to SQLite table \"bookings\" in Work Vehicle Pool Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_code",
+          "type": "short_text",
+          "label": "Booking Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "driver_id",
+          "type": "linked_record",
+          "label": "Driver",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:drivers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "project_id",
+          "type": "linked_record",
+          "label": "Project",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:projects",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "depot_location",
+          "type": "short_text",
+          "label": "Depot Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "passengers_count",
+          "type": "number",
+          "label": "Passengers Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_date",
+          "type": "date",
+          "label": "Booking Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_return_at",
+          "type": "short_text",
+          "label": "Due Return At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "purpose",
+          "type": "short_text",
+          "label": "Purpose",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "destination",
+          "type": "short_text",
+          "label": "Destination",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trip_brief_url",
+          "type": "url",
+          "label": "Trip Brief URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_out_at",
+          "type": "short_text",
+          "label": "Checked Out At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_at",
+          "type": "short_text",
+          "label": "Returned At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "marked_late_at",
+          "type": "short_text",
+          "label": "Marked Late At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "late_reason",
+          "type": "long_text",
+          "label": "Late Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_odometer_km",
+          "type": "number",
+          "label": "Start Odometer Km",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_odometer_km",
+          "type": "number",
+          "label": "Return Odometer Km",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "actual_km",
+          "type": "number",
+          "label": "Actual Km",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_fuel_pct",
+          "type": "number",
+          "label": "Start Fuel Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_fuel_pct",
+          "type": "number",
+          "label": "Return Fuel Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_condition",
+          "type": "short_text",
+          "label": "Return Condition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "affected_by_late_booking_id",
+          "type": "short_text",
+          "label": "Affected By Late Booking",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancellation_reason",
+          "type": "long_text",
+          "label": "Cancellation Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_km",
+          "type": "number",
+          "label": "Estimated Km",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bookings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bookings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bookings",
+                "titleField": "booking_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "handovers",
+      "title": "Handovers",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"handovers\" in Work Vehicle Pool Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Handovers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-239-work-vehicle-pool-app",
+          "table": "handovers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "handover_code": "handover_code",
+            "booking_id": "booking_id",
+            "vehicle_id": "vehicle_id",
+            "driver_id": "driver_id",
+            "handover_type": "handover_type",
+            "key_tag_code": "key_tag_code",
+            "odometer_km": "odometer_km",
+            "fuel_pct": "fuel_pct",
+            "condition_grade": "condition_grade",
+            "checklist_json": "checklist_json",
+            "recorded_by": "recorded_by",
+            "recorded_by_role": "recorded_by_role",
+            "notes": "notes",
+            "recorded_at": "recorded_at",
+            "is_internal": "is_internal",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Work Vehicle Pool Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Handovers",
+          "description": "Read-only reporting view bound to SQLite table \"handovers\" in Work Vehicle Pool Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_code",
+          "type": "short_text",
+          "label": "Handover Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "driver_id",
+          "type": "linked_record",
+          "label": "Driver",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:drivers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "handover_type",
+          "type": "short_text",
+          "label": "Handover Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "key_tag_code",
+          "type": "short_text",
+          "label": "Key Tag Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "odometer_km",
+          "type": "number",
+          "label": "Odometer Km",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fuel_pct",
+          "type": "number",
+          "label": "Fuel Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_grade",
+          "type": "short_text",
+          "label": "Condition Grade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checklist_json",
+          "type": "long_text",
+          "label": "Checklist Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by_role",
+          "type": "short_text",
+          "label": "Recorded By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_at",
+          "type": "short_text",
+          "label": "Recorded At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Handovers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:handovers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Handovers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:handovers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Handovers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:handovers",
+                "titleField": "handover_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "readings",
+      "title": "Readings",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"readings\" in Work Vehicle Pool Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Readings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-239-work-vehicle-pool-app",
+          "table": "readings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "reading_code": "reading_code",
+            "vehicle_id": "vehicle_id",
+            "booking_id": "booking_id",
+            "handover_id": "handover_id",
+            "reading_type": "reading_type",
+            "odometer_km": "odometer_km",
+            "previous_odometer_km": "previous_odometer_km",
+            "delta_km": "delta_km",
+            "fuel_pct": "fuel_pct",
+            "fuel_litres": "fuel_litres",
+            "fuel_cost_cents": "fuel_cost_cents",
+            "recorded_by": "recorded_by",
+            "notes": "notes",
+            "recorded_at": "recorded_at",
+            "is_internal": "is_internal",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Work Vehicle Pool Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Readings",
+          "description": "Read-only reporting view bound to SQLite table \"readings\" in Work Vehicle Pool Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reading_code",
+          "type": "short_text",
+          "label": "Reading Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "handover_id",
+          "type": "linked_record",
+          "label": "Handover",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:handovers",
+            "displayFieldIds": [
+              "handover_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "reading_type",
+          "type": "short_text",
+          "label": "Reading Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "odometer_km",
+          "type": "number",
+          "label": "Odometer Km",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "previous_odometer_km",
+          "type": "number",
+          "label": "Previous Odometer Km",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delta_km",
+          "type": "number",
+          "label": "Delta Km",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fuel_pct",
+          "type": "number",
+          "label": "Fuel Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fuel_litres",
+          "type": "short_text",
+          "label": "Fuel Litres",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fuel_cost_cents",
+          "type": "number",
+          "label": "Fuel Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_at",
+          "type": "short_text",
+          "label": "Recorded At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Readings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:readings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Readings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:readings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Readings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:readings",
+                "titleField": "reading_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "incident-charges",
+      "title": "Incident Charges",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"incident_charges\" in Work Vehicle Pool Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Incident Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-239-work-vehicle-pool-app",
+          "table": "incident_charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "charge_code": "charge_code",
+            "booking_id": "booking_id",
+            "vehicle_id": "vehicle_id",
+            "driver_id": "driver_id",
+            "charge_type": "charge_type",
+            "amount_cents": "amount_cents",
+            "due_date": "due_date",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "invoice_ref": "invoice_ref",
+            "notes": "notes",
+            "void_reason": "void_reason",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Work Vehicle Pool Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Incident Charges",
+          "description": "Read-only reporting view bound to SQLite table \"incident_charges\" in Work Vehicle Pool Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_code",
+          "type": "short_text",
+          "label": "Charge Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "driver_id",
+          "type": "linked_record",
+          "label": "Driver",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:drivers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "charge_type",
+          "type": "short_text",
+          "label": "Charge Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_ref",
+          "type": "short_text",
+          "label": "Invoice Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Incident Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:incident-charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Incident Charges by Charge Type",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:incident-charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "charge_type",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Incident Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:incident-charges",
+                "titleField": "charge_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-239-work-vehicle-pool-app",
+      "name": "Work Vehicle Pool Reservations",
+      "description": "Teams reserve shared work vehicles by depot, capacity and time. Reception records key issue, odometer readings and fuel status, flags late returns and affected bookings, and allocates actual kilometres to projects.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-239-work-vehicle-pool-forms",
+      "name": "Work Vehicle Pool Reservations Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to Work Vehicle Pool Reservations's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-239-work-vehicle-pool-app",
+        "linkedSoftnAppId": "@packApp:fl-239-work-vehicle-pool-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "projects",
+          "displayName": "Projects",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "drivers",
+          "displayName": "Drivers",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "vehicles",
+          "displayName": "Vehicles",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bookings",
+          "displayName": "Bookings",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "handovers",
+          "displayName": "Handovers",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "readings",
+          "displayName": "Readings",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "incident-charges",
+          "displayName": "Incident Charges",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_projects",
+          "kind": "chart",
+          "name": "Total Projects",
+          "spec": {
+            "formId": "@pack:projects",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_projects",
+          "kind": "chart",
+          "name": "Projects by Status",
+          "spec": {
+            "formId": "@pack:projects",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_drivers",
+          "kind": "chart",
+          "name": "Total Drivers",
+          "spec": {
+            "formId": "@pack:drivers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_drivers",
+          "kind": "chart",
+          "name": "Drivers by Status",
+          "spec": {
+            "formId": "@pack:drivers",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_vehicles",
+          "kind": "chart",
+          "name": "Total Vehicles",
+          "spec": {
+            "formId": "@pack:vehicles",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_bookings",
+          "kind": "chart",
+          "name": "Total Bookings",
+          "spec": {
+            "formId": "@pack:bookings",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Projects",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:projects",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Projects by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:projects",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Drivers",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:drivers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Drivers by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:drivers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Vehicles",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "projects",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "projects",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "drivers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "drivers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "incident-charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "incident-charges",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "projects",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "projects",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "drivers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "drivers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "incident-charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "incident-charges",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

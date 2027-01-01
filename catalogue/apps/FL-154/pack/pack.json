@@ -13,11 +13,11 @@
     "design deposits",
     "session ledger"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-154-tattoo-enquiries-deposits.softn",
-  "softnArchiveSha256": "07b6442c8b0c5e8f459f9dd7daaf14bef7293454709a3595ebd5ba2c607dff0f",
+  "softnArchiveSha256": "df590336a0c100a963441218324be8d6c2fa61ca090ad442de00917057d7d881",
   "softnPackAppId": "fl-154-tattoo-enquiries-deposits-app",
   "formsPackAppId": "fl-154-tattoo-enquiries-deposits-forms",
   "priceCents": 0,

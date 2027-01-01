@@ -1,2490 +1,2490 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-154-tattoo-enquiries-deposits",
-        "name": "FL-154 · Tattoo Enquiries & Design Deposits (SoftN + Reports)",
-        "description": "Studios organise design requests by artist, reference material and estimated session count. Artists record revisions and attach an approved concept to the booking. The desk allocates one deposit across several sessions and shows any remaining credit. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-154",
-            "FL-154",
-            "tattoo studio",
-            "artist booking",
-            "design deposits",
-            "session ledger",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "artists",
-            "title": "Artists",
-            "icon": "PenTool",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"artists\" in FL-154 · Tattoo Enquiries & Design Deposits.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Artists",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
-                    "table": "artists",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "artist_code": "artist_code",
-                        "display_name": "display_name",
-                        "specialty_styles": "specialty_styles",
-                        "email": "email",
-                        "phone": "phone",
-                        "hourly_rate_cents": "hourly_rate_cents",
-                        "commission_bps": "commission_bps",
-                        "portfolio_url": "portfolio_url",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Artists",
-                    "description": "Read-only reporting view bound to SQLite table \"artists\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "artist_code",
-                    "type": "short_text",
-                    "label": "Artist Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "display_name",
-                    "type": "short_text",
-                    "label": "Display Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "specialty_styles",
-                    "type": "short_text",
-                    "label": "Specialty Styles",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hourly_rate_cents",
-                    "type": "number",
-                    "label": "Hourly Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "commission_bps",
-                    "type": "number",
-                    "label": "Commission Bps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "portfolio_url",
-                    "type": "url",
-                    "label": "Portfolio URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Artists",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:artists",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Artists by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:artists",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Artists",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:artists",
-                                "titleField": "artist_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "requests",
-            "title": "Requests",
-            "icon": "PenTool",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-154 · Tattoo Enquiries & Design Deposits.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Requests",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
-                    "table": "requests",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "request_code": "request_code",
-                        "artist_id": "artist_id",
-                        "client_name": "client_name",
-                        "client_email": "client_email",
-                        "client_phone": "client_phone",
-                        "owner_user_id": "owner_user_id",
-                        "title": "title",
-                        "style": "style",
-                        "body_placement": "body_placement",
-                        "size_mm": "size_mm",
-                        "estimated_sessions": "estimated_sessions",
-                        "estimated_total_cents": "estimated_total_cents",
-                        "reference_url": "reference_url",
-                        "reference_notes": "reference_notes",
-                        "enquiry_date": "enquiry_date",
-                        "approved_concept_id": "approved_concept_id",
-                        "status": "status",
-                        "cancel_reason": "cancel_reason",
-                        "internal_notes": "internal_notes",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Requests",
-                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "request_code",
-                    "type": "short_text",
-                    "label": "Request Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "artist_id",
-                    "type": "linked_record",
-                    "label": "Artist",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:artists",
-                        "displayFieldIds": [
-                            "artist_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "client_name",
-                    "type": "short_text",
-                    "label": "Client Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "client_email",
-                    "type": "email",
-                    "label": "Client Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_phone",
-                    "type": "phone",
-                    "label": "Client Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "style",
-                    "type": "short_text",
-                    "label": "Style",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "body_placement",
-                    "type": "short_text",
-                    "label": "Body Placement",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "size_mm",
-                    "type": "number",
-                    "label": "Size Mm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_sessions",
-                    "type": "number",
-                    "label": "Estimated Sessions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_total_cents",
-                    "type": "number",
-                    "label": "Estimated Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_url",
-                    "type": "url",
-                    "label": "Reference URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_notes",
-                    "type": "long_text",
-                    "label": "Reference Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "enquiry_date",
-                    "type": "date",
-                    "label": "Enquiry Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_concept_id",
-                    "type": "short_text",
-                    "label": "Approved Concept",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Requests by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:requests",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "concepts",
-            "title": "Concepts",
-            "icon": "PenTool",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"concepts\" in FL-154 · Tattoo Enquiries & Design Deposits.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Concepts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
-                    "table": "concepts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "concept_code": "concept_code",
-                        "request_id": "request_id",
-                        "artist_id": "artist_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "title": "title",
-                        "concept_date": "concept_date",
-                        "artwork_url": "artwork_url",
-                        "design_notes": "design_notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "approved_date": "approved_date",
-                        "approved_by_label": "approved_by_label",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Concepts",
-                    "description": "Read-only reporting view bound to SQLite table \"concepts\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "concept_code",
-                    "type": "short_text",
-                    "label": "Concept Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "request_id",
-                    "type": "linked_record",
-                    "label": "Request",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:requests",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "artist_id",
-                    "type": "linked_record",
-                    "label": "Artist",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:artists",
-                        "displayFieldIds": [
-                            "artist_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "concept_date",
-                    "type": "date",
-                    "label": "Concept Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "artwork_url",
-                    "type": "url",
-                    "label": "Artwork URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "design_notes",
-                    "type": "long_text",
-                    "label": "Design Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_date",
-                    "type": "date",
-                    "label": "Approved Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_by_label",
-                    "type": "short_text",
-                    "label": "Approved By Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Concepts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:concepts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Concepts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:concepts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Concepts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:concepts",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "revisions",
-            "title": "Revisions",
-            "icon": "PenTool",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"revisions\" in FL-154 · Tattoo Enquiries & Design Deposits.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Revisions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
-                    "table": "revisions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "revision_code": "revision_code",
-                        "concept_id": "concept_id",
-                        "request_id": "request_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "revision_number": "revision_number",
-                        "revision_date": "revision_date",
-                        "change_summary": "change_summary",
-                        "artwork_url": "artwork_url",
-                        "client_feedback": "client_feedback",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Revisions",
-                    "description": "Read-only reporting view bound to SQLite table \"revisions\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "revision_code",
-                    "type": "short_text",
-                    "label": "Revision Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "concept_id",
-                    "type": "linked_record",
-                    "label": "Concept",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:concepts",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "request_id",
-                    "type": "linked_record",
-                    "label": "Request",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:requests",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "revision_number",
-                    "type": "number",
-                    "label": "Revision Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "revision_date",
-                    "type": "date",
-                    "label": "Revision Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "change_summary",
-                    "type": "long_text",
-                    "label": "Change Summary",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "artwork_url",
-                    "type": "url",
-                    "label": "Artwork URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_feedback",
-                    "type": "short_text",
-                    "label": "Client Feedback",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Revisions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:revisions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Revisions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:revisions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Revisions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:revisions",
-                                "titleField": "revision_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "credits",
-            "title": "Credits",
-            "icon": "PenTool",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"credits\" in FL-154 · Tattoo Enquiries & Design Deposits.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Credits",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
-                    "table": "credits",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "credit_code": "credit_code",
-                        "request_id": "request_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "currency": "currency",
-                        "amount_cents": "amount_cents",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "deposit_date": "deposit_date",
-                        "expires_date": "expires_date",
-                        "reschedule_count": "reschedule_count",
-                        "notes": "notes",
-                        "status": "status",
-                        "refund_date": "refund_date",
-                        "refund_reason": "refund_reason",
-                        "forfeit_date": "forfeit_date",
-                        "forfeit_reason": "forfeit_reason",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Credits",
-                    "description": "Read-only reporting view bound to SQLite table \"credits\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "credit_code",
-                    "type": "short_text",
-                    "label": "Credit Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "request_id",
-                    "type": "linked_record",
-                    "label": "Request",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:requests",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "currency",
-                    "type": "short_text",
-                    "label": "Currency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_date",
-                    "type": "date",
-                    "label": "Deposit Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "expires_date",
-                    "type": "date",
-                    "label": "Expires Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reschedule_count",
-                    "type": "number",
-                    "label": "Reschedule Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "refund_date",
-                    "type": "date",
-                    "label": "Refund Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "refund_reason",
-                    "type": "long_text",
-                    "label": "Refund Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "forfeit_date",
-                    "type": "date",
-                    "label": "Forfeit Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "forfeit_reason",
-                    "type": "long_text",
-                    "label": "Forfeit Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Credits",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:credits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Credits by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:credits",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Credits",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:credits",
-                                "titleField": "credit_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "sessions",
-            "title": "Sessions",
-            "icon": "PenTool",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-154 · Tattoo Enquiries & Design Deposits.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sessions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
-                    "table": "sessions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "session_code": "session_code",
-                        "request_id": "request_id",
-                        "artist_id": "artist_id",
-                        "concept_id": "concept_id",
-                        "credit_id": "credit_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "session_number": "session_number",
-                        "session_date": "session_date",
-                        "start_min": "start_min",
-                        "duration_min": "duration_min",
-                        "end_min": "end_min",
-                        "currency": "currency",
-                        "session_fee_cents": "session_fee_cents",
-                        "deposit_allocated_cents": "deposit_allocated_cents",
-                        "deposit_applied_cents": "deposit_applied_cents",
-                        "move_count": "move_count",
-                        "original_session_date": "original_session_date",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "completed_date": "completed_date",
-                        "cancel_reason": "cancel_reason",
-                        "recorded_by": "recorded_by",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sessions",
-                    "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_code",
-                    "type": "short_text",
-                    "label": "Session Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "request_id",
-                    "type": "linked_record",
-                    "label": "Request",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:requests",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "artist_id",
-                    "type": "linked_record",
-                    "label": "Artist",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:artists",
-                        "displayFieldIds": [
-                            "artist_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "concept_id",
-                    "type": "linked_record",
-                    "label": "Concept",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:concepts",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "credit_id",
-                    "type": "linked_record",
-                    "label": "Credit",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:credits",
-                        "displayFieldIds": [
-                            "credit_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_number",
-                    "type": "number",
-                    "label": "Session Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_date",
-                    "type": "date",
-                    "label": "Session Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_min",
-                    "type": "number",
-                    "label": "Duration Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "currency",
-                    "type": "short_text",
-                    "label": "Currency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_fee_cents",
-                    "type": "number",
-                    "label": "Session Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_allocated_cents",
-                    "type": "number",
-                    "label": "Deposit Allocated (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_applied_cents",
-                    "type": "number",
-                    "label": "Deposit Applied (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "move_count",
-                    "type": "number",
-                    "label": "Move Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "original_session_date",
-                    "type": "date",
-                    "label": "Original Session Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sessions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sessions",
-                                "titleField": "session_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "session-moves",
-            "title": "Session Moves",
-            "icon": "PenTool",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"session_moves\" in FL-154 · Tattoo Enquiries & Design Deposits.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Session Moves",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
-                    "table": "session_moves",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "move_code": "move_code",
-                        "session_id": "session_id",
-                        "request_id": "request_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "from_artist_id": "from_artist_id",
-                        "to_artist_id": "to_artist_id",
-                        "from_date": "from_date",
-                        "from_start_min": "from_start_min",
-                        "from_end_min": "from_end_min",
-                        "to_date": "to_date",
-                        "to_start_min": "to_start_min",
-                        "to_end_min": "to_end_min",
-                        "preserved_credit_id": "preserved_credit_id",
-                        "preserved_allocated_cents": "preserved_allocated_cents",
-                        "reason": "reason",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Session Moves",
-                    "description": "Read-only reporting view bound to SQLite table \"session_moves\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "move_code",
-                    "type": "short_text",
-                    "label": "Move Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "session_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "request_id",
-                    "type": "linked_record",
-                    "label": "Request",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:requests",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "from_artist_id",
-                    "type": "short_text",
-                    "label": "From Artist",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "to_artist_id",
-                    "type": "short_text",
-                    "label": "To Artist",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "from_date",
-                    "type": "date",
-                    "label": "From Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "from_start_min",
-                    "type": "number",
-                    "label": "From Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "from_end_min",
-                    "type": "number",
-                    "label": "From End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "to_date",
-                    "type": "date",
-                    "label": "To Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "to_start_min",
-                    "type": "number",
-                    "label": "To Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "to_end_min",
-                    "type": "number",
-                    "label": "To End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "preserved_credit_id",
-                    "type": "short_text",
-                    "label": "Preserved Credit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preserved_allocated_cents",
-                    "type": "number",
-                    "label": "Preserved Allocated (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Session Moves",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:session-moves",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Session Moves",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:session-moves",
-                                "titleField": "move_code",
-                                "limit": 10,
-                                "subtitleField": "owner_user_id_snapshot"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "settlement-payments",
-            "title": "Settlement Payments",
-            "icon": "PenTool",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"settlement_payments\" in FL-154 · Tattoo Enquiries & Design Deposits.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Settlement Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
-                    "table": "settlement_payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payment_code": "payment_code",
-                        "session_id": "session_id",
-                        "request_id": "request_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "amount_cents": "amount_cents",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "paid_date": "paid_date",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_by": "voided_by",
-                        "voided_at": "voided_at",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Settlement Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"settlement_payments\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_code",
-                    "type": "short_text",
-                    "label": "Payment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "session_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "request_id",
-                    "type": "linked_record",
-                    "label": "Request",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:requests",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Settlement Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:settlement-payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Settlement Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:settlement-payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Settlement Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:settlement-payments",
-                                "titleField": "payment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-154-tattoo-enquiries-deposits-app",
-            "name": "FL-154 · Tattoo Enquiries & Design Deposits",
-            "description": "Studios organise design requests by artist, reference material and estimated session count. Artists record revisions and attach an approved concept to the booking. The desk allocates one deposit across several sessions and shows any remaining credit.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-154-tattoo-enquiries-deposits-forms",
-            "name": "FL-154 · Tattoo Enquiries & Design Deposits Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-154 · Tattoo Enquiries & Design Deposits's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
-                "linkedSoftnAppId": "@packApp:fl-154-tattoo-enquiries-deposits-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "artists",
-                    "displayName": "Artists",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "requests",
-                    "displayName": "Requests",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "concepts",
-                    "displayName": "Concepts",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "revisions",
-                    "displayName": "Revisions",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "credits",
-                    "displayName": "Credits",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "sessions",
-                    "displayName": "Sessions",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "session-moves",
-                    "displayName": "Session Moves",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "settlement-payments",
-                    "displayName": "Settlement Payments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_artists",
-                    "kind": "chart",
-                    "name": "Total Artists",
-                    "spec": {
-                        "formId": "@pack:artists",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_artists",
-                    "kind": "chart",
-                    "name": "Artists by Status",
-                    "spec": {
-                        "formId": "@pack:artists",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_requests",
-                    "kind": "chart",
-                    "name": "Total Requests",
-                    "spec": {
-                        "formId": "@pack:requests",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_requests",
-                    "kind": "chart",
-                    "name": "Requests by Status",
-                    "spec": {
-                        "formId": "@pack:requests",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_concepts",
-                    "kind": "chart",
-                    "name": "Total Concepts",
-                    "spec": {
-                        "formId": "@pack:concepts",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_revisions",
-                    "kind": "chart",
-                    "name": "Total Revisions",
-                    "spec": {
-                        "formId": "@pack:revisions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Artists",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:artists",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Artists by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:artists",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Requests",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Requests by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Concepts",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:concepts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Revisions",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:revisions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "artists",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "artists",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "concepts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "concepts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "revisions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "revisions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "credits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "credits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "session-moves",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "session-moves",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "settlement-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "settlement-payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "artists",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "artists",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "concepts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "concepts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "revisions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "revisions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "credits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "credits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "session-moves",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "session-moves",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "settlement-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "settlement-payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-154-tattoo-enquiries-deposits",
+    "name": "FL-154 · Tattoo Enquiries & Design Deposits (SoftN + Reports)",
+    "description": "Studios organise design requests by artist, reference material and estimated session count. Artists record revisions and attach an approved concept to the booking. The desk allocates one deposit across several sessions and shows any remaining credit. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-154",
+      "FL-154",
+      "tattoo studio",
+      "artist booking",
+      "design deposits",
+      "session ledger",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "artists",
+      "title": "Artists",
+      "icon": "PenTool",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"artists\" in FL-154 · Tattoo Enquiries & Design Deposits.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Artists",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
+          "table": "artists",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "artist_code": "artist_code",
+            "display_name": "display_name",
+            "specialty_styles": "specialty_styles",
+            "email": "email",
+            "phone": "phone",
+            "hourly_rate_cents": "hourly_rate_cents",
+            "commission_bps": "commission_bps",
+            "portfolio_url": "portfolio_url",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Artists",
+          "description": "Read-only reporting view bound to SQLite table \"artists\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "artist_code",
+          "type": "short_text",
+          "label": "Artist Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "display_name",
+          "type": "short_text",
+          "label": "Display Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "specialty_styles",
+          "type": "short_text",
+          "label": "Specialty Styles",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hourly_rate_cents",
+          "type": "number",
+          "label": "Hourly Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "commission_bps",
+          "type": "number",
+          "label": "Commission Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "portfolio_url",
+          "type": "url",
+          "label": "Portfolio URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Artists",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:artists",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Artists by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:artists",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Artists",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:artists",
+                "titleField": "artist_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "requests",
+      "title": "Requests",
+      "icon": "PenTool",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-154 · Tattoo Enquiries & Design Deposits.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Requests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
+          "table": "requests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "request_code": "request_code",
+            "artist_id": "artist_id",
+            "client_name": "client_name",
+            "client_email": "client_email",
+            "client_phone": "client_phone",
+            "owner_user_id": "owner_user_id",
+            "title": "title",
+            "style": "style",
+            "body_placement": "body_placement",
+            "size_mm": "size_mm",
+            "estimated_sessions": "estimated_sessions",
+            "estimated_total_cents": "estimated_total_cents",
+            "reference_url": "reference_url",
+            "reference_notes": "reference_notes",
+            "enquiry_date": "enquiry_date",
+            "approved_concept_id": "approved_concept_id",
+            "status": "status",
+            "cancel_reason": "cancel_reason",
+            "internal_notes": "internal_notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Requests",
+          "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_code",
+          "type": "short_text",
+          "label": "Request Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "artist_id",
+          "type": "linked_record",
+          "label": "Artist",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:artists",
+            "displayFieldIds": [
+              "artist_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_name",
+          "type": "short_text",
+          "label": "Client Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_email",
+          "type": "email",
+          "label": "Client Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_phone",
+          "type": "phone",
+          "label": "Client Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "style",
+          "type": "short_text",
+          "label": "Style",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "body_placement",
+          "type": "short_text",
+          "label": "Body Placement",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "size_mm",
+          "type": "number",
+          "label": "Size Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_sessions",
+          "type": "number",
+          "label": "Estimated Sessions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_total_cents",
+          "type": "number",
+          "label": "Estimated Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_url",
+          "type": "url",
+          "label": "Reference URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_notes",
+          "type": "long_text",
+          "label": "Reference Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "enquiry_date",
+          "type": "date",
+          "label": "Enquiry Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "approved_concept_id",
+          "type": "short_text",
+          "label": "Approved Concept",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Requests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Requests by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Requests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:requests",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "concepts",
+      "title": "Concepts",
+      "icon": "PenTool",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"concepts\" in FL-154 · Tattoo Enquiries & Design Deposits.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Concepts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
+          "table": "concepts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "concept_code": "concept_code",
+            "request_id": "request_id",
+            "artist_id": "artist_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "title": "title",
+            "concept_date": "concept_date",
+            "artwork_url": "artwork_url",
+            "design_notes": "design_notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "approved_date": "approved_date",
+            "approved_by_label": "approved_by_label",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Concepts",
+          "description": "Read-only reporting view bound to SQLite table \"concepts\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "concept_code",
+          "type": "short_text",
+          "label": "Concept Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "artist_id",
+          "type": "linked_record",
+          "label": "Artist",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:artists",
+            "displayFieldIds": [
+              "artist_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "concept_date",
+          "type": "date",
+          "label": "Concept Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "artwork_url",
+          "type": "url",
+          "label": "Artwork URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "design_notes",
+          "type": "long_text",
+          "label": "Design Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_date",
+          "type": "date",
+          "label": "Approved Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_by_label",
+          "type": "short_text",
+          "label": "Approved By Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Concepts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:concepts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Concepts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:concepts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Concepts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:concepts",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "revisions",
+      "title": "Revisions",
+      "icon": "PenTool",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"revisions\" in FL-154 · Tattoo Enquiries & Design Deposits.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Revisions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
+          "table": "revisions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "revision_code": "revision_code",
+            "concept_id": "concept_id",
+            "request_id": "request_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "revision_number": "revision_number",
+            "revision_date": "revision_date",
+            "change_summary": "change_summary",
+            "artwork_url": "artwork_url",
+            "client_feedback": "client_feedback",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Revisions",
+          "description": "Read-only reporting view bound to SQLite table \"revisions\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revision_code",
+          "type": "short_text",
+          "label": "Revision Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "concept_id",
+          "type": "linked_record",
+          "label": "Concept",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:concepts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revision_number",
+          "type": "number",
+          "label": "Revision Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "revision_date",
+          "type": "date",
+          "label": "Revision Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "change_summary",
+          "type": "long_text",
+          "label": "Change Summary",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "artwork_url",
+          "type": "url",
+          "label": "Artwork URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_feedback",
+          "type": "short_text",
+          "label": "Client Feedback",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Revisions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:revisions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Revisions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:revisions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Revisions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:revisions",
+                "titleField": "revision_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "credits",
+      "title": "Credits",
+      "icon": "PenTool",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"credits\" in FL-154 · Tattoo Enquiries & Design Deposits.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Credits",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
+          "table": "credits",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "credit_code": "credit_code",
+            "request_id": "request_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "currency": "currency",
+            "amount_cents": "amount_cents",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "deposit_date": "deposit_date",
+            "expires_date": "expires_date",
+            "reschedule_count": "reschedule_count",
+            "notes": "notes",
+            "status": "status",
+            "refund_date": "refund_date",
+            "refund_reason": "refund_reason",
+            "forfeit_date": "forfeit_date",
+            "forfeit_reason": "forfeit_reason",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Credits",
+          "description": "Read-only reporting view bound to SQLite table \"credits\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "credit_code",
+          "type": "short_text",
+          "label": "Credit Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "currency",
+          "type": "short_text",
+          "label": "Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_date",
+          "type": "date",
+          "label": "Deposit Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expires_date",
+          "type": "date",
+          "label": "Expires Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reschedule_count",
+          "type": "number",
+          "label": "Reschedule Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "refund_date",
+          "type": "date",
+          "label": "Refund Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "refund_reason",
+          "type": "long_text",
+          "label": "Refund Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "forfeit_date",
+          "type": "date",
+          "label": "Forfeit Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "forfeit_reason",
+          "type": "long_text",
+          "label": "Forfeit Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Credits",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:credits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Credits by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:credits",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Credits",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:credits",
+                "titleField": "credit_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sessions",
+      "title": "Sessions",
+      "icon": "PenTool",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-154 · Tattoo Enquiries & Design Deposits.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sessions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
+          "table": "sessions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "session_code": "session_code",
+            "request_id": "request_id",
+            "artist_id": "artist_id",
+            "concept_id": "concept_id",
+            "credit_id": "credit_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "session_number": "session_number",
+            "session_date": "session_date",
+            "start_min": "start_min",
+            "duration_min": "duration_min",
+            "end_min": "end_min",
+            "currency": "currency",
+            "session_fee_cents": "session_fee_cents",
+            "deposit_allocated_cents": "deposit_allocated_cents",
+            "deposit_applied_cents": "deposit_applied_cents",
+            "move_count": "move_count",
+            "original_session_date": "original_session_date",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "completed_date": "completed_date",
+            "cancel_reason": "cancel_reason",
+            "recorded_by": "recorded_by",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sessions",
+          "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_code",
+          "type": "short_text",
+          "label": "Session Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "artist_id",
+          "type": "linked_record",
+          "label": "Artist",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:artists",
+            "displayFieldIds": [
+              "artist_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "concept_id",
+          "type": "linked_record",
+          "label": "Concept",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:concepts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "credit_id",
+          "type": "linked_record",
+          "label": "Credit",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:credits",
+            "displayFieldIds": [
+              "credit_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_number",
+          "type": "number",
+          "label": "Session Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_date",
+          "type": "date",
+          "label": "Session Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duration_min",
+          "type": "number",
+          "label": "Duration Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "currency",
+          "type": "short_text",
+          "label": "Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_fee_cents",
+          "type": "number",
+          "label": "Session Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_allocated_cents",
+          "type": "number",
+          "label": "Deposit Allocated (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_applied_cents",
+          "type": "number",
+          "label": "Deposit Applied (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "move_count",
+          "type": "number",
+          "label": "Move Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "original_session_date",
+          "type": "date",
+          "label": "Original Session Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sessions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sessions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sessions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sessions",
+                "titleField": "session_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "session-moves",
+      "title": "Session Moves",
+      "icon": "PenTool",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"session_moves\" in FL-154 · Tattoo Enquiries & Design Deposits.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Session Moves",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
+          "table": "session_moves",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "move_code": "move_code",
+            "session_id": "session_id",
+            "request_id": "request_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "from_artist_id": "from_artist_id",
+            "to_artist_id": "to_artist_id",
+            "from_date": "from_date",
+            "from_start_min": "from_start_min",
+            "from_end_min": "from_end_min",
+            "to_date": "to_date",
+            "to_start_min": "to_start_min",
+            "to_end_min": "to_end_min",
+            "preserved_credit_id": "preserved_credit_id",
+            "preserved_allocated_cents": "preserved_allocated_cents",
+            "reason": "reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Session Moves",
+          "description": "Read-only reporting view bound to SQLite table \"session_moves\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "move_code",
+          "type": "short_text",
+          "label": "Move Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "session_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "from_artist_id",
+          "type": "short_text",
+          "label": "From Artist",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "to_artist_id",
+          "type": "short_text",
+          "label": "To Artist",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "from_date",
+          "type": "date",
+          "label": "From Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "from_start_min",
+          "type": "number",
+          "label": "From Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "from_end_min",
+          "type": "number",
+          "label": "From End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "to_date",
+          "type": "date",
+          "label": "To Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "to_start_min",
+          "type": "number",
+          "label": "To Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "to_end_min",
+          "type": "number",
+          "label": "To End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "preserved_credit_id",
+          "type": "short_text",
+          "label": "Preserved Credit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preserved_allocated_cents",
+          "type": "number",
+          "label": "Preserved Allocated (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Session Moves",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:session-moves",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Session Moves",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:session-moves",
+                "titleField": "move_code",
+                "limit": 10,
+                "subtitleField": "owner_user_id_snapshot"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "settlement-payments",
+      "title": "Settlement Payments",
+      "icon": "PenTool",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"settlement_payments\" in FL-154 · Tattoo Enquiries & Design Deposits.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Settlement Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
+          "table": "settlement_payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payment_code": "payment_code",
+            "session_id": "session_id",
+            "request_id": "request_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "amount_cents": "amount_cents",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "paid_date": "paid_date",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_by": "voided_by",
+            "voided_at": "voided_at",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-154 · Tattoo Enquiries & Design Deposits application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Settlement Payments",
+          "description": "Read-only reporting view bound to SQLite table \"settlement_payments\" in FL-154 · Tattoo Enquiries & Design Deposits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_code",
+          "type": "short_text",
+          "label": "Payment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "session_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Settlement Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:settlement-payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Settlement Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:settlement-payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Settlement Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:settlement-payments",
+                "titleField": "payment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-154-tattoo-enquiries-deposits-app",
+      "name": "FL-154 · Tattoo Enquiries & Design Deposits",
+      "description": "Studios organise design requests by artist, reference material and estimated session count. Artists record revisions and attach an approved concept to the booking. The desk allocates one deposit across several sessions and shows any remaining credit.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-154-tattoo-enquiries-deposits-forms",
+      "name": "FL-154 · Tattoo Enquiries & Design Deposits Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-154 · Tattoo Enquiries & Design Deposits's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-154-tattoo-enquiries-deposits-app",
+        "linkedSoftnAppId": "@packApp:fl-154-tattoo-enquiries-deposits-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "artists",
+          "displayName": "Artists",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "requests",
+          "displayName": "Requests",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "concepts",
+          "displayName": "Concepts",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "revisions",
+          "displayName": "Revisions",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "credits",
+          "displayName": "Credits",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sessions",
+          "displayName": "Sessions",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "session-moves",
+          "displayName": "Session Moves",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "settlement-payments",
+          "displayName": "Settlement Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_artists",
+          "kind": "chart",
+          "name": "Total Artists",
+          "spec": {
+            "formId": "@pack:artists",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_artists",
+          "kind": "chart",
+          "name": "Artists by Status",
+          "spec": {
+            "formId": "@pack:artists",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_requests",
+          "kind": "chart",
+          "name": "Total Requests",
+          "spec": {
+            "formId": "@pack:requests",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_requests",
+          "kind": "chart",
+          "name": "Requests by Status",
+          "spec": {
+            "formId": "@pack:requests",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_concepts",
+          "kind": "chart",
+          "name": "Total Concepts",
+          "spec": {
+            "formId": "@pack:concepts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_revisions",
+          "kind": "chart",
+          "name": "Total Revisions",
+          "spec": {
+            "formId": "@pack:revisions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Artists",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:artists",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Artists by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:artists",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Requests",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Requests by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Concepts",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:concepts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Revisions",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:revisions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "artists",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "artists",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "concepts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "concepts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "credits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "credits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "session-moves",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "session-moves",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "settlement-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "settlement-payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "artists",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "artists",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "concepts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "concepts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "credits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "credits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "session-moves",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "session-moves",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "settlement-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "settlement-payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

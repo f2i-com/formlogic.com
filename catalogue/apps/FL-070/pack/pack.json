@@ -11,11 +11,11 @@
     "bag drop",
     "left luggage"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-070-luggage-storage-tickets.softn",
-  "softnArchiveSha256": "f644d4f2020496a2b4046e95f4408c934b4c487fb59d1909fe02b74eb4ab9d53",
+  "softnArchiveSha256": "925592c70dc6b1cafe08aef75cf62ec2de6733b796ff4f6b0754e97d1e2df5a8",
   "softnPackAppId": "fl-070-luggage-storage-tickets-app",
   "formsPackAppId": "fl-070-luggage-storage-tickets-forms",
   "priceCents": 0,

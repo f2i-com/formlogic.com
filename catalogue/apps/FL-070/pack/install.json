@@ -1,2220 +1,2220 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-070-luggage-storage-tickets",
-        "name": "FL-070 · Luggage Storage & Collection Tickets (SoftN + Reports)",
-        "description": "Left-luggage counter & claim-ticket desk with multi-bag physical tagging, shelf capacity tracking, partial bag-by-bag collection on the same ticket, overdue alerts, manual storage fee collection, and closing-time physical shelf reconciliation. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-070",
-            "FL-070",
-            "bag drop",
-            "left luggage",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "positions",
-            "title": "Positions",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"positions\" in FL-070 · Luggage Storage & Collection Tickets.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Positions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-070-luggage-storage-tickets-app",
-                    "table": "positions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "position_code": "position_code",
-                        "zone_label": "zone_label",
-                        "shelf_label": "shelf_label",
-                        "size_class": "size_class",
-                        "capacity_slots": "capacity_slots",
-                        "vault_location_code": "vault_location_code",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-070 · Luggage Storage & Collection Tickets application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Positions",
-                    "description": "Read-only reporting view bound to SQLite table \"positions\" in FL-070 · Luggage Storage & Collection Tickets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "position_code",
-                    "type": "short_text",
-                    "label": "Position Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_label",
-                    "type": "short_text",
-                    "label": "Zone Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shelf_label",
-                    "type": "short_text",
-                    "label": "Shelf Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "size_class",
-                    "type": "short_text",
-                    "label": "Size Class",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity_slots",
-                    "type": "number",
-                    "label": "Capacity Slots",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vault_location_code",
-                    "type": "short_text",
-                    "label": "Vault Location Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Positions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:positions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Positions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:positions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Positions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:positions",
-                                "titleField": "position_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "tickets",
-            "title": "Tickets",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"tickets\" in FL-070 · Luggage Storage & Collection Tickets.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Tickets",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-070-luggage-storage-tickets-app",
-                    "table": "tickets",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ticket_code": "ticket_code",
-                        "owner_user_id": "owner_user_id",
-                        "external_ref_id": "external_ref_id",
-                        "guest_name": "guest_name",
-                        "guest_phone": "guest_phone",
-                        "guest_email": "guest_email",
-                        "room_or_booking_ref": "room_or_booking_ref",
-                        "pricing_mode": "pricing_mode",
-                        "checkin_at": "checkin_at",
-                        "pickup_window_start": "pickup_window_start",
-                        "pickup_window_end": "pickup_window_end",
-                        "bag_count": "bag_count",
-                        "collected_count": "collected_count",
-                        "remaining_count": "remaining_count",
-                        "status": "status",
-                        "rate_small_snapshot_cents": "rate_small_snapshot_cents",
-                        "rate_standard_snapshot_cents": "rate_standard_snapshot_cents",
-                        "rate_oversize_snapshot_cents": "rate_oversize_snapshot_cents",
-                        "hourly_rate_snapshot_cents": "hourly_rate_snapshot_cents",
-                        "free_grace_minutes_snapshot": "free_grace_minutes_snapshot",
-                        "overdue_surcharge_snapshot_cents": "overdue_surcharge_snapshot_cents",
-                        "daily_cap_snapshot_cents": "daily_cap_snapshot_cents",
-                        "gst_percent_snapshot": "gst_percent_snapshot",
-                        "subtotal_cents": "subtotal_cents",
-                        "overdue_fee_cents": "overdue_fee_cents",
-                        "extra_fees_cents": "extra_fees_cents",
-                        "gst_cents": "gst_cents",
-                        "total_inc_gst_cents": "total_inc_gst_cents",
-                        "paid_cents": "paid_cents",
-                        "outstanding_cents": "outstanding_cents",
-                        "payment_status": "payment_status",
-                        "wholesale_handling_cost_cents": "wholesale_handling_cost_cents",
-                        "internal_security_notes": "internal_security_notes",
-                        "guest_notes": "guest_notes",
-                        "cancel_reason": "cancel_reason",
-                        "collected_at": "collected_at",
-                        "last_reconciled_at": "last_reconciled_at",
-                        "invoice_reference": "invoice_reference"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-070 · Luggage Storage & Collection Tickets application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Tickets",
-                    "description": "Read-only reporting view bound to SQLite table \"tickets\" in FL-070 · Luggage Storage & Collection Tickets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ticket_code",
-                    "type": "short_text",
-                    "label": "Ticket Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_name",
-                    "type": "short_text",
-                    "label": "Guest Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_phone",
-                    "type": "phone",
-                    "label": "Guest Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_email",
-                    "type": "email",
-                    "label": "Guest Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "room_or_booking_ref",
-                    "type": "short_text",
-                    "label": "Room Or Booking Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pricing_mode",
-                    "type": "short_text",
-                    "label": "Pricing Mode",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checkin_at",
-                    "type": "short_text",
-                    "label": "Checkin At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pickup_window_start",
-                    "type": "short_text",
-                    "label": "Pickup Window Start",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pickup_window_end",
-                    "type": "short_text",
-                    "label": "Pickup Window End",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bag_count",
-                    "type": "number",
-                    "label": "Bag Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_count",
-                    "type": "number",
-                    "label": "Collected Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "remaining_count",
-                    "type": "number",
-                    "label": "Remaining Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rate_small_snapshot_cents",
-                    "type": "number",
-                    "label": "Rate Small Snapshot (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rate_standard_snapshot_cents",
-                    "type": "number",
-                    "label": "Rate Standard Snapshot (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rate_oversize_snapshot_cents",
-                    "type": "number",
-                    "label": "Rate Oversize Snapshot (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hourly_rate_snapshot_cents",
-                    "type": "number",
-                    "label": "Hourly Rate Snapshot (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "free_grace_minutes_snapshot",
-                    "type": "number",
-                    "label": "Free Grace Minutes Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "overdue_surcharge_snapshot_cents",
-                    "type": "number",
-                    "label": "Overdue Surcharge Snapshot (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "daily_cap_snapshot_cents",
-                    "type": "number",
-                    "label": "Daily Cap Snapshot (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_percent_snapshot",
-                    "type": "number",
-                    "label": "GST Percent Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_cents",
-                    "type": "number",
-                    "label": "Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "overdue_fee_cents",
-                    "type": "number",
-                    "label": "Overdue Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extra_fees_cents",
-                    "type": "number",
-                    "label": "Extra Fees (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_inc_gst_cents",
-                    "type": "number",
-                    "label": "Total Inc GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outstanding_cents",
-                    "type": "number",
-                    "label": "Outstanding (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wholesale_handling_cost_cents",
-                    "type": "number",
-                    "label": "Wholesale Handling Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_security_notes",
-                    "type": "long_text",
-                    "label": "Internal Security Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_notes",
-                    "type": "long_text",
-                    "label": "Guest Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_at",
-                    "type": "short_text",
-                    "label": "Collected At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_reconciled_at",
-                    "type": "short_text",
-                    "label": "Last Reconciled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invoice_reference",
-                    "type": "short_text",
-                    "label": "Invoice Reference",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Tickets",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tickets",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Tickets by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tickets",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Tickets",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:tickets",
-                                "titleField": "ticket_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "bags",
-            "title": "Bags",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bags\" in FL-070 · Luggage Storage & Collection Tickets.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bags",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-070-luggage-storage-tickets-app",
-                    "table": "bags",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ticket_id": "ticket_id",
-                        "owner_user_id": "owner_user_id",
-                        "tag_number": "tag_number",
-                        "bag_index": "bag_index",
-                        "bag_type": "bag_type",
-                        "size_class": "size_class",
-                        "colour_description": "colour_description",
-                        "weight_kg_tenths": "weight_kg_tenths",
-                        "position_id": "position_id",
-                        "position_code_snapshot": "position_code_snapshot",
-                        "unit_rate_cents": "unit_rate_cents",
-                        "base_fee_cents": "base_fee_cents",
-                        "status": "status",
-                        "collected_at": "collected_at",
-                        "collected_by_name": "collected_by_name",
-                        "collection_id": "collection_id",
-                        "condition_photo_url": "condition_photo_url",
-                        "damage_notes": "damage_notes",
-                        "internal_damage_notes": "internal_damage_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-070 · Luggage Storage & Collection Tickets application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bags",
-                    "description": "Read-only reporting view bound to SQLite table \"bags\" in FL-070 · Luggage Storage & Collection Tickets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ticket_id",
-                    "type": "linked_record",
-                    "label": "Ticket",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:tickets",
-                        "displayFieldIds": [
-                            "ticket_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tag_number",
-                    "type": "short_text",
-                    "label": "Tag Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bag_index",
-                    "type": "number",
-                    "label": "Bag Index",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bag_type",
-                    "type": "short_text",
-                    "label": "Bag Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "size_class",
-                    "type": "short_text",
-                    "label": "Size Class",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "colour_description",
-                    "type": "long_text",
-                    "label": "Colour Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weight_kg_tenths",
-                    "type": "number",
-                    "label": "Weight Kg Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "position_id",
-                    "type": "linked_record",
-                    "label": "Position",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:positions",
-                        "displayFieldIds": [
-                            "position_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "position_code_snapshot",
-                    "type": "short_text",
-                    "label": "Position Code Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_rate_cents",
-                    "type": "number",
-                    "label": "Unit Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "base_fee_cents",
-                    "type": "number",
-                    "label": "Base Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_at",
-                    "type": "short_text",
-                    "label": "Collected At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_by_name",
-                    "type": "short_text",
-                    "label": "Collected By Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collection_id",
-                    "type": "linked_record",
-                    "label": "Collection",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:collections",
-                        "displayFieldIds": [
-                            "collection_code",
-                            "collector_name"
-                        ]
-                    }
-                },
-                {
-                    "id": "condition_photo_url",
-                    "type": "url",
-                    "label": "Condition Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "damage_notes",
-                    "type": "long_text",
-                    "label": "Damage Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_damage_notes",
-                    "type": "long_text",
-                    "label": "Internal Damage Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bags",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bags",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Bags by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bags",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bags",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bags",
-                                "titleField": "tag_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "fees",
-            "title": "Fees",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"fees\" in FL-070 · Luggage Storage & Collection Tickets.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Fees",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-070-luggage-storage-tickets-app",
-                    "table": "fees",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ticket_id": "ticket_id",
-                        "bag_id": "bag_id",
-                        "owner_user_id": "owner_user_id",
-                        "fee_type": "fee_type",
-                        "description": "description",
-                        "quantity": "quantity",
-                        "unit_label": "unit_label",
-                        "unit_amount_cents": "unit_amount_cents",
-                        "amount_cents": "amount_cents",
-                        "wholesale_cost_cents": "wholesale_cost_cents",
-                        "status": "status",
-                        "waived_reason": "waived_reason",
-                        "waived_at": "waived_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-070 · Luggage Storage & Collection Tickets application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Fees",
-                    "description": "Read-only reporting view bound to SQLite table \"fees\" in FL-070 · Luggage Storage & Collection Tickets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ticket_id",
-                    "type": "linked_record",
-                    "label": "Ticket",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:tickets",
-                        "displayFieldIds": [
-                            "ticket_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "bag_id",
-                    "type": "linked_record",
-                    "label": "Bag",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:bags",
-                        "displayFieldIds": [
-                            "tag_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_type",
-                    "type": "short_text",
-                    "label": "Fee Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_amount_cents",
-                    "type": "number",
-                    "label": "Unit Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wholesale_cost_cents",
-                    "type": "number",
-                    "label": "Wholesale Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "waived_reason",
-                    "type": "long_text",
-                    "label": "Waived Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "waived_at",
-                    "type": "short_text",
-                    "label": "Waived At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Fees",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:fees",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Fees by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:fees",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Fees",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:fees",
-                                "titleField": "unit_label",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "collections",
-            "title": "Collections",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"collections\" in FL-070 · Luggage Storage & Collection Tickets.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Collections",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-070-luggage-storage-tickets-app",
-                    "table": "collections",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "collection_code": "collection_code",
-                        "ticket_id": "ticket_id",
-                        "owner_user_id": "owner_user_id",
-                        "collector_name": "collector_name",
-                        "collector_id_type": "collector_id_type",
-                        "collector_id_number": "collector_id_number",
-                        "verification_method": "verification_method",
-                        "handover_photo_url": "handover_photo_url",
-                        "bags_collected_count": "bags_collected_count",
-                        "remaining_after_count": "remaining_after_count",
-                        "collected_bag_ids_json": "collected_bag_ids_json",
-                        "collected_tags_summary": "collected_tags_summary",
-                        "collected_at": "collected_at",
-                        "staff_name": "staff_name",
-                        "notes": "notes",
-                        "internal_security_notes": "internal_security_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-070 · Luggage Storage & Collection Tickets application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Collections",
-                    "description": "Read-only reporting view bound to SQLite table \"collections\" in FL-070 · Luggage Storage & Collection Tickets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collection_code",
-                    "type": "short_text",
-                    "label": "Collection Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "ticket_id",
-                    "type": "linked_record",
-                    "label": "Ticket",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:tickets",
-                        "displayFieldIds": [
-                            "ticket_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collector_name",
-                    "type": "short_text",
-                    "label": "Collector Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "collector_id_type",
-                    "type": "short_text",
-                    "label": "Collector Id Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collector_id_number",
-                    "type": "short_text",
-                    "label": "Collector Id Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "verification_method",
-                    "type": "short_text",
-                    "label": "Verification Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_photo_url",
-                    "type": "url",
-                    "label": "Handover Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bags_collected_count",
-                    "type": "number",
-                    "label": "Bags Collected Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "remaining_after_count",
-                    "type": "number",
-                    "label": "Remaining After Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_bag_ids_json",
-                    "type": "long_text",
-                    "label": "Collected Bag Ids Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_tags_summary",
-                    "type": "long_text",
-                    "label": "Collected Tags Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_at",
-                    "type": "short_text",
-                    "label": "Collected At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "staff_name",
-                    "type": "short_text",
-                    "label": "Staff Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_security_notes",
-                    "type": "long_text",
-                    "label": "Internal Security Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Collections",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:collections",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Collections",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:collections",
-                                "titleField": "collection_code",
-                                "limit": 10,
-                                "subtitleField": "collector_name"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-070 · Luggage Storage & Collection Tickets.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-070-luggage-storage-tickets-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ticket_id": "ticket_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at",
-                        "voided_by": "voided_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-070 · Luggage Storage & Collection Tickets application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-070 · Luggage Storage & Collection Tickets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ticket_id",
-                    "type": "linked_record",
-                    "label": "Ticket",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:tickets",
-                        "displayFieldIds": [
-                            "ticket_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "reconciliations",
-            "title": "Reconciliations",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"reconciliations\" in FL-070 · Luggage Storage & Collection Tickets.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Reconciliations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-070-luggage-storage-tickets-app",
-                    "table": "reconciliations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "reconciliation_code": "reconciliation_code",
-                        "reconciliation_date": "reconciliation_date",
-                        "position_id": "position_id",
-                        "position_code_label": "position_code_label",
-                        "expected_stored_bags": "expected_stored_bags",
-                        "physical_counted_bags": "physical_counted_bags",
-                        "variance_bags": "variance_bags",
-                        "status": "status",
-                        "counted_by": "counted_by",
-                        "resolution_notes": "resolution_notes",
-                        "internal_notes": "internal_notes",
-                        "evidence_photo_url": "evidence_photo_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-070 · Luggage Storage & Collection Tickets application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Reconciliations",
-                    "description": "Read-only reporting view bound to SQLite table \"reconciliations\" in FL-070 · Luggage Storage & Collection Tickets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reconciliation_code",
-                    "type": "short_text",
-                    "label": "Reconciliation Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reconciliation_date",
-                    "type": "date",
-                    "label": "Reconciliation Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "position_id",
-                    "type": "linked_record",
-                    "label": "Position",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:positions",
-                        "displayFieldIds": [
-                            "position_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "position_code_label",
-                    "type": "short_text",
-                    "label": "Position Code Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "expected_stored_bags",
-                    "type": "number",
-                    "label": "Expected Stored Bags",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "physical_counted_bags",
-                    "type": "number",
-                    "label": "Physical Counted Bags",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "variance_bags",
-                    "type": "number",
-                    "label": "Variance Bags",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "counted_by",
-                    "type": "short_text",
-                    "label": "Counted By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolution_notes",
-                    "type": "long_text",
-                    "label": "Resolution Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "evidence_photo_url",
-                    "type": "url",
-                    "label": "Evidence Photo URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Reconciliations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reconciliations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Reconciliations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reconciliations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Reconciliations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:reconciliations",
-                                "titleField": "reconciliation_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-070-luggage-storage-tickets-app",
-            "name": "FL-070 · Luggage Storage & Collection Tickets",
-            "description": "Left-luggage counter & claim-ticket desk with multi-bag physical tagging, shelf capacity tracking, partial bag-by-bag collection on the same ticket, overdue alerts, manual storage fee collection, and closing-time physical shelf reconciliation.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-070-luggage-storage-tickets-forms",
-            "name": "FL-070 · Luggage Storage & Collection Tickets Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-070 · Luggage Storage & Collection Tickets's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-070-luggage-storage-tickets-app",
-                "linkedSoftnAppId": "@packApp:fl-070-luggage-storage-tickets-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "positions",
-                    "displayName": "Positions",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "tickets",
-                    "displayName": "Tickets",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "bags",
-                    "displayName": "Bags",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "fees",
-                    "displayName": "Fees",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "collections",
-                    "displayName": "Collections",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "reconciliations",
-                    "displayName": "Reconciliations",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_positions",
-                    "kind": "chart",
-                    "name": "Total Positions",
-                    "spec": {
-                        "formId": "@pack:positions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_positions",
-                    "kind": "chart",
-                    "name": "Positions by Status",
-                    "spec": {
-                        "formId": "@pack:positions",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_tickets",
-                    "kind": "chart",
-                    "name": "Total Tickets",
-                    "spec": {
-                        "formId": "@pack:tickets",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_tickets",
-                    "kind": "chart",
-                    "name": "Tickets by Status",
-                    "spec": {
-                        "formId": "@pack:tickets",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_bags",
-                    "kind": "chart",
-                    "name": "Total Bags",
-                    "spec": {
-                        "formId": "@pack:bags",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_fees",
-                    "kind": "chart",
-                    "name": "Total Fees",
-                    "spec": {
-                        "formId": "@pack:fees",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Positions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:positions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Positions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:positions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Tickets",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:tickets",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Tickets by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:tickets",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Bags",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:bags",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Fees",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:fees",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "positions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "positions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tickets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tickets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bags",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bags",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "fees",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "fees",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "collections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "collections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reconciliations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reconciliations",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "positions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "positions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tickets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tickets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bags",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bags",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "fees",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "fees",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "collections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "collections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reconciliations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reconciliations",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-070-luggage-storage-tickets",
+    "name": "FL-070 · Luggage Storage & Collection Tickets (SoftN + Reports)",
+    "description": "Left-luggage counter & claim-ticket desk with multi-bag physical tagging, shelf capacity tracking, partial bag-by-bag collection on the same ticket, overdue alerts, manual storage fee collection, and closing-time physical shelf reconciliation. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-070",
+      "FL-070",
+      "bag drop",
+      "left luggage",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "positions",
+      "title": "Positions",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"positions\" in FL-070 · Luggage Storage & Collection Tickets.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Positions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-070-luggage-storage-tickets-app",
+          "table": "positions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "position_code": "position_code",
+            "zone_label": "zone_label",
+            "shelf_label": "shelf_label",
+            "size_class": "size_class",
+            "capacity_slots": "capacity_slots",
+            "vault_location_code": "vault_location_code",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-070 · Luggage Storage & Collection Tickets application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Positions",
+          "description": "Read-only reporting view bound to SQLite table \"positions\" in FL-070 · Luggage Storage & Collection Tickets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "position_code",
+          "type": "short_text",
+          "label": "Position Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "zone_label",
+          "type": "short_text",
+          "label": "Zone Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shelf_label",
+          "type": "short_text",
+          "label": "Shelf Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "size_class",
+          "type": "short_text",
+          "label": "Size Class",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity_slots",
+          "type": "number",
+          "label": "Capacity Slots",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vault_location_code",
+          "type": "short_text",
+          "label": "Vault Location Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Positions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:positions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Positions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:positions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Positions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:positions",
+                "titleField": "position_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "tickets",
+      "title": "Tickets",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"tickets\" in FL-070 · Luggage Storage & Collection Tickets.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Tickets",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-070-luggage-storage-tickets-app",
+          "table": "tickets",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ticket_code": "ticket_code",
+            "owner_user_id": "owner_user_id",
+            "external_ref_id": "external_ref_id",
+            "guest_name": "guest_name",
+            "guest_phone": "guest_phone",
+            "guest_email": "guest_email",
+            "room_or_booking_ref": "room_or_booking_ref",
+            "pricing_mode": "pricing_mode",
+            "checkin_at": "checkin_at",
+            "pickup_window_start": "pickup_window_start",
+            "pickup_window_end": "pickup_window_end",
+            "bag_count": "bag_count",
+            "collected_count": "collected_count",
+            "remaining_count": "remaining_count",
+            "status": "status",
+            "rate_small_snapshot_cents": "rate_small_snapshot_cents",
+            "rate_standard_snapshot_cents": "rate_standard_snapshot_cents",
+            "rate_oversize_snapshot_cents": "rate_oversize_snapshot_cents",
+            "hourly_rate_snapshot_cents": "hourly_rate_snapshot_cents",
+            "free_grace_minutes_snapshot": "free_grace_minutes_snapshot",
+            "overdue_surcharge_snapshot_cents": "overdue_surcharge_snapshot_cents",
+            "daily_cap_snapshot_cents": "daily_cap_snapshot_cents",
+            "gst_percent_snapshot": "gst_percent_snapshot",
+            "subtotal_cents": "subtotal_cents",
+            "overdue_fee_cents": "overdue_fee_cents",
+            "extra_fees_cents": "extra_fees_cents",
+            "gst_cents": "gst_cents",
+            "total_inc_gst_cents": "total_inc_gst_cents",
+            "paid_cents": "paid_cents",
+            "outstanding_cents": "outstanding_cents",
+            "payment_status": "payment_status",
+            "wholesale_handling_cost_cents": "wholesale_handling_cost_cents",
+            "internal_security_notes": "internal_security_notes",
+            "guest_notes": "guest_notes",
+            "cancel_reason": "cancel_reason",
+            "collected_at": "collected_at",
+            "last_reconciled_at": "last_reconciled_at",
+            "invoice_reference": "invoice_reference"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-070 · Luggage Storage & Collection Tickets application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Tickets",
+          "description": "Read-only reporting view bound to SQLite table \"tickets\" in FL-070 · Luggage Storage & Collection Tickets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ticket_code",
+          "type": "short_text",
+          "label": "Ticket Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guest_name",
+          "type": "short_text",
+          "label": "Guest Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "guest_phone",
+          "type": "phone",
+          "label": "Guest Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guest_email",
+          "type": "email",
+          "label": "Guest Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_or_booking_ref",
+          "type": "short_text",
+          "label": "Room Or Booking Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pricing_mode",
+          "type": "short_text",
+          "label": "Pricing Mode",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checkin_at",
+          "type": "short_text",
+          "label": "Checkin At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pickup_window_start",
+          "type": "short_text",
+          "label": "Pickup Window Start",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pickup_window_end",
+          "type": "short_text",
+          "label": "Pickup Window End",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bag_count",
+          "type": "number",
+          "label": "Bag Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_count",
+          "type": "number",
+          "label": "Collected Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "remaining_count",
+          "type": "number",
+          "label": "Remaining Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rate_small_snapshot_cents",
+          "type": "number",
+          "label": "Rate Small Snapshot (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rate_standard_snapshot_cents",
+          "type": "number",
+          "label": "Rate Standard Snapshot (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rate_oversize_snapshot_cents",
+          "type": "number",
+          "label": "Rate Oversize Snapshot (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hourly_rate_snapshot_cents",
+          "type": "number",
+          "label": "Hourly Rate Snapshot (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "free_grace_minutes_snapshot",
+          "type": "number",
+          "label": "Free Grace Minutes Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overdue_surcharge_snapshot_cents",
+          "type": "number",
+          "label": "Overdue Surcharge Snapshot (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "daily_cap_snapshot_cents",
+          "type": "number",
+          "label": "Daily Cap Snapshot (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_percent_snapshot",
+          "type": "number",
+          "label": "GST Percent Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overdue_fee_cents",
+          "type": "number",
+          "label": "Overdue Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extra_fees_cents",
+          "type": "number",
+          "label": "Extra Fees (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_inc_gst_cents",
+          "type": "number",
+          "label": "Total Inc GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outstanding_cents",
+          "type": "number",
+          "label": "Outstanding (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wholesale_handling_cost_cents",
+          "type": "number",
+          "label": "Wholesale Handling Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_security_notes",
+          "type": "long_text",
+          "label": "Internal Security Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guest_notes",
+          "type": "long_text",
+          "label": "Guest Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_at",
+          "type": "short_text",
+          "label": "Collected At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_reconciled_at",
+          "type": "short_text",
+          "label": "Last Reconciled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_reference",
+          "type": "short_text",
+          "label": "Invoice Reference",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Tickets",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tickets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Tickets by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tickets",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Tickets",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:tickets",
+                "titleField": "ticket_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bags",
+      "title": "Bags",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bags\" in FL-070 · Luggage Storage & Collection Tickets.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bags",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-070-luggage-storage-tickets-app",
+          "table": "bags",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ticket_id": "ticket_id",
+            "owner_user_id": "owner_user_id",
+            "tag_number": "tag_number",
+            "bag_index": "bag_index",
+            "bag_type": "bag_type",
+            "size_class": "size_class",
+            "colour_description": "colour_description",
+            "weight_kg_tenths": "weight_kg_tenths",
+            "position_id": "position_id",
+            "position_code_snapshot": "position_code_snapshot",
+            "unit_rate_cents": "unit_rate_cents",
+            "base_fee_cents": "base_fee_cents",
+            "status": "status",
+            "collected_at": "collected_at",
+            "collected_by_name": "collected_by_name",
+            "collection_id": "collection_id",
+            "condition_photo_url": "condition_photo_url",
+            "damage_notes": "damage_notes",
+            "internal_damage_notes": "internal_damage_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-070 · Luggage Storage & Collection Tickets application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bags",
+          "description": "Read-only reporting view bound to SQLite table \"bags\" in FL-070 · Luggage Storage & Collection Tickets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ticket_id",
+          "type": "linked_record",
+          "label": "Ticket",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tickets",
+            "displayFieldIds": [
+              "ticket_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tag_number",
+          "type": "short_text",
+          "label": "Tag Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bag_index",
+          "type": "number",
+          "label": "Bag Index",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bag_type",
+          "type": "short_text",
+          "label": "Bag Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "size_class",
+          "type": "short_text",
+          "label": "Size Class",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "colour_description",
+          "type": "long_text",
+          "label": "Colour Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weight_kg_tenths",
+          "type": "number",
+          "label": "Weight Kg Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "position_id",
+          "type": "linked_record",
+          "label": "Position",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:positions",
+            "displayFieldIds": [
+              "position_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "position_code_snapshot",
+          "type": "short_text",
+          "label": "Position Code Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_rate_cents",
+          "type": "number",
+          "label": "Unit Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_fee_cents",
+          "type": "number",
+          "label": "Base Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_at",
+          "type": "short_text",
+          "label": "Collected At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_by_name",
+          "type": "short_text",
+          "label": "Collected By Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collection_id",
+          "type": "linked_record",
+          "label": "Collection",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:collections",
+            "displayFieldIds": [
+              "collection_code",
+              "collector_name"
+            ]
+          }
+        },
+        {
+          "id": "condition_photo_url",
+          "type": "url",
+          "label": "Condition Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "damage_notes",
+          "type": "long_text",
+          "label": "Damage Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_damage_notes",
+          "type": "long_text",
+          "label": "Internal Damage Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bags",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bags",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bags by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bags",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bags",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bags",
+                "titleField": "tag_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "fees",
+      "title": "Fees",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"fees\" in FL-070 · Luggage Storage & Collection Tickets.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Fees",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-070-luggage-storage-tickets-app",
+          "table": "fees",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ticket_id": "ticket_id",
+            "bag_id": "bag_id",
+            "owner_user_id": "owner_user_id",
+            "fee_type": "fee_type",
+            "description": "description",
+            "quantity": "quantity",
+            "unit_label": "unit_label",
+            "unit_amount_cents": "unit_amount_cents",
+            "amount_cents": "amount_cents",
+            "wholesale_cost_cents": "wholesale_cost_cents",
+            "status": "status",
+            "waived_reason": "waived_reason",
+            "waived_at": "waived_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-070 · Luggage Storage & Collection Tickets application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Fees",
+          "description": "Read-only reporting view bound to SQLite table \"fees\" in FL-070 · Luggage Storage & Collection Tickets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ticket_id",
+          "type": "linked_record",
+          "label": "Ticket",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tickets",
+            "displayFieldIds": [
+              "ticket_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "bag_id",
+          "type": "linked_record",
+          "label": "Bag",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:bags",
+            "displayFieldIds": [
+              "tag_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_type",
+          "type": "short_text",
+          "label": "Fee Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_amount_cents",
+          "type": "number",
+          "label": "Unit Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wholesale_cost_cents",
+          "type": "number",
+          "label": "Wholesale Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waived_reason",
+          "type": "long_text",
+          "label": "Waived Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waived_at",
+          "type": "short_text",
+          "label": "Waived At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Fees",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fees",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Fees by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fees",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Fees",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:fees",
+                "titleField": "unit_label",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "collections",
+      "title": "Collections",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"collections\" in FL-070 · Luggage Storage & Collection Tickets.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Collections",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-070-luggage-storage-tickets-app",
+          "table": "collections",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "collection_code": "collection_code",
+            "ticket_id": "ticket_id",
+            "owner_user_id": "owner_user_id",
+            "collector_name": "collector_name",
+            "collector_id_type": "collector_id_type",
+            "collector_id_number": "collector_id_number",
+            "verification_method": "verification_method",
+            "handover_photo_url": "handover_photo_url",
+            "bags_collected_count": "bags_collected_count",
+            "remaining_after_count": "remaining_after_count",
+            "collected_bag_ids_json": "collected_bag_ids_json",
+            "collected_tags_summary": "collected_tags_summary",
+            "collected_at": "collected_at",
+            "staff_name": "staff_name",
+            "notes": "notes",
+            "internal_security_notes": "internal_security_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-070 · Luggage Storage & Collection Tickets application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Collections",
+          "description": "Read-only reporting view bound to SQLite table \"collections\" in FL-070 · Luggage Storage & Collection Tickets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collection_code",
+          "type": "short_text",
+          "label": "Collection Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "ticket_id",
+          "type": "linked_record",
+          "label": "Ticket",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tickets",
+            "displayFieldIds": [
+              "ticket_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collector_name",
+          "type": "short_text",
+          "label": "Collector Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "collector_id_type",
+          "type": "short_text",
+          "label": "Collector Id Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collector_id_number",
+          "type": "short_text",
+          "label": "Collector Id Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "verification_method",
+          "type": "short_text",
+          "label": "Verification Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_photo_url",
+          "type": "url",
+          "label": "Handover Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bags_collected_count",
+          "type": "number",
+          "label": "Bags Collected Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "remaining_after_count",
+          "type": "number",
+          "label": "Remaining After Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_bag_ids_json",
+          "type": "long_text",
+          "label": "Collected Bag Ids Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_tags_summary",
+          "type": "long_text",
+          "label": "Collected Tags Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_at",
+          "type": "short_text",
+          "label": "Collected At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "staff_name",
+          "type": "short_text",
+          "label": "Staff Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_security_notes",
+          "type": "long_text",
+          "label": "Internal Security Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Collections",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:collections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Collections",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:collections",
+                "titleField": "collection_code",
+                "limit": 10,
+                "subtitleField": "collector_name"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-070 · Luggage Storage & Collection Tickets.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-070-luggage-storage-tickets-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ticket_id": "ticket_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at",
+            "voided_by": "voided_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-070 · Luggage Storage & Collection Tickets application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-070 · Luggage Storage & Collection Tickets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ticket_id",
+          "type": "linked_record",
+          "label": "Ticket",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tickets",
+            "displayFieldIds": [
+              "ticket_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "reconciliations",
+      "title": "Reconciliations",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"reconciliations\" in FL-070 · Luggage Storage & Collection Tickets.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Reconciliations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-070-luggage-storage-tickets-app",
+          "table": "reconciliations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "reconciliation_code": "reconciliation_code",
+            "reconciliation_date": "reconciliation_date",
+            "position_id": "position_id",
+            "position_code_label": "position_code_label",
+            "expected_stored_bags": "expected_stored_bags",
+            "physical_counted_bags": "physical_counted_bags",
+            "variance_bags": "variance_bags",
+            "status": "status",
+            "counted_by": "counted_by",
+            "resolution_notes": "resolution_notes",
+            "internal_notes": "internal_notes",
+            "evidence_photo_url": "evidence_photo_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-070 · Luggage Storage & Collection Tickets application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Reconciliations",
+          "description": "Read-only reporting view bound to SQLite table \"reconciliations\" in FL-070 · Luggage Storage & Collection Tickets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reconciliation_code",
+          "type": "short_text",
+          "label": "Reconciliation Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reconciliation_date",
+          "type": "date",
+          "label": "Reconciliation Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "position_id",
+          "type": "linked_record",
+          "label": "Position",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:positions",
+            "displayFieldIds": [
+              "position_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "position_code_label",
+          "type": "short_text",
+          "label": "Position Code Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "expected_stored_bags",
+          "type": "number",
+          "label": "Expected Stored Bags",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "physical_counted_bags",
+          "type": "number",
+          "label": "Physical Counted Bags",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "variance_bags",
+          "type": "number",
+          "label": "Variance Bags",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "counted_by",
+          "type": "short_text",
+          "label": "Counted By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_notes",
+          "type": "long_text",
+          "label": "Resolution Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_photo_url",
+          "type": "url",
+          "label": "Evidence Photo URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Reconciliations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reconciliations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Reconciliations by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reconciliations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Reconciliations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:reconciliations",
+                "titleField": "reconciliation_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-070-luggage-storage-tickets-app",
+      "name": "FL-070 · Luggage Storage & Collection Tickets",
+      "description": "Left-luggage counter & claim-ticket desk with multi-bag physical tagging, shelf capacity tracking, partial bag-by-bag collection on the same ticket, overdue alerts, manual storage fee collection, and closing-time physical shelf reconciliation.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-070-luggage-storage-tickets-forms",
+      "name": "FL-070 · Luggage Storage & Collection Tickets Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-070 · Luggage Storage & Collection Tickets's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-070-luggage-storage-tickets-app",
+        "linkedSoftnAppId": "@packApp:fl-070-luggage-storage-tickets-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "positions",
+          "displayName": "Positions",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "tickets",
+          "displayName": "Tickets",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bags",
+          "displayName": "Bags",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "fees",
+          "displayName": "Fees",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "collections",
+          "displayName": "Collections",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "reconciliations",
+          "displayName": "Reconciliations",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_positions",
+          "kind": "chart",
+          "name": "Total Positions",
+          "spec": {
+            "formId": "@pack:positions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_positions",
+          "kind": "chart",
+          "name": "Positions by Status",
+          "spec": {
+            "formId": "@pack:positions",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_tickets",
+          "kind": "chart",
+          "name": "Total Tickets",
+          "spec": {
+            "formId": "@pack:tickets",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_tickets",
+          "kind": "chart",
+          "name": "Tickets by Status",
+          "spec": {
+            "formId": "@pack:tickets",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_bags",
+          "kind": "chart",
+          "name": "Total Bags",
+          "spec": {
+            "formId": "@pack:bags",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_fees",
+          "kind": "chart",
+          "name": "Total Fees",
+          "spec": {
+            "formId": "@pack:fees",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Positions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:positions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Positions by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:positions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Tickets",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:tickets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Tickets by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:tickets",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Bags",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:bags",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Fees",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:fees",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "positions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "positions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tickets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tickets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bags",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bags",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "fees",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fees",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "collections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "collections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reconciliations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reconciliations",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "positions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "positions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tickets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tickets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bags",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bags",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "fees",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fees",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "collections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "collections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reconciliations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reconciliations",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
