@@ -1,2146 +1,2146 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-012-lawn-mowing",
-        "name": "FL-012 · Lawn Mowing & Garden Maintenance (SoftN + Reports)",
-        "description": "Australian lawn mowing, yard care, and gardening rounds management with suburb service zones, repeat mowing intervals, drag-and-drop route week, wet-weather reschedule preserving fortnightly rotation anchors, crew extras recording, separated regular-mow vs extras billing, manual payments, printable run sheets & customer service slips, and CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-012",
-            "FL-012",
-            "yard care",
-            "gardening rounds",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "service-zones",
-            "title": "Service Zones",
-            "icon": "Trees",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"service_zones\" in FL-012 · Lawn Mowing & Garden Maintenance.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Service Zones",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-012-lawn-mowing-app",
-                    "table": "service_zones",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "zone_code": "zone_code",
-                        "name": "name",
-                        "suburbs": "suburbs",
-                        "preferred_weekday": "preferred_weekday",
-                        "default_crew": "default_crew",
-                        "colour_hex": "colour_hex",
-                        "active": "active"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Service Zones",
-                    "description": "Read-only reporting view bound to SQLite table \"service_zones\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_code",
-                    "type": "short_text",
-                    "label": "Zone Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "suburbs",
-                    "type": "short_text",
-                    "label": "Suburbs",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_weekday",
-                    "type": "number",
-                    "label": "Preferred Weekday",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "default_crew",
-                    "type": "short_text",
-                    "label": "Default Crew",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "colour_hex",
-                    "type": "short_text",
-                    "label": "Colour Hex",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active",
-                    "type": "number",
-                    "label": "Active",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Service Zones",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:service-zones",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Service Zones",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:service-zones",
-                                "titleField": "name",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "services",
-            "title": "Services",
-            "icon": "Trees",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"services\" in FL-012 · Lawn Mowing & Garden Maintenance.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Services",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-012-lawn-mowing-app",
-                    "table": "services",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "service_code": "service_code",
-                        "name": "name",
-                        "category": "category",
-                        "billing_group": "billing_group",
-                        "default_price_cents": "default_price_cents",
-                        "unit_label": "unit_label",
-                        "estimated_minutes": "estimated_minutes",
-                        "active": "active"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Services",
-                    "description": "Read-only reporting view bound to SQLite table \"services\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_code",
-                    "type": "short_text",
-                    "label": "Service Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_group",
-                    "type": "short_text",
-                    "label": "Billing Group",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_price_cents",
-                    "type": "number",
-                    "label": "Default Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_minutes",
-                    "type": "number",
-                    "label": "Estimated Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active",
-                    "type": "number",
-                    "label": "Active",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Services",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:services",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Services by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:services",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Services",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:services",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "category"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "properties",
-            "title": "Properties",
-            "icon": "Trees",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"properties\" in FL-012 · Lawn Mowing & Garden Maintenance.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Properties",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-012-lawn-mowing-app",
-                    "table": "properties",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "property_code": "property_code",
-                        "external_ref_id": "external_ref_id",
-                        "customer_name": "customer_name",
-                        "customer_user_id": "customer_user_id",
-                        "contact_phone": "contact_phone",
-                        "street_address": "street_address",
-                        "suburb": "suburb",
-                        "postcode": "postcode",
-                        "zone_id": "zone_id",
-                        "lawn_area_value": "lawn_area_value",
-                        "lawn_area_unit": "lawn_area_unit",
-                        "dog_notes": "dog_notes",
-                        "access_notes": "access_notes",
-                        "status": "status",
-                        "preferred_contact_method": "preferred_contact_method",
-                        "last_mowed_at": "last_mowed_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Properties",
-                    "description": "Read-only reporting view bound to SQLite table \"properties\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_code",
-                    "type": "short_text",
-                    "label": "Property Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_name",
-                    "type": "short_text",
-                    "label": "Customer Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_user_id",
-                    "type": "short_text",
-                    "label": "Customer User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "street_address",
-                    "type": "long_text",
-                    "label": "Street Address",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "postcode",
-                    "type": "short_text",
-                    "label": "Postcode",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_id",
-                    "type": "linked_record",
-                    "label": "Zone",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:service-zones",
-                        "displayFieldIds": [
-                            "name"
-                        ]
-                    }
-                },
-                {
-                    "id": "lawn_area_value",
-                    "type": "number",
-                    "label": "Lawn Area Value",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lawn_area_unit",
-                    "type": "short_text",
-                    "label": "Lawn Area Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dog_notes",
-                    "type": "long_text",
-                    "label": "Dog Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "access_notes",
-                    "type": "long_text",
-                    "label": "Access Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_contact_method",
-                    "type": "short_text",
-                    "label": "Preferred Contact Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_mowed_at",
-                    "type": "short_text",
-                    "label": "Last Mowed At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Properties",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Properties by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Properties",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:properties",
-                                "titleField": "customer_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "cycles",
-            "title": "Cycles",
-            "icon": "Trees",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"cycles\" in FL-012 · Lawn Mowing & Garden Maintenance.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Cycles",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-012-lawn-mowing-app",
-                    "table": "cycles",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "property_id": "property_id",
-                        "service_id": "service_id",
-                        "zone_id": "zone_id",
-                        "frequency_label": "frequency_label",
-                        "interval_days": "interval_days",
-                        "anchor_weekday": "anchor_weekday",
-                        "anchor_start_date": "anchor_start_date",
-                        "base_price_cents": "base_price_cents",
-                        "assigned_crew": "assigned_crew",
-                        "route_order": "route_order",
-                        "status": "status",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Cycles",
-                    "description": "Read-only reporting view bound to SQLite table \"cycles\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "service_id",
-                    "type": "linked_record",
-                    "label": "Service",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:services",
-                        "displayFieldIds": [
-                            "name"
-                        ]
-                    }
-                },
-                {
-                    "id": "zone_id",
-                    "type": "linked_record",
-                    "label": "Zone",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:service-zones",
-                        "displayFieldIds": [
-                            "name"
-                        ]
-                    }
-                },
-                {
-                    "id": "frequency_label",
-                    "type": "short_text",
-                    "label": "Frequency Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "interval_days",
-                    "type": "number",
-                    "label": "Interval Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "anchor_weekday",
-                    "type": "number",
-                    "label": "Anchor Weekday",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "anchor_start_date",
-                    "type": "date",
-                    "label": "Anchor Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "base_price_cents",
-                    "type": "number",
-                    "label": "Base Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_crew",
-                    "type": "short_text",
-                    "label": "Assigned Crew",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "route_order",
-                    "type": "number",
-                    "label": "Route Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Cycles",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:cycles",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Cycles by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:cycles",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Cycles",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:cycles",
-                                "titleField": "frequency_label",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "stops",
-            "title": "Stops",
-            "icon": "Trees",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"stops\" in FL-012 · Lawn Mowing & Garden Maintenance.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Stops",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-012-lawn-mowing-app",
-                    "table": "stops",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "stop_ref": "stop_ref",
-                        "property_id": "property_id",
-                        "cycle_id": "cycle_id",
-                        "service_id": "service_id",
-                        "zone_id": "zone_id",
-                        "sequence_no": "sequence_no",
-                        "anchor_date": "anchor_date",
-                        "scheduled_date": "scheduled_date",
-                        "route_order": "route_order",
-                        "assigned_crew": "assigned_crew",
-                        "status": "status",
-                        "reschedule_reason": "reschedule_reason",
-                        "reschedule_count": "reschedule_count",
-                        "skip_reason": "skip_reason",
-                        "base_price_cents": "base_price_cents",
-                        "crew_notes": "crew_notes",
-                        "completed_at": "completed_at",
-                        "completed_by": "completed_by",
-                        "weather_event_ref": "weather_event_ref",
-                        "slip_issued_at": "slip_issued_at",
-                        "green_waste_bags": "green_waste_bags"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Stops",
-                    "description": "Read-only reporting view bound to SQLite table \"stops\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stop_ref",
-                    "type": "short_text",
-                    "label": "Stop Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "cycle_id",
-                    "type": "linked_record",
-                    "label": "Cycle",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:cycles",
-                        "displayFieldIds": [
-                            "frequency_label",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "service_id",
-                    "type": "linked_record",
-                    "label": "Service",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:services",
-                        "displayFieldIds": [
-                            "name"
-                        ]
-                    }
-                },
-                {
-                    "id": "zone_id",
-                    "type": "linked_record",
-                    "label": "Zone",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:service-zones",
-                        "displayFieldIds": [
-                            "name"
-                        ]
-                    }
-                },
-                {
-                    "id": "sequence_no",
-                    "type": "number",
-                    "label": "Sequence No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "anchor_date",
-                    "type": "date",
-                    "label": "Anchor Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "scheduled_date",
-                    "type": "date",
-                    "label": "Scheduled Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "route_order",
-                    "type": "number",
-                    "label": "Route Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_crew",
-                    "type": "short_text",
-                    "label": "Assigned Crew",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reschedule_reason",
-                    "type": "long_text",
-                    "label": "Reschedule Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reschedule_count",
-                    "type": "number",
-                    "label": "Reschedule Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "skip_reason",
-                    "type": "long_text",
-                    "label": "Skip Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "base_price_cents",
-                    "type": "number",
-                    "label": "Base Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "crew_notes",
-                    "type": "long_text",
-                    "label": "Crew Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_by",
-                    "type": "short_text",
-                    "label": "Completed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weather_event_ref",
-                    "type": "short_text",
-                    "label": "Weather Event Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "slip_issued_at",
-                    "type": "short_text",
-                    "label": "Slip Issued At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "green_waste_bags",
-                    "type": "number",
-                    "label": "Green Waste Bags",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Stops",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stops",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Stops by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stops",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Stops",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:stops",
-                                "titleField": "stop_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "extras",
-            "title": "Extras",
-            "icon": "Trees",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"extras\" in FL-012 · Lawn Mowing & Garden Maintenance.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Extras",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-012-lawn-mowing-app",
-                    "table": "extras",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "stop_id": "stop_id",
-                        "property_id": "property_id",
-                        "service_id": "service_id",
-                        "description": "description",
-                        "category": "category",
-                        "quantity": "quantity",
-                        "unit_label": "unit_label",
-                        "unit_price_cents": "unit_price_cents",
-                        "total_cents": "total_cents",
-                        "status": "status",
-                        "notes": "notes",
-                        "recorded_by": "recorded_by",
-                        "crew_verified_by": "crew_verified_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Extras",
-                    "description": "Read-only reporting view bound to SQLite table \"extras\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stop_id",
-                    "type": "linked_record",
-                    "label": "Stop",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:stops",
-                        "displayFieldIds": [
-                            "stop_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "service_id",
-                    "type": "linked_record",
-                    "label": "Service",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:services",
-                        "displayFieldIds": [
-                            "name"
-                        ]
-                    }
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_cents",
-                    "type": "number",
-                    "label": "Unit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "crew_verified_by",
-                    "type": "short_text",
-                    "label": "Crew Verified By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Extras",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:extras",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Extras by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:extras",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Extras",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:extras",
-                                "titleField": "unit_label",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "charges",
-            "title": "Charges",
-            "icon": "Trees",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-012 · Lawn Mowing & Garden Maintenance.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Charges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-012-lawn-mowing-app",
-                    "table": "charges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "stop_id": "stop_id",
-                        "property_id": "property_id",
-                        "extra_id": "extra_id",
-                        "charge_type": "charge_type",
-                        "billing_bucket": "billing_bucket",
-                        "description": "description",
-                        "amount_cents": "amount_cents",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Charges",
-                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stop_id",
-                    "type": "linked_record",
-                    "label": "Stop",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:stops",
-                        "displayFieldIds": [
-                            "stop_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "extra_id",
-                    "type": "linked_record",
-                    "label": "Extra",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:extras",
-                        "displayFieldIds": [
-                            "unit_label",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "charge_type",
-                    "type": "short_text",
-                    "label": "Charge Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_bucket",
-                    "type": "short_text",
-                    "label": "Billing Bucket",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Charges by Charge Type",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "charge_type",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:charges",
-                                "titleField": "charge_type",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Trees",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-012 · Lawn Mowing & Garden Maintenance.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-012-lawn-mowing-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "stop_id": "stop_id",
-                        "property_id": "property_id",
-                        "billing_bucket": "billing_bucket",
-                        "amount_cents": "amount_cents",
-                        "payment_method": "payment_method",
-                        "reference_no": "reference_no",
-                        "received_date": "received_date",
-                        "notes": "notes",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stop_id",
-                    "type": "linked_record",
-                    "label": "Stop",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:stops",
-                        "displayFieldIds": [
-                            "stop_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "billing_bucket",
-                    "type": "short_text",
-                    "label": "Billing Bucket",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_no",
-                    "type": "short_text",
-                    "label": "Reference No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "received_date",
-                    "type": "date",
-                    "label": "Received Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "billing_bucket",
-                                "limit": 10,
-                                "subtitleField": "amount_cents"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-012-lawn-mowing-app",
-            "name": "FL-012 · Lawn Mowing & Garden Maintenance",
-            "description": "Australian lawn mowing, yard care, and gardening rounds management with suburb service zones, repeat mowing intervals, drag-and-drop route week, wet-weather reschedule preserving fortnightly rotation anchors, crew extras recording, separated regular-mow vs extras billing, manual payments, printable run sheets & customer service slips, and CSV exports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-012-lawn-mowing-forms",
-            "name": "FL-012 · Lawn Mowing & Garden Maintenance Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-012 · Lawn Mowing & Garden Maintenance's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-012-lawn-mowing-app",
-                "linkedSoftnAppId": "@packApp:fl-012-lawn-mowing-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "service-zones",
-                    "displayName": "Service Zones",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "services",
-                    "displayName": "Services",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "properties",
-                    "displayName": "Properties",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "cycles",
-                    "displayName": "Cycles",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "stops",
-                    "displayName": "Stops",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "extras",
-                    "displayName": "Extras",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "charges",
-                    "displayName": "Charges",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_service_zones",
-                    "kind": "chart",
-                    "name": "Total Service Zones",
-                    "spec": {
-                        "formId": "@pack:service-zones",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "kpi_services",
-                    "kind": "chart",
-                    "name": "Total Services",
-                    "spec": {
-                        "formId": "@pack:services",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_services",
-                    "kind": "chart",
-                    "name": "Services by Category",
-                    "spec": {
-                        "formId": "@pack:services",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_properties",
-                    "kind": "chart",
-                    "name": "Total Properties",
-                    "spec": {
-                        "formId": "@pack:properties",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_cycles",
-                    "kind": "chart",
-                    "name": "Total Cycles",
-                    "spec": {
-                        "formId": "@pack:cycles",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Service Zones",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:service-zones",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Services",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:services",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Services by Category",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:services",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Properties",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Cycles",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:cycles",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "service-zones",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "service-zones",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cycles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cycles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stops",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stops",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "extras",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "extras",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "service-zones",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "service-zones",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cycles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cycles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stops",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stops",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "extras",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "extras",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-012-lawn-mowing",
+    "name": "FL-012 · Lawn Mowing & Garden Maintenance (SoftN + Reports)",
+    "description": "Australian lawn mowing, yard care, and gardening rounds management with suburb service zones, repeat mowing intervals, drag-and-drop route week, wet-weather reschedule preserving fortnightly rotation anchors, crew extras recording, separated regular-mow vs extras billing, manual payments, printable run sheets & customer service slips, and CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-012",
+      "FL-012",
+      "yard care",
+      "gardening rounds",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "service-zones",
+      "title": "Service Zones",
+      "icon": "Trees",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"service_zones\" in FL-012 · Lawn Mowing & Garden Maintenance.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Service Zones",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-012-lawn-mowing-app",
+          "table": "service_zones",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "zone_code": "zone_code",
+            "name": "name",
+            "suburbs": "suburbs",
+            "preferred_weekday": "preferred_weekday",
+            "default_crew": "default_crew",
+            "colour_hex": "colour_hex",
+            "active": "active"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Service Zones",
+          "description": "Read-only reporting view bound to SQLite table \"service_zones\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "zone_code",
+          "type": "short_text",
+          "label": "Zone Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "suburbs",
+          "type": "short_text",
+          "label": "Suburbs",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preferred_weekday",
+          "type": "number",
+          "label": "Preferred Weekday",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "default_crew",
+          "type": "short_text",
+          "label": "Default Crew",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "colour_hex",
+          "type": "short_text",
+          "label": "Colour Hex",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active",
+          "type": "number",
+          "label": "Active",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Service Zones",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:service-zones",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Service Zones",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:service-zones",
+                "titleField": "name",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "services",
+      "title": "Services",
+      "icon": "Trees",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"services\" in FL-012 · Lawn Mowing & Garden Maintenance.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Services",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-012-lawn-mowing-app",
+          "table": "services",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "service_code": "service_code",
+            "name": "name",
+            "category": "category",
+            "billing_group": "billing_group",
+            "default_price_cents": "default_price_cents",
+            "unit_label": "unit_label",
+            "estimated_minutes": "estimated_minutes",
+            "active": "active"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Services",
+          "description": "Read-only reporting view bound to SQLite table \"services\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_code",
+          "type": "short_text",
+          "label": "Service Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_group",
+          "type": "short_text",
+          "label": "Billing Group",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_price_cents",
+          "type": "number",
+          "label": "Default Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_minutes",
+          "type": "number",
+          "label": "Estimated Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active",
+          "type": "number",
+          "label": "Active",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Services",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:services",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Services by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:services",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Services",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:services",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "category"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "properties",
+      "title": "Properties",
+      "icon": "Trees",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"properties\" in FL-012 · Lawn Mowing & Garden Maintenance.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Properties",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-012-lawn-mowing-app",
+          "table": "properties",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "property_code": "property_code",
+            "external_ref_id": "external_ref_id",
+            "customer_name": "customer_name",
+            "customer_user_id": "customer_user_id",
+            "contact_phone": "contact_phone",
+            "street_address": "street_address",
+            "suburb": "suburb",
+            "postcode": "postcode",
+            "zone_id": "zone_id",
+            "lawn_area_value": "lawn_area_value",
+            "lawn_area_unit": "lawn_area_unit",
+            "dog_notes": "dog_notes",
+            "access_notes": "access_notes",
+            "status": "status",
+            "preferred_contact_method": "preferred_contact_method",
+            "last_mowed_at": "last_mowed_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Properties",
+          "description": "Read-only reporting view bound to SQLite table \"properties\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_code",
+          "type": "short_text",
+          "label": "Property Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_name",
+          "type": "short_text",
+          "label": "Customer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_user_id",
+          "type": "short_text",
+          "label": "Customer User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "street_address",
+          "type": "long_text",
+          "label": "Street Address",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "postcode",
+          "type": "short_text",
+          "label": "Postcode",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "zone_id",
+          "type": "linked_record",
+          "label": "Zone",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:service-zones",
+            "displayFieldIds": [
+              "name"
+            ]
+          }
+        },
+        {
+          "id": "lawn_area_value",
+          "type": "number",
+          "label": "Lawn Area Value",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lawn_area_unit",
+          "type": "short_text",
+          "label": "Lawn Area Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dog_notes",
+          "type": "long_text",
+          "label": "Dog Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "access_notes",
+          "type": "long_text",
+          "label": "Access Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preferred_contact_method",
+          "type": "short_text",
+          "label": "Preferred Contact Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_mowed_at",
+          "type": "short_text",
+          "label": "Last Mowed At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Properties",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Properties by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Properties",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:properties",
+                "titleField": "customer_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "cycles",
+      "title": "Cycles",
+      "icon": "Trees",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"cycles\" in FL-012 · Lawn Mowing & Garden Maintenance.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Cycles",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-012-lawn-mowing-app",
+          "table": "cycles",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "property_id": "property_id",
+            "service_id": "service_id",
+            "zone_id": "zone_id",
+            "frequency_label": "frequency_label",
+            "interval_days": "interval_days",
+            "anchor_weekday": "anchor_weekday",
+            "anchor_start_date": "anchor_start_date",
+            "base_price_cents": "base_price_cents",
+            "assigned_crew": "assigned_crew",
+            "route_order": "route_order",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Cycles",
+          "description": "Read-only reporting view bound to SQLite table \"cycles\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "service_id",
+          "type": "linked_record",
+          "label": "Service",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:services",
+            "displayFieldIds": [
+              "name"
+            ]
+          }
+        },
+        {
+          "id": "zone_id",
+          "type": "linked_record",
+          "label": "Zone",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:service-zones",
+            "displayFieldIds": [
+              "name"
+            ]
+          }
+        },
+        {
+          "id": "frequency_label",
+          "type": "short_text",
+          "label": "Frequency Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "interval_days",
+          "type": "number",
+          "label": "Interval Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "anchor_weekday",
+          "type": "number",
+          "label": "Anchor Weekday",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "anchor_start_date",
+          "type": "date",
+          "label": "Anchor Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "base_price_cents",
+          "type": "number",
+          "label": "Base Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_crew",
+          "type": "short_text",
+          "label": "Assigned Crew",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "route_order",
+          "type": "number",
+          "label": "Route Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Cycles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cycles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Cycles by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cycles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Cycles",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:cycles",
+                "titleField": "frequency_label",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "stops",
+      "title": "Stops",
+      "icon": "Trees",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"stops\" in FL-012 · Lawn Mowing & Garden Maintenance.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Stops",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-012-lawn-mowing-app",
+          "table": "stops",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "stop_ref": "stop_ref",
+            "property_id": "property_id",
+            "cycle_id": "cycle_id",
+            "service_id": "service_id",
+            "zone_id": "zone_id",
+            "sequence_no": "sequence_no",
+            "anchor_date": "anchor_date",
+            "scheduled_date": "scheduled_date",
+            "route_order": "route_order",
+            "assigned_crew": "assigned_crew",
+            "status": "status",
+            "reschedule_reason": "reschedule_reason",
+            "reschedule_count": "reschedule_count",
+            "skip_reason": "skip_reason",
+            "base_price_cents": "base_price_cents",
+            "crew_notes": "crew_notes",
+            "completed_at": "completed_at",
+            "completed_by": "completed_by",
+            "weather_event_ref": "weather_event_ref",
+            "slip_issued_at": "slip_issued_at",
+            "green_waste_bags": "green_waste_bags"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Stops",
+          "description": "Read-only reporting view bound to SQLite table \"stops\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stop_ref",
+          "type": "short_text",
+          "label": "Stop Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "cycle_id",
+          "type": "linked_record",
+          "label": "Cycle",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:cycles",
+            "displayFieldIds": [
+              "frequency_label",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "service_id",
+          "type": "linked_record",
+          "label": "Service",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:services",
+            "displayFieldIds": [
+              "name"
+            ]
+          }
+        },
+        {
+          "id": "zone_id",
+          "type": "linked_record",
+          "label": "Zone",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:service-zones",
+            "displayFieldIds": [
+              "name"
+            ]
+          }
+        },
+        {
+          "id": "sequence_no",
+          "type": "number",
+          "label": "Sequence No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "anchor_date",
+          "type": "date",
+          "label": "Anchor Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_date",
+          "type": "date",
+          "label": "Scheduled Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "route_order",
+          "type": "number",
+          "label": "Route Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_crew",
+          "type": "short_text",
+          "label": "Assigned Crew",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reschedule_reason",
+          "type": "long_text",
+          "label": "Reschedule Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reschedule_count",
+          "type": "number",
+          "label": "Reschedule Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "skip_reason",
+          "type": "long_text",
+          "label": "Skip Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_price_cents",
+          "type": "number",
+          "label": "Base Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "crew_notes",
+          "type": "long_text",
+          "label": "Crew Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_by",
+          "type": "short_text",
+          "label": "Completed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weather_event_ref",
+          "type": "short_text",
+          "label": "Weather Event Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "slip_issued_at",
+          "type": "short_text",
+          "label": "Slip Issued At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "green_waste_bags",
+          "type": "number",
+          "label": "Green Waste Bags",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Stops",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stops",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Stops by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stops",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Stops",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:stops",
+                "titleField": "stop_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "extras",
+      "title": "Extras",
+      "icon": "Trees",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"extras\" in FL-012 · Lawn Mowing & Garden Maintenance.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Extras",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-012-lawn-mowing-app",
+          "table": "extras",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "stop_id": "stop_id",
+            "property_id": "property_id",
+            "service_id": "service_id",
+            "description": "description",
+            "category": "category",
+            "quantity": "quantity",
+            "unit_label": "unit_label",
+            "unit_price_cents": "unit_price_cents",
+            "total_cents": "total_cents",
+            "status": "status",
+            "notes": "notes",
+            "recorded_by": "recorded_by",
+            "crew_verified_by": "crew_verified_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Extras",
+          "description": "Read-only reporting view bound to SQLite table \"extras\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stop_id",
+          "type": "linked_record",
+          "label": "Stop",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:stops",
+            "displayFieldIds": [
+              "stop_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "service_id",
+          "type": "linked_record",
+          "label": "Service",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:services",
+            "displayFieldIds": [
+              "name"
+            ]
+          }
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents",
+          "type": "number",
+          "label": "Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "crew_verified_by",
+          "type": "short_text",
+          "label": "Crew Verified By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Extras",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:extras",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Extras by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:extras",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Extras",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:extras",
+                "titleField": "unit_label",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "charges",
+      "title": "Charges",
+      "icon": "Trees",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-012 · Lawn Mowing & Garden Maintenance.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-012-lawn-mowing-app",
+          "table": "charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "stop_id": "stop_id",
+            "property_id": "property_id",
+            "extra_id": "extra_id",
+            "charge_type": "charge_type",
+            "billing_bucket": "billing_bucket",
+            "description": "description",
+            "amount_cents": "amount_cents",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Charges",
+          "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stop_id",
+          "type": "linked_record",
+          "label": "Stop",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:stops",
+            "displayFieldIds": [
+              "stop_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "extra_id",
+          "type": "linked_record",
+          "label": "Extra",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:extras",
+            "displayFieldIds": [
+              "unit_label",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "charge_type",
+          "type": "short_text",
+          "label": "Charge Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "billing_bucket",
+          "type": "short_text",
+          "label": "Billing Bucket",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Charges by Charge Type",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "charge_type",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:charges",
+                "titleField": "charge_type",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Trees",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-012 · Lawn Mowing & Garden Maintenance.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-012-lawn-mowing-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "stop_id": "stop_id",
+            "property_id": "property_id",
+            "billing_bucket": "billing_bucket",
+            "amount_cents": "amount_cents",
+            "payment_method": "payment_method",
+            "reference_no": "reference_no",
+            "received_date": "received_date",
+            "notes": "notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-012 · Lawn Mowing & Garden Maintenance application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-012 · Lawn Mowing & Garden Maintenance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stop_id",
+          "type": "linked_record",
+          "label": "Stop",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:stops",
+            "displayFieldIds": [
+              "stop_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "billing_bucket",
+          "type": "short_text",
+          "label": "Billing Bucket",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference_no",
+          "type": "short_text",
+          "label": "Reference No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "received_date",
+          "type": "date",
+          "label": "Received Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "billing_bucket",
+                "limit": 10,
+                "subtitleField": "amount_cents"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-012-lawn-mowing-app",
+      "name": "FL-012 · Lawn Mowing & Garden Maintenance",
+      "description": "Australian lawn mowing, yard care, and gardening rounds management with suburb service zones, repeat mowing intervals, drag-and-drop route week, wet-weather reschedule preserving fortnightly rotation anchors, crew extras recording, separated regular-mow vs extras billing, manual payments, printable run sheets & customer service slips, and CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-012-lawn-mowing-forms",
+      "name": "FL-012 · Lawn Mowing & Garden Maintenance Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-012 · Lawn Mowing & Garden Maintenance's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-012-lawn-mowing-app",
+        "linkedSoftnAppId": "@packApp:fl-012-lawn-mowing-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "service-zones",
+          "displayName": "Service Zones",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "services",
+          "displayName": "Services",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "properties",
+          "displayName": "Properties",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "cycles",
+          "displayName": "Cycles",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "stops",
+          "displayName": "Stops",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "extras",
+          "displayName": "Extras",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "charges",
+          "displayName": "Charges",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_service_zones",
+          "kind": "chart",
+          "name": "Total Service Zones",
+          "spec": {
+            "formId": "@pack:service-zones",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "kpi_services",
+          "kind": "chart",
+          "name": "Total Services",
+          "spec": {
+            "formId": "@pack:services",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_services",
+          "kind": "chart",
+          "name": "Services by Category",
+          "spec": {
+            "formId": "@pack:services",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_properties",
+          "kind": "chart",
+          "name": "Total Properties",
+          "spec": {
+            "formId": "@pack:properties",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_cycles",
+          "kind": "chart",
+          "name": "Total Cycles",
+          "spec": {
+            "formId": "@pack:cycles",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Service Zones",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:service-zones",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Services",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:services",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Services by Category",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:services",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Properties",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Cycles",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:cycles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "service-zones",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "service-zones",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cycles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cycles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stops",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stops",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "service-zones",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "service-zones",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cycles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cycles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stops",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stops",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

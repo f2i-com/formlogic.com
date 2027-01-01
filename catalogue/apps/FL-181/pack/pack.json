@@ -13,11 +13,11 @@
     "family membership",
     "club renewals"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-181-club-membership-renewals.softn",
-  "softnArchiveSha256": "81d624cb0ce6afbdb6ebf2f38f2a8fe64a844046f5616591254f68902c446a47",
+  "softnArchiveSha256": "ef8352633b0ee826f4432641d19e7ad5e3b16d0d6b032c79af4cd623e8286ed8",
   "softnPackAppId": "fl-181-club-membership-renewals-app",
   "formsPackAppId": "fl-181-club-membership-renewals-forms",
   "priceCents": 0,

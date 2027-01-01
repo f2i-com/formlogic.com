@@ -1,2128 +1,2128 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-097-machine-maintenance-spares",
-        "name": "FL-097 · Machine Maintenance & Spare Parts Planning (SoftN + Reports)",
-        "description": "Preventive machine maintenance and spare parts workbench where planners set operating-hour or calendar service intervals, operators log monotonic meter readings requiring recorded resets or corrections when lower, technicians log downtime, stores issue parts to work orders, and a forecast highlights due services and spare-part shortages. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-097",
-            "FL-097",
-            "preventive maintenance",
-            "machine servicing",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "machines",
-            "title": "Machines",
-            "icon": "Wrench",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"machines\" in FL-097 · Machine Maintenance & Spare Parts Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Machines",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-097-machine-maintenance-spares-app",
-                    "table": "machines",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "asset_code": "asset_code",
-                        "name": "name",
-                        "category": "category",
-                        "manufacturer": "manufacturer",
-                        "model_number": "model_number",
-                        "serial_number": "serial_number",
-                        "location": "location",
-                        "meter_unit": "meter_unit",
-                        "current_meter_x10": "current_meter_x10",
-                        "meter_offset_x10": "meter_offset_x10",
-                        "lifetime_meter_x10": "lifetime_meter_x10",
-                        "commissioned_date": "commissioned_date",
-                        "last_reading_date": "last_reading_date",
-                        "manual_url": "manual_url",
-                        "purchase_cost_cents": "purchase_cost_cents",
-                        "owner_user_id": "owner_user_id",
-                        "operator_notes": "operator_notes",
-                        "internal_owner_notes": "internal_owner_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-097 · Machine Maintenance & Spare Parts Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Machines",
-                    "description": "Read-only reporting view bound to SQLite table \"machines\" in FL-097 · Machine Maintenance & Spare Parts Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "asset_code",
-                    "type": "short_text",
-                    "label": "Asset Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "manufacturer",
-                    "type": "short_text",
-                    "label": "Manufacturer",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "model_number",
-                    "type": "short_text",
-                    "label": "Model Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "serial_number",
-                    "type": "short_text",
-                    "label": "Serial Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "location",
-                    "type": "short_text",
-                    "label": "Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meter_unit",
-                    "type": "short_text",
-                    "label": "Meter Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "current_meter_x10",
-                    "type": "number",
-                    "label": "Current Meter X10",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meter_offset_x10",
-                    "type": "number",
-                    "label": "Meter Offset X10",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lifetime_meter_x10",
-                    "type": "number",
-                    "label": "Lifetime Meter X10",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "commissioned_date",
-                    "type": "date",
-                    "label": "Commissioned Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_reading_date",
-                    "type": "date",
-                    "label": "Last Reading Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "manual_url",
-                    "type": "url",
-                    "label": "Manual URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "purchase_cost_cents",
-                    "type": "number",
-                    "label": "Purchase Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "operator_notes",
-                    "type": "long_text",
-                    "label": "Operator Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_owner_notes",
-                    "type": "long_text",
-                    "label": "Internal Owner Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Machines",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:machines",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Machines by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:machines",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Machines",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:machines",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "serial_number"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "readings",
-            "title": "Readings",
-            "icon": "Wrench",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"readings\" in FL-097 · Machine Maintenance & Spare Parts Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Readings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-097-machine-maintenance-spares-app",
-                    "table": "readings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "reading_code": "reading_code",
-                        "machine_id": "machine_id",
-                        "owner_user_id": "owner_user_id",
-                        "reading_date": "reading_date",
-                        "reading_type": "reading_type",
-                        "previous_meter_x10": "previous_meter_x10",
-                        "pre_reset_meter_x10": "pre_reset_meter_x10",
-                        "meter_value_x10": "meter_value_x10",
-                        "delta_x10": "delta_x10",
-                        "lifetime_meter_after_x10": "lifetime_meter_after_x10",
-                        "correction_reason": "correction_reason",
-                        "corrected_reading_id": "corrected_reading_id",
-                        "recorded_by": "recorded_by",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-097 · Machine Maintenance & Spare Parts Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Readings",
-                    "description": "Read-only reporting view bound to SQLite table \"readings\" in FL-097 · Machine Maintenance & Spare Parts Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reading_code",
-                    "type": "short_text",
-                    "label": "Reading Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "machine_id",
-                    "type": "linked_record",
-                    "label": "Machine",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:machines",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reading_date",
-                    "type": "date",
-                    "label": "Reading Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reading_type",
-                    "type": "short_text",
-                    "label": "Reading Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "previous_meter_x10",
-                    "type": "number",
-                    "label": "Previous Meter X10",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_reset_meter_x10",
-                    "type": "number",
-                    "label": "Pre Reset Meter X10",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meter_value_x10",
-                    "type": "number",
-                    "label": "Meter Value X10",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "delta_x10",
-                    "type": "number",
-                    "label": "Delta X10",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lifetime_meter_after_x10",
-                    "type": "number",
-                    "label": "Lifetime Meter After X10",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "correction_reason",
-                    "type": "long_text",
-                    "label": "Correction Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "corrected_reading_id",
-                    "type": "short_text",
-                    "label": "Corrected Reading",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Readings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:readings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Readings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:readings",
-                                "titleField": "reading_code",
-                                "limit": 10,
-                                "subtitleField": "reading_date"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "parts",
-            "title": "Parts",
-            "icon": "Wrench",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"parts\" in FL-097 · Machine Maintenance & Spare Parts Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Parts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-097-machine-maintenance-spares-app",
-                    "table": "parts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "part_sku": "part_sku",
-                        "name": "name",
-                        "category": "category",
-                        "unit_of_measure": "unit_of_measure",
-                        "bin_location": "bin_location",
-                        "supplier_name": "supplier_name",
-                        "supplier_part_no": "supplier_part_no",
-                        "lead_time_days": "lead_time_days",
-                        "stock_qty": "stock_qty",
-                        "min_stock_qty": "min_stock_qty",
-                        "unit_cost_cents": "unit_cost_cents",
-                        "supplier_cost_notes": "supplier_cost_notes",
-                        "status": "status",
-                        "supplier_tracking_url": "supplier_tracking_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-097 · Machine Maintenance & Spare Parts Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Parts",
-                    "description": "Read-only reporting view bound to SQLite table \"parts\" in FL-097 · Machine Maintenance & Spare Parts Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "part_sku",
-                    "type": "short_text",
-                    "label": "Part SKU",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_of_measure",
-                    "type": "short_text",
-                    "label": "Unit Of Measure",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bin_location",
-                    "type": "short_text",
-                    "label": "Bin Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_name",
-                    "type": "short_text",
-                    "label": "Supplier Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_part_no",
-                    "type": "short_text",
-                    "label": "Supplier Part No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lead_time_days",
-                    "type": "number",
-                    "label": "Lead Time Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stock_qty",
-                    "type": "number",
-                    "label": "Stock Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "min_stock_qty",
-                    "type": "number",
-                    "label": "Min Stock Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_cost_cents",
-                    "type": "number",
-                    "label": "Unit Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_cost_notes",
-                    "type": "long_text",
-                    "label": "Supplier Cost Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_tracking_url",
-                    "type": "url",
-                    "label": "Supplier Tracking URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Parts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:parts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Parts by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:parts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Parts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:parts",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "plans",
-            "title": "Plans",
-            "icon": "Wrench",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"plans\" in FL-097 · Machine Maintenance & Spare Parts Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Plans",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-097-machine-maintenance-spares-app",
-                    "table": "plans",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "plan_code": "plan_code",
-                        "machine_id": "machine_id",
-                        "owner_user_id": "owner_user_id",
-                        "title": "title",
-                        "trigger_mode": "trigger_mode",
-                        "interval_meter_x10": "interval_meter_x10",
-                        "interval_days": "interval_days",
-                        "last_service_lifetime_x10": "last_service_lifetime_x10",
-                        "last_service_date": "last_service_date",
-                        "next_due_lifetime_x10": "next_due_lifetime_x10",
-                        "next_due_date": "next_due_date",
-                        "required_part_id": "required_part_id",
-                        "required_part_qty": "required_part_qty",
-                        "est_downtime_mins": "est_downtime_mins",
-                        "checklist_notes": "checklist_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-097 · Machine Maintenance & Spare Parts Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Plans",
-                    "description": "Read-only reporting view bound to SQLite table \"plans\" in FL-097 · Machine Maintenance & Spare Parts Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "plan_code",
-                    "type": "short_text",
-                    "label": "Plan Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "machine_id",
-                    "type": "linked_record",
-                    "label": "Machine",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:machines",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "trigger_mode",
-                    "type": "short_text",
-                    "label": "Trigger Mode",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "interval_meter_x10",
-                    "type": "number",
-                    "label": "Interval Meter X10",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "interval_days",
-                    "type": "number",
-                    "label": "Interval Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_service_lifetime_x10",
-                    "type": "number",
-                    "label": "Last Service Lifetime X10",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_service_date",
-                    "type": "date",
-                    "label": "Last Service Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "next_due_lifetime_x10",
-                    "type": "number",
-                    "label": "Next Due Lifetime X10",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "next_due_date",
-                    "type": "date",
-                    "label": "Next Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "required_part_id",
-                    "type": "short_text",
-                    "label": "Required Part",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "required_part_qty",
-                    "type": "number",
-                    "label": "Required Part Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "est_downtime_mins",
-                    "type": "number",
-                    "label": "Est Downtime Mins",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checklist_notes",
-                    "type": "long_text",
-                    "label": "Checklist Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Plans",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:plans",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Plans by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:plans",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Plans",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:plans",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "orders",
-            "title": "Orders",
-            "icon": "Wrench",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-097 · Machine Maintenance & Spare Parts Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Orders",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-097-machine-maintenance-spares-app",
-                    "table": "orders",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_ref": "order_ref",
-                        "machine_id": "machine_id",
-                        "plan_id": "plan_id",
-                        "owner_user_id": "owner_user_id",
-                        "order_type": "order_type",
-                        "priority": "priority",
-                        "title": "title",
-                        "opened_date": "opened_date",
-                        "scheduled_date": "scheduled_date",
-                        "due_date": "due_date",
-                        "completed_date": "completed_date",
-                        "assigned_technician": "assigned_technician",
-                        "external_wo_ref": "external_wo_ref",
-                        "contractor_cost_cents": "contractor_cost_cents",
-                        "status": "status",
-                        "work_notes": "work_notes",
-                        "completion_notes": "completion_notes",
-                        "internal_owner_notes": "internal_owner_notes",
-                        "cancellation_reason": "cancellation_reason",
-                        "cancelled_at": "cancelled_at",
-                        "labour_rate_cents_snapshot": "labour_rate_cents_snapshot"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-097 · Machine Maintenance & Spare Parts Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Orders",
-                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-097 · Machine Maintenance & Spare Parts Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_ref",
-                    "type": "short_text",
-                    "label": "Order Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "machine_id",
-                    "type": "linked_record",
-                    "label": "Machine",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:machines",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "plan_id",
-                    "type": "linked_record",
-                    "label": "Plan",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:plans",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_type",
-                    "type": "short_text",
-                    "label": "Order Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "priority",
-                    "type": "short_text",
-                    "label": "Priority",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "opened_date",
-                    "type": "date",
-                    "label": "Opened Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "scheduled_date",
-                    "type": "date",
-                    "label": "Scheduled Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_technician",
-                    "type": "short_text",
-                    "label": "Assigned Technician",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_wo_ref",
-                    "type": "short_text",
-                    "label": "External Wo Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contractor_cost_cents",
-                    "type": "number",
-                    "label": "Contractor Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "work_notes",
-                    "type": "long_text",
-                    "label": "Work Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completion_notes",
-                    "type": "long_text",
-                    "label": "Completion Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_owner_notes",
-                    "type": "long_text",
-                    "label": "Internal Owner Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancellation_reason",
-                    "type": "long_text",
-                    "label": "Cancellation Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "labour_rate_cents_snapshot",
-                    "type": "number",
-                    "label": "Labour Rate (Cents) Snapshot",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Orders by Priority",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "priority",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:orders",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "issues",
-            "title": "Issues",
-            "icon": "Wrench",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in FL-097 · Machine Maintenance & Spare Parts Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Issues",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-097-machine-maintenance-spares-app",
-                    "table": "issues",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "issue_ref": "issue_ref",
-                        "order_id": "order_id",
-                        "part_id": "part_id",
-                        "machine_id": "machine_id",
-                        "owner_user_id": "owner_user_id",
-                        "issued_date": "issued_date",
-                        "qty_issued": "qty_issued",
-                        "unit_of_measure_snapshot": "unit_of_measure_snapshot",
-                        "unit_cost_cents_snapshot": "unit_cost_cents_snapshot",
-                        "line_cost_cents": "line_cost_cents",
-                        "issued_by": "issued_by",
-                        "notes": "notes",
-                        "status": "status",
-                        "return_reason": "return_reason",
-                        "returned_at": "returned_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-097 · Machine Maintenance & Spare Parts Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Issues",
-                    "description": "Read-only reporting view bound to SQLite table \"issues\" in FL-097 · Machine Maintenance & Spare Parts Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issue_ref",
-                    "type": "short_text",
-                    "label": "Issue Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "part_id",
-                    "type": "linked_record",
-                    "label": "Part",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:parts",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "machine_id",
-                    "type": "linked_record",
-                    "label": "Machine",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:machines",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_date",
-                    "type": "date",
-                    "label": "Issued Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_issued",
-                    "type": "number",
-                    "label": "Qty Issued",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_of_measure_snapshot",
-                    "type": "short_text",
-                    "label": "Unit Of Measure Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_cost_cents_snapshot",
-                    "type": "number",
-                    "label": "Unit Cost (Cents) Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "line_cost_cents",
-                    "type": "number",
-                    "label": "Line Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_by",
-                    "type": "short_text",
-                    "label": "Issued By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_reason",
-                    "type": "long_text",
-                    "label": "Return Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "returned_at",
-                    "type": "short_text",
-                    "label": "Returned At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Issues",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:issues",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Issues by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:issues",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Issues",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:issues",
-                                "titleField": "issue_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "downtime-logs",
-            "title": "Downtime Logs",
-            "icon": "Wrench",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"downtime_logs\" in FL-097 · Machine Maintenance & Spare Parts Planning.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Downtime Logs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-097-machine-maintenance-spares-app",
-                    "table": "downtime_logs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_id": "order_id",
-                        "machine_id": "machine_id",
-                        "owner_user_id": "owner_user_id",
-                        "downtime_date": "downtime_date",
-                        "duration_mins": "duration_mins",
-                        "labour_mins": "labour_mins",
-                        "downtime_category": "downtime_category",
-                        "technician_name": "technician_name",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-097 · Machine Maintenance & Spare Parts Planning application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Downtime Logs",
-                    "description": "Read-only reporting view bound to SQLite table \"downtime_logs\" in FL-097 · Machine Maintenance & Spare Parts Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "machine_id",
-                    "type": "linked_record",
-                    "label": "Machine",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:machines",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "downtime_date",
-                    "type": "date",
-                    "label": "Downtime Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_mins",
-                    "type": "number",
-                    "label": "Duration Mins",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "labour_mins",
-                    "type": "number",
-                    "label": "Labour Mins",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "downtime_category",
-                    "type": "short_text",
-                    "label": "Downtime Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "technician_name",
-                    "type": "short_text",
-                    "label": "Technician Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Downtime Logs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:downtime-logs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Downtime Logs by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:downtime-logs",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Downtime Logs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:downtime-logs",
-                                "titleField": "downtime_date",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-097-machine-maintenance-spares-app",
-            "name": "FL-097 · Machine Maintenance & Spare Parts Planning",
-            "description": "Preventive machine maintenance and spare parts workbench where planners set operating-hour or calendar service intervals, operators log monotonic meter readings requiring recorded resets or corrections when lower, technicians log downtime, stores issue parts to work orders, and a forecast highlights due services and spare-part shortages.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-097-machine-maintenance-spares-forms",
-            "name": "FL-097 · Machine Maintenance & Spare Parts Planning Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-097 · Machine Maintenance & Spare Parts Planning's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-097-machine-maintenance-spares-app",
-                "linkedSoftnAppId": "@packApp:fl-097-machine-maintenance-spares-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "machines",
-                    "displayName": "Machines",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "readings",
-                    "displayName": "Readings",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "parts",
-                    "displayName": "Parts",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "plans",
-                    "displayName": "Plans",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "orders",
-                    "displayName": "Orders",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "issues",
-                    "displayName": "Issues",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "downtime-logs",
-                    "displayName": "Downtime Logs",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_machines",
-                    "kind": "chart",
-                    "name": "Total Machines",
-                    "spec": {
-                        "formId": "@pack:machines",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_machines",
-                    "kind": "chart",
-                    "name": "Machines by Category",
-                    "spec": {
-                        "formId": "@pack:machines",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_readings",
-                    "kind": "chart",
-                    "name": "Total Readings",
-                    "spec": {
-                        "formId": "@pack:readings",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "kpi_parts",
-                    "kind": "chart",
-                    "name": "Total Parts",
-                    "spec": {
-                        "formId": "@pack:parts",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_plans",
-                    "kind": "chart",
-                    "name": "Total Plans",
-                    "spec": {
-                        "formId": "@pack:plans",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Machines",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:machines",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Machines by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:machines",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Readings",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:readings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Parts",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:parts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Plans",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:plans",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "machines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "machines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "parts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "parts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "plans",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "plans",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "downtime-logs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "downtime-logs",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "machines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "machines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "parts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "parts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "plans",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "plans",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "downtime-logs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "downtime-logs",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-097-machine-maintenance-spares",
+    "name": "FL-097 · Machine Maintenance & Spare Parts Planning (SoftN + Reports)",
+    "description": "Preventive machine maintenance and spare parts workbench where planners set operating-hour or calendar service intervals, operators log monotonic meter readings requiring recorded resets or corrections when lower, technicians log downtime, stores issue parts to work orders, and a forecast highlights due services and spare-part shortages. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-097",
+      "FL-097",
+      "preventive maintenance",
+      "machine servicing",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "machines",
+      "title": "Machines",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"machines\" in FL-097 · Machine Maintenance & Spare Parts Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Machines",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-097-machine-maintenance-spares-app",
+          "table": "machines",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "asset_code": "asset_code",
+            "name": "name",
+            "category": "category",
+            "manufacturer": "manufacturer",
+            "model_number": "model_number",
+            "serial_number": "serial_number",
+            "location": "location",
+            "meter_unit": "meter_unit",
+            "current_meter_x10": "current_meter_x10",
+            "meter_offset_x10": "meter_offset_x10",
+            "lifetime_meter_x10": "lifetime_meter_x10",
+            "commissioned_date": "commissioned_date",
+            "last_reading_date": "last_reading_date",
+            "manual_url": "manual_url",
+            "purchase_cost_cents": "purchase_cost_cents",
+            "owner_user_id": "owner_user_id",
+            "operator_notes": "operator_notes",
+            "internal_owner_notes": "internal_owner_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-097 · Machine Maintenance & Spare Parts Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Machines",
+          "description": "Read-only reporting view bound to SQLite table \"machines\" in FL-097 · Machine Maintenance & Spare Parts Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "asset_code",
+          "type": "short_text",
+          "label": "Asset Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manufacturer",
+          "type": "short_text",
+          "label": "Manufacturer",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "model_number",
+          "type": "short_text",
+          "label": "Model Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "serial_number",
+          "type": "short_text",
+          "label": "Serial Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location",
+          "type": "short_text",
+          "label": "Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meter_unit",
+          "type": "short_text",
+          "label": "Meter Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_meter_x10",
+          "type": "number",
+          "label": "Current Meter X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meter_offset_x10",
+          "type": "number",
+          "label": "Meter Offset X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lifetime_meter_x10",
+          "type": "number",
+          "label": "Lifetime Meter X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "commissioned_date",
+          "type": "date",
+          "label": "Commissioned Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_reading_date",
+          "type": "date",
+          "label": "Last Reading Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manual_url",
+          "type": "url",
+          "label": "Manual URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "purchase_cost_cents",
+          "type": "number",
+          "label": "Purchase Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "operator_notes",
+          "type": "long_text",
+          "label": "Operator Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_owner_notes",
+          "type": "long_text",
+          "label": "Internal Owner Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Machines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:machines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Machines by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:machines",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Machines",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:machines",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "serial_number"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "readings",
+      "title": "Readings",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"readings\" in FL-097 · Machine Maintenance & Spare Parts Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Readings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-097-machine-maintenance-spares-app",
+          "table": "readings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "reading_code": "reading_code",
+            "machine_id": "machine_id",
+            "owner_user_id": "owner_user_id",
+            "reading_date": "reading_date",
+            "reading_type": "reading_type",
+            "previous_meter_x10": "previous_meter_x10",
+            "pre_reset_meter_x10": "pre_reset_meter_x10",
+            "meter_value_x10": "meter_value_x10",
+            "delta_x10": "delta_x10",
+            "lifetime_meter_after_x10": "lifetime_meter_after_x10",
+            "correction_reason": "correction_reason",
+            "corrected_reading_id": "corrected_reading_id",
+            "recorded_by": "recorded_by",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-097 · Machine Maintenance & Spare Parts Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Readings",
+          "description": "Read-only reporting view bound to SQLite table \"readings\" in FL-097 · Machine Maintenance & Spare Parts Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reading_code",
+          "type": "short_text",
+          "label": "Reading Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "machine_id",
+          "type": "linked_record",
+          "label": "Machine",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:machines",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reading_date",
+          "type": "date",
+          "label": "Reading Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reading_type",
+          "type": "short_text",
+          "label": "Reading Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_meter_x10",
+          "type": "number",
+          "label": "Previous Meter X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_reset_meter_x10",
+          "type": "number",
+          "label": "Pre Reset Meter X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meter_value_x10",
+          "type": "number",
+          "label": "Meter Value X10",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "delta_x10",
+          "type": "number",
+          "label": "Delta X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lifetime_meter_after_x10",
+          "type": "number",
+          "label": "Lifetime Meter After X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "correction_reason",
+          "type": "long_text",
+          "label": "Correction Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "corrected_reading_id",
+          "type": "short_text",
+          "label": "Corrected Reading",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Readings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:readings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Readings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:readings",
+                "titleField": "reading_code",
+                "limit": 10,
+                "subtitleField": "reading_date"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "parts",
+      "title": "Parts",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"parts\" in FL-097 · Machine Maintenance & Spare Parts Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Parts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-097-machine-maintenance-spares-app",
+          "table": "parts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "part_sku": "part_sku",
+            "name": "name",
+            "category": "category",
+            "unit_of_measure": "unit_of_measure",
+            "bin_location": "bin_location",
+            "supplier_name": "supplier_name",
+            "supplier_part_no": "supplier_part_no",
+            "lead_time_days": "lead_time_days",
+            "stock_qty": "stock_qty",
+            "min_stock_qty": "min_stock_qty",
+            "unit_cost_cents": "unit_cost_cents",
+            "supplier_cost_notes": "supplier_cost_notes",
+            "status": "status",
+            "supplier_tracking_url": "supplier_tracking_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-097 · Machine Maintenance & Spare Parts Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Parts",
+          "description": "Read-only reporting view bound to SQLite table \"parts\" in FL-097 · Machine Maintenance & Spare Parts Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "part_sku",
+          "type": "short_text",
+          "label": "Part SKU",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_of_measure",
+          "type": "short_text",
+          "label": "Unit Of Measure",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bin_location",
+          "type": "short_text",
+          "label": "Bin Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_name",
+          "type": "short_text",
+          "label": "Supplier Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_part_no",
+          "type": "short_text",
+          "label": "Supplier Part No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lead_time_days",
+          "type": "number",
+          "label": "Lead Time Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stock_qty",
+          "type": "number",
+          "label": "Stock Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "min_stock_qty",
+          "type": "number",
+          "label": "Min Stock Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_cost_cents",
+          "type": "number",
+          "label": "Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_cost_notes",
+          "type": "long_text",
+          "label": "Supplier Cost Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_tracking_url",
+          "type": "url",
+          "label": "Supplier Tracking URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Parts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:parts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Parts by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:parts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Parts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:parts",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "plans",
+      "title": "Plans",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"plans\" in FL-097 · Machine Maintenance & Spare Parts Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Plans",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-097-machine-maintenance-spares-app",
+          "table": "plans",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "plan_code": "plan_code",
+            "machine_id": "machine_id",
+            "owner_user_id": "owner_user_id",
+            "title": "title",
+            "trigger_mode": "trigger_mode",
+            "interval_meter_x10": "interval_meter_x10",
+            "interval_days": "interval_days",
+            "last_service_lifetime_x10": "last_service_lifetime_x10",
+            "last_service_date": "last_service_date",
+            "next_due_lifetime_x10": "next_due_lifetime_x10",
+            "next_due_date": "next_due_date",
+            "required_part_id": "required_part_id",
+            "required_part_qty": "required_part_qty",
+            "est_downtime_mins": "est_downtime_mins",
+            "checklist_notes": "checklist_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-097 · Machine Maintenance & Spare Parts Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Plans",
+          "description": "Read-only reporting view bound to SQLite table \"plans\" in FL-097 · Machine Maintenance & Spare Parts Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "plan_code",
+          "type": "short_text",
+          "label": "Plan Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "machine_id",
+          "type": "linked_record",
+          "label": "Machine",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:machines",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trigger_mode",
+          "type": "short_text",
+          "label": "Trigger Mode",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "interval_meter_x10",
+          "type": "number",
+          "label": "Interval Meter X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "interval_days",
+          "type": "number",
+          "label": "Interval Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_service_lifetime_x10",
+          "type": "number",
+          "label": "Last Service Lifetime X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_service_date",
+          "type": "date",
+          "label": "Last Service Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "next_due_lifetime_x10",
+          "type": "number",
+          "label": "Next Due Lifetime X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "next_due_date",
+          "type": "date",
+          "label": "Next Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "required_part_id",
+          "type": "short_text",
+          "label": "Required Part",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "required_part_qty",
+          "type": "number",
+          "label": "Required Part Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "est_downtime_mins",
+          "type": "number",
+          "label": "Est Downtime Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checklist_notes",
+          "type": "long_text",
+          "label": "Checklist Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Plans",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:plans",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Plans by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:plans",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Plans",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:plans",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "orders",
+      "title": "Orders",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-097 · Machine Maintenance & Spare Parts Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Orders",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-097-machine-maintenance-spares-app",
+          "table": "orders",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_ref": "order_ref",
+            "machine_id": "machine_id",
+            "plan_id": "plan_id",
+            "owner_user_id": "owner_user_id",
+            "order_type": "order_type",
+            "priority": "priority",
+            "title": "title",
+            "opened_date": "opened_date",
+            "scheduled_date": "scheduled_date",
+            "due_date": "due_date",
+            "completed_date": "completed_date",
+            "assigned_technician": "assigned_technician",
+            "external_wo_ref": "external_wo_ref",
+            "contractor_cost_cents": "contractor_cost_cents",
+            "status": "status",
+            "work_notes": "work_notes",
+            "completion_notes": "completion_notes",
+            "internal_owner_notes": "internal_owner_notes",
+            "cancellation_reason": "cancellation_reason",
+            "cancelled_at": "cancelled_at",
+            "labour_rate_cents_snapshot": "labour_rate_cents_snapshot"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-097 · Machine Maintenance & Spare Parts Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Orders",
+          "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-097 · Machine Maintenance & Spare Parts Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_ref",
+          "type": "short_text",
+          "label": "Order Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "machine_id",
+          "type": "linked_record",
+          "label": "Machine",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:machines",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "plan_id",
+          "type": "linked_record",
+          "label": "Plan",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:plans",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_type",
+          "type": "short_text",
+          "label": "Order Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "priority",
+          "type": "short_text",
+          "label": "Priority",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "opened_date",
+          "type": "date",
+          "label": "Opened Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_date",
+          "type": "date",
+          "label": "Scheduled Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_technician",
+          "type": "short_text",
+          "label": "Assigned Technician",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_wo_ref",
+          "type": "short_text",
+          "label": "External Wo Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contractor_cost_cents",
+          "type": "number",
+          "label": "Contractor Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_notes",
+          "type": "long_text",
+          "label": "Work Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completion_notes",
+          "type": "long_text",
+          "label": "Completion Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_owner_notes",
+          "type": "long_text",
+          "label": "Internal Owner Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancellation_reason",
+          "type": "long_text",
+          "label": "Cancellation Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "labour_rate_cents_snapshot",
+          "type": "number",
+          "label": "Labour Rate (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Orders",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Orders by Priority",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "priority",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Orders",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:orders",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "issues",
+      "title": "Issues",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in FL-097 · Machine Maintenance & Spare Parts Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Issues",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-097-machine-maintenance-spares-app",
+          "table": "issues",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "issue_ref": "issue_ref",
+            "order_id": "order_id",
+            "part_id": "part_id",
+            "machine_id": "machine_id",
+            "owner_user_id": "owner_user_id",
+            "issued_date": "issued_date",
+            "qty_issued": "qty_issued",
+            "unit_of_measure_snapshot": "unit_of_measure_snapshot",
+            "unit_cost_cents_snapshot": "unit_cost_cents_snapshot",
+            "line_cost_cents": "line_cost_cents",
+            "issued_by": "issued_by",
+            "notes": "notes",
+            "status": "status",
+            "return_reason": "return_reason",
+            "returned_at": "returned_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-097 · Machine Maintenance & Spare Parts Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Issues",
+          "description": "Read-only reporting view bound to SQLite table \"issues\" in FL-097 · Machine Maintenance & Spare Parts Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issue_ref",
+          "type": "short_text",
+          "label": "Issue Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "part_id",
+          "type": "linked_record",
+          "label": "Part",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:parts",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "machine_id",
+          "type": "linked_record",
+          "label": "Machine",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:machines",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_date",
+          "type": "date",
+          "label": "Issued Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "qty_issued",
+          "type": "number",
+          "label": "Qty Issued",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit_of_measure_snapshot",
+          "type": "short_text",
+          "label": "Unit Of Measure Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_cost_cents_snapshot",
+          "type": "number",
+          "label": "Unit Cost (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_cost_cents",
+          "type": "number",
+          "label": "Line Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_by",
+          "type": "short_text",
+          "label": "Issued By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_reason",
+          "type": "long_text",
+          "label": "Return Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_at",
+          "type": "short_text",
+          "label": "Returned At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Issues",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:issues",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Issues by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:issues",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Issues",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:issues",
+                "titleField": "issue_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "downtime-logs",
+      "title": "Downtime Logs",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"downtime_logs\" in FL-097 · Machine Maintenance & Spare Parts Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Downtime Logs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-097-machine-maintenance-spares-app",
+          "table": "downtime_logs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_id": "order_id",
+            "machine_id": "machine_id",
+            "owner_user_id": "owner_user_id",
+            "downtime_date": "downtime_date",
+            "duration_mins": "duration_mins",
+            "labour_mins": "labour_mins",
+            "downtime_category": "downtime_category",
+            "technician_name": "technician_name",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-097 · Machine Maintenance & Spare Parts Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Downtime Logs",
+          "description": "Read-only reporting view bound to SQLite table \"downtime_logs\" in FL-097 · Machine Maintenance & Spare Parts Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "machine_id",
+          "type": "linked_record",
+          "label": "Machine",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:machines",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "downtime_date",
+          "type": "date",
+          "label": "Downtime Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duration_mins",
+          "type": "number",
+          "label": "Duration Mins",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "labour_mins",
+          "type": "number",
+          "label": "Labour Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "downtime_category",
+          "type": "short_text",
+          "label": "Downtime Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "technician_name",
+          "type": "short_text",
+          "label": "Technician Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Downtime Logs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:downtime-logs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Downtime Logs by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:downtime-logs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Downtime Logs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:downtime-logs",
+                "titleField": "downtime_date",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-097-machine-maintenance-spares-app",
+      "name": "FL-097 · Machine Maintenance & Spare Parts Planning",
+      "description": "Preventive machine maintenance and spare parts workbench where planners set operating-hour or calendar service intervals, operators log monotonic meter readings requiring recorded resets or corrections when lower, technicians log downtime, stores issue parts to work orders, and a forecast highlights due services and spare-part shortages.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-097-machine-maintenance-spares-forms",
+      "name": "FL-097 · Machine Maintenance & Spare Parts Planning Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-097 · Machine Maintenance & Spare Parts Planning's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-097-machine-maintenance-spares-app",
+        "linkedSoftnAppId": "@packApp:fl-097-machine-maintenance-spares-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "machines",
+          "displayName": "Machines",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "readings",
+          "displayName": "Readings",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "parts",
+          "displayName": "Parts",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "plans",
+          "displayName": "Plans",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "orders",
+          "displayName": "Orders",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "issues",
+          "displayName": "Issues",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "downtime-logs",
+          "displayName": "Downtime Logs",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_machines",
+          "kind": "chart",
+          "name": "Total Machines",
+          "spec": {
+            "formId": "@pack:machines",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_machines",
+          "kind": "chart",
+          "name": "Machines by Category",
+          "spec": {
+            "formId": "@pack:machines",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_readings",
+          "kind": "chart",
+          "name": "Total Readings",
+          "spec": {
+            "formId": "@pack:readings",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "kpi_parts",
+          "kind": "chart",
+          "name": "Total Parts",
+          "spec": {
+            "formId": "@pack:parts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_plans",
+          "kind": "chart",
+          "name": "Total Plans",
+          "spec": {
+            "formId": "@pack:plans",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Machines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:machines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Machines by Category",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:machines",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Readings",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:readings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Parts",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:parts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Plans",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:plans",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "machines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "machines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "plans",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "plans",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "downtime-logs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "downtime-logs",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "machines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "machines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "plans",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "plans",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "downtime-logs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "downtime-logs",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
