@@ -11,11 +11,11 @@
     "submetering",
     "utility bills"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-128-commercial-utility-meters.softn",
-  "softnArchiveSha256": "3a9fd34f31c2a8517df5f32386262234eafc9cd548580bc6e0dc7d28e7281c92",
+  "softnArchiveSha256": "38421d9d893d6a50cb827e699f3eb8dc69e676bf51a594a6d180fca3349d3b19",
   "softnPackAppId": "fl-128-commercial-utility-meters-app",
   "formsPackAppId": "fl-128-commercial-utility-meters-forms",
   "priceCents": 0,

@@ -1,2167 +1,2167 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-128-commercial-utility-meters",
-        "name": "FL-128 · Commercial Utility Meter Reconciliation (SoftN + Reports)",
-        "description": "Commercial building utility submetering and period reconciliation workspace tracking hierarchical main and tenant meters, reporting cycles, explicit Unknown status for missing submeter data instead of zero, common-area variance analysis, manager exception review, printable usage statements with supporting figures, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-128",
-            "FL-128",
-            "submetering",
-            "utility bills",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "premises",
-            "title": "Premises",
-            "icon": "Gauge",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"premises\" in FL-128 · Commercial Utility Meter Reconciliation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Premises",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-128-commercial-utility-meters-app",
-                    "table": "premises",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "code": "code",
-                        "name": "name",
-                        "premises_type": "premises_type",
-                        "level_zone": "level_zone",
-                        "floor_area_sqm": "floor_area_sqm",
-                        "common_share_bps": "common_share_bps",
-                        "tenant_name": "tenant_name",
-                        "contact_name": "contact_name",
-                        "billing_reference": "billing_reference",
-                        "status": "status",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-128 · Commercial Utility Meter Reconciliation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Premises",
-                    "description": "Read-only reporting view bound to SQLite table \"premises\" in FL-128 · Commercial Utility Meter Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "code",
-                    "type": "short_text",
-                    "label": "Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "premises_type",
-                    "type": "short_text",
-                    "label": "Premises Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "level_zone",
-                    "type": "short_text",
-                    "label": "Level Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "floor_area_sqm",
-                    "type": "number",
-                    "label": "Floor Area Sqm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "common_share_bps",
-                    "type": "number",
-                    "label": "Common Share Bps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tenant_name",
-                    "type": "short_text",
-                    "label": "Tenant Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_reference",
-                    "type": "short_text",
-                    "label": "Billing Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Premises",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:premises",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Premises by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:premises",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Premises",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:premises",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "code"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "meters",
-            "title": "Meters",
-            "icon": "Gauge",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"meters\" in FL-128 · Commercial Utility Meter Reconciliation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Meters",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-128-commercial-utility-meters-app",
-                    "table": "meters",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "meter_code": "meter_code",
-                        "name": "name",
-                        "utility_type": "utility_type",
-                        "unit": "unit",
-                        "meter_role": "meter_role",
-                        "parent_meter_id": "parent_meter_id",
-                        "premises_id": "premises_id",
-                        "nmi_or_serial": "nmi_or_serial",
-                        "location_label": "location_label",
-                        "multiplier_hundredths": "multiplier_hundredths",
-                        "tariff_cents_per_unit": "tariff_cents_per_unit",
-                        "service_fee_cents": "service_fee_cents",
-                        "install_date": "install_date",
-                        "calibration_due_date": "calibration_due_date",
-                        "status": "status",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-128 · Commercial Utility Meter Reconciliation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Meters",
-                    "description": "Read-only reporting view bound to SQLite table \"meters\" in FL-128 · Commercial Utility Meter Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meter_code",
-                    "type": "short_text",
-                    "label": "Meter Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "utility_type",
-                    "type": "short_text",
-                    "label": "Utility Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit",
-                    "type": "short_text",
-                    "label": "Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meter_role",
-                    "type": "short_text",
-                    "label": "Meter Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "parent_meter_id",
-                    "type": "short_text",
-                    "label": "Parent Meter",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "premises_id",
-                    "type": "linked_record",
-                    "label": "Premises",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:premises",
-                        "displayFieldIds": [
-                            "name",
-                            "code"
-                        ]
-                    }
-                },
-                {
-                    "id": "nmi_or_serial",
-                    "type": "short_text",
-                    "label": "Nmi Or Serial",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "location_label",
-                    "type": "short_text",
-                    "label": "Location Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "multiplier_hundredths",
-                    "type": "number",
-                    "label": "Multiplier Hundredths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tariff_cents_per_unit",
-                    "type": "number",
-                    "label": "Tariff (Cents) Per Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_fee_cents",
-                    "type": "number",
-                    "label": "Service Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "install_date",
-                    "type": "date",
-                    "label": "Install Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "calibration_due_date",
-                    "type": "date",
-                    "label": "Calibration Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Meters",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:meters",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Meters by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:meters",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Meters",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:meters",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "periods",
-            "title": "Periods",
-            "icon": "Gauge",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"periods\" in FL-128 · Commercial Utility Meter Reconciliation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Periods",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-128-commercial-utility-meters-app",
-                    "table": "periods",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "period_code": "period_code",
-                        "label": "label",
-                        "main_meter_id": "main_meter_id",
-                        "utility_type": "utility_type",
-                        "unit": "unit",
-                        "reporting_cycle": "reporting_cycle",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "retailer_bill_cents": "retailer_bill_cents",
-                        "retailer_invoice_ref": "retailer_invoice_ref",
-                        "status": "status",
-                        "closed_at": "closed_at",
-                        "closed_by": "closed_by",
-                        "cancel_reason": "cancel_reason",
-                        "internal_notes": "internal_notes",
-                        "variance_threshold_bps": "variance_threshold_bps",
-                        "exception_summary": "exception_summary"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-128 · Commercial Utility Meter Reconciliation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Periods",
-                    "description": "Read-only reporting view bound to SQLite table \"periods\" in FL-128 · Commercial Utility Meter Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "period_code",
-                    "type": "short_text",
-                    "label": "Period Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "label",
-                    "type": "short_text",
-                    "label": "Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "main_meter_id",
-                    "type": "short_text",
-                    "label": "Main Meter",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "utility_type",
-                    "type": "short_text",
-                    "label": "Utility Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit",
-                    "type": "short_text",
-                    "label": "Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reporting_cycle",
-                    "type": "short_text",
-                    "label": "Reporting Cycle",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_date",
-                    "type": "date",
-                    "label": "End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "retailer_bill_cents",
-                    "type": "number",
-                    "label": "Retailer Bill (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retailer_invoice_ref",
-                    "type": "short_text",
-                    "label": "Retailer Invoice Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "closed_at",
-                    "type": "short_text",
-                    "label": "Closed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "closed_by",
-                    "type": "short_text",
-                    "label": "Closed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "variance_threshold_bps",
-                    "type": "number",
-                    "label": "Variance Threshold Bps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exception_summary",
-                    "type": "long_text",
-                    "label": "Exception Summary",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Periods",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:periods",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Periods by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:periods",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Periods",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:periods",
-                                "titleField": "period_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "readings",
-            "title": "Readings",
-            "icon": "Gauge",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"readings\" in FL-128 · Commercial Utility Meter Reconciliation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Readings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-128-commercial-utility-meters-app",
-                    "table": "readings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "period_id": "period_id",
-                        "meter_id": "meter_id",
-                        "reading_date": "reading_date",
-                        "opening_tenths": "opening_tenths",
-                        "closing_tenths": "closing_tenths",
-                        "multiplier_hundredths": "multiplier_hundredths",
-                        "consumption_tenths": "consumption_tenths",
-                        "unit": "unit",
-                        "capture_method": "capture_method",
-                        "evidence_url": "evidence_url",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at",
-                        "recorded_by_label": "recorded_by_label",
-                        "owner_user_id": "owner_user_id"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-128 · Commercial Utility Meter Reconciliation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Readings",
-                    "description": "Read-only reporting view bound to SQLite table \"readings\" in FL-128 · Commercial Utility Meter Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "period_id",
-                    "type": "linked_record",
-                    "label": "Period",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:periods",
-                        "displayFieldIds": [
-                            "period_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "meter_id",
-                    "type": "linked_record",
-                    "label": "Meter",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:meters",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "reading_date",
-                    "type": "date",
-                    "label": "Reading Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "opening_tenths",
-                    "type": "number",
-                    "label": "Opening Tenths",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "closing_tenths",
-                    "type": "number",
-                    "label": "Closing Tenths",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "multiplier_hundredths",
-                    "type": "number",
-                    "label": "Multiplier Hundredths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "consumption_tenths",
-                    "type": "number",
-                    "label": "Consumption Tenths",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "unit",
-                    "type": "short_text",
-                    "label": "Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capture_method",
-                    "type": "short_text",
-                    "label": "Capture Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "evidence_url",
-                    "type": "url",
-                    "label": "Evidence URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by_label",
-                    "type": "short_text",
-                    "label": "Recorded By Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Readings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:readings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Readings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:readings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Readings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:readings",
-                                "titleField": "recorded_by_label",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "allocations",
-            "title": "Allocations",
-            "icon": "Gauge",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in FL-128 · Commercial Utility Meter Reconciliation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Allocations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-128-commercial-utility-meters-app",
-                    "table": "allocations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "period_id": "period_id",
-                        "meter_id": "meter_id",
-                        "premises_id": "premises_id",
-                        "reading_id": "reading_id",
-                        "allocation_type": "allocation_type",
-                        "data_status": "data_status",
-                        "consumption_tenths": "consumption_tenths",
-                        "unit": "unit",
-                        "tariff_cents_per_unit": "tariff_cents_per_unit",
-                        "usage_charge_cents": "usage_charge_cents",
-                        "service_fee_cents": "service_fee_cents",
-                        "common_share_cents": "common_share_cents",
-                        "total_charge_cents": "total_charge_cents",
-                        "exception_flag": "exception_flag",
-                        "exception_note": "exception_note",
-                        "owner_user_id": "owner_user_id"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-128 · Commercial Utility Meter Reconciliation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Allocations",
-                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in FL-128 · Commercial Utility Meter Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "period_id",
-                    "type": "linked_record",
-                    "label": "Period",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:periods",
-                        "displayFieldIds": [
-                            "period_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "meter_id",
-                    "type": "linked_record",
-                    "label": "Meter",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:meters",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "premises_id",
-                    "type": "linked_record",
-                    "label": "Premises",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:premises",
-                        "displayFieldIds": [
-                            "name",
-                            "code"
-                        ]
-                    }
-                },
-                {
-                    "id": "reading_id",
-                    "type": "linked_record",
-                    "label": "Reading",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:readings",
-                        "displayFieldIds": [
-                            "recorded_by_label",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "allocation_type",
-                    "type": "short_text",
-                    "label": "Allocation Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "data_status",
-                    "type": "short_text",
-                    "label": "Data Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "consumption_tenths",
-                    "type": "number",
-                    "label": "Consumption Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit",
-                    "type": "short_text",
-                    "label": "Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tariff_cents_per_unit",
-                    "type": "number",
-                    "label": "Tariff (Cents) Per Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "usage_charge_cents",
-                    "type": "number",
-                    "label": "Usage Charge (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_fee_cents",
-                    "type": "number",
-                    "label": "Service Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "common_share_cents",
-                    "type": "number",
-                    "label": "Common Share (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_charge_cents",
-                    "type": "number",
-                    "label": "Total Charge (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exception_flag",
-                    "type": "short_text",
-                    "label": "Exception Flag",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exception_note",
-                    "type": "short_text",
-                    "label": "Exception Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Allocations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:allocations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Allocations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:allocations",
-                                "titleField": "allocation_type",
-                                "limit": 10,
-                                "subtitleField": "data_status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "statements",
-            "title": "Statements",
-            "icon": "Gauge",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"statements\" in FL-128 · Commercial Utility Meter Reconciliation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Statements",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-128-commercial-utility-meters-app",
-                    "table": "statements",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "statement_number": "statement_number",
-                        "period_id": "period_id",
-                        "premises_id": "premises_id",
-                        "allocation_id": "allocation_id",
-                        "meter_id": "meter_id",
-                        "reading_id": "reading_id",
-                        "status": "status",
-                        "issue_date": "issue_date",
-                        "due_date": "due_date",
-                        "paid_date": "paid_date",
-                        "payment_reference": "payment_reference",
-                        "consumption_tenths": "consumption_tenths",
-                        "unit": "unit",
-                        "currency_code": "currency_code",
-                        "usage_charge_cents": "usage_charge_cents",
-                        "service_fee_cents": "service_fee_cents",
-                        "common_share_cents": "common_share_cents",
-                        "gst_cents": "gst_cents",
-                        "total_cents": "total_cents",
-                        "paid_cents": "paid_cents",
-                        "supporting_summary": "supporting_summary",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-128 · Commercial Utility Meter Reconciliation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Statements",
-                    "description": "Read-only reporting view bound to SQLite table \"statements\" in FL-128 · Commercial Utility Meter Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "statement_number",
-                    "type": "short_text",
-                    "label": "Statement Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "period_id",
-                    "type": "linked_record",
-                    "label": "Period",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:periods",
-                        "displayFieldIds": [
-                            "period_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "premises_id",
-                    "type": "linked_record",
-                    "label": "Premises",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:premises",
-                        "displayFieldIds": [
-                            "name",
-                            "code"
-                        ]
-                    }
-                },
-                {
-                    "id": "allocation_id",
-                    "type": "linked_record",
-                    "label": "Allocation",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:allocations",
-                        "displayFieldIds": [
-                            "allocation_type",
-                            "data_status"
-                        ]
-                    }
-                },
-                {
-                    "id": "meter_id",
-                    "type": "linked_record",
-                    "label": "Meter",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:meters",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "reading_id",
-                    "type": "linked_record",
-                    "label": "Reading",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:readings",
-                        "displayFieldIds": [
-                            "recorded_by_label",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issue_date",
-                    "type": "date",
-                    "label": "Issue Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_reference",
-                    "type": "short_text",
-                    "label": "Payment Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "consumption_tenths",
-                    "type": "number",
-                    "label": "Consumption Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit",
-                    "type": "short_text",
-                    "label": "Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "currency_code",
-                    "type": "short_text",
-                    "label": "Currency Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "usage_charge_cents",
-                    "type": "number",
-                    "label": "Usage Charge (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_fee_cents",
-                    "type": "number",
-                    "label": "Service Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "common_share_cents",
-                    "type": "number",
-                    "label": "Common Share (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supporting_summary",
-                    "type": "long_text",
-                    "label": "Supporting Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Statements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:statements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Statements by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:statements",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Statements",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:statements",
-                                "titleField": "statement_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "reconciliation-events",
-            "title": "Reconciliation Events",
-            "icon": "Gauge",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"reconciliation_events\" in FL-128 · Commercial Utility Meter Reconciliation.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Reconciliation Events",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-128-commercial-utility-meters-app",
-                    "table": "reconciliation_events",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "period_id": "period_id",
-                        "meter_id": "meter_id",
-                        "event_type": "event_type",
-                        "actor_role": "actor_role",
-                        "summary": "summary",
-                        "details_json": "details_json"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-128 · Commercial Utility Meter Reconciliation application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Reconciliation Events",
-                    "description": "Read-only reporting view bound to SQLite table \"reconciliation_events\" in FL-128 · Commercial Utility Meter Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "period_id",
-                    "type": "linked_record",
-                    "label": "Period",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:periods",
-                        "displayFieldIds": [
-                            "period_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "meter_id",
-                    "type": "linked_record",
-                    "label": "Meter",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:meters",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "event_type",
-                    "type": "short_text",
-                    "label": "Event Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "actor_role",
-                    "type": "short_text",
-                    "label": "Actor Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "summary",
-                    "type": "long_text",
-                    "label": "Summary",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "details_json",
-                    "type": "long_text",
-                    "label": "Details Json",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Reconciliation Events",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reconciliation-events",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Reconciliation Events",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:reconciliation-events",
-                                "titleField": "event_type",
-                                "limit": 10,
-                                "subtitleField": "actor_role"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-128-commercial-utility-meters-app",
-            "name": "FL-128 · Commercial Utility Meter Reconciliation",
-            "description": "Commercial building utility submetering and period reconciliation workspace tracking hierarchical main and tenant meters, reporting cycles, explicit Unknown status for missing submeter data instead of zero, common-area variance analysis, manager exception review, printable usage statements with supporting figures, and formula-safe CSV exports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-128-commercial-utility-meters-forms",
-            "name": "FL-128 · Commercial Utility Meter Reconciliation Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-128 · Commercial Utility Meter Reconciliation's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-128-commercial-utility-meters-app",
-                "linkedSoftnAppId": "@packApp:fl-128-commercial-utility-meters-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "premises",
-                    "displayName": "Premises",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "meters",
-                    "displayName": "Meters",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "periods",
-                    "displayName": "Periods",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "readings",
-                    "displayName": "Readings",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "allocations",
-                    "displayName": "Allocations",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "statements",
-                    "displayName": "Statements",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "reconciliation-events",
-                    "displayName": "Reconciliation Events",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_premises",
-                    "kind": "chart",
-                    "name": "Total Premises",
-                    "spec": {
-                        "formId": "@pack:premises",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_premises",
-                    "kind": "chart",
-                    "name": "Premises by Status",
-                    "spec": {
-                        "formId": "@pack:premises",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_meters",
-                    "kind": "chart",
-                    "name": "Total Meters",
-                    "spec": {
-                        "formId": "@pack:meters",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_meters",
-                    "kind": "chart",
-                    "name": "Meters by Status",
-                    "spec": {
-                        "formId": "@pack:meters",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_periods",
-                    "kind": "chart",
-                    "name": "Total Periods",
-                    "spec": {
-                        "formId": "@pack:periods",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_readings",
-                    "kind": "chart",
-                    "name": "Total Readings",
-                    "spec": {
-                        "formId": "@pack:readings",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Premises",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:premises",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Premises by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:premises",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Meters",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:meters",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Meters by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:meters",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Periods",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:periods",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Readings",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:readings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "premises",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "premises",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "meters",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "meters",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "periods",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "periods",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "statements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "statements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reconciliation-events",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reconciliation-events",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "premises",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "premises",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "meters",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "meters",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "periods",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "periods",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "statements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "statements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reconciliation-events",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reconciliation-events",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-128-commercial-utility-meters",
+    "name": "FL-128 · Commercial Utility Meter Reconciliation (SoftN + Reports)",
+    "description": "Commercial building utility submetering and period reconciliation workspace tracking hierarchical main and tenant meters, reporting cycles, explicit Unknown status for missing submeter data instead of zero, common-area variance analysis, manager exception review, printable usage statements with supporting figures, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-128",
+      "FL-128",
+      "submetering",
+      "utility bills",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "premises",
+      "title": "Premises",
+      "icon": "Gauge",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"premises\" in FL-128 · Commercial Utility Meter Reconciliation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Premises",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-128-commercial-utility-meters-app",
+          "table": "premises",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "code": "code",
+            "name": "name",
+            "premises_type": "premises_type",
+            "level_zone": "level_zone",
+            "floor_area_sqm": "floor_area_sqm",
+            "common_share_bps": "common_share_bps",
+            "tenant_name": "tenant_name",
+            "contact_name": "contact_name",
+            "billing_reference": "billing_reference",
+            "status": "status",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-128 · Commercial Utility Meter Reconciliation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Premises",
+          "description": "Read-only reporting view bound to SQLite table \"premises\" in FL-128 · Commercial Utility Meter Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "code",
+          "type": "short_text",
+          "label": "Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "premises_type",
+          "type": "short_text",
+          "label": "Premises Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "level_zone",
+          "type": "short_text",
+          "label": "Level Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floor_area_sqm",
+          "type": "number",
+          "label": "Floor Area Sqm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "common_share_bps",
+          "type": "number",
+          "label": "Common Share Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tenant_name",
+          "type": "short_text",
+          "label": "Tenant Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_reference",
+          "type": "short_text",
+          "label": "Billing Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Premises",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:premises",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Premises by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:premises",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Premises",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:premises",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "code"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "meters",
+      "title": "Meters",
+      "icon": "Gauge",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"meters\" in FL-128 · Commercial Utility Meter Reconciliation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Meters",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-128-commercial-utility-meters-app",
+          "table": "meters",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "meter_code": "meter_code",
+            "name": "name",
+            "utility_type": "utility_type",
+            "unit": "unit",
+            "meter_role": "meter_role",
+            "parent_meter_id": "parent_meter_id",
+            "premises_id": "premises_id",
+            "nmi_or_serial": "nmi_or_serial",
+            "location_label": "location_label",
+            "multiplier_hundredths": "multiplier_hundredths",
+            "tariff_cents_per_unit": "tariff_cents_per_unit",
+            "service_fee_cents": "service_fee_cents",
+            "install_date": "install_date",
+            "calibration_due_date": "calibration_due_date",
+            "status": "status",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-128 · Commercial Utility Meter Reconciliation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Meters",
+          "description": "Read-only reporting view bound to SQLite table \"meters\" in FL-128 · Commercial Utility Meter Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meter_code",
+          "type": "short_text",
+          "label": "Meter Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "utility_type",
+          "type": "short_text",
+          "label": "Utility Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meter_role",
+          "type": "short_text",
+          "label": "Meter Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "parent_meter_id",
+          "type": "short_text",
+          "label": "Parent Meter",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "premises_id",
+          "type": "linked_record",
+          "label": "Premises",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:premises",
+            "displayFieldIds": [
+              "name",
+              "code"
+            ]
+          }
+        },
+        {
+          "id": "nmi_or_serial",
+          "type": "short_text",
+          "label": "Nmi Or Serial",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location_label",
+          "type": "short_text",
+          "label": "Location Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "multiplier_hundredths",
+          "type": "number",
+          "label": "Multiplier Hundredths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tariff_cents_per_unit",
+          "type": "number",
+          "label": "Tariff (Cents) Per Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_fee_cents",
+          "type": "number",
+          "label": "Service Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "install_date",
+          "type": "date",
+          "label": "Install Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "calibration_due_date",
+          "type": "date",
+          "label": "Calibration Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Meters",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:meters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Meters by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:meters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Meters",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:meters",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "periods",
+      "title": "Periods",
+      "icon": "Gauge",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"periods\" in FL-128 · Commercial Utility Meter Reconciliation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Periods",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-128-commercial-utility-meters-app",
+          "table": "periods",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "period_code": "period_code",
+            "label": "label",
+            "main_meter_id": "main_meter_id",
+            "utility_type": "utility_type",
+            "unit": "unit",
+            "reporting_cycle": "reporting_cycle",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "retailer_bill_cents": "retailer_bill_cents",
+            "retailer_invoice_ref": "retailer_invoice_ref",
+            "status": "status",
+            "closed_at": "closed_at",
+            "closed_by": "closed_by",
+            "cancel_reason": "cancel_reason",
+            "internal_notes": "internal_notes",
+            "variance_threshold_bps": "variance_threshold_bps",
+            "exception_summary": "exception_summary"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-128 · Commercial Utility Meter Reconciliation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Periods",
+          "description": "Read-only reporting view bound to SQLite table \"periods\" in FL-128 · Commercial Utility Meter Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_code",
+          "type": "short_text",
+          "label": "Period Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "label",
+          "type": "short_text",
+          "label": "Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "main_meter_id",
+          "type": "short_text",
+          "label": "Main Meter",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "utility_type",
+          "type": "short_text",
+          "label": "Utility Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reporting_cycle",
+          "type": "short_text",
+          "label": "Reporting Cycle",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "retailer_bill_cents",
+          "type": "number",
+          "label": "Retailer Bill (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retailer_invoice_ref",
+          "type": "short_text",
+          "label": "Retailer Invoice Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closed_at",
+          "type": "short_text",
+          "label": "Closed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closed_by",
+          "type": "short_text",
+          "label": "Closed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "variance_threshold_bps",
+          "type": "number",
+          "label": "Variance Threshold Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exception_summary",
+          "type": "long_text",
+          "label": "Exception Summary",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Periods",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Periods by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Periods",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:periods",
+                "titleField": "period_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "readings",
+      "title": "Readings",
+      "icon": "Gauge",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"readings\" in FL-128 · Commercial Utility Meter Reconciliation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Readings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-128-commercial-utility-meters-app",
+          "table": "readings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "period_id": "period_id",
+            "meter_id": "meter_id",
+            "reading_date": "reading_date",
+            "opening_tenths": "opening_tenths",
+            "closing_tenths": "closing_tenths",
+            "multiplier_hundredths": "multiplier_hundredths",
+            "consumption_tenths": "consumption_tenths",
+            "unit": "unit",
+            "capture_method": "capture_method",
+            "evidence_url": "evidence_url",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at",
+            "recorded_by_label": "recorded_by_label",
+            "owner_user_id": "owner_user_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-128 · Commercial Utility Meter Reconciliation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Readings",
+          "description": "Read-only reporting view bound to SQLite table \"readings\" in FL-128 · Commercial Utility Meter Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "period_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "meter_id",
+          "type": "linked_record",
+          "label": "Meter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:meters",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "reading_date",
+          "type": "date",
+          "label": "Reading Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "opening_tenths",
+          "type": "number",
+          "label": "Opening Tenths",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "closing_tenths",
+          "type": "number",
+          "label": "Closing Tenths",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "multiplier_hundredths",
+          "type": "number",
+          "label": "Multiplier Hundredths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "consumption_tenths",
+          "type": "number",
+          "label": "Consumption Tenths",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capture_method",
+          "type": "short_text",
+          "label": "Capture Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_url",
+          "type": "url",
+          "label": "Evidence URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by_label",
+          "type": "short_text",
+          "label": "Recorded By Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Readings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:readings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Readings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:readings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Readings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:readings",
+                "titleField": "recorded_by_label",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "allocations",
+      "title": "Allocations",
+      "icon": "Gauge",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in FL-128 · Commercial Utility Meter Reconciliation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Allocations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-128-commercial-utility-meters-app",
+          "table": "allocations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "period_id": "period_id",
+            "meter_id": "meter_id",
+            "premises_id": "premises_id",
+            "reading_id": "reading_id",
+            "allocation_type": "allocation_type",
+            "data_status": "data_status",
+            "consumption_tenths": "consumption_tenths",
+            "unit": "unit",
+            "tariff_cents_per_unit": "tariff_cents_per_unit",
+            "usage_charge_cents": "usage_charge_cents",
+            "service_fee_cents": "service_fee_cents",
+            "common_share_cents": "common_share_cents",
+            "total_charge_cents": "total_charge_cents",
+            "exception_flag": "exception_flag",
+            "exception_note": "exception_note",
+            "owner_user_id": "owner_user_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-128 · Commercial Utility Meter Reconciliation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Allocations",
+          "description": "Read-only reporting view bound to SQLite table \"allocations\" in FL-128 · Commercial Utility Meter Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "period_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "meter_id",
+          "type": "linked_record",
+          "label": "Meter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:meters",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "premises_id",
+          "type": "linked_record",
+          "label": "Premises",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:premises",
+            "displayFieldIds": [
+              "name",
+              "code"
+            ]
+          }
+        },
+        {
+          "id": "reading_id",
+          "type": "linked_record",
+          "label": "Reading",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:readings",
+            "displayFieldIds": [
+              "recorded_by_label",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "allocation_type",
+          "type": "short_text",
+          "label": "Allocation Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "data_status",
+          "type": "short_text",
+          "label": "Data Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "consumption_tenths",
+          "type": "number",
+          "label": "Consumption Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tariff_cents_per_unit",
+          "type": "number",
+          "label": "Tariff (Cents) Per Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "usage_charge_cents",
+          "type": "number",
+          "label": "Usage Charge (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_fee_cents",
+          "type": "number",
+          "label": "Service Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "common_share_cents",
+          "type": "number",
+          "label": "Common Share (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_charge_cents",
+          "type": "number",
+          "label": "Total Charge (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exception_flag",
+          "type": "short_text",
+          "label": "Exception Flag",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exception_note",
+          "type": "short_text",
+          "label": "Exception Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Allocations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:allocations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Allocations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:allocations",
+                "titleField": "allocation_type",
+                "limit": 10,
+                "subtitleField": "data_status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "statements",
+      "title": "Statements",
+      "icon": "Gauge",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"statements\" in FL-128 · Commercial Utility Meter Reconciliation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Statements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-128-commercial-utility-meters-app",
+          "table": "statements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "statement_number": "statement_number",
+            "period_id": "period_id",
+            "premises_id": "premises_id",
+            "allocation_id": "allocation_id",
+            "meter_id": "meter_id",
+            "reading_id": "reading_id",
+            "status": "status",
+            "issue_date": "issue_date",
+            "due_date": "due_date",
+            "paid_date": "paid_date",
+            "payment_reference": "payment_reference",
+            "consumption_tenths": "consumption_tenths",
+            "unit": "unit",
+            "currency_code": "currency_code",
+            "usage_charge_cents": "usage_charge_cents",
+            "service_fee_cents": "service_fee_cents",
+            "common_share_cents": "common_share_cents",
+            "gst_cents": "gst_cents",
+            "total_cents": "total_cents",
+            "paid_cents": "paid_cents",
+            "supporting_summary": "supporting_summary",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-128 · Commercial Utility Meter Reconciliation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Statements",
+          "description": "Read-only reporting view bound to SQLite table \"statements\" in FL-128 · Commercial Utility Meter Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "statement_number",
+          "type": "short_text",
+          "label": "Statement Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "period_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "premises_id",
+          "type": "linked_record",
+          "label": "Premises",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:premises",
+            "displayFieldIds": [
+              "name",
+              "code"
+            ]
+          }
+        },
+        {
+          "id": "allocation_id",
+          "type": "linked_record",
+          "label": "Allocation",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:allocations",
+            "displayFieldIds": [
+              "allocation_type",
+              "data_status"
+            ]
+          }
+        },
+        {
+          "id": "meter_id",
+          "type": "linked_record",
+          "label": "Meter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:meters",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "reading_id",
+          "type": "linked_record",
+          "label": "Reading",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:readings",
+            "displayFieldIds": [
+              "recorded_by_label",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issue_date",
+          "type": "date",
+          "label": "Issue Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_reference",
+          "type": "short_text",
+          "label": "Payment Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "consumption_tenths",
+          "type": "number",
+          "label": "Consumption Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "currency_code",
+          "type": "short_text",
+          "label": "Currency Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "usage_charge_cents",
+          "type": "number",
+          "label": "Usage Charge (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_fee_cents",
+          "type": "number",
+          "label": "Service Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "common_share_cents",
+          "type": "number",
+          "label": "Common Share (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supporting_summary",
+          "type": "long_text",
+          "label": "Supporting Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Statements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:statements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Statements by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:statements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Statements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:statements",
+                "titleField": "statement_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "reconciliation-events",
+      "title": "Reconciliation Events",
+      "icon": "Gauge",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"reconciliation_events\" in FL-128 · Commercial Utility Meter Reconciliation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Reconciliation Events",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-128-commercial-utility-meters-app",
+          "table": "reconciliation_events",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "period_id": "period_id",
+            "meter_id": "meter_id",
+            "event_type": "event_type",
+            "actor_role": "actor_role",
+            "summary": "summary",
+            "details_json": "details_json"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-128 · Commercial Utility Meter Reconciliation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Reconciliation Events",
+          "description": "Read-only reporting view bound to SQLite table \"reconciliation_events\" in FL-128 · Commercial Utility Meter Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "period_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "meter_id",
+          "type": "linked_record",
+          "label": "Meter",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:meters",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "event_type",
+          "type": "short_text",
+          "label": "Event Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "actor_role",
+          "type": "short_text",
+          "label": "Actor Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "summary",
+          "type": "long_text",
+          "label": "Summary",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "details_json",
+          "type": "long_text",
+          "label": "Details Json",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Reconciliation Events",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reconciliation-events",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Reconciliation Events",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:reconciliation-events",
+                "titleField": "event_type",
+                "limit": 10,
+                "subtitleField": "actor_role"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-128-commercial-utility-meters-app",
+      "name": "FL-128 · Commercial Utility Meter Reconciliation",
+      "description": "Commercial building utility submetering and period reconciliation workspace tracking hierarchical main and tenant meters, reporting cycles, explicit Unknown status for missing submeter data instead of zero, common-area variance analysis, manager exception review, printable usage statements with supporting figures, and formula-safe CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-128-commercial-utility-meters-forms",
+      "name": "FL-128 · Commercial Utility Meter Reconciliation Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-128 · Commercial Utility Meter Reconciliation's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-128-commercial-utility-meters-app",
+        "linkedSoftnAppId": "@packApp:fl-128-commercial-utility-meters-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "premises",
+          "displayName": "Premises",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "meters",
+          "displayName": "Meters",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "periods",
+          "displayName": "Periods",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "readings",
+          "displayName": "Readings",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "allocations",
+          "displayName": "Allocations",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "statements",
+          "displayName": "Statements",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "reconciliation-events",
+          "displayName": "Reconciliation Events",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_premises",
+          "kind": "chart",
+          "name": "Total Premises",
+          "spec": {
+            "formId": "@pack:premises",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_premises",
+          "kind": "chart",
+          "name": "Premises by Status",
+          "spec": {
+            "formId": "@pack:premises",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_meters",
+          "kind": "chart",
+          "name": "Total Meters",
+          "spec": {
+            "formId": "@pack:meters",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_meters",
+          "kind": "chart",
+          "name": "Meters by Status",
+          "spec": {
+            "formId": "@pack:meters",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_periods",
+          "kind": "chart",
+          "name": "Total Periods",
+          "spec": {
+            "formId": "@pack:periods",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_readings",
+          "kind": "chart",
+          "name": "Total Readings",
+          "spec": {
+            "formId": "@pack:readings",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Premises",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:premises",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Premises by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:premises",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Meters",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:meters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Meters by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:meters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Periods",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Readings",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:readings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "premises",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "premises",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "meters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "meters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "statements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "statements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reconciliation-events",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reconciliation-events",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "premises",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "premises",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "meters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "meters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "statements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "statements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reconciliation-events",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reconciliation-events",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

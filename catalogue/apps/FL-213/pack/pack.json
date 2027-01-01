@@ -13,11 +13,11 @@
     "sitemap",
     "content portal"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-213-website-content-portal.softn",
-  "softnArchiveSha256": "e14f79319db5fd29539a3a6b80482034ee57da288df90c823c5054cabf4ded16",
+  "softnArchiveSha256": "9f8bc461a9db4fb371fb0fd8bfe885ce096db25f469c0360b683d4bc331a8d5e",
   "softnPackAppId": "fl-213-website-content-portal-app",
   "formsPackAppId": "fl-213-website-content-portal-forms",
   "priceCents": 0,

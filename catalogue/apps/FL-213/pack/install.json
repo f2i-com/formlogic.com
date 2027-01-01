@@ -1,1856 +1,1856 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-213-website-content-portal",
-        "name": "FL-213 · Website Content Collection Portal (SoftN + Reports)",
-        "description": "Web design sitemap content collection portal with missing-content indicators, per-asset editorial acceptance/return, and page-arranged folder export. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-213",
-            "FL-213",
-            "web design",
-            "client content",
-            "sitemap",
-            "content portal",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "sites",
-            "title": "Sites",
-            "icon": "Globe",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-213 · Website Content Collection Portal.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sites",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-213-website-content-portal-app",
-                    "table": "sites",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "site_code": "site_code",
-                        "client_name": "client_name",
-                        "primary_contact": "primary_contact",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "owner_user_id": "owner_user_id",
-                        "project_title": "project_title",
-                        "domain_name": "domain_name",
-                        "staging_url": "staging_url",
-                        "content_due_date": "content_due_date",
-                        "launch_date": "launch_date",
-                        "project_fee_cents": "project_fee_cents",
-                        "internal_cost_cents": "internal_cost_cents",
-                        "payment_status": "payment_status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "export_folder_slug": "export_folder_slug"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-213 · Website Content Collection Portal application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sites",
-                    "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-213 · Website Content Collection Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_code",
-                    "type": "short_text",
-                    "label": "Site Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "client_name",
-                    "type": "short_text",
-                    "label": "Client Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "primary_contact",
-                    "type": "short_text",
-                    "label": "Primary Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "project_title",
-                    "type": "short_text",
-                    "label": "Project Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "domain_name",
-                    "type": "short_text",
-                    "label": "Domain Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "staging_url",
-                    "type": "url",
-                    "label": "Staging URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "content_due_date",
-                    "type": "date",
-                    "label": "Content Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "launch_date",
-                    "type": "date",
-                    "label": "Launch Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "project_fee_cents",
-                    "type": "number",
-                    "label": "Project Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_cost_cents",
-                    "type": "number",
-                    "label": "Internal Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "export_folder_slug",
-                    "type": "short_text",
-                    "label": "Export Folder Slug",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sites by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sites",
-                                "titleField": "site_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "pages",
-            "title": "Pages",
-            "icon": "Globe",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"pages\" in FL-213 · Website Content Collection Portal.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Pages",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-213-website-content-portal-app",
-                    "table": "pages",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "page_code": "page_code",
-                        "site_id": "site_id",
-                        "title": "title",
-                        "slug": "slug",
-                        "template_name": "template_name",
-                        "nav_order": "nav_order",
-                        "notes": "notes",
-                        "status": "status",
-                        "meta_title": "meta_title",
-                        "meta_description": "meta_description"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-213 · Website Content Collection Portal application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Pages",
-                    "description": "Read-only reporting view bound to SQLite table \"pages\" in FL-213 · Website Content Collection Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "page_code",
-                    "type": "short_text",
-                    "label": "Page Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "site_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "slug",
-                    "type": "short_text",
-                    "label": "Slug",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "template_name",
-                    "type": "short_text",
-                    "label": "Template Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "nav_order",
-                    "type": "number",
-                    "label": "Nav Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meta_title",
-                    "type": "short_text",
-                    "label": "Meta Title",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meta_description",
-                    "type": "long_text",
-                    "label": "Meta Description",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Pages",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:pages",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Pages by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:pages",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Pages",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:pages",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "sections",
-            "title": "Sections",
-            "icon": "Globe",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sections\" in FL-213 · Website Content Collection Portal.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sections",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-213-website-content-portal-app",
-                    "table": "sections",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "section_code": "section_code",
-                        "site_id": "site_id",
-                        "page_id": "page_id",
-                        "title": "title",
-                        "section_order": "section_order",
-                        "layout_hint": "layout_hint",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-213 · Website Content Collection Portal application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sections",
-                    "description": "Read-only reporting view bound to SQLite table \"sections\" in FL-213 · Website Content Collection Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "section_code",
-                    "type": "short_text",
-                    "label": "Section Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "site_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "page_id",
-                    "type": "linked_record",
-                    "label": "Page",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:pages",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "section_order",
-                    "type": "number",
-                    "label": "Section Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "layout_hint",
-                    "type": "short_text",
-                    "label": "Layout Hint",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sections",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sections",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sections by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sections",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sections",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sections",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "requests",
-            "title": "Requests",
-            "icon": "Globe",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-213 · Website Content Collection Portal.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Requests",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-213-website-content-portal-app",
-                    "table": "requests",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "request_code": "request_code",
-                        "site_id": "site_id",
-                        "page_id": "page_id",
-                        "section_id": "section_id",
-                        "title": "title",
-                        "content_type": "content_type",
-                        "prompt_instructions": "prompt_instructions",
-                        "is_required": "is_required",
-                        "word_limit": "word_limit",
-                        "min_width_px": "min_width_px",
-                        "min_height_px": "min_height_px",
-                        "accepted_asset_id": "accepted_asset_id",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-213 · Website Content Collection Portal application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Requests",
-                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-213 · Website Content Collection Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "request_code",
-                    "type": "short_text",
-                    "label": "Request Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "site_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "page_id",
-                    "type": "linked_record",
-                    "label": "Page",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:pages",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "section_id",
-                    "type": "linked_record",
-                    "label": "Section",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sections",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "content_type",
-                    "type": "short_text",
-                    "label": "Content Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "prompt_instructions",
-                    "type": "short_text",
-                    "label": "Prompt Instructions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_required",
-                    "type": "number",
-                    "label": "Is Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "word_limit",
-                    "type": "number",
-                    "label": "Word Limit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "min_width_px",
-                    "type": "number",
-                    "label": "Min Width Px",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "min_height_px",
-                    "type": "number",
-                    "label": "Min Height Px",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accepted_asset_id",
-                    "type": "short_text",
-                    "label": "Accepted Asset",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Requests by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:requests",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "assets",
-            "title": "Assets",
-            "icon": "Globe",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"assets\" in FL-213 · Website Content Collection Portal.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Assets",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-213-website-content-portal-app",
-                    "table": "assets",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "asset_code": "asset_code",
-                        "site_id": "site_id",
-                        "page_id": "page_id",
-                        "section_id": "section_id",
-                        "request_id": "request_id",
-                        "revision_no": "revision_no",
-                        "submitted_by": "submitted_by",
-                        "submitted_by_type": "submitted_by_type",
-                        "owner_user_id": "owner_user_id",
-                        "copy_content": "copy_content",
-                        "cta_label": "cta_label",
-                        "cta_url": "cta_url",
-                        "file_name": "file_name",
-                        "file_url": "file_url",
-                        "file_size_kb": "file_size_kb",
-                        "image_width_px": "image_width_px",
-                        "image_height_px": "image_height_px",
-                        "caption_note": "caption_note",
-                        "status": "status",
-                        "alt_text": "alt_text"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-213 · Website Content Collection Portal application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Assets",
-                    "description": "Read-only reporting view bound to SQLite table \"assets\" in FL-213 · Website Content Collection Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "asset_code",
-                    "type": "short_text",
-                    "label": "Asset Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "site_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "page_id",
-                    "type": "linked_record",
-                    "label": "Page",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:pages",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "section_id",
-                    "type": "linked_record",
-                    "label": "Section",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sections",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "request_id",
-                    "type": "linked_record",
-                    "label": "Request",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:requests",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "revision_no",
-                    "type": "number",
-                    "label": "Revision No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "submitted_by",
-                    "type": "short_text",
-                    "label": "Submitted By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "submitted_by_type",
-                    "type": "short_text",
-                    "label": "Submitted By Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "copy_content",
-                    "type": "short_text",
-                    "label": "Copy Content",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cta_label",
-                    "type": "short_text",
-                    "label": "Cta Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cta_url",
-                    "type": "url",
-                    "label": "Cta URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "file_name",
-                    "type": "short_text",
-                    "label": "File Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "file_url",
-                    "type": "url",
-                    "label": "File URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "file_size_kb",
-                    "type": "number",
-                    "label": "File Size Kb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "image_width_px",
-                    "type": "number",
-                    "label": "Image Width Px",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "image_height_px",
-                    "type": "number",
-                    "label": "Image Height Px",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "caption_note",
-                    "type": "short_text",
-                    "label": "Caption Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "alt_text",
-                    "type": "short_text",
-                    "label": "Alt Text",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Assets",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:assets",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Assets by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:assets",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Assets",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:assets",
-                                "titleField": "asset_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "reviews",
-            "title": "Reviews",
-            "icon": "Globe",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"reviews\" in FL-213 · Website Content Collection Portal.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Reviews",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-213-website-content-portal-app",
-                    "table": "reviews",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "review_code": "review_code",
-                        "site_id": "site_id",
-                        "page_id": "page_id",
-                        "section_id": "section_id",
-                        "request_id": "request_id",
-                        "asset_id": "asset_id",
-                        "reviewer_name": "reviewer_name",
-                        "reviewer_role": "reviewer_role",
-                        "decision": "decision",
-                        "feedback_note": "feedback_note",
-                        "internal_note": "internal_note"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-213 · Website Content Collection Portal application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Reviews",
-                    "description": "Read-only reporting view bound to SQLite table \"reviews\" in FL-213 · Website Content Collection Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "review_code",
-                    "type": "short_text",
-                    "label": "Review Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "site_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "page_id",
-                    "type": "linked_record",
-                    "label": "Page",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:pages",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "section_id",
-                    "type": "linked_record",
-                    "label": "Section",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sections",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "request_id",
-                    "type": "linked_record",
-                    "label": "Request",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:requests",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "asset_id",
-                    "type": "linked_record",
-                    "label": "Asset",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:assets",
-                        "displayFieldIds": [
-                            "asset_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "reviewer_name",
-                    "type": "short_text",
-                    "label": "Reviewer Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reviewer_role",
-                    "type": "short_text",
-                    "label": "Reviewer Role",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "decision",
-                    "type": "short_text",
-                    "label": "Decision",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "feedback_note",
-                    "type": "short_text",
-                    "label": "Feedback Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_note",
-                    "type": "short_text",
-                    "label": "Internal Note",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Reviews",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reviews",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Reviews",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:reviews",
-                                "titleField": "review_code",
-                                "limit": 10,
-                                "subtitleField": "reviewer_name"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-213-website-content-portal-app",
-            "name": "FL-213 · Website Content Collection Portal",
-            "description": "Web design sitemap content collection portal with missing-content indicators, per-asset editorial acceptance/return, and page-arranged folder export.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-213-website-content-portal-forms",
-            "name": "FL-213 · Website Content Collection Portal Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-213 · Website Content Collection Portal's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-213-website-content-portal-app",
-                "linkedSoftnAppId": "@packApp:fl-213-website-content-portal-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "sites",
-                    "displayName": "Sites",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "pages",
-                    "displayName": "Pages",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "sections",
-                    "displayName": "Sections",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "requests",
-                    "displayName": "Requests",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "assets",
-                    "displayName": "Assets",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "reviews",
-                    "displayName": "Reviews",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_sites",
-                    "kind": "chart",
-                    "name": "Total Sites",
-                    "spec": {
-                        "formId": "@pack:sites",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_sites",
-                    "kind": "chart",
-                    "name": "Sites by Status",
-                    "spec": {
-                        "formId": "@pack:sites",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_pages",
-                    "kind": "chart",
-                    "name": "Total Pages",
-                    "spec": {
-                        "formId": "@pack:pages",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_pages",
-                    "kind": "chart",
-                    "name": "Pages by Status",
-                    "spec": {
-                        "formId": "@pack:pages",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_sections",
-                    "kind": "chart",
-                    "name": "Total Sections",
-                    "spec": {
-                        "formId": "@pack:sections",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_requests",
-                    "kind": "chart",
-                    "name": "Total Requests",
-                    "spec": {
-                        "formId": "@pack:requests",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Sites by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Pages",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:pages",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Pages by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:pages",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Sections",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:sections",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Requests",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "pages",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "pages",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reviews",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reviews",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "pages",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "pages",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reviews",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reviews",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-213-website-content-portal",
+    "name": "FL-213 · Website Content Collection Portal (SoftN + Reports)",
+    "description": "Web design sitemap content collection portal with missing-content indicators, per-asset editorial acceptance/return, and page-arranged folder export. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-213",
+      "FL-213",
+      "web design",
+      "client content",
+      "sitemap",
+      "content portal",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "sites",
+      "title": "Sites",
+      "icon": "Globe",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-213 · Website Content Collection Portal.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sites",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-213-website-content-portal-app",
+          "table": "sites",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_code": "site_code",
+            "client_name": "client_name",
+            "primary_contact": "primary_contact",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "owner_user_id": "owner_user_id",
+            "project_title": "project_title",
+            "domain_name": "domain_name",
+            "staging_url": "staging_url",
+            "content_due_date": "content_due_date",
+            "launch_date": "launch_date",
+            "project_fee_cents": "project_fee_cents",
+            "internal_cost_cents": "internal_cost_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "export_folder_slug": "export_folder_slug"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-213 · Website Content Collection Portal application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sites",
+          "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-213 · Website Content Collection Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_code",
+          "type": "short_text",
+          "label": "Site Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_name",
+          "type": "short_text",
+          "label": "Client Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "primary_contact",
+          "type": "short_text",
+          "label": "Primary Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "project_title",
+          "type": "short_text",
+          "label": "Project Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "domain_name",
+          "type": "short_text",
+          "label": "Domain Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "staging_url",
+          "type": "url",
+          "label": "Staging URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "content_due_date",
+          "type": "date",
+          "label": "Content Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "launch_date",
+          "type": "date",
+          "label": "Launch Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "project_fee_cents",
+          "type": "number",
+          "label": "Project Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "export_folder_slug",
+          "type": "short_text",
+          "label": "Export Folder Slug",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sites",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sites",
+                "titleField": "site_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "pages",
+      "title": "Pages",
+      "icon": "Globe",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"pages\" in FL-213 · Website Content Collection Portal.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Pages",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-213-website-content-portal-app",
+          "table": "pages",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "page_code": "page_code",
+            "site_id": "site_id",
+            "title": "title",
+            "slug": "slug",
+            "template_name": "template_name",
+            "nav_order": "nav_order",
+            "notes": "notes",
+            "status": "status",
+            "meta_title": "meta_title",
+            "meta_description": "meta_description"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-213 · Website Content Collection Portal application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Pages",
+          "description": "Read-only reporting view bound to SQLite table \"pages\" in FL-213 · Website Content Collection Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "page_code",
+          "type": "short_text",
+          "label": "Page Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "slug",
+          "type": "short_text",
+          "label": "Slug",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "template_name",
+          "type": "short_text",
+          "label": "Template Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "nav_order",
+          "type": "number",
+          "label": "Nav Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meta_title",
+          "type": "short_text",
+          "label": "Meta Title",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meta_description",
+          "type": "long_text",
+          "label": "Meta Description",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Pages",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:pages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Pages by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:pages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Pages",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:pages",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sections",
+      "title": "Sections",
+      "icon": "Globe",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sections\" in FL-213 · Website Content Collection Portal.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sections",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-213-website-content-portal-app",
+          "table": "sections",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "section_code": "section_code",
+            "site_id": "site_id",
+            "page_id": "page_id",
+            "title": "title",
+            "section_order": "section_order",
+            "layout_hint": "layout_hint",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-213 · Website Content Collection Portal application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sections",
+          "description": "Read-only reporting view bound to SQLite table \"sections\" in FL-213 · Website Content Collection Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "section_code",
+          "type": "short_text",
+          "label": "Section Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "page_id",
+          "type": "linked_record",
+          "label": "Page",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:pages",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "section_order",
+          "type": "number",
+          "label": "Section Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "layout_hint",
+          "type": "short_text",
+          "label": "Layout Hint",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sections",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sections by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sections",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sections",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sections",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "requests",
+      "title": "Requests",
+      "icon": "Globe",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-213 · Website Content Collection Portal.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Requests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-213-website-content-portal-app",
+          "table": "requests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "request_code": "request_code",
+            "site_id": "site_id",
+            "page_id": "page_id",
+            "section_id": "section_id",
+            "title": "title",
+            "content_type": "content_type",
+            "prompt_instructions": "prompt_instructions",
+            "is_required": "is_required",
+            "word_limit": "word_limit",
+            "min_width_px": "min_width_px",
+            "min_height_px": "min_height_px",
+            "accepted_asset_id": "accepted_asset_id",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-213 · Website Content Collection Portal application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Requests",
+          "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-213 · Website Content Collection Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_code",
+          "type": "short_text",
+          "label": "Request Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "page_id",
+          "type": "linked_record",
+          "label": "Page",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:pages",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "section_id",
+          "type": "linked_record",
+          "label": "Section",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sections",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "content_type",
+          "type": "short_text",
+          "label": "Content Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "prompt_instructions",
+          "type": "short_text",
+          "label": "Prompt Instructions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_required",
+          "type": "number",
+          "label": "Is Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "word_limit",
+          "type": "number",
+          "label": "Word Limit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "min_width_px",
+          "type": "number",
+          "label": "Min Width Px",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "min_height_px",
+          "type": "number",
+          "label": "Min Height Px",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_asset_id",
+          "type": "short_text",
+          "label": "Accepted Asset",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Requests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Requests by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Requests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:requests",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "assets",
+      "title": "Assets",
+      "icon": "Globe",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"assets\" in FL-213 · Website Content Collection Portal.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Assets",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-213-website-content-portal-app",
+          "table": "assets",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "asset_code": "asset_code",
+            "site_id": "site_id",
+            "page_id": "page_id",
+            "section_id": "section_id",
+            "request_id": "request_id",
+            "revision_no": "revision_no",
+            "submitted_by": "submitted_by",
+            "submitted_by_type": "submitted_by_type",
+            "owner_user_id": "owner_user_id",
+            "copy_content": "copy_content",
+            "cta_label": "cta_label",
+            "cta_url": "cta_url",
+            "file_name": "file_name",
+            "file_url": "file_url",
+            "file_size_kb": "file_size_kb",
+            "image_width_px": "image_width_px",
+            "image_height_px": "image_height_px",
+            "caption_note": "caption_note",
+            "status": "status",
+            "alt_text": "alt_text"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-213 · Website Content Collection Portal application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Assets",
+          "description": "Read-only reporting view bound to SQLite table \"assets\" in FL-213 · Website Content Collection Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "asset_code",
+          "type": "short_text",
+          "label": "Asset Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "page_id",
+          "type": "linked_record",
+          "label": "Page",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:pages",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "section_id",
+          "type": "linked_record",
+          "label": "Section",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sections",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "revision_no",
+          "type": "number",
+          "label": "Revision No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_by",
+          "type": "short_text",
+          "label": "Submitted By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_by_type",
+          "type": "short_text",
+          "label": "Submitted By Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "copy_content",
+          "type": "short_text",
+          "label": "Copy Content",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cta_label",
+          "type": "short_text",
+          "label": "Cta Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cta_url",
+          "type": "url",
+          "label": "Cta URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "file_name",
+          "type": "short_text",
+          "label": "File Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "file_url",
+          "type": "url",
+          "label": "File URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "file_size_kb",
+          "type": "number",
+          "label": "File Size Kb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "image_width_px",
+          "type": "number",
+          "label": "Image Width Px",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "image_height_px",
+          "type": "number",
+          "label": "Image Height Px",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "caption_note",
+          "type": "short_text",
+          "label": "Caption Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "alt_text",
+          "type": "short_text",
+          "label": "Alt Text",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Assets",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Assets by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assets",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Assets",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:assets",
+                "titleField": "asset_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "reviews",
+      "title": "Reviews",
+      "icon": "Globe",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"reviews\" in FL-213 · Website Content Collection Portal.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Reviews",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-213-website-content-portal-app",
+          "table": "reviews",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "review_code": "review_code",
+            "site_id": "site_id",
+            "page_id": "page_id",
+            "section_id": "section_id",
+            "request_id": "request_id",
+            "asset_id": "asset_id",
+            "reviewer_name": "reviewer_name",
+            "reviewer_role": "reviewer_role",
+            "decision": "decision",
+            "feedback_note": "feedback_note",
+            "internal_note": "internal_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-213 · Website Content Collection Portal application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Reviews",
+          "description": "Read-only reporting view bound to SQLite table \"reviews\" in FL-213 · Website Content Collection Portal. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "review_code",
+          "type": "short_text",
+          "label": "Review Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "page_id",
+          "type": "linked_record",
+          "label": "Page",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:pages",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "section_id",
+          "type": "linked_record",
+          "label": "Section",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sections",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "asset_id",
+          "type": "linked_record",
+          "label": "Asset",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:assets",
+            "displayFieldIds": [
+              "asset_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "reviewer_name",
+          "type": "short_text",
+          "label": "Reviewer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reviewer_role",
+          "type": "short_text",
+          "label": "Reviewer Role",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "decision",
+          "type": "short_text",
+          "label": "Decision",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "feedback_note",
+          "type": "short_text",
+          "label": "Feedback Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_note",
+          "type": "short_text",
+          "label": "Internal Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Reviews",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reviews",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Reviews",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:reviews",
+                "titleField": "review_code",
+                "limit": 10,
+                "subtitleField": "reviewer_name"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-213-website-content-portal-app",
+      "name": "FL-213 · Website Content Collection Portal",
+      "description": "Web design sitemap content collection portal with missing-content indicators, per-asset editorial acceptance/return, and page-arranged folder export.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-213-website-content-portal-forms",
+      "name": "FL-213 · Website Content Collection Portal Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-213 · Website Content Collection Portal's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-213-website-content-portal-app",
+        "linkedSoftnAppId": "@packApp:fl-213-website-content-portal-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "sites",
+          "displayName": "Sites",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "pages",
+          "displayName": "Pages",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sections",
+          "displayName": "Sections",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "requests",
+          "displayName": "Requests",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "assets",
+          "displayName": "Assets",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "reviews",
+          "displayName": "Reviews",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_sites",
+          "kind": "chart",
+          "name": "Total Sites",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_sites",
+          "kind": "chart",
+          "name": "Sites by Status",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_pages",
+          "kind": "chart",
+          "name": "Total Pages",
+          "spec": {
+            "formId": "@pack:pages",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_pages",
+          "kind": "chart",
+          "name": "Pages by Status",
+          "spec": {
+            "formId": "@pack:pages",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_sections",
+          "kind": "chart",
+          "name": "Total Sections",
+          "spec": {
+            "formId": "@pack:sections",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_requests",
+          "kind": "chart",
+          "name": "Total Requests",
+          "spec": {
+            "formId": "@pack:requests",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Pages",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:pages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Pages by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:pages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Sections",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Requests",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "pages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "pages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "pages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "pages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

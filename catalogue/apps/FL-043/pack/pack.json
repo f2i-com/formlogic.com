@@ -11,11 +11,11 @@
     "used car yard",
     "dealership leads"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-043-vehicle-sales-enquiries.softn",
-  "softnArchiveSha256": "3c757c0b6bb3c9a9e272aeefdc265cc1e67feb32c5eb6ed59b075b7c0f0ed589",
+  "softnArchiveSha256": "75eb987a9e698e8d854cd7d774ccd2b9bca821aea1b47b7649af220542db4c18",
   "softnPackAppId": "fl-043-vehicle-sales-enquiries-app",
   "formsPackAppId": "fl-043-vehicle-sales-enquiries-forms",
   "priceCents": 0,
