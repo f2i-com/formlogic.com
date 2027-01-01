@@ -11,11 +11,11 @@
     "website care",
     "change requests"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-218-agency-maintenance-portal.softn",
-  "softnArchiveSha256": "0cb4779c7416f885a0ed49195a29cf0870ec262ef7553e8145412b9d7477a068",
+  "softnArchiveSha256": "5be95117032c21aad1b62a6120014ad9944e30234a71359f24d04b459a6b49f5",
   "softnPackAppId": "fl-218-agency-maintenance-portal-app",
   "formsPackAppId": "fl-218-agency-maintenance-portal-forms",
   "priceCents": 0,

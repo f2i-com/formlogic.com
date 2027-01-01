@@ -11,11 +11,11 @@
     "boat storage",
     "slipway booking"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-048-boat-yard-haul-out.softn",
-  "softnArchiveSha256": "972f6c8c0ecc00d892939ba231eb2647322f1fc65b78e7d98bd4e7edcdec99c3",
+  "softnArchiveSha256": "19405673cb11baaf3ba7c2d73ea9f7918d5ab3d6ced35b253d9d6b86e89b6c11",
   "softnPackAppId": "fl-048-boat-yard-haul-out-app",
   "formsPackAppId": "fl-048-boat-yard-haul-out-forms",
   "priceCents": 0,

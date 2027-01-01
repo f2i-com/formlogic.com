@@ -1,2065 +1,2065 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-048-boat-yard-haul-out",
-        "name": "FL-048 · Boat Yard Haul-Out & Hardstand Bookings (SoftN + Reports)",
-        "description": "Australian boat yard haul-out, Travel Lift calendar, and hardstand cradle allocation with weather/curing relaunch deferral conflict flagging, contractor work windows, lay-day billing, and manual payment tracking. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-048",
-            "FL-048",
-            "boat storage",
-            "slipway booking",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "spaces",
-            "title": "Spaces",
-            "icon": "Anchor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"spaces\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Spaces",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-048-boat-yard-haul-out-app",
-                    "table": "spaces",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "space_code": "space_code",
-                        "space_name": "space_name",
-                        "zone": "zone",
-                        "max_loa_cm": "max_loa_cm",
-                        "max_beam_cm": "max_beam_cm",
-                        "max_weight_kg": "max_weight_kg",
-                        "has_power_water": "has_power_water",
-                        "has_keel_pit": "has_keel_pit",
-                        "daily_rate_cents": "daily_rate_cents",
-                        "internal_yard_cost_cents": "internal_yard_cost_cents",
-                        "grid_row": "grid_row",
-                        "grid_col": "grid_col",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-048 · Boat Yard Haul-Out & Hardstand Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Spaces",
-                    "description": "Read-only reporting view bound to SQLite table \"spaces\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "space_code",
-                    "type": "short_text",
-                    "label": "Space Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "space_name",
-                    "type": "short_text",
-                    "label": "Space Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "zone",
-                    "type": "short_text",
-                    "label": "Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_loa_cm",
-                    "type": "number",
-                    "label": "Max Loa Cm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_beam_cm",
-                    "type": "number",
-                    "label": "Max Beam Cm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_weight_kg",
-                    "type": "number",
-                    "label": "Max Weight Kg",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "has_power_water",
-                    "type": "number",
-                    "label": "Has Power Water",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "has_keel_pit",
-                    "type": "number",
-                    "label": "Has Keel Pit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "daily_rate_cents",
-                    "type": "number",
-                    "label": "Daily Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_yard_cost_cents",
-                    "type": "number",
-                    "label": "Internal Yard Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "grid_row",
-                    "type": "number",
-                    "label": "Grid Row",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "grid_col",
-                    "type": "number",
-                    "label": "Grid Col",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Spaces",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Spaces by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Spaces",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:spaces",
-                                "titleField": "space_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "vessels",
-            "title": "Vessels",
-            "icon": "Anchor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"vessels\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Vessels",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-048-boat-yard-haul-out-app",
-                    "table": "vessels",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "vessel_code": "vessel_code",
-                        "registration_no": "registration_no",
-                        "owner_user_id": "owner_user_id",
-                        "vessel_name": "vessel_name",
-                        "vessel_type": "vessel_type",
-                        "loa_cm": "loa_cm",
-                        "beam_cm": "beam_cm",
-                        "draft_cm": "draft_cm",
-                        "weight_kg": "weight_kg",
-                        "owner_name": "owner_name",
-                        "owner_phone": "owner_phone",
-                        "notes": "notes",
-                        "status": "status",
-                        "billing_email": "billing_email",
-                        "hull_photo_url": "hull_photo_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-048 · Boat Yard Haul-Out & Hardstand Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Vessels",
-                    "description": "Read-only reporting view bound to SQLite table \"vessels\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vessel_code",
-                    "type": "short_text",
-                    "label": "Vessel Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "registration_no",
-                    "type": "short_text",
-                    "label": "Registration No",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vessel_name",
-                    "type": "short_text",
-                    "label": "Vessel Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "vessel_type",
-                    "type": "short_text",
-                    "label": "Vessel Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "loa_cm",
-                    "type": "number",
-                    "label": "Loa Cm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "beam_cm",
-                    "type": "number",
-                    "label": "Beam Cm",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "draft_cm",
-                    "type": "number",
-                    "label": "Draft Cm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weight_kg",
-                    "type": "number",
-                    "label": "Weight Kg",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_name",
-                    "type": "short_text",
-                    "label": "Owner Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_phone",
-                    "type": "phone",
-                    "label": "Owner Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_email",
-                    "type": "email",
-                    "label": "Billing Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hull_photo_url",
-                    "type": "url",
-                    "label": "Hull Photo URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Vessels",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vessels",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Vessels by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vessels",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Vessels",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:vessels",
-                                "titleField": "vessel_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "occupancies",
-            "title": "Occupancies",
-            "icon": "Anchor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"occupancies\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Occupancies",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-048-boat-yard-haul-out-app",
-                    "table": "occupancies",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_code": "booking_code",
-                        "vessel_id": "vessel_id",
-                        "space_id": "space_id",
-                        "owner_user_id": "owner_user_id",
-                        "haul_out_date": "haul_out_date",
-                        "haul_out_window": "haul_out_window",
-                        "original_relaunch_date": "original_relaunch_date",
-                        "planned_relaunch_date": "planned_relaunch_date",
-                        "relaunch_window": "relaunch_window",
-                        "actual_haul_out_at": "actual_haul_out_at",
-                        "actual_relaunch_at": "actual_relaunch_at",
-                        "daily_rate_cents": "daily_rate_cents",
-                        "deferral_count": "deferral_count",
-                        "last_deferral_reason": "last_deferral_reason",
-                        "conflict_status": "conflict_status",
-                        "conflict_with_occupancy_id": "conflict_with_occupancy_id",
-                        "conflict_summary": "conflict_summary",
-                        "status": "status",
-                        "notes": "notes",
-                        "external_invoice_ref": "external_invoice_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-048 · Boat Yard Haul-Out & Hardstand Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Occupancies",
-                    "description": "Read-only reporting view bound to SQLite table \"occupancies\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_code",
-                    "type": "short_text",
-                    "label": "Booking Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "vessel_id",
-                    "type": "linked_record",
-                    "label": "Vessel",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vessels",
-                        "displayFieldIds": [
-                            "vessel_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "space_id",
-                    "type": "linked_record",
-                    "label": "Space",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:spaces",
-                        "displayFieldIds": [
-                            "space_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "haul_out_date",
-                    "type": "date",
-                    "label": "Haul Out Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "haul_out_window",
-                    "type": "short_text",
-                    "label": "Haul Out Window",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "original_relaunch_date",
-                    "type": "date",
-                    "label": "Original Relaunch Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "planned_relaunch_date",
-                    "type": "date",
-                    "label": "Planned Relaunch Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "relaunch_window",
-                    "type": "short_text",
-                    "label": "Relaunch Window",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "actual_haul_out_at",
-                    "type": "short_text",
-                    "label": "Actual Haul Out At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "actual_relaunch_at",
-                    "type": "short_text",
-                    "label": "Actual Relaunch At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "daily_rate_cents",
-                    "type": "number",
-                    "label": "Daily Rate (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "deferral_count",
-                    "type": "number",
-                    "label": "Deferral Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_deferral_reason",
-                    "type": "long_text",
-                    "label": "Last Deferral Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "conflict_status",
-                    "type": "short_text",
-                    "label": "Conflict Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "conflict_with_occupancy_id",
-                    "type": "short_text",
-                    "label": "Conflict With Occupancy",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "conflict_summary",
-                    "type": "long_text",
-                    "label": "Conflict Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_invoice_ref",
-                    "type": "short_text",
-                    "label": "External Invoice Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Occupancies",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:occupancies",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Occupancies by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:occupancies",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Occupancies",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:occupancies",
-                                "titleField": "booking_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "lifts",
-            "title": "Lifts",
-            "icon": "Anchor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"lifts\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Lifts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-048-boat-yard-haul-out-app",
-                    "table": "lifts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "occupancy_id": "occupancy_id",
-                        "vessel_id": "vessel_id",
-                        "owner_user_id": "owner_user_id",
-                        "lift_type": "lift_type",
-                        "lift_date": "lift_date",
-                        "lift_window": "lift_window",
-                        "operator_name": "operator_name",
-                        "internal_crane_cost_cents": "internal_crane_cost_cents",
-                        "weather_flag": "weather_flag",
-                        "status": "status",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-048 · Boat Yard Haul-Out & Hardstand Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Lifts",
-                    "description": "Read-only reporting view bound to SQLite table \"lifts\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "occupancy_id",
-                    "type": "linked_record",
-                    "label": "Occupancy",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:occupancies",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "vessel_id",
-                    "type": "linked_record",
-                    "label": "Vessel",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vessels",
-                        "displayFieldIds": [
-                            "vessel_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lift_type",
-                    "type": "short_text",
-                    "label": "Lift Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "lift_date",
-                    "type": "date",
-                    "label": "Lift Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "lift_window",
-                    "type": "short_text",
-                    "label": "Lift Window",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "operator_name",
-                    "type": "short_text",
-                    "label": "Operator Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_crane_cost_cents",
-                    "type": "number",
-                    "label": "Internal Crane Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weather_flag",
-                    "type": "short_text",
-                    "label": "Weather Flag",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Lifts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:lifts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Lifts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:lifts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Lifts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:lifts",
-                                "titleField": "lift_type",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "work-windows",
-            "title": "Work Windows",
-            "icon": "Anchor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"work_windows\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Work Windows",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-048-boat-yard-haul-out-app",
-                    "table": "work_windows",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "occupancy_id": "occupancy_id",
-                        "vessel_id": "vessel_id",
-                        "owner_user_id": "owner_user_id",
-                        "contractor_name": "contractor_name",
-                        "trade_type": "trade_type",
-                        "work_date": "work_date",
-                        "time_slot": "time_slot",
-                        "requires_hot_work_permit": "requires_hot_work_permit",
-                        "insurance_verified": "insurance_verified",
-                        "status": "status",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-048 · Boat Yard Haul-Out & Hardstand Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Work Windows",
-                    "description": "Read-only reporting view bound to SQLite table \"work_windows\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "occupancy_id",
-                    "type": "linked_record",
-                    "label": "Occupancy",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:occupancies",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "vessel_id",
-                    "type": "linked_record",
-                    "label": "Vessel",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vessels",
-                        "displayFieldIds": [
-                            "vessel_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contractor_name",
-                    "type": "short_text",
-                    "label": "Contractor Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "trade_type",
-                    "type": "short_text",
-                    "label": "Trade Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "work_date",
-                    "type": "date",
-                    "label": "Work Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "time_slot",
-                    "type": "short_text",
-                    "label": "Time Slot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requires_hot_work_permit",
-                    "type": "number",
-                    "label": "Requires Hot Work Permit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "insurance_verified",
-                    "type": "number",
-                    "label": "Insurance Verified",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Work Windows",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:work-windows",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Work Windows by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:work-windows",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Work Windows",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:work-windows",
-                                "titleField": "trade_type",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "charges",
-            "title": "Charges",
-            "icon": "Anchor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Charges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-048-boat-yard-haul-out-app",
-                    "table": "charges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "occupancy_id": "occupancy_id",
-                        "vessel_id": "vessel_id",
-                        "owner_user_id": "owner_user_id",
-                        "charge_date": "charge_date",
-                        "charge_type": "charge_type",
-                        "quantity_days": "quantity_days",
-                        "amount_cents": "amount_cents",
-                        "internal_cost_cents": "internal_cost_cents",
-                        "description": "description",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-048 · Boat Yard Haul-Out & Hardstand Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Charges",
-                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "occupancy_id",
-                    "type": "linked_record",
-                    "label": "Occupancy",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:occupancies",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "vessel_id",
-                    "type": "linked_record",
-                    "label": "Vessel",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vessels",
-                        "displayFieldIds": [
-                            "vessel_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_date",
-                    "type": "date",
-                    "label": "Charge Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_type",
-                    "type": "short_text",
-                    "label": "Charge Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity_days",
-                    "type": "number",
-                    "label": "Quantity Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_cost_cents",
-                    "type": "number",
-                    "label": "Internal Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Charges by Charge Type",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "charge_type",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:charges",
-                                "titleField": "charge_date",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Anchor",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-048-boat-yard-haul-out-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "occupancy_id": "occupancy_id",
-                        "vessel_id": "vessel_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-048 · Boat Yard Haul-Out & Hardstand Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "occupancy_id",
-                    "type": "linked_record",
-                    "label": "Occupancy",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:occupancies",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "vessel_id",
-                    "type": "linked_record",
-                    "label": "Vessel",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vessels",
-                        "displayFieldIds": [
-                            "vessel_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-048-boat-yard-haul-out-app",
-            "name": "FL-048 · Boat Yard Haul-Out & Hardstand Bookings",
-            "description": "Australian boat yard haul-out, Travel Lift calendar, and hardstand cradle allocation with weather/curing relaunch deferral conflict flagging, contractor work windows, lay-day billing, and manual payment tracking.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-048-boat-yard-haul-out-forms",
-            "name": "FL-048 · Boat Yard Haul-Out & Hardstand Bookings Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-048 · Boat Yard Haul-Out & Hardstand Bookings's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-048-boat-yard-haul-out-app",
-                "linkedSoftnAppId": "@packApp:fl-048-boat-yard-haul-out-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "spaces",
-                    "displayName": "Spaces",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "vessels",
-                    "displayName": "Vessels",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "occupancies",
-                    "displayName": "Occupancies",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "lifts",
-                    "displayName": "Lifts",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "work-windows",
-                    "displayName": "Work Windows",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "charges",
-                    "displayName": "Charges",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_spaces",
-                    "kind": "chart",
-                    "name": "Total Spaces",
-                    "spec": {
-                        "formId": "@pack:spaces",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_spaces",
-                    "kind": "chart",
-                    "name": "Spaces by Status",
-                    "spec": {
-                        "formId": "@pack:spaces",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_vessels",
-                    "kind": "chart",
-                    "name": "Total Vessels",
-                    "spec": {
-                        "formId": "@pack:vessels",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_vessels",
-                    "kind": "chart",
-                    "name": "Vessels by Status",
-                    "spec": {
-                        "formId": "@pack:vessels",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_occupancies",
-                    "kind": "chart",
-                    "name": "Total Occupancies",
-                    "spec": {
-                        "formId": "@pack:occupancies",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_lifts",
-                    "kind": "chart",
-                    "name": "Total Lifts",
-                    "spec": {
-                        "formId": "@pack:lifts",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Spaces",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Spaces by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Vessels",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:vessels",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Vessels by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:vessels",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Occupancies",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:occupancies",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Lifts",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:lifts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vessels",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vessels",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "occupancies",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "occupancies",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "lifts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "lifts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "work-windows",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "work-windows",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vessels",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vessels",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "occupancies",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "occupancies",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "lifts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "lifts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "work-windows",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "work-windows",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-048-boat-yard-haul-out",
+    "name": "FL-048 · Boat Yard Haul-Out & Hardstand Bookings (SoftN + Reports)",
+    "description": "Australian boat yard haul-out, Travel Lift calendar, and hardstand cradle allocation with weather/curing relaunch deferral conflict flagging, contractor work windows, lay-day billing, and manual payment tracking. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-048",
+      "FL-048",
+      "boat storage",
+      "slipway booking",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "spaces",
+      "title": "Spaces",
+      "icon": "Anchor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"spaces\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Spaces",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-048-boat-yard-haul-out-app",
+          "table": "spaces",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "space_code": "space_code",
+            "space_name": "space_name",
+            "zone": "zone",
+            "max_loa_cm": "max_loa_cm",
+            "max_beam_cm": "max_beam_cm",
+            "max_weight_kg": "max_weight_kg",
+            "has_power_water": "has_power_water",
+            "has_keel_pit": "has_keel_pit",
+            "daily_rate_cents": "daily_rate_cents",
+            "internal_yard_cost_cents": "internal_yard_cost_cents",
+            "grid_row": "grid_row",
+            "grid_col": "grid_col",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-048 · Boat Yard Haul-Out & Hardstand Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Spaces",
+          "description": "Read-only reporting view bound to SQLite table \"spaces\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "space_code",
+          "type": "short_text",
+          "label": "Space Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "space_name",
+          "type": "short_text",
+          "label": "Space Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "zone",
+          "type": "short_text",
+          "label": "Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_loa_cm",
+          "type": "number",
+          "label": "Max Loa Cm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_beam_cm",
+          "type": "number",
+          "label": "Max Beam Cm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_weight_kg",
+          "type": "number",
+          "label": "Max Weight Kg",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "has_power_water",
+          "type": "number",
+          "label": "Has Power Water",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "has_keel_pit",
+          "type": "number",
+          "label": "Has Keel Pit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "daily_rate_cents",
+          "type": "number",
+          "label": "Daily Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_yard_cost_cents",
+          "type": "number",
+          "label": "Internal Yard Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "grid_row",
+          "type": "number",
+          "label": "Grid Row",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "grid_col",
+          "type": "number",
+          "label": "Grid Col",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Spaces",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Spaces by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Spaces",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:spaces",
+                "titleField": "space_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "vessels",
+      "title": "Vessels",
+      "icon": "Anchor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"vessels\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Vessels",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-048-boat-yard-haul-out-app",
+          "table": "vessels",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "vessel_code": "vessel_code",
+            "registration_no": "registration_no",
+            "owner_user_id": "owner_user_id",
+            "vessel_name": "vessel_name",
+            "vessel_type": "vessel_type",
+            "loa_cm": "loa_cm",
+            "beam_cm": "beam_cm",
+            "draft_cm": "draft_cm",
+            "weight_kg": "weight_kg",
+            "owner_name": "owner_name",
+            "owner_phone": "owner_phone",
+            "notes": "notes",
+            "status": "status",
+            "billing_email": "billing_email",
+            "hull_photo_url": "hull_photo_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-048 · Boat Yard Haul-Out & Hardstand Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Vessels",
+          "description": "Read-only reporting view bound to SQLite table \"vessels\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vessel_code",
+          "type": "short_text",
+          "label": "Vessel Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "registration_no",
+          "type": "short_text",
+          "label": "Registration No",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vessel_name",
+          "type": "short_text",
+          "label": "Vessel Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "vessel_type",
+          "type": "short_text",
+          "label": "Vessel Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "loa_cm",
+          "type": "number",
+          "label": "Loa Cm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "beam_cm",
+          "type": "number",
+          "label": "Beam Cm",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "draft_cm",
+          "type": "number",
+          "label": "Draft Cm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weight_kg",
+          "type": "number",
+          "label": "Weight Kg",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_name",
+          "type": "short_text",
+          "label": "Owner Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_phone",
+          "type": "phone",
+          "label": "Owner Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_email",
+          "type": "email",
+          "label": "Billing Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hull_photo_url",
+          "type": "url",
+          "label": "Hull Photo URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Vessels",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vessels",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Vessels by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vessels",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Vessels",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:vessels",
+                "titleField": "vessel_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "occupancies",
+      "title": "Occupancies",
+      "icon": "Anchor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"occupancies\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Occupancies",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-048-boat-yard-haul-out-app",
+          "table": "occupancies",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_code": "booking_code",
+            "vessel_id": "vessel_id",
+            "space_id": "space_id",
+            "owner_user_id": "owner_user_id",
+            "haul_out_date": "haul_out_date",
+            "haul_out_window": "haul_out_window",
+            "original_relaunch_date": "original_relaunch_date",
+            "planned_relaunch_date": "planned_relaunch_date",
+            "relaunch_window": "relaunch_window",
+            "actual_haul_out_at": "actual_haul_out_at",
+            "actual_relaunch_at": "actual_relaunch_at",
+            "daily_rate_cents": "daily_rate_cents",
+            "deferral_count": "deferral_count",
+            "last_deferral_reason": "last_deferral_reason",
+            "conflict_status": "conflict_status",
+            "conflict_with_occupancy_id": "conflict_with_occupancy_id",
+            "conflict_summary": "conflict_summary",
+            "status": "status",
+            "notes": "notes",
+            "external_invoice_ref": "external_invoice_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-048 · Boat Yard Haul-Out & Hardstand Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Occupancies",
+          "description": "Read-only reporting view bound to SQLite table \"occupancies\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_code",
+          "type": "short_text",
+          "label": "Booking Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "vessel_id",
+          "type": "linked_record",
+          "label": "Vessel",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vessels",
+            "displayFieldIds": [
+              "vessel_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "space_id",
+          "type": "linked_record",
+          "label": "Space",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:spaces",
+            "displayFieldIds": [
+              "space_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "haul_out_date",
+          "type": "date",
+          "label": "Haul Out Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "haul_out_window",
+          "type": "short_text",
+          "label": "Haul Out Window",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "original_relaunch_date",
+          "type": "date",
+          "label": "Original Relaunch Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "planned_relaunch_date",
+          "type": "date",
+          "label": "Planned Relaunch Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "relaunch_window",
+          "type": "short_text",
+          "label": "Relaunch Window",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "actual_haul_out_at",
+          "type": "short_text",
+          "label": "Actual Haul Out At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "actual_relaunch_at",
+          "type": "short_text",
+          "label": "Actual Relaunch At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "daily_rate_cents",
+          "type": "number",
+          "label": "Daily Rate (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "deferral_count",
+          "type": "number",
+          "label": "Deferral Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_deferral_reason",
+          "type": "long_text",
+          "label": "Last Deferral Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "conflict_status",
+          "type": "short_text",
+          "label": "Conflict Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "conflict_with_occupancy_id",
+          "type": "short_text",
+          "label": "Conflict With Occupancy",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "conflict_summary",
+          "type": "long_text",
+          "label": "Conflict Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_invoice_ref",
+          "type": "short_text",
+          "label": "External Invoice Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Occupancies",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:occupancies",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Occupancies by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:occupancies",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Occupancies",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:occupancies",
+                "titleField": "booking_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "lifts",
+      "title": "Lifts",
+      "icon": "Anchor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"lifts\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Lifts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-048-boat-yard-haul-out-app",
+          "table": "lifts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "occupancy_id": "occupancy_id",
+            "vessel_id": "vessel_id",
+            "owner_user_id": "owner_user_id",
+            "lift_type": "lift_type",
+            "lift_date": "lift_date",
+            "lift_window": "lift_window",
+            "operator_name": "operator_name",
+            "internal_crane_cost_cents": "internal_crane_cost_cents",
+            "weather_flag": "weather_flag",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-048 · Boat Yard Haul-Out & Hardstand Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Lifts",
+          "description": "Read-only reporting view bound to SQLite table \"lifts\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "occupancy_id",
+          "type": "linked_record",
+          "label": "Occupancy",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:occupancies",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "vessel_id",
+          "type": "linked_record",
+          "label": "Vessel",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vessels",
+            "displayFieldIds": [
+              "vessel_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lift_type",
+          "type": "short_text",
+          "label": "Lift Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "lift_date",
+          "type": "date",
+          "label": "Lift Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "lift_window",
+          "type": "short_text",
+          "label": "Lift Window",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "operator_name",
+          "type": "short_text",
+          "label": "Operator Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_crane_cost_cents",
+          "type": "number",
+          "label": "Internal Crane Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weather_flag",
+          "type": "short_text",
+          "label": "Weather Flag",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Lifts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:lifts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Lifts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:lifts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Lifts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:lifts",
+                "titleField": "lift_type",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "work-windows",
+      "title": "Work Windows",
+      "icon": "Anchor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"work_windows\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Work Windows",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-048-boat-yard-haul-out-app",
+          "table": "work_windows",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "occupancy_id": "occupancy_id",
+            "vessel_id": "vessel_id",
+            "owner_user_id": "owner_user_id",
+            "contractor_name": "contractor_name",
+            "trade_type": "trade_type",
+            "work_date": "work_date",
+            "time_slot": "time_slot",
+            "requires_hot_work_permit": "requires_hot_work_permit",
+            "insurance_verified": "insurance_verified",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-048 · Boat Yard Haul-Out & Hardstand Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Work Windows",
+          "description": "Read-only reporting view bound to SQLite table \"work_windows\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "occupancy_id",
+          "type": "linked_record",
+          "label": "Occupancy",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:occupancies",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "vessel_id",
+          "type": "linked_record",
+          "label": "Vessel",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vessels",
+            "displayFieldIds": [
+              "vessel_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contractor_name",
+          "type": "short_text",
+          "label": "Contractor Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trade_type",
+          "type": "short_text",
+          "label": "Trade Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "work_date",
+          "type": "date",
+          "label": "Work Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "time_slot",
+          "type": "short_text",
+          "label": "Time Slot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requires_hot_work_permit",
+          "type": "number",
+          "label": "Requires Hot Work Permit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "insurance_verified",
+          "type": "number",
+          "label": "Insurance Verified",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Work Windows",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:work-windows",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Work Windows by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:work-windows",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Work Windows",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:work-windows",
+                "titleField": "trade_type",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "charges",
+      "title": "Charges",
+      "icon": "Anchor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-048-boat-yard-haul-out-app",
+          "table": "charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "occupancy_id": "occupancy_id",
+            "vessel_id": "vessel_id",
+            "owner_user_id": "owner_user_id",
+            "charge_date": "charge_date",
+            "charge_type": "charge_type",
+            "quantity_days": "quantity_days",
+            "amount_cents": "amount_cents",
+            "internal_cost_cents": "internal_cost_cents",
+            "description": "description",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-048 · Boat Yard Haul-Out & Hardstand Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Charges",
+          "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "occupancy_id",
+          "type": "linked_record",
+          "label": "Occupancy",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:occupancies",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "vessel_id",
+          "type": "linked_record",
+          "label": "Vessel",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vessels",
+            "displayFieldIds": [
+              "vessel_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_date",
+          "type": "date",
+          "label": "Charge Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "charge_type",
+          "type": "short_text",
+          "label": "Charge Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity_days",
+          "type": "number",
+          "label": "Quantity Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Charges by Charge Type",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "charge_type",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:charges",
+                "titleField": "charge_date",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Anchor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-048-boat-yard-haul-out-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "occupancy_id": "occupancy_id",
+            "vessel_id": "vessel_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-048 · Boat Yard Haul-Out & Hardstand Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-048 · Boat Yard Haul-Out & Hardstand Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "occupancy_id",
+          "type": "linked_record",
+          "label": "Occupancy",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:occupancies",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "vessel_id",
+          "type": "linked_record",
+          "label": "Vessel",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vessels",
+            "displayFieldIds": [
+              "vessel_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-048-boat-yard-haul-out-app",
+      "name": "FL-048 · Boat Yard Haul-Out & Hardstand Bookings",
+      "description": "Australian boat yard haul-out, Travel Lift calendar, and hardstand cradle allocation with weather/curing relaunch deferral conflict flagging, contractor work windows, lay-day billing, and manual payment tracking.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-048-boat-yard-haul-out-forms",
+      "name": "FL-048 · Boat Yard Haul-Out & Hardstand Bookings Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-048 · Boat Yard Haul-Out & Hardstand Bookings's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-048-boat-yard-haul-out-app",
+        "linkedSoftnAppId": "@packApp:fl-048-boat-yard-haul-out-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "spaces",
+          "displayName": "Spaces",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "vessels",
+          "displayName": "Vessels",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "occupancies",
+          "displayName": "Occupancies",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "lifts",
+          "displayName": "Lifts",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "work-windows",
+          "displayName": "Work Windows",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "charges",
+          "displayName": "Charges",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_spaces",
+          "kind": "chart",
+          "name": "Total Spaces",
+          "spec": {
+            "formId": "@pack:spaces",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_spaces",
+          "kind": "chart",
+          "name": "Spaces by Status",
+          "spec": {
+            "formId": "@pack:spaces",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_vessels",
+          "kind": "chart",
+          "name": "Total Vessels",
+          "spec": {
+            "formId": "@pack:vessels",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_vessels",
+          "kind": "chart",
+          "name": "Vessels by Status",
+          "spec": {
+            "formId": "@pack:vessels",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_occupancies",
+          "kind": "chart",
+          "name": "Total Occupancies",
+          "spec": {
+            "formId": "@pack:occupancies",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_lifts",
+          "kind": "chart",
+          "name": "Total Lifts",
+          "spec": {
+            "formId": "@pack:lifts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Spaces",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Spaces by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Vessels",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:vessels",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Vessels by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:vessels",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Occupancies",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:occupancies",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Lifts",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:lifts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vessels",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vessels",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "occupancies",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "occupancies",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "lifts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "lifts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "work-windows",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "work-windows",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vessels",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vessels",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "occupancies",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "occupancies",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "lifts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "lifts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "work-windows",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "work-windows",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

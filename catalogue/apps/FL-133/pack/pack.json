@@ -11,11 +11,11 @@
     "equestrian lessons",
     "riding instructor"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-133-horse-riding-lessons.softn",
-  "softnArchiveSha256": "8908eb9280b146a1bd61c883982d6c267815cdabe69d89545119159ec3400934",
+  "softnArchiveSha256": "cba66b3c326ec9189a450570b2285a6054def5afee72b154413201f490bcf205",
   "softnPackAppId": "fl-133-horse-riding-lessons-app",
   "formsPackAppId": "fl-133-horse-riding-lessons-forms",
   "priceCents": 0,
