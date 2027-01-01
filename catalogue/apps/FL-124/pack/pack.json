@@ -11,11 +11,11 @@
     "food scraps",
     "compost hub"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-124-community-compost-tracking.softn",
-  "softnArchiveSha256": "25a6348e15bb8893f3cf80cc186771878710d7f9e0c76646c4cc34b052dcadc9",
+  "softnArchiveSha256": "dc13c78b51f1e2d9093f009a69e76f47822d78677e18df6194b2b806696d6e9a",
   "softnPackAppId": "fl-124-community-compost-tracking-app",
   "formsPackAppId": "fl-124-community-compost-tracking-forms",
   "priceCents": 0,

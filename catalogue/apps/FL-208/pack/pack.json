@@ -11,11 +11,11 @@
     "copyediting",
     "publishing workflow"
   ],
-  "version": "1.0.1",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-208-book-editing-manuscript.softn",
-  "softnArchiveSha256": "1cc9b741a489629dfa04d9f9c96201499df3cd023aba32d31f4a8ed080404f76",
+  "softnArchiveSha256": "0272c4c00705ed8c9578116ee5e50f24ff136961f34442ff5050dd60c5d8c17d",
   "softnPackAppId": "fl-208-book-editing-manuscript-app",
   "formsPackAppId": "fl-208-book-editing-manuscript-forms",
   "priceCents": 0,

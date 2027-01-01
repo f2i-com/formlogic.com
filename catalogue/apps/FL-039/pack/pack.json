@@ -11,11 +11,11 @@
     "home delivery",
     "paper routes"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-039-newspaper-delivery-rounds.softn",
-  "softnArchiveSha256": "bf869bf1423a75210b70aba2bd2bc317936f70b39988e98b8f0a343e383b91eb",
+  "softnArchiveSha256": "b9fbd4b35c8fd2459dbacde34df332a0ebd78e279ee5326ad67329ea5c7edb21",
   "softnPackAppId": "fl-039-newspaper-delivery-rounds-app",
   "formsPackAppId": "fl-039-newspaper-delivery-rounds-forms",
   "priceCents": 0,

@@ -4,7 +4,7 @@
     "id": "fl-208-book-editing-manuscript",
     "name": "FL-208 · Book Editing & Manuscript Delivery (SoftN + Reports)",
     "description": "Quote book editing from chapter word counts and agreed passes, track staged chapter file deliveries where replacing a chapter file marks only its affected editing pass for review, manage numbered author queries, and export proofreading readiness & manuscript manifests. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-208",
