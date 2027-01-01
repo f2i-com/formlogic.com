@@ -1,2403 +1,2403 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-106-cut-flower-farm-orders",
-        "name": "FL-106 · Cut Flower Farm Harvest & Florist Orders (SoftN + Reports)",
-        "description": "Flower growers forecast stems by bed, variety and cutting week. Florists reserve bunches against expected availability. Pickers record marketable stems, and the packing desk allocates shortages explicitly before issuing customer order sheets. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-106",
-            "FL-106",
-            "flower grower",
-            "stem sales",
-            "cut flower farm",
-            "florist orders",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "beds",
-            "title": "Beds",
-            "icon": "Flower2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"beds\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Beds",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
-                    "table": "beds",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "bed_code": "bed_code",
-                        "name": "name",
-                        "zone": "zone",
-                        "area_sqm": "area_sqm",
-                        "soil_notes": "soil_notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Beds",
-                    "description": "Read-only reporting view bound to SQLite table \"beds\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bed_code",
-                    "type": "short_text",
-                    "label": "Bed Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "zone",
-                    "type": "short_text",
-                    "label": "Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "area_sqm",
-                    "type": "number",
-                    "label": "Area Sqm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "soil_notes",
-                    "type": "long_text",
-                    "label": "Soil Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Beds",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:beds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Beds by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:beds",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Beds",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:beds",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "varieties",
-            "title": "Varieties",
-            "icon": "Flower2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"varieties\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Varieties",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
-                    "table": "varieties",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "variety_code": "variety_code",
-                        "name": "name",
-                        "colour": "colour",
-                        "category": "category",
-                        "stems_per_bunch": "stems_per_bunch",
-                        "stem_price_cents": "stem_price_cents",
-                        "gst_applicable": "gst_applicable",
-                        "spec_url": "spec_url",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "growing_cost_per_stem_cents": "growing_cost_per_stem_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Varieties",
-                    "description": "Read-only reporting view bound to SQLite table \"varieties\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "variety_code",
-                    "type": "short_text",
-                    "label": "Variety Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "colour",
-                    "type": "short_text",
-                    "label": "Colour",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stems_per_bunch",
-                    "type": "number",
-                    "label": "Stems Per Bunch",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stem_price_cents",
-                    "type": "number",
-                    "label": "Stem Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_applicable",
-                    "type": "number",
-                    "label": "GST Applicable",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "spec_url",
-                    "type": "url",
-                    "label": "Spec URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "growing_cost_per_stem_cents",
-                    "type": "number",
-                    "label": "Growing Cost Per Stem (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Varieties",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:varieties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Varieties by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:varieties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Varieties",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:varieties",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "florists",
-            "title": "Florists",
-            "icon": "Flower2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"florists\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Florists",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
-                    "table": "florists",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "florist_code": "florist_code",
-                        "shop_name": "shop_name",
-                        "contact_name": "contact_name",
-                        "email": "email",
-                        "phone": "phone",
-                        "delivery_run": "delivery_run",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Florists",
-                    "description": "Read-only reporting view bound to SQLite table \"florists\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "florist_code",
-                    "type": "short_text",
-                    "label": "Florist Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shop_name",
-                    "type": "short_text",
-                    "label": "Shop Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_run",
-                    "type": "short_text",
-                    "label": "Delivery Run",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Florists",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:florists",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Florists by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:florists",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Florists",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:florists",
-                                "titleField": "florist_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "forecasts",
-            "title": "Forecasts",
-            "icon": "Flower2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"forecasts\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Forecasts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
-                    "table": "forecasts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "forecast_code": "forecast_code",
-                        "bed_id": "bed_id",
-                        "variety_id": "variety_id",
-                        "harvest_week": "harvest_week",
-                        "expected_cut_date": "expected_cut_date",
-                        "forecast_stems": "forecast_stems",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Forecasts",
-                    "description": "Read-only reporting view bound to SQLite table \"forecasts\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "forecast_code",
-                    "type": "short_text",
-                    "label": "Forecast Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bed_id",
-                    "type": "linked_record",
-                    "label": "Bed",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:beds",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "variety_id",
-                    "type": "linked_record",
-                    "label": "Variety",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:varieties",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "harvest_week",
-                    "type": "short_text",
-                    "label": "Harvest Week",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "expected_cut_date",
-                    "type": "date",
-                    "label": "Expected Cut Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "forecast_stems",
-                    "type": "number",
-                    "label": "Forecast Stems",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Forecasts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:forecasts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Forecasts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:forecasts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Forecasts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:forecasts",
-                                "titleField": "forecast_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "harvests",
-            "title": "Harvests",
-            "icon": "Flower2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"harvests\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Harvests",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
-                    "table": "harvests",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "harvest_code": "harvest_code",
-                        "bed_id": "bed_id",
-                        "variety_id": "variety_id",
-                        "harvest_week": "harvest_week",
-                        "harvest_date": "harvest_date",
-                        "picker_name": "picker_name",
-                        "marketable_stems": "marketable_stems",
-                        "cull_stems": "cull_stems",
-                        "coolroom_bucket": "coolroom_bucket",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by",
-                        "voided_by": "voided_by",
-                        "voided_at": "voided_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Harvests",
-                    "description": "Read-only reporting view bound to SQLite table \"harvests\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "harvest_code",
-                    "type": "short_text",
-                    "label": "Harvest Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bed_id",
-                    "type": "linked_record",
-                    "label": "Bed",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:beds",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "variety_id",
-                    "type": "linked_record",
-                    "label": "Variety",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:varieties",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "harvest_week",
-                    "type": "short_text",
-                    "label": "Harvest Week",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "harvest_date",
-                    "type": "date",
-                    "label": "Harvest Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "picker_name",
-                    "type": "short_text",
-                    "label": "Picker Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "marketable_stems",
-                    "type": "number",
-                    "label": "Marketable Stems",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cull_stems",
-                    "type": "number",
-                    "label": "Cull Stems",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "coolroom_bucket",
-                    "type": "short_text",
-                    "label": "Coolroom Bucket",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Harvests",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:harvests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Harvests by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:harvests",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Harvests",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:harvests",
-                                "titleField": "harvest_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "orders",
-            "title": "Orders",
-            "icon": "Flower2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Orders",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
-                    "table": "orders",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_code": "order_code",
-                        "florist_id": "florist_id",
-                        "florist_code_snapshot": "florist_code_snapshot",
-                        "shop_name_snapshot": "shop_name_snapshot",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "variety_id": "variety_id",
-                        "variety_code_snapshot": "variety_code_snapshot",
-                        "variety_name_snapshot": "variety_name_snapshot",
-                        "stems_per_bunch_snapshot": "stems_per_bunch_snapshot",
-                        "unit_stem_price_cents_snapshot": "unit_stem_price_cents_snapshot",
-                        "gst_applicable": "gst_applicable",
-                        "gst_rate_bps": "gst_rate_bps",
-                        "harvest_week": "harvest_week",
-                        "order_date": "order_date",
-                        "delivery_date": "delivery_date",
-                        "reserved_bunches": "reserved_bunches",
-                        "reserved_stems": "reserved_stems",
-                        "allocated_stems": "allocated_stems",
-                        "shortage_stems": "shortage_stems",
-                        "currency": "currency",
-                        "subtotal_cents": "subtotal_cents",
-                        "gst_cents": "gst_cents",
-                        "total_cents": "total_cents",
-                        "paid_cents": "paid_cents",
-                        "florist_po_ref": "florist_po_ref",
-                        "florist_notes": "florist_notes",
-                        "packing_notes": "packing_notes",
-                        "internal_notes": "internal_notes",
-                        "reference_url": "reference_url",
-                        "status": "status",
-                        "issued_at": "issued_at",
-                        "delivered_date": "delivered_date",
-                        "unit_cost_per_stem_cents_snapshot": "unit_cost_per_stem_cents_snapshot",
-                        "total_cost_cents": "total_cost_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Orders",
-                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_code",
-                    "type": "short_text",
-                    "label": "Order Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "florist_id",
-                    "type": "linked_record",
-                    "label": "Florist",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:florists",
-                        "displayFieldIds": [
-                            "florist_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "florist_code_snapshot",
-                    "type": "short_text",
-                    "label": "Florist Code Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shop_name_snapshot",
-                    "type": "short_text",
-                    "label": "Shop Name Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "variety_id",
-                    "type": "linked_record",
-                    "label": "Variety",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:varieties",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "variety_code_snapshot",
-                    "type": "short_text",
-                    "label": "Variety Code Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "variety_name_snapshot",
-                    "type": "short_text",
-                    "label": "Variety Name Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "stems_per_bunch_snapshot",
-                    "type": "number",
-                    "label": "Stems Per Bunch Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_stem_price_cents_snapshot",
-                    "type": "number",
-                    "label": "Unit Stem Price (Cents) Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_applicable",
-                    "type": "number",
-                    "label": "GST Applicable",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_rate_bps",
-                    "type": "number",
-                    "label": "GST Rate Bps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "harvest_week",
-                    "type": "short_text",
-                    "label": "Harvest Week",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "order_date",
-                    "type": "date",
-                    "label": "Order Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_date",
-                    "type": "date",
-                    "label": "Delivery Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reserved_bunches",
-                    "type": "number",
-                    "label": "Reserved Bunches",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reserved_stems",
-                    "type": "number",
-                    "label": "Reserved Stems",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "allocated_stems",
-                    "type": "number",
-                    "label": "Allocated Stems",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shortage_stems",
-                    "type": "number",
-                    "label": "Shortage Stems",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "currency",
-                    "type": "short_text",
-                    "label": "Currency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_cents",
-                    "type": "number",
-                    "label": "Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "florist_po_ref",
-                    "type": "short_text",
-                    "label": "Florist PO Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "florist_notes",
-                    "type": "long_text",
-                    "label": "Florist Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "packing_notes",
-                    "type": "long_text",
-                    "label": "Packing Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_url",
-                    "type": "url",
-                    "label": "Reference URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_at",
-                    "type": "short_text",
-                    "label": "Issued At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivered_date",
-                    "type": "date",
-                    "label": "Delivered Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_cost_per_stem_cents_snapshot",
-                    "type": "number",
-                    "label": "Unit Cost Per Stem (Cents) Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cost_cents",
-                    "type": "number",
-                    "label": "Total Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Orders by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:orders",
-                                "titleField": "order_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "allocations",
-            "title": "Allocations",
-            "icon": "Flower2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Allocations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
-                    "table": "allocations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "allocation_code": "allocation_code",
-                        "order_id": "order_id",
-                        "variety_id": "variety_id",
-                        "harvest_week": "harvest_week",
-                        "allocation_date": "allocation_date",
-                        "stems_per_bunch_snapshot": "stems_per_bunch_snapshot",
-                        "reserved_stems": "reserved_stems",
-                        "allocated_stems": "allocated_stems",
-                        "allocated_whole_bunches": "allocated_whole_bunches",
-                        "allocated_loose_stems": "allocated_loose_stems",
-                        "shortage_stems": "shortage_stems",
-                        "shortage_whole_bunches": "shortage_whole_bunches",
-                        "shortage_remainder_stems": "shortage_remainder_stems",
-                        "shortage_resolution": "shortage_resolution",
-                        "packing_note": "packing_note",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by",
-                        "voided_by": "voided_by",
-                        "voided_at": "voided_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Allocations",
-                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "allocation_code",
-                    "type": "short_text",
-                    "label": "Allocation Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "order_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "variety_id",
-                    "type": "linked_record",
-                    "label": "Variety",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:varieties",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "harvest_week",
-                    "type": "short_text",
-                    "label": "Harvest Week",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "allocation_date",
-                    "type": "date",
-                    "label": "Allocation Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "stems_per_bunch_snapshot",
-                    "type": "number",
-                    "label": "Stems Per Bunch Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reserved_stems",
-                    "type": "number",
-                    "label": "Reserved Stems",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "allocated_stems",
-                    "type": "number",
-                    "label": "Allocated Stems",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "allocated_whole_bunches",
-                    "type": "number",
-                    "label": "Allocated Whole Bunches",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "allocated_loose_stems",
-                    "type": "number",
-                    "label": "Allocated Loose Stems",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shortage_stems",
-                    "type": "number",
-                    "label": "Shortage Stems",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shortage_whole_bunches",
-                    "type": "number",
-                    "label": "Shortage Whole Bunches",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shortage_remainder_stems",
-                    "type": "number",
-                    "label": "Shortage Remainder Stems",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shortage_resolution",
-                    "type": "short_text",
-                    "label": "Shortage Resolution",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "packing_note",
-                    "type": "short_text",
-                    "label": "Packing Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Allocations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:allocations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Allocations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:allocations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Allocations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:allocations",
-                                "titleField": "allocation_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Flower2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payment_code": "payment_code",
-                        "order_id": "order_id",
-                        "florist_id": "florist_id",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "paid_date": "paid_date",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by",
-                        "voided_by": "voided_by",
-                        "voided_at": "voided_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_code",
-                    "type": "short_text",
-                    "label": "Payment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "order_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "florist_id",
-                    "type": "linked_record",
-                    "label": "Florist",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:florists",
-                        "displayFieldIds": [
-                            "florist_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-106-cut-flower-farm-orders-app",
-            "name": "FL-106 · Cut Flower Farm Harvest & Florist Orders",
-            "description": "Flower growers forecast stems by bed, variety and cutting week. Florists reserve bunches against expected availability. Pickers record marketable stems, and the packing desk allocates shortages explicitly before issuing customer order sheets.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-106-cut-flower-farm-orders-forms",
-            "name": "FL-106 · Cut Flower Farm Harvest & Florist Orders Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-106 · Cut Flower Farm Harvest & Florist Orders's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-106-cut-flower-farm-orders-app",
-                "linkedSoftnAppId": "@packApp:fl-106-cut-flower-farm-orders-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "beds",
-                    "displayName": "Beds",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "varieties",
-                    "displayName": "Varieties",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "florists",
-                    "displayName": "Florists",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "forecasts",
-                    "displayName": "Forecasts",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "harvests",
-                    "displayName": "Harvests",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "orders",
-                    "displayName": "Orders",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "allocations",
-                    "displayName": "Allocations",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_beds",
-                    "kind": "chart",
-                    "name": "Total Beds",
-                    "spec": {
-                        "formId": "@pack:beds",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_beds",
-                    "kind": "chart",
-                    "name": "Beds by Status",
-                    "spec": {
-                        "formId": "@pack:beds",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_varieties",
-                    "kind": "chart",
-                    "name": "Total Varieties",
-                    "spec": {
-                        "formId": "@pack:varieties",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_varieties",
-                    "kind": "chart",
-                    "name": "Varieties by Category",
-                    "spec": {
-                        "formId": "@pack:varieties",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_florists",
-                    "kind": "chart",
-                    "name": "Total Florists",
-                    "spec": {
-                        "formId": "@pack:florists",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_forecasts",
-                    "kind": "chart",
-                    "name": "Total Forecasts",
-                    "spec": {
-                        "formId": "@pack:forecasts",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Beds",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:beds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Beds by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:beds",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Varieties",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:varieties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Varieties by Category",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:varieties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Florists",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:florists",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Forecasts",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:forecasts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "beds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "beds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "varieties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "varieties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "florists",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "florists",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "forecasts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "forecasts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "harvests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "harvests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "beds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "beds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "varieties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "varieties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "florists",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "florists",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "forecasts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "forecasts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "harvests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "harvests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-106-cut-flower-farm-orders",
+    "name": "FL-106 · Cut Flower Farm Harvest & Florist Orders (SoftN + Reports)",
+    "description": "Flower growers forecast stems by bed, variety and cutting week. Florists reserve bunches against expected availability. Pickers record marketable stems, and the packing desk allocates shortages explicitly before issuing customer order sheets. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-106",
+      "FL-106",
+      "flower grower",
+      "stem sales",
+      "cut flower farm",
+      "florist orders",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "beds",
+      "title": "Beds",
+      "icon": "Flower2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"beds\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Beds",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
+          "table": "beds",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "bed_code": "bed_code",
+            "name": "name",
+            "zone": "zone",
+            "area_sqm": "area_sqm",
+            "soil_notes": "soil_notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Beds",
+          "description": "Read-only reporting view bound to SQLite table \"beds\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bed_code",
+          "type": "short_text",
+          "label": "Bed Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "zone",
+          "type": "short_text",
+          "label": "Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "area_sqm",
+          "type": "number",
+          "label": "Area Sqm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "soil_notes",
+          "type": "long_text",
+          "label": "Soil Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Beds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:beds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Beds by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:beds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Beds",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:beds",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "varieties",
+      "title": "Varieties",
+      "icon": "Flower2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"varieties\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Varieties",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
+          "table": "varieties",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "variety_code": "variety_code",
+            "name": "name",
+            "colour": "colour",
+            "category": "category",
+            "stems_per_bunch": "stems_per_bunch",
+            "stem_price_cents": "stem_price_cents",
+            "gst_applicable": "gst_applicable",
+            "spec_url": "spec_url",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "growing_cost_per_stem_cents": "growing_cost_per_stem_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Varieties",
+          "description": "Read-only reporting view bound to SQLite table \"varieties\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "variety_code",
+          "type": "short_text",
+          "label": "Variety Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "colour",
+          "type": "short_text",
+          "label": "Colour",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stems_per_bunch",
+          "type": "number",
+          "label": "Stems Per Bunch",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stem_price_cents",
+          "type": "number",
+          "label": "Stem Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_applicable",
+          "type": "number",
+          "label": "GST Applicable",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "spec_url",
+          "type": "url",
+          "label": "Spec URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "growing_cost_per_stem_cents",
+          "type": "number",
+          "label": "Growing Cost Per Stem (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Varieties",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:varieties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Varieties by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:varieties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Varieties",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:varieties",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "florists",
+      "title": "Florists",
+      "icon": "Flower2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"florists\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Florists",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
+          "table": "florists",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "florist_code": "florist_code",
+            "shop_name": "shop_name",
+            "contact_name": "contact_name",
+            "email": "email",
+            "phone": "phone",
+            "delivery_run": "delivery_run",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Florists",
+          "description": "Read-only reporting view bound to SQLite table \"florists\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "florist_code",
+          "type": "short_text",
+          "label": "Florist Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shop_name",
+          "type": "short_text",
+          "label": "Shop Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_run",
+          "type": "short_text",
+          "label": "Delivery Run",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Florists",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:florists",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Florists by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:florists",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Florists",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:florists",
+                "titleField": "florist_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "forecasts",
+      "title": "Forecasts",
+      "icon": "Flower2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"forecasts\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Forecasts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
+          "table": "forecasts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "forecast_code": "forecast_code",
+            "bed_id": "bed_id",
+            "variety_id": "variety_id",
+            "harvest_week": "harvest_week",
+            "expected_cut_date": "expected_cut_date",
+            "forecast_stems": "forecast_stems",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Forecasts",
+          "description": "Read-only reporting view bound to SQLite table \"forecasts\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "forecast_code",
+          "type": "short_text",
+          "label": "Forecast Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bed_id",
+          "type": "linked_record",
+          "label": "Bed",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:beds",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "variety_id",
+          "type": "linked_record",
+          "label": "Variety",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:varieties",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "harvest_week",
+          "type": "short_text",
+          "label": "Harvest Week",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expected_cut_date",
+          "type": "date",
+          "label": "Expected Cut Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "forecast_stems",
+          "type": "number",
+          "label": "Forecast Stems",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Forecasts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:forecasts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Forecasts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:forecasts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Forecasts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:forecasts",
+                "titleField": "forecast_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "harvests",
+      "title": "Harvests",
+      "icon": "Flower2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"harvests\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Harvests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
+          "table": "harvests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "harvest_code": "harvest_code",
+            "bed_id": "bed_id",
+            "variety_id": "variety_id",
+            "harvest_week": "harvest_week",
+            "harvest_date": "harvest_date",
+            "picker_name": "picker_name",
+            "marketable_stems": "marketable_stems",
+            "cull_stems": "cull_stems",
+            "coolroom_bucket": "coolroom_bucket",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by",
+            "voided_by": "voided_by",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Harvests",
+          "description": "Read-only reporting view bound to SQLite table \"harvests\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "harvest_code",
+          "type": "short_text",
+          "label": "Harvest Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bed_id",
+          "type": "linked_record",
+          "label": "Bed",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:beds",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "variety_id",
+          "type": "linked_record",
+          "label": "Variety",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:varieties",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "harvest_week",
+          "type": "short_text",
+          "label": "Harvest Week",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "harvest_date",
+          "type": "date",
+          "label": "Harvest Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "picker_name",
+          "type": "short_text",
+          "label": "Picker Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "marketable_stems",
+          "type": "number",
+          "label": "Marketable Stems",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cull_stems",
+          "type": "number",
+          "label": "Cull Stems",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "coolroom_bucket",
+          "type": "short_text",
+          "label": "Coolroom Bucket",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Harvests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:harvests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Harvests by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:harvests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Harvests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:harvests",
+                "titleField": "harvest_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "orders",
+      "title": "Orders",
+      "icon": "Flower2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Orders",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
+          "table": "orders",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_code": "order_code",
+            "florist_id": "florist_id",
+            "florist_code_snapshot": "florist_code_snapshot",
+            "shop_name_snapshot": "shop_name_snapshot",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "variety_id": "variety_id",
+            "variety_code_snapshot": "variety_code_snapshot",
+            "variety_name_snapshot": "variety_name_snapshot",
+            "stems_per_bunch_snapshot": "stems_per_bunch_snapshot",
+            "unit_stem_price_cents_snapshot": "unit_stem_price_cents_snapshot",
+            "gst_applicable": "gst_applicable",
+            "gst_rate_bps": "gst_rate_bps",
+            "harvest_week": "harvest_week",
+            "order_date": "order_date",
+            "delivery_date": "delivery_date",
+            "reserved_bunches": "reserved_bunches",
+            "reserved_stems": "reserved_stems",
+            "allocated_stems": "allocated_stems",
+            "shortage_stems": "shortage_stems",
+            "currency": "currency",
+            "subtotal_cents": "subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_cents": "total_cents",
+            "paid_cents": "paid_cents",
+            "florist_po_ref": "florist_po_ref",
+            "florist_notes": "florist_notes",
+            "packing_notes": "packing_notes",
+            "internal_notes": "internal_notes",
+            "reference_url": "reference_url",
+            "status": "status",
+            "issued_at": "issued_at",
+            "delivered_date": "delivered_date",
+            "unit_cost_per_stem_cents_snapshot": "unit_cost_per_stem_cents_snapshot",
+            "total_cost_cents": "total_cost_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Orders",
+          "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_code",
+          "type": "short_text",
+          "label": "Order Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "florist_id",
+          "type": "linked_record",
+          "label": "Florist",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:florists",
+            "displayFieldIds": [
+              "florist_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "florist_code_snapshot",
+          "type": "short_text",
+          "label": "Florist Code Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shop_name_snapshot",
+          "type": "short_text",
+          "label": "Shop Name Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "variety_id",
+          "type": "linked_record",
+          "label": "Variety",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:varieties",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "variety_code_snapshot",
+          "type": "short_text",
+          "label": "Variety Code Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "variety_name_snapshot",
+          "type": "short_text",
+          "label": "Variety Name Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stems_per_bunch_snapshot",
+          "type": "number",
+          "label": "Stems Per Bunch Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit_stem_price_cents_snapshot",
+          "type": "number",
+          "label": "Unit Stem Price (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_applicable",
+          "type": "number",
+          "label": "GST Applicable",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_rate_bps",
+          "type": "number",
+          "label": "GST Rate Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "harvest_week",
+          "type": "short_text",
+          "label": "Harvest Week",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "order_date",
+          "type": "date",
+          "label": "Order Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "delivery_date",
+          "type": "date",
+          "label": "Delivery Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reserved_bunches",
+          "type": "number",
+          "label": "Reserved Bunches",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reserved_stems",
+          "type": "number",
+          "label": "Reserved Stems",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "allocated_stems",
+          "type": "number",
+          "label": "Allocated Stems",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shortage_stems",
+          "type": "number",
+          "label": "Shortage Stems",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "currency",
+          "type": "short_text",
+          "label": "Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "florist_po_ref",
+          "type": "short_text",
+          "label": "Florist PO Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "florist_notes",
+          "type": "long_text",
+          "label": "Florist Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "packing_notes",
+          "type": "long_text",
+          "label": "Packing Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_url",
+          "type": "url",
+          "label": "Reference URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_at",
+          "type": "short_text",
+          "label": "Issued At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivered_date",
+          "type": "date",
+          "label": "Delivered Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_cost_per_stem_cents_snapshot",
+          "type": "number",
+          "label": "Unit Cost Per Stem (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cost_cents",
+          "type": "number",
+          "label": "Total Cost (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Orders",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Orders by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Orders",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:orders",
+                "titleField": "order_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "allocations",
+      "title": "Allocations",
+      "icon": "Flower2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Allocations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
+          "table": "allocations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "allocation_code": "allocation_code",
+            "order_id": "order_id",
+            "variety_id": "variety_id",
+            "harvest_week": "harvest_week",
+            "allocation_date": "allocation_date",
+            "stems_per_bunch_snapshot": "stems_per_bunch_snapshot",
+            "reserved_stems": "reserved_stems",
+            "allocated_stems": "allocated_stems",
+            "allocated_whole_bunches": "allocated_whole_bunches",
+            "allocated_loose_stems": "allocated_loose_stems",
+            "shortage_stems": "shortage_stems",
+            "shortage_whole_bunches": "shortage_whole_bunches",
+            "shortage_remainder_stems": "shortage_remainder_stems",
+            "shortage_resolution": "shortage_resolution",
+            "packing_note": "packing_note",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by",
+            "voided_by": "voided_by",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Allocations",
+          "description": "Read-only reporting view bound to SQLite table \"allocations\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "allocation_code",
+          "type": "short_text",
+          "label": "Allocation Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "order_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "variety_id",
+          "type": "linked_record",
+          "label": "Variety",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:varieties",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "harvest_week",
+          "type": "short_text",
+          "label": "Harvest Week",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "allocation_date",
+          "type": "date",
+          "label": "Allocation Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stems_per_bunch_snapshot",
+          "type": "number",
+          "label": "Stems Per Bunch Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reserved_stems",
+          "type": "number",
+          "label": "Reserved Stems",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "allocated_stems",
+          "type": "number",
+          "label": "Allocated Stems",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "allocated_whole_bunches",
+          "type": "number",
+          "label": "Allocated Whole Bunches",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "allocated_loose_stems",
+          "type": "number",
+          "label": "Allocated Loose Stems",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shortage_stems",
+          "type": "number",
+          "label": "Shortage Stems",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shortage_whole_bunches",
+          "type": "number",
+          "label": "Shortage Whole Bunches",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shortage_remainder_stems",
+          "type": "number",
+          "label": "Shortage Remainder Stems",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shortage_resolution",
+          "type": "short_text",
+          "label": "Shortage Resolution",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "packing_note",
+          "type": "short_text",
+          "label": "Packing Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Allocations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:allocations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Allocations by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:allocations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Allocations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:allocations",
+                "titleField": "allocation_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Flower2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-106 · Cut Flower Farm Harvest & Florist Orders.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-106-cut-flower-farm-orders-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payment_code": "payment_code",
+            "order_id": "order_id",
+            "florist_id": "florist_id",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "paid_date": "paid_date",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by",
+            "voided_by": "voided_by",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-106 · Cut Flower Farm Harvest & Florist Orders application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-106 · Cut Flower Farm Harvest & Florist Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_code",
+          "type": "short_text",
+          "label": "Payment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "order_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "florist_id",
+          "type": "linked_record",
+          "label": "Florist",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:florists",
+            "displayFieldIds": [
+              "florist_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-106-cut-flower-farm-orders-app",
+      "name": "FL-106 · Cut Flower Farm Harvest & Florist Orders",
+      "description": "Flower growers forecast stems by bed, variety and cutting week. Florists reserve bunches against expected availability. Pickers record marketable stems, and the packing desk allocates shortages explicitly before issuing customer order sheets.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-106-cut-flower-farm-orders-forms",
+      "name": "FL-106 · Cut Flower Farm Harvest & Florist Orders Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-106 · Cut Flower Farm Harvest & Florist Orders's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-106-cut-flower-farm-orders-app",
+        "linkedSoftnAppId": "@packApp:fl-106-cut-flower-farm-orders-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "beds",
+          "displayName": "Beds",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "varieties",
+          "displayName": "Varieties",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "florists",
+          "displayName": "Florists",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "forecasts",
+          "displayName": "Forecasts",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "harvests",
+          "displayName": "Harvests",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "orders",
+          "displayName": "Orders",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "allocations",
+          "displayName": "Allocations",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_beds",
+          "kind": "chart",
+          "name": "Total Beds",
+          "spec": {
+            "formId": "@pack:beds",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_beds",
+          "kind": "chart",
+          "name": "Beds by Status",
+          "spec": {
+            "formId": "@pack:beds",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_varieties",
+          "kind": "chart",
+          "name": "Total Varieties",
+          "spec": {
+            "formId": "@pack:varieties",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_varieties",
+          "kind": "chart",
+          "name": "Varieties by Category",
+          "spec": {
+            "formId": "@pack:varieties",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_florists",
+          "kind": "chart",
+          "name": "Total Florists",
+          "spec": {
+            "formId": "@pack:florists",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_forecasts",
+          "kind": "chart",
+          "name": "Total Forecasts",
+          "spec": {
+            "formId": "@pack:forecasts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Beds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:beds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Beds by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:beds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Varieties",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:varieties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Varieties by Category",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:varieties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Florists",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:florists",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Forecasts",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:forecasts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "beds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "beds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "varieties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "varieties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "florists",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "florists",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "forecasts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "forecasts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "harvests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "harvests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "beds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "beds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "varieties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "varieties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "florists",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "florists",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "forecasts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "forecasts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "harvests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "harvests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

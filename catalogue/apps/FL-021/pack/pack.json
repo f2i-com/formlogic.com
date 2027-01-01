@@ -11,11 +11,11 @@
     "home selections",
     "upgrade budget"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-021-builder-selections.softn",
-  "softnArchiveSha256": "472ff3154da103d88de1754178f011e160fd60a856684bee2afcf7cd6a378290",
+  "softnArchiveSha256": "879ae44124777a7697ad7cb604364ca04cfeddcbb6f3a1d58519e551e36c3eb0",
   "softnPackAppId": "fl-021-builder-selections-app",
   "formsPackAppId": "fl-021-builder-selections-forms",
   "priceCents": 0,

@@ -11,11 +11,11 @@
     "broadcast schedule",
     "radio station"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-190-community-radio-roster.softn",
-  "softnArchiveSha256": "264dec135cee1e9a9dc58d12c2116805df821a64ce67b0844405b8894745ed0b",
+  "softnArchiveSha256": "3a1f8b7d41e720a415e50f71e2e7ab7e923ea818bc5aaf59cb1eee30ea7f122f",
   "softnPackAppId": "fl-190-community-radio-roster-app",
   "formsPackAppId": "fl-190-community-radio-roster-forms",
   "priceCents": 0,

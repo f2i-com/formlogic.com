@@ -1,2102 +1,2102 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-190-community-radio-roster",
-        "name": "FL-190 · Community Radio Programme & Studio Roster (SoftN + Reports)",
-        "description": "Reserve community radio studio time for presenters, repeat broadcasts, and guest interviews. Attach producer programme notes, record single-broadcast presenter substitutions without altering series ownership, publish a contact-free programme grid, and export weekly unfilled broadcast periods. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-190",
-            "FL-190",
-            "broadcast schedule",
-            "radio station",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "studios",
-            "title": "Studios",
-            "icon": "Radio",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"studios\" in FL-190 · Community Radio Programme & Studio Roster.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Studios",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-190-community-radio-roster-app",
-                    "table": "studios",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "studio_code": "studio_code",
-                        "name": "name",
-                        "studio_type": "studio_type",
-                        "capacity": "capacity",
-                        "equipment_summary": "equipment_summary",
-                        "status": "status",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "booking_guide_url": "booking_guide_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-190 · Community Radio Programme & Studio Roster application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Studios",
-                    "description": "Read-only reporting view bound to SQLite table \"studios\" in FL-190 · Community Radio Programme & Studio Roster. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "studio_code",
-                    "type": "short_text",
-                    "label": "Studio Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "studio_type",
-                    "type": "short_text",
-                    "label": "Studio Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity",
-                    "type": "number",
-                    "label": "Capacity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "equipment_summary",
-                    "type": "long_text",
-                    "label": "Equipment Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_guide_url",
-                    "type": "url",
-                    "label": "Booking Guide URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Studios",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:studios",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Studios by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:studios",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Studios",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:studios",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "presenters",
-            "title": "Presenters",
-            "icon": "Radio",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"presenters\" in FL-190 · Community Radio Programme & Studio Roster.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Presenters",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-190-community-radio-roster-app",
-                    "table": "presenters",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "presenter_code": "presenter_code",
-                        "display_name": "display_name",
-                        "bio": "bio",
-                        "role_type": "role_type",
-                        "trained_studio_ids": "trained_studio_ids",
-                        "availability_days": "availability_days",
-                        "email": "email",
-                        "phone": "phone",
-                        "emergency_contact": "emergency_contact",
-                        "owner_user_id": "owner_user_id",
-                        "status": "status",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-190 · Community Radio Programme & Studio Roster application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Presenters",
-                    "description": "Read-only reporting view bound to SQLite table \"presenters\" in FL-190 · Community Radio Programme & Studio Roster. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "presenter_code",
-                    "type": "short_text",
-                    "label": "Presenter Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "display_name",
-                    "type": "short_text",
-                    "label": "Display Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bio",
-                    "type": "short_text",
-                    "label": "Bio",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "role_type",
-                    "type": "short_text",
-                    "label": "Role Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trained_studio_ids",
-                    "type": "short_text",
-                    "label": "Trained Studio Ids",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "availability_days",
-                    "type": "short_text",
-                    "label": "Availability Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact",
-                    "type": "short_text",
-                    "label": "Emergency Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Presenters",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:presenters",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Presenters by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:presenters",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Presenters",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:presenters",
-                                "titleField": "presenter_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "shows",
-            "title": "Shows",
-            "icon": "Radio",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"shows\" in FL-190 · Community Radio Programme & Studio Roster.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Shows",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-190-community-radio-roster-app",
-                    "table": "shows",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "show_code": "show_code",
-                        "title": "title",
-                        "genre": "genre",
-                        "primary_presenter_id": "primary_presenter_id",
-                        "default_studio_id": "default_studio_id",
-                        "broadcast_day": "broadcast_day",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "duration_mins": "duration_mins",
-                        "recurrence": "recurrence",
-                        "repeat_allowed": "repeat_allowed",
-                        "description": "description",
-                        "programme_url": "programme_url",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "producer_name": "producer_name"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-190 · Community Radio Programme & Studio Roster application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Shows",
-                    "description": "Read-only reporting view bound to SQLite table \"shows\" in FL-190 · Community Radio Programme & Studio Roster. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "show_code",
-                    "type": "short_text",
-                    "label": "Show Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "genre",
-                    "type": "short_text",
-                    "label": "Genre",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "primary_presenter_id",
-                    "type": "short_text",
-                    "label": "Primary Presenter",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "default_studio_id",
-                    "type": "short_text",
-                    "label": "Default Studio",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "broadcast_day",
-                    "type": "short_text",
-                    "label": "Broadcast Day",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_mins",
-                    "type": "number",
-                    "label": "Duration Mins",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recurrence",
-                    "type": "short_text",
-                    "label": "Recurrence",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "repeat_allowed",
-                    "type": "number",
-                    "label": "Repeat Allowed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "programme_url",
-                    "type": "url",
-                    "label": "Programme URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "producer_name",
-                    "type": "short_text",
-                    "label": "Producer Name",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Shows",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:shows",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Shows by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:shows",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Shows",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:shows",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "slots",
-            "title": "Slots",
-            "icon": "Radio",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"slots\" in FL-190 · Community Radio Programme & Studio Roster.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Slots",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-190-community-radio-roster-app",
-                    "table": "slots",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "slot_code": "slot_code",
-                        "show_id": "show_id",
-                        "studio_id": "studio_id",
-                        "broadcast_date": "broadcast_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "duration_mins": "duration_mins",
-                        "broadcast_type": "broadcast_type",
-                        "series_owner_presenter_id": "series_owner_presenter_id",
-                        "effective_presenter_id": "effective_presenter_id",
-                        "substitute_presenter_id": "substitute_presenter_id",
-                        "is_substituted": "is_substituted",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "substitute_owner_user_id_snapshot": "substitute_owner_user_id_snapshot",
-                        "programme_notes": "programme_notes",
-                        "presenter_prep_note": "presenter_prep_note",
-                        "status": "status",
-                        "cancel_reason": "cancel_reason",
-                        "cancelled_at": "cancelled_at",
-                        "completed_at": "completed_at",
-                        "internal_notes": "internal_notes",
-                        "runsheet_summary": "runsheet_summary",
-                        "substitution_count": "substitution_count"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-190 · Community Radio Programme & Studio Roster application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Slots",
-                    "description": "Read-only reporting view bound to SQLite table \"slots\" in FL-190 · Community Radio Programme & Studio Roster. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "slot_code",
-                    "type": "short_text",
-                    "label": "Slot Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "show_id",
-                    "type": "linked_record",
-                    "label": "Show",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:shows",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "studio_id",
-                    "type": "linked_record",
-                    "label": "Studio",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:studios",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "broadcast_date",
-                    "type": "date",
-                    "label": "Broadcast Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_mins",
-                    "type": "number",
-                    "label": "Duration Mins",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "broadcast_type",
-                    "type": "short_text",
-                    "label": "Broadcast Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "series_owner_presenter_id",
-                    "type": "short_text",
-                    "label": "Series Owner Presenter",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "effective_presenter_id",
-                    "type": "short_text",
-                    "label": "Effective Presenter",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "substitute_presenter_id",
-                    "type": "short_text",
-                    "label": "Substitute Presenter",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_substituted",
-                    "type": "number",
-                    "label": "Is Substituted",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "substitute_owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Substitute Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "programme_notes",
-                    "type": "long_text",
-                    "label": "Programme Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "presenter_prep_note",
-                    "type": "short_text",
-                    "label": "Presenter Prep Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "runsheet_summary",
-                    "type": "long_text",
-                    "label": "Runsheet Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "substitution_count",
-                    "type": "number",
-                    "label": "Substitution Count",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Slots",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:slots",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Slots by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:slots",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Slots",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:slots",
-                                "titleField": "slot_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "guests",
-            "title": "Guests",
-            "icon": "Radio",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"guests\" in FL-190 · Community Radio Programme & Studio Roster.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Guests",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-190-community-radio-roster-app",
-                    "table": "guests",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "slot_id": "slot_id",
-                        "guest_name": "guest_name",
-                        "organisation": "organisation",
-                        "topic": "topic",
-                        "interview_mode": "interview_mode",
-                        "segment_start_time": "segment_start_time",
-                        "duration_mins": "duration_mins",
-                        "booking_status": "booking_status",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "reference_url": "reference_url",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-190 · Community Radio Programme & Studio Roster application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Guests",
-                    "description": "Read-only reporting view bound to SQLite table \"guests\" in FL-190 · Community Radio Programme & Studio Roster. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "slot_id",
-                    "type": "linked_record",
-                    "label": "Slot",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:slots",
-                        "displayFieldIds": [
-                            "slot_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "guest_name",
-                    "type": "short_text",
-                    "label": "Guest Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "organisation",
-                    "type": "short_text",
-                    "label": "Organisation",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "topic",
-                    "type": "short_text",
-                    "label": "Topic",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "interview_mode",
-                    "type": "short_text",
-                    "label": "Interview Mode",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "segment_start_time",
-                    "type": "time",
-                    "label": "Segment Start Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_mins",
-                    "type": "number",
-                    "label": "Duration Mins",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_status",
-                    "type": "short_text",
-                    "label": "Booking Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_url",
-                    "type": "url",
-                    "label": "Reference URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Guests",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:guests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Guests",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:guests",
-                                "titleField": "guest_name",
-                                "limit": 10,
-                                "subtitleField": "organisation"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "substitutions",
-            "title": "Substitutions",
-            "icon": "Radio",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"substitutions\" in FL-190 · Community Radio Programme & Studio Roster.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Substitutions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-190-community-radio-roster-app",
-                    "table": "substitutions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "substitution_code": "substitution_code",
-                        "slot_id": "slot_id",
-                        "show_id": "show_id",
-                        "series_owner_presenter_id": "series_owner_presenter_id",
-                        "previous_presenter_id": "previous_presenter_id",
-                        "substitute_presenter_id": "substitute_presenter_id",
-                        "reason": "reason",
-                        "handover_notes": "handover_notes",
-                        "status": "status",
-                        "recorded_by": "recorded_by",
-                        "reverted_at": "reverted_at",
-                        "revert_reason": "revert_reason",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-190 · Community Radio Programme & Studio Roster application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Substitutions",
-                    "description": "Read-only reporting view bound to SQLite table \"substitutions\" in FL-190 · Community Radio Programme & Studio Roster. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "substitution_code",
-                    "type": "short_text",
-                    "label": "Substitution Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "slot_id",
-                    "type": "linked_record",
-                    "label": "Slot",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:slots",
-                        "displayFieldIds": [
-                            "slot_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "show_id",
-                    "type": "linked_record",
-                    "label": "Show",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:shows",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "series_owner_presenter_id",
-                    "type": "short_text",
-                    "label": "Series Owner Presenter",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "previous_presenter_id",
-                    "type": "short_text",
-                    "label": "Previous Presenter",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "substitute_presenter_id",
-                    "type": "short_text",
-                    "label": "Substitute Presenter",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_notes",
-                    "type": "long_text",
-                    "label": "Handover Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reverted_at",
-                    "type": "short_text",
-                    "label": "Reverted At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "revert_reason",
-                    "type": "long_text",
-                    "label": "Revert Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Substitutions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:substitutions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Substitutions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:substitutions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Substitutions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:substitutions",
-                                "titleField": "substitution_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "sponsorships",
-            "title": "Sponsorships",
-            "icon": "Radio",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sponsorships\" in FL-190 · Community Radio Programme & Studio Roster.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sponsorships",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-190-community-radio-roster-app",
-                    "table": "sponsorships",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "sponsorship_code": "sponsorship_code",
-                        "entry_type": "entry_type",
-                        "sponsor_or_vendor": "sponsor_or_vendor",
-                        "show_id": "show_id",
-                        "studio_id": "studio_id",
-                        "amount_cents": "amount_cents",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "recorded_date": "recorded_date",
-                        "due_date": "due_date",
-                        "paid_date": "paid_date",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-190 · Community Radio Programme & Studio Roster application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sponsorships",
-                    "description": "Read-only reporting view bound to SQLite table \"sponsorships\" in FL-190 · Community Radio Programme & Studio Roster. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sponsorship_code",
-                    "type": "short_text",
-                    "label": "Sponsorship Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_type",
-                    "type": "short_text",
-                    "label": "Entry Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sponsor_or_vendor",
-                    "type": "short_text",
-                    "label": "Sponsor Or Vendor",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "show_id",
-                    "type": "linked_record",
-                    "label": "Show",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:shows",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "studio_id",
-                    "type": "linked_record",
-                    "label": "Studio",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:studios",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_date",
-                    "type": "date",
-                    "label": "Recorded Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sponsorships",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sponsorships",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sponsorships by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sponsorships",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sponsorships",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sponsorships",
-                                "titleField": "sponsorship_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-190-community-radio-roster-app",
-            "name": "FL-190 · Community Radio Programme & Studio Roster",
-            "description": "Reserve community radio studio time for presenters, repeat broadcasts, and guest interviews. Attach producer programme notes, record single-broadcast presenter substitutions without altering series ownership, publish a contact-free programme grid, and export weekly unfilled broadcast periods.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-190-community-radio-roster-forms",
-            "name": "FL-190 · Community Radio Programme & Studio Roster Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-190 · Community Radio Programme & Studio Roster's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-190-community-radio-roster-app",
-                "linkedSoftnAppId": "@packApp:fl-190-community-radio-roster-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "studios",
-                    "displayName": "Studios",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "presenters",
-                    "displayName": "Presenters",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "shows",
-                    "displayName": "Shows",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "slots",
-                    "displayName": "Slots",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "guests",
-                    "displayName": "Guests",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "substitutions",
-                    "displayName": "Substitutions",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "sponsorships",
-                    "displayName": "Sponsorships",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_studios",
-                    "kind": "chart",
-                    "name": "Total Studios",
-                    "spec": {
-                        "formId": "@pack:studios",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_studios",
-                    "kind": "chart",
-                    "name": "Studios by Status",
-                    "spec": {
-                        "formId": "@pack:studios",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_presenters",
-                    "kind": "chart",
-                    "name": "Total Presenters",
-                    "spec": {
-                        "formId": "@pack:presenters",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_presenters",
-                    "kind": "chart",
-                    "name": "Presenters by Status",
-                    "spec": {
-                        "formId": "@pack:presenters",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_shows",
-                    "kind": "chart",
-                    "name": "Total Shows",
-                    "spec": {
-                        "formId": "@pack:shows",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_slots",
-                    "kind": "chart",
-                    "name": "Total Slots",
-                    "spec": {
-                        "formId": "@pack:slots",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Studios",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:studios",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Studios by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:studios",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Presenters",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:presenters",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Presenters by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:presenters",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Shows",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:shows",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Slots",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:slots",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "studios",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "studios",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "presenters",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "presenters",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "shows",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "shows",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "slots",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "slots",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "substitutions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "substitutions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sponsorships",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sponsorships",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "studios",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "studios",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "presenters",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "presenters",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "shows",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "shows",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "slots",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "slots",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "substitutions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "substitutions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sponsorships",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sponsorships",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-190-community-radio-roster",
+    "name": "FL-190 · Community Radio Programme & Studio Roster (SoftN + Reports)",
+    "description": "Reserve community radio studio time for presenters, repeat broadcasts, and guest interviews. Attach producer programme notes, record single-broadcast presenter substitutions without altering series ownership, publish a contact-free programme grid, and export weekly unfilled broadcast periods. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-190",
+      "FL-190",
+      "broadcast schedule",
+      "radio station",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "studios",
+      "title": "Studios",
+      "icon": "Radio",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"studios\" in FL-190 · Community Radio Programme & Studio Roster.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Studios",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-190-community-radio-roster-app",
+          "table": "studios",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "studio_code": "studio_code",
+            "name": "name",
+            "studio_type": "studio_type",
+            "capacity": "capacity",
+            "equipment_summary": "equipment_summary",
+            "status": "status",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "booking_guide_url": "booking_guide_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-190 · Community Radio Programme & Studio Roster application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Studios",
+          "description": "Read-only reporting view bound to SQLite table \"studios\" in FL-190 · Community Radio Programme & Studio Roster. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "studio_code",
+          "type": "short_text",
+          "label": "Studio Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "studio_type",
+          "type": "short_text",
+          "label": "Studio Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity",
+          "type": "number",
+          "label": "Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "equipment_summary",
+          "type": "long_text",
+          "label": "Equipment Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_guide_url",
+          "type": "url",
+          "label": "Booking Guide URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Studios",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:studios",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Studios by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:studios",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Studios",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:studios",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "presenters",
+      "title": "Presenters",
+      "icon": "Radio",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"presenters\" in FL-190 · Community Radio Programme & Studio Roster.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Presenters",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-190-community-radio-roster-app",
+          "table": "presenters",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "presenter_code": "presenter_code",
+            "display_name": "display_name",
+            "bio": "bio",
+            "role_type": "role_type",
+            "trained_studio_ids": "trained_studio_ids",
+            "availability_days": "availability_days",
+            "email": "email",
+            "phone": "phone",
+            "emergency_contact": "emergency_contact",
+            "owner_user_id": "owner_user_id",
+            "status": "status",
+            "notes": "notes",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-190 · Community Radio Programme & Studio Roster application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Presenters",
+          "description": "Read-only reporting view bound to SQLite table \"presenters\" in FL-190 · Community Radio Programme & Studio Roster. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "presenter_code",
+          "type": "short_text",
+          "label": "Presenter Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "display_name",
+          "type": "short_text",
+          "label": "Display Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bio",
+          "type": "short_text",
+          "label": "Bio",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "role_type",
+          "type": "short_text",
+          "label": "Role Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trained_studio_ids",
+          "type": "short_text",
+          "label": "Trained Studio Ids",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "availability_days",
+          "type": "short_text",
+          "label": "Availability Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact",
+          "type": "short_text",
+          "label": "Emergency Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Presenters",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:presenters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Presenters by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:presenters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Presenters",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:presenters",
+                "titleField": "presenter_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "shows",
+      "title": "Shows",
+      "icon": "Radio",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"shows\" in FL-190 · Community Radio Programme & Studio Roster.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Shows",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-190-community-radio-roster-app",
+          "table": "shows",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "show_code": "show_code",
+            "title": "title",
+            "genre": "genre",
+            "primary_presenter_id": "primary_presenter_id",
+            "default_studio_id": "default_studio_id",
+            "broadcast_day": "broadcast_day",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "duration_mins": "duration_mins",
+            "recurrence": "recurrence",
+            "repeat_allowed": "repeat_allowed",
+            "description": "description",
+            "programme_url": "programme_url",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "producer_name": "producer_name"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-190 · Community Radio Programme & Studio Roster application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Shows",
+          "description": "Read-only reporting view bound to SQLite table \"shows\" in FL-190 · Community Radio Programme & Studio Roster. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "show_code",
+          "type": "short_text",
+          "label": "Show Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "genre",
+          "type": "short_text",
+          "label": "Genre",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "primary_presenter_id",
+          "type": "short_text",
+          "label": "Primary Presenter",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "default_studio_id",
+          "type": "short_text",
+          "label": "Default Studio",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "broadcast_day",
+          "type": "short_text",
+          "label": "Broadcast Day",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duration_mins",
+          "type": "number",
+          "label": "Duration Mins",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recurrence",
+          "type": "short_text",
+          "label": "Recurrence",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "repeat_allowed",
+          "type": "number",
+          "label": "Repeat Allowed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "programme_url",
+          "type": "url",
+          "label": "Programme URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "producer_name",
+          "type": "short_text",
+          "label": "Producer Name",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Shows",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:shows",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Shows by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:shows",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Shows",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:shows",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "slots",
+      "title": "Slots",
+      "icon": "Radio",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"slots\" in FL-190 · Community Radio Programme & Studio Roster.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Slots",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-190-community-radio-roster-app",
+          "table": "slots",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "slot_code": "slot_code",
+            "show_id": "show_id",
+            "studio_id": "studio_id",
+            "broadcast_date": "broadcast_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "duration_mins": "duration_mins",
+            "broadcast_type": "broadcast_type",
+            "series_owner_presenter_id": "series_owner_presenter_id",
+            "effective_presenter_id": "effective_presenter_id",
+            "substitute_presenter_id": "substitute_presenter_id",
+            "is_substituted": "is_substituted",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "substitute_owner_user_id_snapshot": "substitute_owner_user_id_snapshot",
+            "programme_notes": "programme_notes",
+            "presenter_prep_note": "presenter_prep_note",
+            "status": "status",
+            "cancel_reason": "cancel_reason",
+            "cancelled_at": "cancelled_at",
+            "completed_at": "completed_at",
+            "internal_notes": "internal_notes",
+            "runsheet_summary": "runsheet_summary",
+            "substitution_count": "substitution_count"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-190 · Community Radio Programme & Studio Roster application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Slots",
+          "description": "Read-only reporting view bound to SQLite table \"slots\" in FL-190 · Community Radio Programme & Studio Roster. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "slot_code",
+          "type": "short_text",
+          "label": "Slot Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "show_id",
+          "type": "linked_record",
+          "label": "Show",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:shows",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "studio_id",
+          "type": "linked_record",
+          "label": "Studio",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:studios",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "broadcast_date",
+          "type": "date",
+          "label": "Broadcast Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duration_mins",
+          "type": "number",
+          "label": "Duration Mins",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "broadcast_type",
+          "type": "short_text",
+          "label": "Broadcast Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "series_owner_presenter_id",
+          "type": "short_text",
+          "label": "Series Owner Presenter",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "effective_presenter_id",
+          "type": "short_text",
+          "label": "Effective Presenter",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "substitute_presenter_id",
+          "type": "short_text",
+          "label": "Substitute Presenter",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_substituted",
+          "type": "number",
+          "label": "Is Substituted",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "substitute_owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Substitute Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "programme_notes",
+          "type": "long_text",
+          "label": "Programme Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "presenter_prep_note",
+          "type": "short_text",
+          "label": "Presenter Prep Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "runsheet_summary",
+          "type": "long_text",
+          "label": "Runsheet Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "substitution_count",
+          "type": "number",
+          "label": "Substitution Count",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Slots",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:slots",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Slots by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:slots",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Slots",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:slots",
+                "titleField": "slot_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "guests",
+      "title": "Guests",
+      "icon": "Radio",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"guests\" in FL-190 · Community Radio Programme & Studio Roster.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Guests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-190-community-radio-roster-app",
+          "table": "guests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "slot_id": "slot_id",
+            "guest_name": "guest_name",
+            "organisation": "organisation",
+            "topic": "topic",
+            "interview_mode": "interview_mode",
+            "segment_start_time": "segment_start_time",
+            "duration_mins": "duration_mins",
+            "booking_status": "booking_status",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "reference_url": "reference_url",
+            "notes": "notes",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-190 · Community Radio Programme & Studio Roster application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Guests",
+          "description": "Read-only reporting view bound to SQLite table \"guests\" in FL-190 · Community Radio Programme & Studio Roster. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "slot_id",
+          "type": "linked_record",
+          "label": "Slot",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:slots",
+            "displayFieldIds": [
+              "slot_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "guest_name",
+          "type": "short_text",
+          "label": "Guest Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "organisation",
+          "type": "short_text",
+          "label": "Organisation",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "topic",
+          "type": "short_text",
+          "label": "Topic",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "interview_mode",
+          "type": "short_text",
+          "label": "Interview Mode",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "segment_start_time",
+          "type": "time",
+          "label": "Segment Start Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duration_mins",
+          "type": "number",
+          "label": "Duration Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_status",
+          "type": "short_text",
+          "label": "Booking Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_url",
+          "type": "url",
+          "label": "Reference URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Guests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:guests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Guests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:guests",
+                "titleField": "guest_name",
+                "limit": 10,
+                "subtitleField": "organisation"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "substitutions",
+      "title": "Substitutions",
+      "icon": "Radio",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"substitutions\" in FL-190 · Community Radio Programme & Studio Roster.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Substitutions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-190-community-radio-roster-app",
+          "table": "substitutions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "substitution_code": "substitution_code",
+            "slot_id": "slot_id",
+            "show_id": "show_id",
+            "series_owner_presenter_id": "series_owner_presenter_id",
+            "previous_presenter_id": "previous_presenter_id",
+            "substitute_presenter_id": "substitute_presenter_id",
+            "reason": "reason",
+            "handover_notes": "handover_notes",
+            "status": "status",
+            "recorded_by": "recorded_by",
+            "reverted_at": "reverted_at",
+            "revert_reason": "revert_reason",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-190 · Community Radio Programme & Studio Roster application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Substitutions",
+          "description": "Read-only reporting view bound to SQLite table \"substitutions\" in FL-190 · Community Radio Programme & Studio Roster. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "substitution_code",
+          "type": "short_text",
+          "label": "Substitution Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "slot_id",
+          "type": "linked_record",
+          "label": "Slot",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:slots",
+            "displayFieldIds": [
+              "slot_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "show_id",
+          "type": "linked_record",
+          "label": "Show",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:shows",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "series_owner_presenter_id",
+          "type": "short_text",
+          "label": "Series Owner Presenter",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "previous_presenter_id",
+          "type": "short_text",
+          "label": "Previous Presenter",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "substitute_presenter_id",
+          "type": "short_text",
+          "label": "Substitute Presenter",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "handover_notes",
+          "type": "long_text",
+          "label": "Handover Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reverted_at",
+          "type": "short_text",
+          "label": "Reverted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revert_reason",
+          "type": "long_text",
+          "label": "Revert Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Substitutions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:substitutions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Substitutions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:substitutions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Substitutions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:substitutions",
+                "titleField": "substitution_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sponsorships",
+      "title": "Sponsorships",
+      "icon": "Radio",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sponsorships\" in FL-190 · Community Radio Programme & Studio Roster.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sponsorships",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-190-community-radio-roster-app",
+          "table": "sponsorships",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "sponsorship_code": "sponsorship_code",
+            "entry_type": "entry_type",
+            "sponsor_or_vendor": "sponsor_or_vendor",
+            "show_id": "show_id",
+            "studio_id": "studio_id",
+            "amount_cents": "amount_cents",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "recorded_date": "recorded_date",
+            "due_date": "due_date",
+            "paid_date": "paid_date",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-190 · Community Radio Programme & Studio Roster application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sponsorships",
+          "description": "Read-only reporting view bound to SQLite table \"sponsorships\" in FL-190 · Community Radio Programme & Studio Roster. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sponsorship_code",
+          "type": "short_text",
+          "label": "Sponsorship Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "entry_type",
+          "type": "short_text",
+          "label": "Entry Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sponsor_or_vendor",
+          "type": "short_text",
+          "label": "Sponsor Or Vendor",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "show_id",
+          "type": "linked_record",
+          "label": "Show",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:shows",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "studio_id",
+          "type": "linked_record",
+          "label": "Studio",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:studios",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_date",
+          "type": "date",
+          "label": "Recorded Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sponsorships",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sponsorships",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sponsorships by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sponsorships",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sponsorships",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sponsorships",
+                "titleField": "sponsorship_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-190-community-radio-roster-app",
+      "name": "FL-190 · Community Radio Programme & Studio Roster",
+      "description": "Reserve community radio studio time for presenters, repeat broadcasts, and guest interviews. Attach producer programme notes, record single-broadcast presenter substitutions without altering series ownership, publish a contact-free programme grid, and export weekly unfilled broadcast periods.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-190-community-radio-roster-forms",
+      "name": "FL-190 · Community Radio Programme & Studio Roster Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-190 · Community Radio Programme & Studio Roster's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-190-community-radio-roster-app",
+        "linkedSoftnAppId": "@packApp:fl-190-community-radio-roster-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "studios",
+          "displayName": "Studios",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "presenters",
+          "displayName": "Presenters",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "shows",
+          "displayName": "Shows",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "slots",
+          "displayName": "Slots",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "guests",
+          "displayName": "Guests",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "substitutions",
+          "displayName": "Substitutions",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sponsorships",
+          "displayName": "Sponsorships",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_studios",
+          "kind": "chart",
+          "name": "Total Studios",
+          "spec": {
+            "formId": "@pack:studios",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_studios",
+          "kind": "chart",
+          "name": "Studios by Status",
+          "spec": {
+            "formId": "@pack:studios",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_presenters",
+          "kind": "chart",
+          "name": "Total Presenters",
+          "spec": {
+            "formId": "@pack:presenters",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_presenters",
+          "kind": "chart",
+          "name": "Presenters by Status",
+          "spec": {
+            "formId": "@pack:presenters",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_shows",
+          "kind": "chart",
+          "name": "Total Shows",
+          "spec": {
+            "formId": "@pack:shows",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_slots",
+          "kind": "chart",
+          "name": "Total Slots",
+          "spec": {
+            "formId": "@pack:slots",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Studios",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:studios",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Studios by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:studios",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Presenters",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:presenters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Presenters by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:presenters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Shows",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:shows",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Slots",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:slots",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "studios",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "studios",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "presenters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "presenters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "shows",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "shows",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "slots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "slots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "substitutions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "substitutions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sponsorships",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sponsorships",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "studios",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "studios",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "presenters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "presenters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "shows",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "shows",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "slots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "slots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "substitutions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "substitutions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sponsorships",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sponsorships",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
