@@ -2,6 +2,8 @@
 
 These checks launch the actual marketplace sandbox and run one core scenario in each of the 281 apps. They operate on fresh local sample records. They never dial a phone or exercise a real payment, Mail, SMS or calendar provider.
 
+The scenarios press the buttons of the app versions from before the redesign of January 2027. They do not fit the 252 redesigned apps (the ones listed in `formlogic/backend/resources/catalogue-designs.json`). Run them against the older versions, or against the 29 apps that come with FormLogic.
+
 ## Preparation
 
 Install the normal backend and UI dependencies and the Chromium browser for the UI's Playwright version. Use the release UI built with `VITE_API_URL=/api`, the prepared native runtime and a local installation of MySQL 8.4. Use the exact matching trusted application sources. The runner executes their `tests/browser-flow.mjs` code in Node.
