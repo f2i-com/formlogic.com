@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-120-industrial-shutdown-kitting.softn",
-  "softnArchiveSha256": "69d343be12d28f4542667f6be88a65febe8e586acd503bf1263cf1a129bd459f",
+  "softnArchiveSha256": "b688048e40568ac0e54bd21e511f125096a4465988bf3123018980c27e12a449",
   "softnPackAppId": "fl-120-industrial-shutdown-kitting-app",
   "formsPackAppId": "fl-120-industrial-shutdown-kitting-forms",
   "priceCents": 0,

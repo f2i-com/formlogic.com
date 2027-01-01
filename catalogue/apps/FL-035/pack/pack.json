@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-035-freight-consolidation.softn",
-  "softnArchiveSha256": "f73368d6f9539e5f7c0ebfed77d88dac045ca4e82a1f31a4b27cb23bd1bf0ea0",
+  "softnArchiveSha256": "02c2da5b891482249170240ae97b44dbd4fe000f9112c4edc162ac23116f20b8",
   "softnPackAppId": "fl-035-freight-consolidation-app",
   "formsPackAppId": "fl-035-freight-consolidation-forms",
   "priceCents": 0,

@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-095-supplier-sample-spec-approval.softn",
-  "softnArchiveSha256": "ae2b5660a5c3699f417a2321c04a1554ac5ae27234977cfd7724b90406f44aa7",
+  "softnArchiveSha256": "aae130a681a5777a9f665ea486ebd07784486e5b8e2b5c0be10a64e8e4f56047",
   "softnPackAppId": "fl-095-supplier-sample-spec-approval-app",
   "formsPackAppId": "fl-095-supplier-sample-spec-approval-forms",
   "priceCents": 0,

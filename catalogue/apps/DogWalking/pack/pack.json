@@ -17,7 +17,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "dog-walking.softn",
-  "softnArchiveSha256": "359d19baf61a7d0fa1943701afb02f0ae516cfac46bbd4f7d48784b4ffd5d06a",
+  "softnArchiveSha256": "b06356e710f47a98a32949fde5f8a4c788c770835adf72ca077ce25976ab339c",
   "softnPackAppId": "dog-walking-app",
   "formsPackAppId": "dog-walking-forms",
   "priceCents": 0,

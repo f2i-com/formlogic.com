@@ -17,7 +17,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-201-printing-signage-proofs.softn",
-  "softnArchiveSha256": "0ba811b6f9f2084cf494a9748b81d11305c7660af1111fb2e6d33bf04b21850e",
+  "softnArchiveSha256": "d452f42b7690fe9cd137c0126ad0d8f8a4481635ec14c5257676c65fe2db58fc",
   "softnPackAppId": "fl-201-printing-signage-proofs-app",
   "formsPackAppId": "fl-201-printing-signage-proofs-forms",
   "priceCents": 0,

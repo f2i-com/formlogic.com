@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-080-reusable-cup-deposit.softn",
-  "softnArchiveSha256": "8173224b10ae2f53695678a4e669b32313c91f1e593ebf3845c1b2dc7f25cc06",
+  "softnArchiveSha256": "617218b3b2a523d89d83db86f91a3278eed58daa09281120db195f77c7205bcd",
   "softnPackAppId": "fl-080-reusable-cup-deposit-app",
   "formsPackAppId": "fl-080-reusable-cup-deposit-forms",
   "priceCents": 0,

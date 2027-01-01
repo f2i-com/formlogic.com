@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-030-progress-claims-retention.softn",
-  "softnArchiveSha256": "50b132f17cb473a6a3fe5a1f9285077e0d734b4ddf9e5d50ce2ad70e9a8d4ad5",
+  "softnArchiveSha256": "e1ff879b4094495a3fedcc112ba3cd6c3f8d6907e2814e7daebdd3c5dd7b9d69",
   "softnPackAppId": "fl-030-progress-claims-retention-app",
   "formsPackAppId": "fl-030-progress-claims-retention-forms",
   "priceCents": 0,

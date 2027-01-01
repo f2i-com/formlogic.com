@@ -19,7 +19,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-130-appliance-reuse-donation.softn",
-  "softnArchiveSha256": "7cece01f362b45baa5c9acd29cd734a32d4d456f1251c039c7f0e6aa40833439",
+  "softnArchiveSha256": "47bbda6d8b926953720df87573dc620e3bc01a37d1f8c95e04d88fd11cf87f6d",
   "softnPackAppId": "fl-130-appliance-reuse-donation-app",
   "formsPackAppId": "fl-130-appliance-reuse-donation-forms",
   "priceCents": 0,

@@ -17,7 +17,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-245-appointment-cancellation-waitlist.softn",
-  "softnArchiveSha256": "817ce1395e5b8a5cdb2d6d1532f703fb819674e3bb60dd7212838e8620e0bd23",
+  "softnArchiveSha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
   "softnPackAppId": "fl-245-appointment-cancellation-waitlist-app",
   "formsPackAppId": "fl-245-appointment-cancellation-waitlist-forms",
   "priceCents": 0,

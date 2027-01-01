@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-114-drill-core-sample-register.softn",
-  "softnArchiveSha256": "887e789177f4b884cc5688fb7b8b3f8202f0ffb27b92ef9ba1608b0681be427a",
+  "softnArchiveSha256": "5a7f5b18b3a2fa5e2044115bcfd4d2cdf3a07e19cc66cdbc6924bf424056f544",
   "softnPackAppId": "fl-114-drill-core-sample-register-app",
   "formsPackAppId": "fl-114-drill-core-sample-register-forms",
   "priceCents": 0,

@@ -20,7 +20,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-236-employee-departure-returns.softn",
-  "softnArchiveSha256": "8dda6a416e93726af81e75c8531f457ab5baf8c10bbdd8ae27dcd22223f9f217",
+  "softnArchiveSha256": "d36e3943f6edbd9da844e225b4cffa48c8f47a3f4fb64087afe9795c99b3c096",
   "softnPackAppId": "fl-236-employee-departure-returns-app",
   "formsPackAppId": "fl-236-employee-departure-returns-forms",
   "priceCents": 0,

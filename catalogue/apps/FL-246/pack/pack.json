@@ -19,7 +19,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-246-service-contract-renewals.softn",
-  "softnArchiveSha256": "38647973259780468eccf09bca8cdf50ee67c42da3e7819b23f937b3aba0039c",
+  "softnArchiveSha256": "4bd844d34150adce0473b29d4e8f7f807aec0ebc2bf64ea9bebdd9474e49bfa1",
   "softnPackAppId": "fl-246-service-contract-renewals-app",
   "formsPackAppId": "fl-246-service-contract-renewals-forms",
   "priceCents": 0,

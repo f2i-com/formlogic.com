@@ -17,7 +17,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-143-dental-lab-case-tracking.softn",
-  "softnArchiveSha256": "9cceeae0edd54075d861365c3c2e90cca417429cb7592524fe1b64f232d4cc5d",
+  "softnArchiveSha256": "c0180de186f5b735aebaad727838d19cfaf0cf492f99e0e2db9df4981588dbde",
   "softnPackAppId": "fl-143-dental-lab-case-tracking-app",
   "formsPackAppId": "fl-143-dental-lab-case-tracking-forms",
   "priceCents": 0,

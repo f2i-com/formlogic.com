@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-128-commercial-utility-meters.softn",
-  "softnArchiveSha256": "36529dc893c452ae38b7ff3f74b2d4316181162ef4d441a6bd7068a363f95aaf",
+  "softnArchiveSha256": "be3dc6521e237bfacf87d77fb81227c03a0b8455c8ff3ca61b894a9601ccb1c6",
   "softnPackAppId": "fl-128-commercial-utility-meters-app",
   "formsPackAppId": "fl-128-commercial-utility-meters-forms",
   "priceCents": 0,

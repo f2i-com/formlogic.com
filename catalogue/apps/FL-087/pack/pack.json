@@ -18,7 +18,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-087-bookshop-special-orders.softn",
-  "softnArchiveSha256": "2d83c829ba2d79d6ed25478e784a45737ed6b378cd8bb8455b10445b54d12956",
+  "softnArchiveSha256": "cc99b7338e2ff1fe6a0bb2364a047ff4ab360e4c5870ef3816d64668faf64f5c",
   "softnPackAppId": "fl-087-bookshop-special-orders-app",
   "formsPackAppId": "fl-087-bookshop-special-orders-forms",
   "priceCents": 0,

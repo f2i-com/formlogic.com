@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-126-tree-inventory-arborist.softn",
-  "softnArchiveSha256": "90e56855cbe615d51b04ece59fd7bbef0014b0f0e8b25a09c15e9659cf487b60",
+  "softnArchiveSha256": "560f98eb31b7f40c26ced0dda6c112fdeed5daee1dce31a7529a70ad9de7a591",
   "softnPackAppId": "fl-126-tree-inventory-arborist-app",
   "formsPackAppId": "fl-126-tree-inventory-arborist-forms",
   "priceCents": 0,

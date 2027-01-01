@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-040-freight-damage-claims.softn",
-  "softnArchiveSha256": "4122b446c8fe7890a485e973c76af3871255c67a9e88a0e1b7cb2f59ab2b000a",
+  "softnArchiveSha256": "f93bcc62616e617352eee05485018685e29085c8f5bfc5deffd142e12ae22db1",
   "softnPackAppId": "fl-040-freight-damage-claims-app",
   "formsPackAppId": "fl-040-freight-damage-claims-forms",
   "priceCents": 0,

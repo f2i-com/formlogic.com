@@ -19,7 +19,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-227-brokerage-enquiry-access.softn",
-  "softnArchiveSha256": "9dffb4795b97379208ea739e06c7a784cf22b71a31e4da33c3283595345473bf",
+  "softnArchiveSha256": "c49a9e1e9b8e89b84f1a80c5e9646f8e728c3fd766e0fc79578377626d47d6bf",
   "softnPackAppId": "fl-227-brokerage-enquiry-access-app",
   "formsPackAppId": "fl-227-brokerage-enquiry-access-forms",
   "priceCents": 0,

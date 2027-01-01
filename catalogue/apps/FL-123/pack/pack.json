@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-123-reusable-building-salvage.softn",
-  "softnArchiveSha256": "b333011532456f64a1444676415d6876735176041751ed475bbc65b0c6af02fe",
+  "softnArchiveSha256": "3dcaae495bb5d82d9053dad6a869116a33b8f21a9e751aa0373f77a027789520",
   "softnPackAppId": "fl-123-reusable-building-salvage-app",
   "formsPackAppId": "fl-123-reusable-building-salvage-forms",
   "priceCents": 0,

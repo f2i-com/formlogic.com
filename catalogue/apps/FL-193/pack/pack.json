@@ -17,7 +17,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-193-live-music-bookings.softn",
-  "softnArchiveSha256": "c33808afde18c39ce8ac3be3afee286cd7dabe81f6ea26c0f107063f684ad8c9",
+  "softnArchiveSha256": "493e4caa6137d858751b0b832cbac963dc24472c0848035c92207dcfde677446",
   "softnPackAppId": "fl-193-live-music-bookings-app",
   "formsPackAppId": "fl-193-live-music-bookings-forms",
   "priceCents": 0,

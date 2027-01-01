@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-151-barber-walk-in-queue.softn",
-  "softnArchiveSha256": "fa8b0fee803a70b4b277049e010767c2078bb9199c730f5193f90aa6dbb3d312",
+  "softnArchiveSha256": "5aadbfbe59014ea27843d94da77460e69a7d78e0410aaa01a27822810c2e8f49",
   "softnPackAppId": "fl-151-barber-walk-in-queue-app",
   "formsPackAppId": "fl-151-barber-walk-in-queue-forms",
   "priceCents": 0,

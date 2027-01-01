@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-062-hostel-bed-allocation.softn",
-  "softnArchiveSha256": "956ee336e7f343fba7aa750a88575d95557bc6bf4b40fe3dea69903e44ff23fe",
+  "softnArchiveSha256": "64d95e471104ec2e2ec62fc53c294c78489bab8cbcd32ee447c2094bdb454dfd",
   "softnPackAppId": "fl-062-hostel-bed-allocation-app",
   "formsPackAppId": "fl-062-hostel-bed-allocation-forms",
   "priceCents": 0,

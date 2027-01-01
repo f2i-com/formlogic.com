@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-077-csa-box-orders.softn",
-  "softnArchiveSha256": "70d967e7fcf3bdbc104bbae1e3a601169d62bc5503d2be44b1d52526deebdeb3",
+  "softnArchiveSha256": "02705a30a2ae8728085897913e36efdcd8b8efed32c9a8122b516144342def2e",
   "softnPackAppId": "fl-077-csa-box-orders-app",
   "formsPackAppId": "fl-077-csa-box-orders-forms",
   "priceCents": 0,

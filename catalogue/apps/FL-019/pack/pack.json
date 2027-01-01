@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-019-solar-panel-cleaning.softn",
-  "softnArchiveSha256": "83877462775c8f4ecc2c3c216f72aa84e203fad509f4989ce52693b40a8aea30",
+  "softnArchiveSha256": "fece9c8d647689d82ec7b13a3314b6b5e0cdc1e95bdd2eff5db5b549c5c16109",
   "softnPackAppId": "fl-019-solar-panel-cleaning-app",
   "formsPackAppId": "fl-019-solar-panel-cleaning-forms",
   "priceCents": 0,

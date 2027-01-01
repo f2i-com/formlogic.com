@@ -18,7 +18,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-221-bookkeeping-client-docs.softn",
-  "softnArchiveSha256": "f09d93e7668fca040c23355b10b3d770c5f8c5fc710aa2ad532eebfc42135a08",
+  "softnArchiveSha256": "8263ce381b56990e92c3c2e5d530e8f989c909f070fcbed9a7cb894d8d68147a",
   "softnPackAppId": "fl-221-bookkeeping-client-docs-app",
   "formsPackAppId": "fl-221-bookkeeping-client-docs-forms",
   "priceCents": 0,

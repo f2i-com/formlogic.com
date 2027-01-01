@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-033-courier-dispatch-pod.softn",
-  "softnArchiveSha256": "85bff4f45192881f95d55faf091f273f359bcf539473c36dd722a4f2df2a51f0",
+  "softnArchiveSha256": "a8e99c95a81c06d1b3290b0bc37d968ba5cfacf53c57fa0a1673f0bf96f2654f",
   "softnPackAppId": "fl-033-courier-dispatch-pod-app",
   "formsPackAppId": "fl-033-courier-dispatch-pod-forms",
   "priceCents": 0,

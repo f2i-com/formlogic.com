@@ -18,7 +18,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-240-employee-leave-planning.softn",
-  "softnArchiveSha256": "c14bce39e53bf31a3508664a392f45e899802f44a480060cec3db6c4e2318f84",
+  "softnArchiveSha256": "eb67057194ac95810aea76534f5acae80887bcbe99219cc582a13cb8199db911",
   "softnPackAppId": "fl-240-employee-leave-planning-app",
   "formsPackAppId": "fl-240-employee-leave-planning-forms",
   "priceCents": 0,

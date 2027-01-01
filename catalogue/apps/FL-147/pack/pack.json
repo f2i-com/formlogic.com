@@ -17,7 +17,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-147-optical-frame-orders.softn",
-  "softnArchiveSha256": "858d44e1e020187834c9c3fc436bae50946ec55096a597abc55985013c57e821",
+  "softnArchiveSha256": "033c91160c07b6a6ff19c671fea52498bf30213a15ccdd6726463ada2110273e",
   "softnPackAppId": "fl-147-optical-frame-orders-app",
   "formsPackAppId": "fl-147-optical-frame-orders-forms",
   "priceCents": 0,

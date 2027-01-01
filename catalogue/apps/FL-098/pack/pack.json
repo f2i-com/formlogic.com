@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-098-warehouse-picking-replenishment.softn",
-  "softnArchiveSha256": "007882aeedd56152253934cc2bbaf376002d2590ae07b6b1ada2be456a6a594b",
+  "softnArchiveSha256": "427702f817d7ff431a1633ebcee4a28dbe6f258c514b661d8cef0c5fa463abf5",
   "softnPackAppId": "fl-098-warehouse-picking-replenishment-app",
   "formsPackAppId": "fl-098-warehouse-picking-replenishment-forms",
   "priceCents": 0,

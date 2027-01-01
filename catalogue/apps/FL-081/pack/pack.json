@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-081-clothing-alterations-orders.softn",
-  "softnArchiveSha256": "7000e01b8ac6fb8321dd7848c57d754eae478a6bdaae7564a2bb9658be1d4d43",
+  "softnArchiveSha256": "b64c50c6e8e0d9dc62d8b997f753408b1d5529d0aed4090ea2aced6e5ae6f4a8",
   "softnPackAppId": "fl-081-clothing-alterations-orders-app",
   "formsPackAppId": "fl-081-clothing-alterations-orders-forms",
   "priceCents": 0,
