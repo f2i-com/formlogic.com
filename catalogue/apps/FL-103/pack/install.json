@@ -4,7 +4,7 @@
     "id": "fl-103-livestock-agistment-billing",
     "name": "FL-103 · Livestock Agistment & Paddock Billing (SoftN + Reports)",
     "description": "Australian pastoral agistment and grazing lease management workspace tracking livestock owners, herds/mobs, paddocks, arrival/transfer/head-count/departure movements, seasonal rate schedules, head-day agistment statements guaranteeing transfer days are never billed twice, printable statement & movement proof sheets, and manual agistment payment ledgers. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-103",

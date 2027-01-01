@@ -11,11 +11,11 @@
     "grazing lease",
     "pasture rental"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-103-livestock-agistment-billing.softn",
-  "softnArchiveSha256": "b17599ffe9b088706e7d14ac21209085cd4b635a7cd6bbbbd290fa713a0a83ca",
+  "softnArchiveSha256": "019e4e37a126c598bdf5b04cd720e5c264452f91588e8be46e9f9481c04de250",
   "softnPackAppId": "fl-103-livestock-agistment-billing-app",
   "formsPackAppId": "fl-103-livestock-agistment-billing-forms",
   "priceCents": 0,

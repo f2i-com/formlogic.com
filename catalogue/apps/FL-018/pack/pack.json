@@ -11,11 +11,11 @@
     "decorator",
     "paint takeoff"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-018-house-painting-estimates.softn",
-  "softnArchiveSha256": "f00e76891b42781d5f5977ab40357a29c02255871ca068bba1240491c98991b1",
+  "softnArchiveSha256": "e57dd208b49521b46d8e6b501d74dcbf3eb19010992dd8b74ab4035a15639973",
   "softnPackAppId": "fl-018-house-painting-estimates-app",
   "formsPackAppId": "fl-018-house-painting-estimates-forms",
   "priceCents": 0,
