@@ -1,2280 +1,2280 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-098-warehouse-picking-replenishment",
-        "name": "FL-098 · Warehouse Picking & Bin Replenishment (SoftN + Reports)",
-        "description": "Aisle-ordered warehouse picking waves, short-pick stock accounting, and reserve-to-pick-face bin replenishment where a short pick reduces stock only by the quantity taken. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-098",
-            "FL-098",
-            "pick lists",
-            "stock locations",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "bins",
-            "title": "Bins",
-            "icon": "PackageCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bins\" in FL-098 · Warehouse Picking & Bin Replenishment.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bins",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
-                    "table": "bins",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "bin_code": "bin_code",
-                        "zone": "zone",
-                        "aisle": "aisle",
-                        "bay": "bay",
-                        "level": "level",
-                        "pick_sequence": "pick_sequence",
-                        "max_capacity_qty": "max_capacity_qty",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bins",
-                    "description": "Read-only reporting view bound to SQLite table \"bins\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bin_code",
-                    "type": "short_text",
-                    "label": "Bin Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "zone",
-                    "type": "short_text",
-                    "label": "Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "aisle",
-                    "type": "short_text",
-                    "label": "Aisle",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bay",
-                    "type": "short_text",
-                    "label": "Bay",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "level",
-                    "type": "short_text",
-                    "label": "Level",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pick_sequence",
-                    "type": "number",
-                    "label": "Pick Sequence",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_capacity_qty",
-                    "type": "number",
-                    "label": "Max Capacity Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bins",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bins",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Bins by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bins",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bins",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bins",
-                                "titleField": "bin_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "skus",
-            "title": "SKUs",
-            "icon": "PackageCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"skus\" in FL-098 · Warehouse Picking & Bin Replenishment.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save SKUs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
-                    "table": "skus",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "sku_code": "sku_code",
-                        "name": "name",
-                        "category": "category",
-                        "uom": "uom",
-                        "default_pick_bin_id": "default_pick_bin_id",
-                        "unit_price_cents": "unit_price_cents",
-                        "unit_cost_cents": "unit_cost_cents",
-                        "supplier_name": "supplier_name",
-                        "supplier_sku": "supplier_sku",
-                        "spec_sheet_url": "spec_sheet_url",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "SKUs",
-                    "description": "Read-only reporting view bound to SQLite table \"skus\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sku_code",
-                    "type": "short_text",
-                    "label": "SKU Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "uom",
-                    "type": "short_text",
-                    "label": "Uom",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_pick_bin_id",
-                    "type": "short_text",
-                    "label": "Default Pick Bin",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_cents",
-                    "type": "number",
-                    "label": "Unit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_cost_cents",
-                    "type": "number",
-                    "label": "Unit Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_name",
-                    "type": "short_text",
-                    "label": "Supplier Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_sku",
-                    "type": "short_text",
-                    "label": "Supplier SKU",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "spec_sheet_url",
-                    "type": "url",
-                    "label": "Spec Sheet URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total SKUs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:skus",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "SKUs by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:skus",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent SKUs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:skus",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "balances",
-            "title": "Balances",
-            "icon": "PackageCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"balances\" in FL-098 · Warehouse Picking & Bin Replenishment.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Balances",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
-                    "table": "balances",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "bin_id": "bin_id",
-                        "sku_id": "sku_id",
-                        "on_hand_qty": "on_hand_qty",
-                        "min_qty": "min_qty",
-                        "target_qty": "target_qty",
-                        "last_counted_at": "last_counted_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Balances",
-                    "description": "Read-only reporting view bound to SQLite table \"balances\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bin_id",
-                    "type": "linked_record",
-                    "label": "Bin",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bins",
-                        "displayFieldIds": [
-                            "bin_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "sku_id",
-                    "type": "linked_record",
-                    "label": "SKU",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:skus",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "on_hand_qty",
-                    "type": "number",
-                    "label": "On Hand Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "min_qty",
-                    "type": "number",
-                    "label": "Min Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_qty",
-                    "type": "number",
-                    "label": "Target Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_counted_at",
-                    "type": "short_text",
-                    "label": "Last Counted At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Balances",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:balances",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Balances",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:balances",
-                                "titleField": "on_hand_qty",
-                                "limit": 10,
-                                "subtitleField": "min_qty"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "waves",
-            "title": "Waves",
-            "icon": "PackageCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"waves\" in FL-098 · Warehouse Picking & Bin Replenishment.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Waves",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
-                    "table": "waves",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "wave_number": "wave_number",
-                        "title": "title",
-                        "aisle_scope": "aisle_scope",
-                        "assigned_picker": "assigned_picker",
-                        "wave_date": "wave_date",
-                        "status": "status",
-                        "initial_line_count": "initial_line_count",
-                        "initial_units_requested": "initial_units_requested",
-                        "released_at": "released_at",
-                        "completed_at": "completed_at",
-                        "cancelled_at": "cancelled_at",
-                        "notes": "notes",
-                        "pack_bench": "pack_bench"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Waves",
-                    "description": "Read-only reporting view bound to SQLite table \"waves\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wave_number",
-                    "type": "short_text",
-                    "label": "Wave Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "aisle_scope",
-                    "type": "short_text",
-                    "label": "Aisle Scope",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_picker",
-                    "type": "short_text",
-                    "label": "Assigned Picker",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wave_date",
-                    "type": "date",
-                    "label": "Wave Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "initial_line_count",
-                    "type": "number",
-                    "label": "Initial Line Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "initial_units_requested",
-                    "type": "number",
-                    "label": "Initial Units Requested",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_at",
-                    "type": "short_text",
-                    "label": "Released At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pack_bench",
-                    "type": "short_text",
-                    "label": "Pack Bench",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Waves",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:waves",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Waves by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:waves",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Waves",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:waves",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "orders",
-            "title": "Orders",
-            "icon": "PackageCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-098 · Warehouse Picking & Bin Replenishment.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Orders",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
-                    "table": "orders",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_number": "order_number",
-                        "customer_name": "customer_name",
-                        "customer_reference": "customer_reference",
-                        "owner_user_id": "owner_user_id",
-                        "priority": "priority",
-                        "order_date": "order_date",
-                        "due_date": "due_date",
-                        "shipping_label_url": "shipping_label_url",
-                        "current_wave_id": "current_wave_id",
-                        "status": "status",
-                        "order_value_cents": "order_value_cents",
-                        "picked_value_cents": "picked_value_cents",
-                        "total_cost_cents": "total_cost_cents",
-                        "estimated_margin_cents": "estimated_margin_cents",
-                        "internal_cost_notes": "internal_cost_notes",
-                        "notes": "notes",
-                        "dispatched_date": "dispatched_date",
-                        "cancelled_at": "cancelled_at",
-                        "cancel_reason": "cancel_reason",
-                        "dispatch_bay": "dispatch_bay"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Orders",
-                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_number",
-                    "type": "short_text",
-                    "label": "Order Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_name",
-                    "type": "short_text",
-                    "label": "Customer Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_reference",
-                    "type": "short_text",
-                    "label": "Customer Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "priority",
-                    "type": "short_text",
-                    "label": "Priority",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_date",
-                    "type": "date",
-                    "label": "Order Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shipping_label_url",
-                    "type": "url",
-                    "label": "Shipping Label URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "current_wave_id",
-                    "type": "short_text",
-                    "label": "Current Wave",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_value_cents",
-                    "type": "number",
-                    "label": "Order Value (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "picked_value_cents",
-                    "type": "number",
-                    "label": "Picked Value (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cost_cents",
-                    "type": "number",
-                    "label": "Total Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_margin_cents",
-                    "type": "number",
-                    "label": "Estimated Margin (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_cost_notes",
-                    "type": "long_text",
-                    "label": "Internal Cost Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dispatched_date",
-                    "type": "date",
-                    "label": "Dispatched Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dispatch_bay",
-                    "type": "short_text",
-                    "label": "Dispatch Bay",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Orders by Priority",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "priority",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:orders",
-                                "titleField": "customer_name",
-                                "limit": 10,
-                                "subtitleField": "order_number"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "lines",
-            "title": "Lines",
-            "icon": "PackageCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"lines\" in FL-098 · Warehouse Picking & Bin Replenishment.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Lines",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
-                    "table": "lines",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_id": "order_id",
-                        "owner_user_id": "owner_user_id",
-                        "line_no": "line_no",
-                        "sku_id": "sku_id",
-                        "preferred_bin_id": "preferred_bin_id",
-                        "ordered_qty": "ordered_qty",
-                        "picked_qty": "picked_qty",
-                        "outstanding_qty": "outstanding_qty",
-                        "unit_price_cents": "unit_price_cents",
-                        "unit_cost_cents": "unit_cost_cents",
-                        "status": "status",
-                        "last_short_reason": "last_short_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Lines",
-                    "description": "Read-only reporting view bound to SQLite table \"lines\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "order_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "line_no",
-                    "type": "number",
-                    "label": "Line No",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sku_id",
-                    "type": "linked_record",
-                    "label": "SKU",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:skus",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "preferred_bin_id",
-                    "type": "short_text",
-                    "label": "Preferred Bin",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ordered_qty",
-                    "type": "number",
-                    "label": "Ordered Qty",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "picked_qty",
-                    "type": "number",
-                    "label": "Picked Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outstanding_qty",
-                    "type": "number",
-                    "label": "Outstanding Qty",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_cents",
-                    "type": "number",
-                    "label": "Unit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_cost_cents",
-                    "type": "number",
-                    "label": "Unit Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_short_reason",
-                    "type": "long_text",
-                    "label": "Last Short Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Lines",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:lines",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Lines by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:lines",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Lines",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:lines",
-                                "titleField": "line_no",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "picks",
-            "title": "Picks",
-            "icon": "PackageCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"picks\" in FL-098 · Warehouse Picking & Bin Replenishment.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Picks",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
-                    "table": "picks",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "pick_number": "pick_number",
-                        "wave_id": "wave_id",
-                        "order_id": "order_id",
-                        "line_id": "line_id",
-                        "owner_user_id": "owner_user_id",
-                        "sku_id": "sku_id",
-                        "bin_id": "bin_id",
-                        "requested_qty": "requested_qty",
-                        "qty_taken": "qty_taken",
-                        "short_qty": "short_qty",
-                        "is_short": "is_short",
-                        "short_reason": "short_reason",
-                        "stock_before_qty": "stock_before_qty",
-                        "stock_after_qty": "stock_after_qty",
-                        "picked_date": "picked_date",
-                        "picked_by": "picked_by",
-                        "notes": "notes",
-                        "status": "status",
-                        "voided_at": "voided_at",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Picks",
-                    "description": "Read-only reporting view bound to SQLite table \"picks\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pick_number",
-                    "type": "short_text",
-                    "label": "Pick Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "wave_id",
-                    "type": "linked_record",
-                    "label": "Wave",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:waves",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "order_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "line_id",
-                    "type": "linked_record",
-                    "label": "Line",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:lines",
-                        "displayFieldIds": [
-                            "line_no",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sku_id",
-                    "type": "linked_record",
-                    "label": "SKU",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:skus",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "bin_id",
-                    "type": "linked_record",
-                    "label": "Bin",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bins",
-                        "displayFieldIds": [
-                            "bin_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "requested_qty",
-                    "type": "number",
-                    "label": "Requested Qty",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_taken",
-                    "type": "number",
-                    "label": "Qty Taken",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "short_qty",
-                    "type": "number",
-                    "label": "Short Qty",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "is_short",
-                    "type": "number",
-                    "label": "Is Short",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "short_reason",
-                    "type": "long_text",
-                    "label": "Short Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stock_before_qty",
-                    "type": "number",
-                    "label": "Stock Before Qty",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "stock_after_qty",
-                    "type": "number",
-                    "label": "Stock After Qty",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "picked_date",
-                    "type": "date",
-                    "label": "Picked Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "picked_by",
-                    "type": "short_text",
-                    "label": "Picked By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Picks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:picks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Picks by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:picks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Picks",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:picks",
-                                "titleField": "pick_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "transfers",
-            "title": "Transfers",
-            "icon": "PackageCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"transfers\" in FL-098 · Warehouse Picking & Bin Replenishment.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Transfers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
-                    "table": "transfers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "transfer_number": "transfer_number",
-                        "sku_id": "sku_id",
-                        "from_bin_id": "from_bin_id",
-                        "to_bin_id": "to_bin_id",
-                        "requested_qty": "requested_qty",
-                        "transferred_qty": "transferred_qty",
-                        "trigger_type": "trigger_type",
-                        "triggered_by_pick_id": "triggered_by_pick_id",
-                        "transfer_date": "transfer_date",
-                        "due_date": "due_date",
-                        "completed_date": "completed_date",
-                        "completed_at": "completed_at",
-                        "completed_by": "completed_by",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Transfers",
-                    "description": "Read-only reporting view bound to SQLite table \"transfers\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transfer_number",
-                    "type": "short_text",
-                    "label": "Transfer Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sku_id",
-                    "type": "linked_record",
-                    "label": "SKU",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:skus",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "from_bin_id",
-                    "type": "short_text",
-                    "label": "From Bin",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "to_bin_id",
-                    "type": "short_text",
-                    "label": "To Bin",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_qty",
-                    "type": "number",
-                    "label": "Requested Qty",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "transferred_qty",
-                    "type": "number",
-                    "label": "Transferred Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trigger_type",
-                    "type": "short_text",
-                    "label": "Trigger Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "triggered_by_pick_id",
-                    "type": "short_text",
-                    "label": "Triggered By Pick",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transfer_date",
-                    "type": "date",
-                    "label": "Transfer Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_by",
-                    "type": "short_text",
-                    "label": "Completed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Transfers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:transfers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Transfers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:transfers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Transfers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:transfers",
-                                "titleField": "transfer_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-098-warehouse-picking-replenishment-app",
-            "name": "FL-098 · Warehouse Picking & Bin Replenishment",
-            "description": "Aisle-ordered warehouse picking waves, short-pick stock accounting, and reserve-to-pick-face bin replenishment where a short pick reduces stock only by the quantity taken.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-098-warehouse-picking-replenishment-forms",
-            "name": "FL-098 · Warehouse Picking & Bin Replenishment Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-098 · Warehouse Picking & Bin Replenishment's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-098-warehouse-picking-replenishment-app",
-                "linkedSoftnAppId": "@packApp:fl-098-warehouse-picking-replenishment-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "bins",
-                    "displayName": "Bins",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "skus",
-                    "displayName": "SKUs",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "balances",
-                    "displayName": "Balances",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "waves",
-                    "displayName": "Waves",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "orders",
-                    "displayName": "Orders",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "lines",
-                    "displayName": "Lines",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "picks",
-                    "displayName": "Picks",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "transfers",
-                    "displayName": "Transfers",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_bins",
-                    "kind": "chart",
-                    "name": "Total Bins",
-                    "spec": {
-                        "formId": "@pack:bins",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_bins",
-                    "kind": "chart",
-                    "name": "Bins by Status",
-                    "spec": {
-                        "formId": "@pack:bins",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_skus",
-                    "kind": "chart",
-                    "name": "Total SKUs",
-                    "spec": {
-                        "formId": "@pack:skus",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_skus",
-                    "kind": "chart",
-                    "name": "SKUs by Category",
-                    "spec": {
-                        "formId": "@pack:skus",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_balances",
-                    "kind": "chart",
-                    "name": "Total Balances",
-                    "spec": {
-                        "formId": "@pack:balances",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_waves",
-                    "kind": "chart",
-                    "name": "Total Waves",
-                    "spec": {
-                        "formId": "@pack:waves",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Bins",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:bins",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Bins by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:bins",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total SKUs",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:skus",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "SKUs by Category",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:skus",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Balances",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:balances",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Waves",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:waves",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "bins",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bins",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "skus",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "skus",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "balances",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "balances",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "waves",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "waves",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "lines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "lines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "picks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "picks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "transfers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "transfers",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "bins",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bins",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "skus",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "skus",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "balances",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "balances",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "waves",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "waves",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "lines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "lines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "picks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "picks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "transfers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "transfers",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-098-warehouse-picking-replenishment",
+    "name": "FL-098 · Warehouse Picking & Bin Replenishment (SoftN + Reports)",
+    "description": "Aisle-ordered warehouse picking waves, short-pick stock accounting, and reserve-to-pick-face bin replenishment where a short pick reduces stock only by the quantity taken. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-098",
+      "FL-098",
+      "pick lists",
+      "stock locations",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "bins",
+      "title": "Bins",
+      "icon": "PackageCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bins\" in FL-098 · Warehouse Picking & Bin Replenishment.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bins",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
+          "table": "bins",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "bin_code": "bin_code",
+            "zone": "zone",
+            "aisle": "aisle",
+            "bay": "bay",
+            "level": "level",
+            "pick_sequence": "pick_sequence",
+            "max_capacity_qty": "max_capacity_qty",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bins",
+          "description": "Read-only reporting view bound to SQLite table \"bins\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bin_code",
+          "type": "short_text",
+          "label": "Bin Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "zone",
+          "type": "short_text",
+          "label": "Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "aisle",
+          "type": "short_text",
+          "label": "Aisle",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bay",
+          "type": "short_text",
+          "label": "Bay",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "level",
+          "type": "short_text",
+          "label": "Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pick_sequence",
+          "type": "number",
+          "label": "Pick Sequence",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_capacity_qty",
+          "type": "number",
+          "label": "Max Capacity Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bins",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bins",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bins by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bins",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bins",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bins",
+                "titleField": "bin_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "skus",
+      "title": "SKUs",
+      "icon": "PackageCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"skus\" in FL-098 · Warehouse Picking & Bin Replenishment.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save SKUs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
+          "table": "skus",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "sku_code": "sku_code",
+            "name": "name",
+            "category": "category",
+            "uom": "uom",
+            "default_pick_bin_id": "default_pick_bin_id",
+            "unit_price_cents": "unit_price_cents",
+            "unit_cost_cents": "unit_cost_cents",
+            "supplier_name": "supplier_name",
+            "supplier_sku": "supplier_sku",
+            "spec_sheet_url": "spec_sheet_url",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "SKUs",
+          "description": "Read-only reporting view bound to SQLite table \"skus\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sku_code",
+          "type": "short_text",
+          "label": "SKU Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "uom",
+          "type": "short_text",
+          "label": "Uom",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_pick_bin_id",
+          "type": "short_text",
+          "label": "Default Pick Bin",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents",
+          "type": "number",
+          "label": "Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_cost_cents",
+          "type": "number",
+          "label": "Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_name",
+          "type": "short_text",
+          "label": "Supplier Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_sku",
+          "type": "short_text",
+          "label": "Supplier SKU",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "spec_sheet_url",
+          "type": "url",
+          "label": "Spec Sheet URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total SKUs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:skus",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "SKUs by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:skus",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent SKUs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:skus",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "balances",
+      "title": "Balances",
+      "icon": "PackageCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"balances\" in FL-098 · Warehouse Picking & Bin Replenishment.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Balances",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
+          "table": "balances",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "bin_id": "bin_id",
+            "sku_id": "sku_id",
+            "on_hand_qty": "on_hand_qty",
+            "min_qty": "min_qty",
+            "target_qty": "target_qty",
+            "last_counted_at": "last_counted_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Balances",
+          "description": "Read-only reporting view bound to SQLite table \"balances\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bin_id",
+          "type": "linked_record",
+          "label": "Bin",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bins",
+            "displayFieldIds": [
+              "bin_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "sku_id",
+          "type": "linked_record",
+          "label": "SKU",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:skus",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "on_hand_qty",
+          "type": "number",
+          "label": "On Hand Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "min_qty",
+          "type": "number",
+          "label": "Min Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_qty",
+          "type": "number",
+          "label": "Target Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_counted_at",
+          "type": "short_text",
+          "label": "Last Counted At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Balances",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:balances",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Balances",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:balances",
+                "titleField": "on_hand_qty",
+                "limit": 10,
+                "subtitleField": "min_qty"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "waves",
+      "title": "Waves",
+      "icon": "PackageCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"waves\" in FL-098 · Warehouse Picking & Bin Replenishment.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Waves",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
+          "table": "waves",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "wave_number": "wave_number",
+            "title": "title",
+            "aisle_scope": "aisle_scope",
+            "assigned_picker": "assigned_picker",
+            "wave_date": "wave_date",
+            "status": "status",
+            "initial_line_count": "initial_line_count",
+            "initial_units_requested": "initial_units_requested",
+            "released_at": "released_at",
+            "completed_at": "completed_at",
+            "cancelled_at": "cancelled_at",
+            "notes": "notes",
+            "pack_bench": "pack_bench"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Waves",
+          "description": "Read-only reporting view bound to SQLite table \"waves\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wave_number",
+          "type": "short_text",
+          "label": "Wave Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "aisle_scope",
+          "type": "short_text",
+          "label": "Aisle Scope",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_picker",
+          "type": "short_text",
+          "label": "Assigned Picker",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wave_date",
+          "type": "date",
+          "label": "Wave Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "initial_line_count",
+          "type": "number",
+          "label": "Initial Line Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "initial_units_requested",
+          "type": "number",
+          "label": "Initial Units Requested",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_at",
+          "type": "short_text",
+          "label": "Released At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pack_bench",
+          "type": "short_text",
+          "label": "Pack Bench",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Waves",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:waves",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Waves by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:waves",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Waves",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:waves",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "orders",
+      "title": "Orders",
+      "icon": "PackageCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-098 · Warehouse Picking & Bin Replenishment.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Orders",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
+          "table": "orders",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_number": "order_number",
+            "customer_name": "customer_name",
+            "customer_reference": "customer_reference",
+            "owner_user_id": "owner_user_id",
+            "priority": "priority",
+            "order_date": "order_date",
+            "due_date": "due_date",
+            "shipping_label_url": "shipping_label_url",
+            "current_wave_id": "current_wave_id",
+            "status": "status",
+            "order_value_cents": "order_value_cents",
+            "picked_value_cents": "picked_value_cents",
+            "total_cost_cents": "total_cost_cents",
+            "estimated_margin_cents": "estimated_margin_cents",
+            "internal_cost_notes": "internal_cost_notes",
+            "notes": "notes",
+            "dispatched_date": "dispatched_date",
+            "cancelled_at": "cancelled_at",
+            "cancel_reason": "cancel_reason",
+            "dispatch_bay": "dispatch_bay"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Orders",
+          "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_number",
+          "type": "short_text",
+          "label": "Order Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_name",
+          "type": "short_text",
+          "label": "Customer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_reference",
+          "type": "short_text",
+          "label": "Customer Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "priority",
+          "type": "short_text",
+          "label": "Priority",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_date",
+          "type": "date",
+          "label": "Order Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shipping_label_url",
+          "type": "url",
+          "label": "Shipping Label URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_wave_id",
+          "type": "short_text",
+          "label": "Current Wave",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_value_cents",
+          "type": "number",
+          "label": "Order Value (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "picked_value_cents",
+          "type": "number",
+          "label": "Picked Value (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cost_cents",
+          "type": "number",
+          "label": "Total Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_margin_cents",
+          "type": "number",
+          "label": "Estimated Margin (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_notes",
+          "type": "long_text",
+          "label": "Internal Cost Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dispatched_date",
+          "type": "date",
+          "label": "Dispatched Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dispatch_bay",
+          "type": "short_text",
+          "label": "Dispatch Bay",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Orders",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Orders by Priority",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "priority",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Orders",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:orders",
+                "titleField": "customer_name",
+                "limit": 10,
+                "subtitleField": "order_number"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "lines",
+      "title": "Lines",
+      "icon": "PackageCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"lines\" in FL-098 · Warehouse Picking & Bin Replenishment.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Lines",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
+          "table": "lines",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_id": "order_id",
+            "owner_user_id": "owner_user_id",
+            "line_no": "line_no",
+            "sku_id": "sku_id",
+            "preferred_bin_id": "preferred_bin_id",
+            "ordered_qty": "ordered_qty",
+            "picked_qty": "picked_qty",
+            "outstanding_qty": "outstanding_qty",
+            "unit_price_cents": "unit_price_cents",
+            "unit_cost_cents": "unit_cost_cents",
+            "status": "status",
+            "last_short_reason": "last_short_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Lines",
+          "description": "Read-only reporting view bound to SQLite table \"lines\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "customer_name",
+              "order_number"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_no",
+          "type": "number",
+          "label": "Line No",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sku_id",
+          "type": "linked_record",
+          "label": "SKU",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:skus",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "preferred_bin_id",
+          "type": "short_text",
+          "label": "Preferred Bin",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ordered_qty",
+          "type": "number",
+          "label": "Ordered Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "picked_qty",
+          "type": "number",
+          "label": "Picked Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outstanding_qty",
+          "type": "number",
+          "label": "Outstanding Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents",
+          "type": "number",
+          "label": "Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_cost_cents",
+          "type": "number",
+          "label": "Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_short_reason",
+          "type": "long_text",
+          "label": "Last Short Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Lines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:lines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Lines by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:lines",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Lines",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:lines",
+                "titleField": "line_no",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "picks",
+      "title": "Picks",
+      "icon": "PackageCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"picks\" in FL-098 · Warehouse Picking & Bin Replenishment.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Picks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
+          "table": "picks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "pick_number": "pick_number",
+            "wave_id": "wave_id",
+            "order_id": "order_id",
+            "line_id": "line_id",
+            "owner_user_id": "owner_user_id",
+            "sku_id": "sku_id",
+            "bin_id": "bin_id",
+            "requested_qty": "requested_qty",
+            "qty_taken": "qty_taken",
+            "short_qty": "short_qty",
+            "is_short": "is_short",
+            "short_reason": "short_reason",
+            "stock_before_qty": "stock_before_qty",
+            "stock_after_qty": "stock_after_qty",
+            "picked_date": "picked_date",
+            "picked_by": "picked_by",
+            "notes": "notes",
+            "status": "status",
+            "voided_at": "voided_at",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Picks",
+          "description": "Read-only reporting view bound to SQLite table \"picks\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pick_number",
+          "type": "short_text",
+          "label": "Pick Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "wave_id",
+          "type": "linked_record",
+          "label": "Wave",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:waves",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "customer_name",
+              "order_number"
+            ]
+          }
+        },
+        {
+          "id": "line_id",
+          "type": "linked_record",
+          "label": "Line",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:lines",
+            "displayFieldIds": [
+              "line_no",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sku_id",
+          "type": "linked_record",
+          "label": "SKU",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:skus",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "bin_id",
+          "type": "linked_record",
+          "label": "Bin",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bins",
+            "displayFieldIds": [
+              "bin_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "requested_qty",
+          "type": "number",
+          "label": "Requested Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "qty_taken",
+          "type": "number",
+          "label": "Qty Taken",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "short_qty",
+          "type": "number",
+          "label": "Short Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_short",
+          "type": "number",
+          "label": "Is Short",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "short_reason",
+          "type": "long_text",
+          "label": "Short Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stock_before_qty",
+          "type": "number",
+          "label": "Stock Before Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stock_after_qty",
+          "type": "number",
+          "label": "Stock After Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "picked_date",
+          "type": "date",
+          "label": "Picked Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "picked_by",
+          "type": "short_text",
+          "label": "Picked By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Picks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:picks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Picks by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:picks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Picks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:picks",
+                "titleField": "pick_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "transfers",
+      "title": "Transfers",
+      "icon": "PackageCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"transfers\" in FL-098 · Warehouse Picking & Bin Replenishment.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Transfers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-098-warehouse-picking-replenishment-app",
+          "table": "transfers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "transfer_number": "transfer_number",
+            "sku_id": "sku_id",
+            "from_bin_id": "from_bin_id",
+            "to_bin_id": "to_bin_id",
+            "requested_qty": "requested_qty",
+            "transferred_qty": "transferred_qty",
+            "trigger_type": "trigger_type",
+            "triggered_by_pick_id": "triggered_by_pick_id",
+            "transfer_date": "transfer_date",
+            "due_date": "due_date",
+            "completed_date": "completed_date",
+            "completed_at": "completed_at",
+            "completed_by": "completed_by",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-098 · Warehouse Picking & Bin Replenishment application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Transfers",
+          "description": "Read-only reporting view bound to SQLite table \"transfers\" in FL-098 · Warehouse Picking & Bin Replenishment. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transfer_number",
+          "type": "short_text",
+          "label": "Transfer Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sku_id",
+          "type": "linked_record",
+          "label": "SKU",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:skus",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "from_bin_id",
+          "type": "short_text",
+          "label": "From Bin",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "to_bin_id",
+          "type": "short_text",
+          "label": "To Bin",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "requested_qty",
+          "type": "number",
+          "label": "Requested Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "transferred_qty",
+          "type": "number",
+          "label": "Transferred Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trigger_type",
+          "type": "short_text",
+          "label": "Trigger Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "triggered_by_pick_id",
+          "type": "short_text",
+          "label": "Triggered By Pick",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transfer_date",
+          "type": "date",
+          "label": "Transfer Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_by",
+          "type": "short_text",
+          "label": "Completed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Transfers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:transfers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Transfers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:transfers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Transfers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:transfers",
+                "titleField": "transfer_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-098-warehouse-picking-replenishment-app",
+      "name": "FL-098 · Warehouse Picking & Bin Replenishment",
+      "description": "Aisle-ordered warehouse picking waves, short-pick stock accounting, and reserve-to-pick-face bin replenishment where a short pick reduces stock only by the quantity taken.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-098-warehouse-picking-replenishment-forms",
+      "name": "FL-098 · Warehouse Picking & Bin Replenishment Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-098 · Warehouse Picking & Bin Replenishment's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-098-warehouse-picking-replenishment-app",
+        "linkedSoftnAppId": "@packApp:fl-098-warehouse-picking-replenishment-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "bins",
+          "displayName": "Bins",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "skus",
+          "displayName": "SKUs",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "balances",
+          "displayName": "Balances",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "waves",
+          "displayName": "Waves",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "orders",
+          "displayName": "Orders",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "lines",
+          "displayName": "Lines",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "picks",
+          "displayName": "Picks",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "transfers",
+          "displayName": "Transfers",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_bins",
+          "kind": "chart",
+          "name": "Total Bins",
+          "spec": {
+            "formId": "@pack:bins",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_bins",
+          "kind": "chart",
+          "name": "Bins by Status",
+          "spec": {
+            "formId": "@pack:bins",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_skus",
+          "kind": "chart",
+          "name": "Total SKUs",
+          "spec": {
+            "formId": "@pack:skus",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_skus",
+          "kind": "chart",
+          "name": "SKUs by Category",
+          "spec": {
+            "formId": "@pack:skus",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_balances",
+          "kind": "chart",
+          "name": "Total Balances",
+          "spec": {
+            "formId": "@pack:balances",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_waves",
+          "kind": "chart",
+          "name": "Total Waves",
+          "spec": {
+            "formId": "@pack:waves",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Bins",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:bins",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Bins by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:bins",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total SKUs",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:skus",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "SKUs by Category",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:skus",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Balances",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:balances",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Waves",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:waves",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "bins",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bins",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "skus",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "skus",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "balances",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "balances",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "waves",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "waves",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "picks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "picks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "bins",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bins",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "skus",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "skus",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "balances",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "balances",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "waves",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "waves",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "picks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "picks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

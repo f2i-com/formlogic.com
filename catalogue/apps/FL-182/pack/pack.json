@@ -14,11 +14,11 @@
     "sign-in kiosk",
     "availability"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-182-volunteer-shift-coordination.softn",
-  "softnArchiveSha256": "cb2fa10a52f2f95dd6188ba1b05245528cd3d88df3d4551880f1242940535cbb",
+  "softnArchiveSha256": "d81c957e03b7c94e515f616827ee560ed4fd7a04f731992989361a8e6d8643dd",
   "softnPackAppId": "fl-182-volunteer-shift-coordination-app",
   "formsPackAppId": "fl-182-volunteer-shift-coordination-forms",
   "priceCents": 0,

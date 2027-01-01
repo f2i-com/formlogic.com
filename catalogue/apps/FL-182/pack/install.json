@@ -1,2678 +1,2678 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-182-volunteer-shift-coordination",
-        "name": "FL-182 · Volunteer Shift & Availability Coordination (SoftN + Reports)",
-        "description": "Charity volunteer shift roster, cross-site overlap prevention, availability nominations, sign-in kiosk, delivered hours tracking, reversible attendance adjustments, manual travel reimbursements, and location coverage reporting. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-182",
-            "FL-182",
-            "charity roster",
-            "volunteer scheduling",
-            "shift coverage",
-            "sign-in kiosk",
-            "availability",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "sites",
-            "title": "Sites",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-182 · Volunteer Shift & Availability Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sites",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
-                    "table": "sites",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "site_code": "site_code",
-                        "name": "name",
-                        "address": "address",
-                        "suburb": "suburb",
-                        "default_min_coverage": "default_min_coverage",
-                        "contact_name": "contact_name",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sites",
-                    "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_code",
-                    "type": "short_text",
-                    "label": "Site Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "address",
-                    "type": "long_text",
-                    "label": "Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_min_coverage",
-                    "type": "number",
-                    "label": "Default Min Coverage",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sites by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sites",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "skills",
-            "title": "Skills",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"skills\" in FL-182 · Volunteer Shift & Availability Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Skills",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
-                    "table": "skills",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "skill_code": "skill_code",
-                        "name": "name",
-                        "category": "category",
-                        "requires_expiry_check": "requires_expiry_check",
-                        "description": "description",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Skills",
-                    "description": "Read-only reporting view bound to SQLite table \"skills\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "skill_code",
-                    "type": "short_text",
-                    "label": "Skill Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requires_expiry_check",
-                    "type": "number",
-                    "label": "Requires Expiry Check",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Skills",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:skills",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Skills by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:skills",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Skills",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:skills",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "volunteers",
-            "title": "Volunteers",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"volunteers\" in FL-182 · Volunteer Shift & Availability Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Volunteers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
-                    "table": "volunteers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "volunteer_code": "volunteer_code",
-                        "full_name": "full_name",
-                        "primary_role": "primary_role",
-                        "skill_ids_json": "skill_ids_json",
-                        "availability_notes": "availability_notes",
-                        "owner_user_id": "owner_user_id",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "emergency_contact": "emergency_contact",
-                        "wwcc_number": "wwcc_number",
-                        "profile_url": "profile_url",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Volunteers",
-                    "description": "Read-only reporting view bound to SQLite table \"volunteers\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "volunteer_code",
-                    "type": "short_text",
-                    "label": "Volunteer Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "primary_role",
-                    "type": "short_text",
-                    "label": "Primary Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "skill_ids_json",
-                    "type": "long_text",
-                    "label": "Skill Ids Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "availability_notes",
-                    "type": "long_text",
-                    "label": "Availability Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact",
-                    "type": "short_text",
-                    "label": "Emergency Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wwcc_number",
-                    "type": "short_text",
-                    "label": "Wwcc Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "profile_url",
-                    "type": "url",
-                    "label": "Profile URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Volunteers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:volunteers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Volunteers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:volunteers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Volunteers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:volunteers",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "shifts",
-            "title": "Shifts",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"shifts\" in FL-182 · Volunteer Shift & Availability Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Shifts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
-                    "table": "shifts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "shift_code": "shift_code",
-                        "site_id": "site_id",
-                        "title": "title",
-                        "role_required": "role_required",
-                        "required_skill_id": "required_skill_id",
-                        "shift_date": "shift_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "required_volunteers": "required_volunteers",
-                        "max_volunteers": "max_volunteers",
-                        "stipend_budget_cents": "stipend_budget_cents",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "published_at": "published_at",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Shifts",
-                    "description": "Read-only reporting view bound to SQLite table \"shifts\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_code",
-                    "type": "short_text",
-                    "label": "Shift Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "role_required",
-                    "type": "short_text",
-                    "label": "Role Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "required_skill_id",
-                    "type": "short_text",
-                    "label": "Required Skill",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_date",
-                    "type": "date",
-                    "label": "Shift Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "required_volunteers",
-                    "type": "number",
-                    "label": "Required Volunteers",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_volunteers",
-                    "type": "number",
-                    "label": "Max Volunteers",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stipend_budget_cents",
-                    "type": "number",
-                    "label": "Stipend Budget (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "published_at",
-                    "type": "short_text",
-                    "label": "Published At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Shifts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:shifts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Shifts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:shifts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Shifts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:shifts",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "requests",
-            "title": "Requests",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-182 · Volunteer Shift & Availability Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Requests",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
-                    "table": "requests",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "request_code": "request_code",
-                        "volunteer_id": "volunteer_id",
-                        "owner_user_id": "owner_user_id",
-                        "site_id": "site_id",
-                        "shift_id": "shift_id",
-                        "available_date": "available_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "preferred_role": "preferred_role",
-                        "notes": "notes",
-                        "decision_notes": "decision_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Requests",
-                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "request_code",
-                    "type": "short_text",
-                    "label": "Request Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "volunteer_id",
-                    "type": "linked_record",
-                    "label": "Volunteer",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:volunteers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "shift_id",
-                    "type": "linked_record",
-                    "label": "Shift",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:shifts",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "available_date",
-                    "type": "date",
-                    "label": "Available Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_role",
-                    "type": "short_text",
-                    "label": "Preferred Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision_notes",
-                    "type": "long_text",
-                    "label": "Decision Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Requests by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:requests",
-                                "titleField": "request_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "assignments",
-            "title": "Assignments",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-182 · Volunteer Shift & Availability Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Assignments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
-                    "table": "assignments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "assignment_code": "assignment_code",
-                        "shift_id": "shift_id",
-                        "site_id": "site_id",
-                        "volunteer_id": "volunteer_id",
-                        "owner_user_id": "owner_user_id",
-                        "request_id": "request_id",
-                        "role_assigned": "role_assigned",
-                        "shift_date": "shift_date",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "reimbursement_cents": "reimbursement_cents",
-                        "notes": "notes",
-                        "cancel_reason": "cancel_reason",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Assignments",
-                    "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assignment_code",
-                    "type": "short_text",
-                    "label": "Assignment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_id",
-                    "type": "linked_record",
-                    "label": "Shift",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:shifts",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "volunteer_id",
-                    "type": "linked_record",
-                    "label": "Volunteer",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:volunteers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "request_id",
-                    "type": "linked_record",
-                    "label": "Request",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:requests",
-                        "displayFieldIds": [
-                            "request_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "role_assigned",
-                    "type": "short_text",
-                    "label": "Role Assigned",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_date",
-                    "type": "date",
-                    "label": "Shift Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reimbursement_cents",
-                    "type": "number",
-                    "label": "Reimbursement (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Assignments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:assignments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Assignments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:assignments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Assignments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:assignments",
-                                "titleField": "assignment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "attendance",
-            "title": "Attendance",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"attendance\" in FL-182 · Volunteer Shift & Availability Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Attendance",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
-                    "table": "attendance",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "attendance_code": "attendance_code",
-                        "assignment_id": "assignment_id",
-                        "shift_id": "shift_id",
-                        "site_id": "site_id",
-                        "volunteer_id": "volunteer_id",
-                        "owner_user_id": "owner_user_id",
-                        "shift_date": "shift_date",
-                        "sign_in_time": "sign_in_time",
-                        "sign_out_time": "sign_out_time",
-                        "sign_in_min": "sign_in_min",
-                        "sign_out_min": "sign_out_min",
-                        "delivered_minutes": "delivered_minutes",
-                        "kiosk_notes": "kiosk_notes",
-                        "status": "status",
-                        "adjustment_count": "adjustment_count"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Attendance",
-                    "description": "Read-only reporting view bound to SQLite table \"attendance\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "attendance_code",
-                    "type": "short_text",
-                    "label": "Attendance Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "assignment_id",
-                    "type": "linked_record",
-                    "label": "Assignment",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:assignments",
-                        "displayFieldIds": [
-                            "assignment_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "shift_id",
-                    "type": "linked_record",
-                    "label": "Shift",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:shifts",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "volunteer_id",
-                    "type": "linked_record",
-                    "label": "Volunteer",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:volunteers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_date",
-                    "type": "date",
-                    "label": "Shift Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sign_in_time",
-                    "type": "time",
-                    "label": "Sign In Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sign_out_time",
-                    "type": "time",
-                    "label": "Sign Out Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sign_in_min",
-                    "type": "number",
-                    "label": "Sign In Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sign_out_min",
-                    "type": "number",
-                    "label": "Sign Out Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivered_minutes",
-                    "type": "number",
-                    "label": "Delivered Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "kiosk_notes",
-                    "type": "long_text",
-                    "label": "Kiosk Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "adjustment_count",
-                    "type": "number",
-                    "label": "Adjustment Count",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Attendance",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:attendance",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Attendance by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:attendance",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Attendance",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:attendance",
-                                "titleField": "attendance_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "attendance-adjustments",
-            "title": "Attendance Adjustments",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"attendance_adjustments\" in FL-182 · Volunteer Shift & Availability Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Attendance Adjustments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
-                    "table": "attendance_adjustments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "adjustment_code": "adjustment_code",
-                        "attendance_id": "attendance_id",
-                        "assignment_id": "assignment_id",
-                        "shift_id": "shift_id",
-                        "site_id": "site_id",
-                        "volunteer_id": "volunteer_id",
-                        "owner_user_id": "owner_user_id",
-                        "previous_minutes": "previous_minutes",
-                        "new_minutes": "new_minutes",
-                        "previous_sign_in": "previous_sign_in",
-                        "previous_sign_out": "previous_sign_out",
-                        "new_sign_in": "new_sign_in",
-                        "new_sign_out": "new_sign_out",
-                        "reason": "reason",
-                        "adjusted_by": "adjusted_by",
-                        "adjustment_date": "adjustment_date",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Attendance Adjustments",
-                    "description": "Read-only reporting view bound to SQLite table \"attendance_adjustments\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "adjustment_code",
-                    "type": "short_text",
-                    "label": "Adjustment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "attendance_id",
-                    "type": "linked_record",
-                    "label": "Attendance",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:attendance",
-                        "displayFieldIds": [
-                            "attendance_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "assignment_id",
-                    "type": "linked_record",
-                    "label": "Assignment",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:assignments",
-                        "displayFieldIds": [
-                            "assignment_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "shift_id",
-                    "type": "linked_record",
-                    "label": "Shift",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:shifts",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "volunteer_id",
-                    "type": "linked_record",
-                    "label": "Volunteer",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:volunteers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "previous_minutes",
-                    "type": "number",
-                    "label": "Previous Minutes",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "new_minutes",
-                    "type": "number",
-                    "label": "New Minutes",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "previous_sign_in",
-                    "type": "short_text",
-                    "label": "Previous Sign In",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "previous_sign_out",
-                    "type": "short_text",
-                    "label": "Previous Sign Out",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "new_sign_in",
-                    "type": "short_text",
-                    "label": "New Sign In",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "new_sign_out",
-                    "type": "short_text",
-                    "label": "New Sign Out",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "adjusted_by",
-                    "type": "short_text",
-                    "label": "Adjusted By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "adjustment_date",
-                    "type": "date",
-                    "label": "Adjustment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Attendance Adjustments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:attendance-adjustments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Attendance Adjustments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:attendance-adjustments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Attendance Adjustments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:attendance-adjustments",
-                                "titleField": "adjustment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "reimbursements",
-            "title": "Reimbursements",
-            "icon": "Users",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"reimbursements\" in FL-182 · Volunteer Shift & Availability Coordination.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Reimbursements",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
-                    "table": "reimbursements",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "reimbursement_code": "reimbursement_code",
-                        "assignment_id": "assignment_id",
-                        "shift_id": "shift_id",
-                        "site_id": "site_id",
-                        "volunteer_id": "volunteer_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "bank_remittance_notes": "bank_remittance_notes",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "void_reason": "void_reason",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Reimbursements",
-                    "description": "Read-only reporting view bound to SQLite table \"reimbursements\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reimbursement_code",
-                    "type": "short_text",
-                    "label": "Reimbursement Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "assignment_id",
-                    "type": "linked_record",
-                    "label": "Assignment",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:assignments",
-                        "displayFieldIds": [
-                            "assignment_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "shift_id",
-                    "type": "linked_record",
-                    "label": "Shift",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:shifts",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "volunteer_id",
-                    "type": "linked_record",
-                    "label": "Volunteer",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:volunteers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_remittance_notes",
-                    "type": "long_text",
-                    "label": "Bank Remittance Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Reimbursements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reimbursements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Reimbursements by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reimbursements",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Reimbursements",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:reimbursements",
-                                "titleField": "reimbursement_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-182-volunteer-shift-coordination-app",
-            "name": "FL-182 · Volunteer Shift & Availability Coordination",
-            "description": "Charity volunteer shift roster, cross-site overlap prevention, availability nominations, sign-in kiosk, delivered hours tracking, reversible attendance adjustments, manual travel reimbursements, and location coverage reporting.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-182-volunteer-shift-coordination-forms",
-            "name": "FL-182 · Volunteer Shift & Availability Coordination Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-182 · Volunteer Shift & Availability Coordination's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-182-volunteer-shift-coordination-app",
-                "linkedSoftnAppId": "@packApp:fl-182-volunteer-shift-coordination-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "sites",
-                    "displayName": "Sites",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "skills",
-                    "displayName": "Skills",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "volunteers",
-                    "displayName": "Volunteers",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "shifts",
-                    "displayName": "Shifts",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "requests",
-                    "displayName": "Requests",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "assignments",
-                    "displayName": "Assignments",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "attendance",
-                    "displayName": "Attendance",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "attendance-adjustments",
-                    "displayName": "Attendance Adjustments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "reimbursements",
-                    "displayName": "Reimbursements",
-                    "sortOrder": 8,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_sites",
-                    "kind": "chart",
-                    "name": "Total Sites",
-                    "spec": {
-                        "formId": "@pack:sites",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_sites",
-                    "kind": "chart",
-                    "name": "Sites by Status",
-                    "spec": {
-                        "formId": "@pack:sites",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_skills",
-                    "kind": "chart",
-                    "name": "Total Skills",
-                    "spec": {
-                        "formId": "@pack:skills",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_skills",
-                    "kind": "chart",
-                    "name": "Skills by Category",
-                    "spec": {
-                        "formId": "@pack:skills",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_volunteers",
-                    "kind": "chart",
-                    "name": "Total Volunteers",
-                    "spec": {
-                        "formId": "@pack:volunteers",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_shifts",
-                    "kind": "chart",
-                    "name": "Total Shifts",
-                    "spec": {
-                        "formId": "@pack:shifts",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Sites by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Skills",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:skills",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Skills by Category",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:skills",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Volunteers",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:volunteers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Shifts",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:shifts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "skills",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "skills",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "volunteers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "volunteers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "shifts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "shifts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "attendance",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "attendance",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "attendance-adjustments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "attendance-adjustments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reimbursements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reimbursements",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "skills",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "skills",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "volunteers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "volunteers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "shifts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "shifts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "attendance",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "attendance",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "attendance-adjustments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "attendance-adjustments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reimbursements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reimbursements",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-182-volunteer-shift-coordination",
+    "name": "FL-182 · Volunteer Shift & Availability Coordination (SoftN + Reports)",
+    "description": "Charity volunteer shift roster, cross-site overlap prevention, availability nominations, sign-in kiosk, delivered hours tracking, reversible attendance adjustments, manual travel reimbursements, and location coverage reporting. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-182",
+      "FL-182",
+      "charity roster",
+      "volunteer scheduling",
+      "shift coverage",
+      "sign-in kiosk",
+      "availability",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "sites",
+      "title": "Sites",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-182 · Volunteer Shift & Availability Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sites",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
+          "table": "sites",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_code": "site_code",
+            "name": "name",
+            "address": "address",
+            "suburb": "suburb",
+            "default_min_coverage": "default_min_coverage",
+            "contact_name": "contact_name",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sites",
+          "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_code",
+          "type": "short_text",
+          "label": "Site Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "address",
+          "type": "long_text",
+          "label": "Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_min_coverage",
+          "type": "number",
+          "label": "Default Min Coverage",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sites",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sites",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "skills",
+      "title": "Skills",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"skills\" in FL-182 · Volunteer Shift & Availability Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Skills",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
+          "table": "skills",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "skill_code": "skill_code",
+            "name": "name",
+            "category": "category",
+            "requires_expiry_check": "requires_expiry_check",
+            "description": "description",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Skills",
+          "description": "Read-only reporting view bound to SQLite table \"skills\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "skill_code",
+          "type": "short_text",
+          "label": "Skill Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requires_expiry_check",
+          "type": "number",
+          "label": "Requires Expiry Check",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Skills",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:skills",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Skills by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:skills",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Skills",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:skills",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "volunteers",
+      "title": "Volunteers",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"volunteers\" in FL-182 · Volunteer Shift & Availability Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Volunteers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
+          "table": "volunteers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "volunteer_code": "volunteer_code",
+            "full_name": "full_name",
+            "primary_role": "primary_role",
+            "skill_ids_json": "skill_ids_json",
+            "availability_notes": "availability_notes",
+            "owner_user_id": "owner_user_id",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "emergency_contact": "emergency_contact",
+            "wwcc_number": "wwcc_number",
+            "profile_url": "profile_url",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Volunteers",
+          "description": "Read-only reporting view bound to SQLite table \"volunteers\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "volunteer_code",
+          "type": "short_text",
+          "label": "Volunteer Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "primary_role",
+          "type": "short_text",
+          "label": "Primary Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "skill_ids_json",
+          "type": "long_text",
+          "label": "Skill Ids Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "availability_notes",
+          "type": "long_text",
+          "label": "Availability Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact",
+          "type": "short_text",
+          "label": "Emergency Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wwcc_number",
+          "type": "short_text",
+          "label": "Wwcc Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "profile_url",
+          "type": "url",
+          "label": "Profile URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Volunteers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:volunteers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Volunteers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:volunteers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Volunteers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:volunteers",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "shifts",
+      "title": "Shifts",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"shifts\" in FL-182 · Volunteer Shift & Availability Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Shifts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
+          "table": "shifts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "shift_code": "shift_code",
+            "site_id": "site_id",
+            "title": "title",
+            "role_required": "role_required",
+            "required_skill_id": "required_skill_id",
+            "shift_date": "shift_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "required_volunteers": "required_volunteers",
+            "max_volunteers": "max_volunteers",
+            "stipend_budget_cents": "stipend_budget_cents",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "published_at": "published_at",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Shifts",
+          "description": "Read-only reporting view bound to SQLite table \"shifts\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shift_code",
+          "type": "short_text",
+          "label": "Shift Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "role_required",
+          "type": "short_text",
+          "label": "Role Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "required_skill_id",
+          "type": "short_text",
+          "label": "Required Skill",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shift_date",
+          "type": "date",
+          "label": "Shift Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "required_volunteers",
+          "type": "number",
+          "label": "Required Volunteers",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_volunteers",
+          "type": "number",
+          "label": "Max Volunteers",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stipend_budget_cents",
+          "type": "number",
+          "label": "Stipend Budget (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "published_at",
+          "type": "short_text",
+          "label": "Published At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Shifts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:shifts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Shifts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:shifts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Shifts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:shifts",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "requests",
+      "title": "Requests",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-182 · Volunteer Shift & Availability Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Requests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
+          "table": "requests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "request_code": "request_code",
+            "volunteer_id": "volunteer_id",
+            "owner_user_id": "owner_user_id",
+            "site_id": "site_id",
+            "shift_id": "shift_id",
+            "available_date": "available_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "preferred_role": "preferred_role",
+            "notes": "notes",
+            "decision_notes": "decision_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Requests",
+          "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_code",
+          "type": "short_text",
+          "label": "Request Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "volunteer_id",
+          "type": "linked_record",
+          "label": "Volunteer",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:volunteers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "shift_id",
+          "type": "linked_record",
+          "label": "Shift",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:shifts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "available_date",
+          "type": "date",
+          "label": "Available Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "preferred_role",
+          "type": "short_text",
+          "label": "Preferred Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_notes",
+          "type": "long_text",
+          "label": "Decision Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Requests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Requests by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Requests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:requests",
+                "titleField": "request_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "assignments",
+      "title": "Assignments",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-182 · Volunteer Shift & Availability Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Assignments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
+          "table": "assignments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "assignment_code": "assignment_code",
+            "shift_id": "shift_id",
+            "site_id": "site_id",
+            "volunteer_id": "volunteer_id",
+            "owner_user_id": "owner_user_id",
+            "request_id": "request_id",
+            "role_assigned": "role_assigned",
+            "shift_date": "shift_date",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "reimbursement_cents": "reimbursement_cents",
+            "notes": "notes",
+            "cancel_reason": "cancel_reason",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Assignments",
+          "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assignment_code",
+          "type": "short_text",
+          "label": "Assignment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shift_id",
+          "type": "linked_record",
+          "label": "Shift",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:shifts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "volunteer_id",
+          "type": "linked_record",
+          "label": "Volunteer",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:volunteers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "request_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "role_assigned",
+          "type": "short_text",
+          "label": "Role Assigned",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shift_date",
+          "type": "date",
+          "label": "Shift Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reimbursement_cents",
+          "type": "number",
+          "label": "Reimbursement (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Assignments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assignments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Assignments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assignments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Assignments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:assignments",
+                "titleField": "assignment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "attendance",
+      "title": "Attendance",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"attendance\" in FL-182 · Volunteer Shift & Availability Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Attendance",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
+          "table": "attendance",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "attendance_code": "attendance_code",
+            "assignment_id": "assignment_id",
+            "shift_id": "shift_id",
+            "site_id": "site_id",
+            "volunteer_id": "volunteer_id",
+            "owner_user_id": "owner_user_id",
+            "shift_date": "shift_date",
+            "sign_in_time": "sign_in_time",
+            "sign_out_time": "sign_out_time",
+            "sign_in_min": "sign_in_min",
+            "sign_out_min": "sign_out_min",
+            "delivered_minutes": "delivered_minutes",
+            "kiosk_notes": "kiosk_notes",
+            "status": "status",
+            "adjustment_count": "adjustment_count"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Attendance",
+          "description": "Read-only reporting view bound to SQLite table \"attendance\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attendance_code",
+          "type": "short_text",
+          "label": "Attendance Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "assignment_id",
+          "type": "linked_record",
+          "label": "Assignment",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:assignments",
+            "displayFieldIds": [
+              "assignment_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "shift_id",
+          "type": "linked_record",
+          "label": "Shift",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:shifts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "volunteer_id",
+          "type": "linked_record",
+          "label": "Volunteer",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:volunteers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shift_date",
+          "type": "date",
+          "label": "Shift Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sign_in_time",
+          "type": "time",
+          "label": "Sign In Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sign_out_time",
+          "type": "time",
+          "label": "Sign Out Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sign_in_min",
+          "type": "number",
+          "label": "Sign In Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sign_out_min",
+          "type": "number",
+          "label": "Sign Out Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivered_minutes",
+          "type": "number",
+          "label": "Delivered Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "kiosk_notes",
+          "type": "long_text",
+          "label": "Kiosk Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adjustment_count",
+          "type": "number",
+          "label": "Adjustment Count",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Attendance",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:attendance",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Attendance by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:attendance",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Attendance",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:attendance",
+                "titleField": "attendance_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "attendance-adjustments",
+      "title": "Attendance Adjustments",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"attendance_adjustments\" in FL-182 · Volunteer Shift & Availability Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Attendance Adjustments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
+          "table": "attendance_adjustments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "adjustment_code": "adjustment_code",
+            "attendance_id": "attendance_id",
+            "assignment_id": "assignment_id",
+            "shift_id": "shift_id",
+            "site_id": "site_id",
+            "volunteer_id": "volunteer_id",
+            "owner_user_id": "owner_user_id",
+            "previous_minutes": "previous_minutes",
+            "new_minutes": "new_minutes",
+            "previous_sign_in": "previous_sign_in",
+            "previous_sign_out": "previous_sign_out",
+            "new_sign_in": "new_sign_in",
+            "new_sign_out": "new_sign_out",
+            "reason": "reason",
+            "adjusted_by": "adjusted_by",
+            "adjustment_date": "adjustment_date",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Attendance Adjustments",
+          "description": "Read-only reporting view bound to SQLite table \"attendance_adjustments\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adjustment_code",
+          "type": "short_text",
+          "label": "Adjustment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "attendance_id",
+          "type": "linked_record",
+          "label": "Attendance",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:attendance",
+            "displayFieldIds": [
+              "attendance_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "assignment_id",
+          "type": "linked_record",
+          "label": "Assignment",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:assignments",
+            "displayFieldIds": [
+              "assignment_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "shift_id",
+          "type": "linked_record",
+          "label": "Shift",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:shifts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "volunteer_id",
+          "type": "linked_record",
+          "label": "Volunteer",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:volunteers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_minutes",
+          "type": "number",
+          "label": "Previous Minutes",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "new_minutes",
+          "type": "number",
+          "label": "New Minutes",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "previous_sign_in",
+          "type": "short_text",
+          "label": "Previous Sign In",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_sign_out",
+          "type": "short_text",
+          "label": "Previous Sign Out",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "new_sign_in",
+          "type": "short_text",
+          "label": "New Sign In",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "new_sign_out",
+          "type": "short_text",
+          "label": "New Sign Out",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "adjusted_by",
+          "type": "short_text",
+          "label": "Adjusted By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "adjustment_date",
+          "type": "date",
+          "label": "Adjustment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Attendance Adjustments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:attendance-adjustments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Attendance Adjustments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:attendance-adjustments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Attendance Adjustments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:attendance-adjustments",
+                "titleField": "adjustment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "reimbursements",
+      "title": "Reimbursements",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"reimbursements\" in FL-182 · Volunteer Shift & Availability Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Reimbursements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-182-volunteer-shift-coordination-app",
+          "table": "reimbursements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "reimbursement_code": "reimbursement_code",
+            "assignment_id": "assignment_id",
+            "shift_id": "shift_id",
+            "site_id": "site_id",
+            "volunteer_id": "volunteer_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "bank_remittance_notes": "bank_remittance_notes",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "void_reason": "void_reason",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-182 · Volunteer Shift & Availability Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Reimbursements",
+          "description": "Read-only reporting view bound to SQLite table \"reimbursements\" in FL-182 · Volunteer Shift & Availability Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reimbursement_code",
+          "type": "short_text",
+          "label": "Reimbursement Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "assignment_id",
+          "type": "linked_record",
+          "label": "Assignment",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:assignments",
+            "displayFieldIds": [
+              "assignment_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "shift_id",
+          "type": "linked_record",
+          "label": "Shift",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:shifts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "volunteer_id",
+          "type": "linked_record",
+          "label": "Volunteer",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:volunteers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_remittance_notes",
+          "type": "long_text",
+          "label": "Bank Remittance Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Reimbursements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reimbursements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Reimbursements by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reimbursements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Reimbursements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:reimbursements",
+                "titleField": "reimbursement_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-182-volunteer-shift-coordination-app",
+      "name": "FL-182 · Volunteer Shift & Availability Coordination",
+      "description": "Charity volunteer shift roster, cross-site overlap prevention, availability nominations, sign-in kiosk, delivered hours tracking, reversible attendance adjustments, manual travel reimbursements, and location coverage reporting.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-182-volunteer-shift-coordination-forms",
+      "name": "FL-182 · Volunteer Shift & Availability Coordination Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-182 · Volunteer Shift & Availability Coordination's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-182-volunteer-shift-coordination-app",
+        "linkedSoftnAppId": "@packApp:fl-182-volunteer-shift-coordination-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "sites",
+          "displayName": "Sites",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "skills",
+          "displayName": "Skills",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "volunteers",
+          "displayName": "Volunteers",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "shifts",
+          "displayName": "Shifts",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "requests",
+          "displayName": "Requests",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "assignments",
+          "displayName": "Assignments",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "attendance",
+          "displayName": "Attendance",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "attendance-adjustments",
+          "displayName": "Attendance Adjustments",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "reimbursements",
+          "displayName": "Reimbursements",
+          "sortOrder": 8,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_sites",
+          "kind": "chart",
+          "name": "Total Sites",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_sites",
+          "kind": "chart",
+          "name": "Sites by Status",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_skills",
+          "kind": "chart",
+          "name": "Total Skills",
+          "spec": {
+            "formId": "@pack:skills",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_skills",
+          "kind": "chart",
+          "name": "Skills by Category",
+          "spec": {
+            "formId": "@pack:skills",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_volunteers",
+          "kind": "chart",
+          "name": "Total Volunteers",
+          "spec": {
+            "formId": "@pack:volunteers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_shifts",
+          "kind": "chart",
+          "name": "Total Shifts",
+          "spec": {
+            "formId": "@pack:shifts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Skills",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:skills",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Skills by Category",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:skills",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Volunteers",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:volunteers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Shifts",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:shifts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "skills",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "skills",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "volunteers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "volunteers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "shifts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "shifts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "attendance",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "attendance",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "attendance-adjustments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "attendance-adjustments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reimbursements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reimbursements",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "skills",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "skills",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "volunteers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "volunteers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "shifts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "shifts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "attendance",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "attendance",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "attendance-adjustments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "attendance-adjustments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reimbursements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reimbursements",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

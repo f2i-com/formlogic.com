@@ -11,11 +11,11 @@
     "pick lists",
     "stock locations"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-098-warehouse-picking-replenishment.softn",
-  "softnArchiveSha256": "c6b0ea2f41a6f80bc7f692667b3f4f9f9ba7192774c5570928f7d4bf5d46f44a",
+  "softnArchiveSha256": "ccd7f9d4ecb6d90e14e85808e28b50ee07ce8ca37e5f39214aee5be240d63352",
   "softnPackAppId": "fl-098-warehouse-picking-replenishment-app",
   "formsPackAppId": "fl-098-warehouse-picking-replenishment-forms",
   "priceCents": 0,

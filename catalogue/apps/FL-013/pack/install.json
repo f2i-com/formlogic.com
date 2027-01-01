@@ -4,7 +4,7 @@
     "id": "fl-013-electrical-contractor",
     "name": "FL-013 · Electrical Contractor Job & Circuit Records (SoftN + Reports)",
     "description": "Australian electrical contractor switchboard register, circuit directory with revision history, mobile job sheet with AS/NZS 3000 test readings and board photos, immutable historical visit snapshots when circuits are later renamed, unresolved-items register for the next visit, parts and labour charges with manual payments, and printable compliance certificates and CSV exports. Includes the standalone SoftN v2 application plus 10 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-013",
