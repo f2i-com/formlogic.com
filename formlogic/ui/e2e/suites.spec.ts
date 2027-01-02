@@ -998,7 +998,8 @@ test('the reviewed depot can receive register lookups, older depots cannot recei
       } }, links: [], flags: { read: true, write: true, events: true }, businesses: [{ id: 'biz', label: 'Site owner' }],
       instances: [instance(item.sourceId, source), instance('another', destination),
         instance(item.destinationId, forward ? 'kitHire' : 'hire', forward ? '1.1.1' : '1.0.0'),
-        instance('unsupported', 'kitHire', '1.1.2')],
+        // The host leaves out other versions of an app, and marks one whose backend was changed like this.
+        { id: 'unsupported', name: 'unsupported', type: 'kitHire', unavailable: 'unreviewed_backend' }],
     } });
   });
   await page.goto('/suite-installations/home?view=review');
