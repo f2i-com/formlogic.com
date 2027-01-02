@@ -2,7 +2,7 @@
 
 These checks launch the actual marketplace sandbox and run one core scenario in each of the 281 apps. They operate on fresh local sample records. They never dial a phone or exercise a real payment, Mail, SMS or calendar provider.
 
-The scenarios press the buttons of the app versions from before the redesign of January 2027. They do not fit the 252 redesigned apps (the ones listed in `formlogic/backend/resources/catalogue-designs.json`). Run them against the older versions, or against the 29 apps that come with FormLogic.
+The scenarios press the buttons of the app versions from before the redesign of January 2027. They do not fit the redesigned apps, which are all 281 (listed in `formlogic/backend/resources/catalogue-designs.json`). Run them against the older versions.
 
 ## Preparation
 
