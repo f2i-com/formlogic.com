@@ -19,7 +19,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-195-conference-programme.softn",
-  "softnArchiveSha256": "0d77f97a251d360c16f39fa946e110abf43cf827583800c30ecdaae254dd3a33",
+  "softnArchiveSha256": "d64abbe2ba20a401ef897f3f2377756af31a2c3d94b9447fc0e256a7ca26d097",
   "softnPackAppId": "fl-195-conference-programme-app",
   "formsPackAppId": "fl-195-conference-programme-forms",
   "priceCents": 0,
