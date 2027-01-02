@@ -192,7 +192,8 @@ final class MarketplaceDemoDayTest extends TestCase
         $sandbox = $this->sandbox();
         foreach (['Pacific/Kiritimati' => 'Pacific/Kiritimati', 'Asia/Calcutta' => 'Asia/Kolkata', 'Pacific/Pago_Pago' => 'Pacific/Pago_Pago'] as $said => $zone) {
             $token = $sandbox->createSession(self::CATALOG)['token'];
-            $this->open($sandbox, $token, self::dayIn($said), $said);
+            // By today's name: PHP on Linux may not know the old one (Ubuntu keeps those in tzdata-legacy).
+            $this->open($sandbox, $token, self::dayIn($zone), $said);
             self::assertSame([self::dayIn($zone)], $this->days($token));
             self::assertSame($zone, end($this->setUpIn));
         }

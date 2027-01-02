@@ -171,7 +171,7 @@ jobs:
   # runs, IN this workflow, so `package` can hard-require them via `needs`.
   verify:
     name: Verify (tests must pass before packaging)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [resolve, sandbox-linux]
     services:
       mysql:
@@ -319,7 +319,7 @@ jobs:
 
   php-floor:
     name: PHP 8.2 compatibility
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [resolve, sandbox-linux]
     defaults:
       run:
@@ -396,7 +396,7 @@ jobs:
     name: Build distributable zip
     permissions:
       contents: read
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [resolve, verify, e2e, php-floor, sandbox-linux, sandbox-windows, oaiy-plugin]
     steps:
       # Isolated from release-signing secrets and `contents: write`: npm ci / composer install
@@ -486,7 +486,7 @@ jobs:
     name: Sign and publish release
     permissions:
       contents: write # gh release create/upload/edit (tag builds)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [package, oaiy-plugin]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
