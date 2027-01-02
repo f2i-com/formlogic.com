@@ -2,33 +2,29 @@
   "scope": "Local disposable MySQL + imported FormLogic guest installations only. Synthetic records. No new routes enabled. Coverage pertains to the named operations only.",
   "runs": {
     "SpecialistRoutesTest": {
-      "command": "FORMLOGIC_SPECIALIST_PROJECTS=1 python scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/SpecialistRoutesTest.php",
+      "command": "python scripts/connections/recheck.py --all --run (tests/Integration/SpecialistRoutesTest.php)",
       "passed": 7,
       "assertions": 251
     },
     "MiningWorkspaceTest": {
-      "command": "python scripts/test-workspace.py --projects .git/workspace/mining3/staged tests/Integration/MiningWorkspaceTest.php tests/Unit/MiningContractTest.php",
-      "passed": 10,
-      "assertions": 394,
-      "skipped": [
-        "FL-243 and FL-001 absent in mining pilot fixture",
-        "Optional browser suite disabled"
-      ]
+      "command": "python scripts/connections/recheck.py --all --run (tests/Integration/MiningWorkspaceTest.php)",
+      "passed": 9,
+      "assertions": 555
     },
     "MiningSupplyTest": {
-      "command": "FORMLOGIC_SPECIALIST_PROJECTS=1 python scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/MiningSupplyTest.php",
+      "command": "python scripts/connections/recheck.py --all --run (tests/Integration/MiningSupplyTest.php)",
       "passed": 7,
       "assertions": 152,
       "scope": "Five paired evidence checks and two explicit schema denial cases."
     },
     "ServiceProposalTest": {
-      "command": "FORMLOGIC_SPECIALIST_PROJECTS=1 python scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/ServiceProposalTest.php",
+      "command": "python scripts/connections/recheck.py --all --run (tests/Integration/ServiceProposalTest.php)",
       "passed": 7,
-      "assertions": 150,
+      "assertions": 232,
       "scope": "Six paired proposal previews and one explicit schema denial."
     },
     "VacancyTest": {
-      "command": "FORMLOGIC_SPECIALIST_PROJECTS=1 python scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/VacancyTest.php",
+      "command": "python scripts/connections/recheck.py --all --run (tests/Integration/VacancyTest.php)",
       "passed": 14,
       "assertions": 344,
       "scope": "Read-only capacity checks in 14 installed pairs including two lookup-only routes."
@@ -43,17 +39,17 @@
       "fixture": "ServiceProposalTest",
       "source": {
         "pack": "FL-062",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-062.json",
-        "archive_sha256": "27bebee99e8b3b2937d6f7f6d1ed6f4fa13750542259e92495a3358bdc83b116",
-        "backend_sha256": "a6eb45d51621ac6017e11a0477ff11ffc3b6eb9e2ce40c6440298295912a6d09"
+        "archive_sha256": "4db7cf71989d749333ab783863ce37079b93e800e2fb76115eb23e0144902f7d",
+        "backend_sha256": "b3935a266e3abb1c8e6856b49df6eb73aafe9e385222889c32d56e7775dac706"
       },
       "destination": {
         "pack": "FL-065",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-065.json",
-        "archive_sha256": "5ea4146acaa1031948047320bf87fdecf26088b211d6c2a9a47fa735c6ebc3bc",
-        "backend_sha256": "679d2100a903871fc14d3b8a74a3545d3b9c9f443ed2d9df3a88a2c655b0007e"
+        "archive_sha256": "a0bc86adac52572ad4e4ae42e6a6f3a75d495eb170eda808befca52c870ce232",
+        "backend_sha256": "df735558683178e2b0fc11fe71bb76366f3704f6eb77249b42a5ab4b2a556145"
       }
     },
     "C099": {
@@ -64,17 +60,17 @@
       "fixture": "ServiceProposalTest",
       "source": {
         "pack": "FL-064",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-064.json",
-        "archive_sha256": "5884357be0466ae4e289a5a6c28500673b40f6dab350c339cb1501d2eb712b01",
-        "backend_sha256": "a39ddcf614d9de3778a5a922ce9f59cd5e8505c2cfd29fc64ee616c803056acd"
+        "archive_sha256": "9ae3461a9bb2249f79d7c981021fde29a12a8d4a575f04cf984cb449ce9ae856",
+        "backend_sha256": "074137e57560e464c15f912a5dd1a8db86b14f049a32e9b6a3c4eabb747b7fa3"
       },
       "destination": {
         "pack": "FL-066",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-066.json",
-        "archive_sha256": "d0a69df628ea05022267d60524ff9bbbcef73b7bd05d5c1da79d5acb70fe337a",
-        "backend_sha256": "fbcd497e355c13e3caf08f250f51b467cb669d84ce0c127b9f2109533e490bcb"
+        "archive_sha256": "121b1b361e092d0153672d37e412aa7d15faa61aec2b2aab89710bef78955215",
+        "backend_sha256": "13f26c531920d136ee7983a7bbd07a14bf1a193ecb502e838f8f6c723d562b01"
       }
     },
     "C131": {
@@ -85,17 +81,17 @@
       "fixture": "ServiceProposalTest",
       "source": {
         "pack": "FL-089",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-089.json",
-        "archive_sha256": "b30f030fa06e6b1e1aefd7c95cf2c5c7cde21284060d7a257ec76648417619aa",
-        "backend_sha256": "550275257dfe8313d078be62c7b8aab8f3adfcff409b992b821bbdcf7e2dd5f7"
+        "archive_sha256": "97524540628d56cd96d5ddc408f64fb5afbb1fc1c6927ef756ba051487e46ec1",
+        "backend_sha256": "6dd97a93c5d48d2f001a7a1605054e7791eb2b51c6a7cc1a5d436ac6af4ba0a8"
       },
       "destination": {
         "pack": "FL-081",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-081.json",
-        "archive_sha256": "c04a66c3795760ded020ef2ce71b9848af1f3506b9681060a0eb0c14e713d040",
-        "backend_sha256": "65f105716a8e36a3595bf0de2c49b9f9b44535dfe6538f55a5d5b3c8ca14113a"
+        "archive_sha256": "b64c50c6e8e0d9dc62d8b997f753408b1d5529d0aed4090ea2aced6e5ae6f4a8",
+        "backend_sha256": "e3444a35d984fda9bf0cf2e8caf95ad7fd0e3d43f460793e8e97f2f6a9c4f0b2"
       }
     },
     "C161": {
@@ -108,17 +104,17 @@
       "fixture": "MiningWorkspaceTest",
       "source": {
         "pack": "FL-112",
-        "version": "1.0.1",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/pilot/FL-112.json",
-        "archive_sha256": "03eb91968a81be46813c52bc331173b276f3daf18dd2fb094f5c11a7cb763cd9",
-        "backend_sha256": "adbc25a656a5932b18a967da9936bb7c1f01f913a7870b9a02170dc7904fc195"
+        "archive_sha256": "ec4a2fcb22a52ad40c74bae11d6b6569dc8faefdaaf7673a8145bc4d017866f8",
+        "backend_sha256": "2a6447ef0e9b8264f0035937695ef40445222ddf24ac2ac1f91eb829fd0f2a20"
       },
       "destination": {
         "pack": "FL-115",
-        "version": "1.0.1",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/pilot/FL-115.json",
-        "archive_sha256": "2e23bc24ba77b6e6ac8ca76685f0d80a1c903cb529b143e60602792bf7e50d0d",
-        "backend_sha256": "d6325ca478070f7cf54c8c85e4c7e7405d48ae5d758fdacbfa9c0158ed6ef363"
+        "archive_sha256": "da57da09b22f552e314268e8357680fb8aede2a73c4456d8ab124a839bebb5ed",
+        "backend_sha256": "0c1e1351e5f9d726f5a3a6a98263a30a07a459db5510b90cf561e13350e79ef8"
       }
     },
     "C162": {
@@ -131,17 +127,17 @@
       "fixture": "MiningWorkspaceTest",
       "source": {
         "pack": "FL-112",
-        "version": "1.0.1",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/pilot/FL-112.json",
-        "archive_sha256": "03eb91968a81be46813c52bc331173b276f3daf18dd2fb094f5c11a7cb763cd9",
-        "backend_sha256": "adbc25a656a5932b18a967da9936bb7c1f01f913a7870b9a02170dc7904fc195"
+        "archive_sha256": "ec4a2fcb22a52ad40c74bae11d6b6569dc8faefdaaf7673a8145bc4d017866f8",
+        "backend_sha256": "2a6447ef0e9b8264f0035937695ef40445222ddf24ac2ac1f91eb829fd0f2a20"
       },
       "destination": {
         "pack": "FL-115",
-        "version": "1.0.1",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/pilot/FL-115.json",
-        "archive_sha256": "2e23bc24ba77b6e6ac8ca76685f0d80a1c903cb529b143e60602792bf7e50d0d",
-        "backend_sha256": "d6325ca478070f7cf54c8c85e4c7e7405d48ae5d758fdacbfa9c0158ed6ef363"
+        "archive_sha256": "da57da09b22f552e314268e8357680fb8aede2a73c4456d8ab124a839bebb5ed",
+        "backend_sha256": "0c1e1351e5f9d726f5a3a6a98263a30a07a459db5510b90cf561e13350e79ef8"
       }
     },
     "C163": {
@@ -152,17 +148,17 @@
       "fixture": "MiningSupplyTest",
       "source": {
         "pack": "FL-112",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-112.json",
-        "archive_sha256": "3c666ac631c2fd8ea0c933d355319ab34f995ca7d0a1112b74c401616ef6f828",
-        "backend_sha256": "1385d95102dc0ddd855ba984137d165e236249163ef2469d090f4b3633988992"
+        "archive_sha256": "ec4a2fcb22a52ad40c74bae11d6b6569dc8faefdaaf7673a8145bc4d017866f8",
+        "backend_sha256": "2a6447ef0e9b8264f0035937695ef40445222ddf24ac2ac1f91eb829fd0f2a20"
       },
       "destination": {
         "pack": "FL-119",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-119.json",
-        "archive_sha256": "a1f2350023c3faef1e4e73921ac4abe38b70a5bde11e5002bbfbeba31e99b37c",
-        "backend_sha256": "cae108370434990a6a2f1ab0c8b0e265cd138e16bb94d9b30b5b8c149eb9bca3"
+        "archive_sha256": "21448a88eacd14c227e651b7c5a8a2e8aa968440d7da6570cdd634eb71285ea5",
+        "backend_sha256": "45324919c57acca2ff79719bfa8f732fe9e9ed22a9e70a6ec098f55b5c9478ea"
       }
     },
     "C164": {
@@ -173,17 +169,17 @@
       "fixture": "MiningSupplyTest",
       "source": {
         "pack": "FL-113",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-113.json",
-        "archive_sha256": "2b939f0b67c6bd7658f77d0ca1b6f9caf0df2c75b15dd1da113f437c0954ee4d",
-        "backend_sha256": "3a1447bc6b26ea2709ef6ea2769f2e1ae85c1250cd3c49a5417edeed67f8e06c"
+        "archive_sha256": "20582771ebb2c7bd5a6e5c2718d9701ddc12aabedaf54c6859ef895ce6b421fd",
+        "backend_sha256": "05ffd78126d16c0c26a0d3f71d07dda3337f103f5353ca7f06ab480686dd4b42"
       },
       "destination": {
         "pack": "FL-120",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-120.json",
-        "archive_sha256": "347e4a3713523ccfba68a3da3b2a9f370a4da4210cd9b641acfc5afa718c876c",
-        "backend_sha256": "9aa34897f147292a08fb1906a9a9f8c6d2a1c773347b9eb29c7923261668d1c9"
+        "archive_sha256": "b688048e40568ac0e54bd21e511f125096a4465988bf3123018980c27e12a449",
+        "backend_sha256": "c720346a04f9be4398dfd44d3ecf7693d7b1f55230d3f51ee47a7bb6725259ba"
       }
     },
     "C166": {
@@ -194,17 +190,17 @@
       "fixture": "MiningSupplyTest",
       "source": {
         "pack": "FL-115",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-115.json",
-        "archive_sha256": "f598cc6eadfc6ab41734d68b86f5f7db44c8f4cb6c8bf88676b435b9fec8c871",
-        "backend_sha256": "b3fa0dac3456358e932cf9f18d09dd399c29d0f53fb47205a2ea506b43e0c392"
+        "archive_sha256": "da57da09b22f552e314268e8357680fb8aede2a73c4456d8ab124a839bebb5ed",
+        "backend_sha256": "0c1e1351e5f9d726f5a3a6a98263a30a07a459db5510b90cf561e13350e79ef8"
       },
       "destination": {
         "pack": "FL-119",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-119.json",
-        "archive_sha256": "a1f2350023c3faef1e4e73921ac4abe38b70a5bde11e5002bbfbeba31e99b37c",
-        "backend_sha256": "cae108370434990a6a2f1ab0c8b0e265cd138e16bb94d9b30b5b8c149eb9bca3"
+        "archive_sha256": "21448a88eacd14c227e651b7c5a8a2e8aa968440d7da6570cdd634eb71285ea5",
+        "backend_sha256": "45324919c57acca2ff79719bfa8f732fe9e9ed22a9e70a6ec098f55b5c9478ea"
       }
     },
     "C168": {
@@ -215,17 +211,17 @@
       "fixture": "MiningSupplyTest",
       "source": {
         "pack": "FL-117",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-117.json",
-        "archive_sha256": "b315dc4258c6aaa8a53b9ed51fa105c6516b40315a21c87b7765e4ccd6843818",
-        "backend_sha256": "b6235ff902df75b7322e8fc9380ac4cd0860fc026a80cff036aca05abac89201"
+        "archive_sha256": "da248626a3ffd5c5be9a72a9764a27bcb12c0b26667a2b9673210191f17d435b",
+        "backend_sha256": "4a3912f7007848e25e5467df3905c1c82dea99917f8c472acc1d074ced0fdd26"
       },
       "destination": {
         "pack": "FL-119",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-119.json",
-        "archive_sha256": "a1f2350023c3faef1e4e73921ac4abe38b70a5bde11e5002bbfbeba31e99b37c",
-        "backend_sha256": "cae108370434990a6a2f1ab0c8b0e265cd138e16bb94d9b30b5b8c149eb9bca3"
+        "archive_sha256": "21448a88eacd14c227e651b7c5a8a2e8aa968440d7da6570cdd634eb71285ea5",
+        "backend_sha256": "45324919c57acca2ff79719bfa8f732fe9e9ed22a9e70a6ec098f55b5c9478ea"
       }
     },
     "C170": {
@@ -236,17 +232,17 @@
       "fixture": "MiningSupplyTest",
       "source": {
         "pack": "FL-119",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-119.json",
-        "archive_sha256": "a1f2350023c3faef1e4e73921ac4abe38b70a5bde11e5002bbfbeba31e99b37c",
-        "backend_sha256": "cae108370434990a6a2f1ab0c8b0e265cd138e16bb94d9b30b5b8c149eb9bca3"
+        "archive_sha256": "21448a88eacd14c227e651b7c5a8a2e8aa968440d7da6570cdd634eb71285ea5",
+        "backend_sha256": "45324919c57acca2ff79719bfa8f732fe9e9ed22a9e70a6ec098f55b5c9478ea"
       },
       "destination": {
         "pack": "FL-250",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-250.json",
-        "archive_sha256": "ee43c12f97c7e7e52e8bbaf6383d9d37503c5a03c3787eefa56339ddb74781f4",
-        "backend_sha256": "ae4689adbfe65c26f4145797c413d61381c369bad0fe9bdcc6726954631e0d05"
+        "archive_sha256": "b108ea33e2a613e05b8b14d87878f9a6c3490799c1689b9d46a810c5d7f3faf8",
+        "backend_sha256": "023d83dab150a06b222e4a071903e106366c31369bdecbca81719231bda2b64d"
       }
     },
     "C171": {
@@ -257,17 +253,17 @@
       "fixture": "MiningSupplyTest",
       "source": {
         "pack": "FL-120",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-120.json",
-        "archive_sha256": "347e4a3713523ccfba68a3da3b2a9f370a4da4210cd9b641acfc5afa718c876c",
-        "backend_sha256": "9aa34897f147292a08fb1906a9a9f8c6d2a1c773347b9eb29c7923261668d1c9"
+        "archive_sha256": "b688048e40568ac0e54bd21e511f125096a4465988bf3123018980c27e12a449",
+        "backend_sha256": "c720346a04f9be4398dfd44d3ecf7693d7b1f55230d3f51ee47a7bb6725259ba"
       },
       "destination": {
         "pack": "FL-098",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-098.json",
-        "archive_sha256": "c6b0ea2f41a6f80bc7f692667b3f4f9f9ba7192774c5570928f7d4bf5d46f44a",
-        "backend_sha256": "2797525eb672ec6293325fbb294588470ab7d9a6d8bc036e0a5b3b94f7a79004"
+        "archive_sha256": "427702f817d7ff431a1633ebcee4a28dbe6f258c514b661d8cef0c5fa463abf5",
+        "backend_sha256": "af5711164048ba581c779830bd14dfc0ca095b67b60fd2189bcc5f379341cb46"
       }
     },
     "C183": {
@@ -278,17 +274,17 @@
       "fixture": "VacancyTest",
       "source": {
         "pack": "FL-132",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-132.json",
-        "archive_sha256": "f921b7e059ff8013dc06edfdfa67b9a7b43924c7981e2e34b5ad7720df6d1d73",
-        "backend_sha256": "8f752eb6d3028f83f521d8a35f8b214edba52a588473472f492b8a5118152731"
+        "archive_sha256": "b19c78d407cb667c695370c4335014c4688c7d67e01ab53ca67dfd0d32101d3b",
+        "backend_sha256": "e2b682b247b6ce46d7c56daf2fe44810ea8af1d45d5ca800c1c8d51104ba5c59"
       },
       "destination": {
         "pack": "FL-245",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-245.json",
-        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
-        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+        "archive_sha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
+        "backend_sha256": "e7a10da804db34627bc838dc8299874004b50a193bf51649babad9399a55770b"
       }
     },
     "C186": {
@@ -299,17 +295,17 @@
       "fixture": "VacancyTest",
       "source": {
         "pack": "FL-135",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-135.json",
-        "archive_sha256": "8fc4f0e0682f3b10520685d39aa73f830a124fa3f8c4166942c4f458562c9df2",
-        "backend_sha256": "d57df3a91cce98bfdeb8a7ccd483857eb28ad0f9da728497b14e912c608808aa"
+        "archive_sha256": "b400fa4b00e8fdf5f59cad92a54eaa7067d644a44af7845f5caf85dfb4bc5dcb",
+        "backend_sha256": "088167dd6d4674f669d667fdc27c93f743c091a8648f5fa4143fd276da704fac"
       },
       "destination": {
         "pack": "FL-245",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-245.json",
-        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
-        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+        "archive_sha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
+        "backend_sha256": "e7a10da804db34627bc838dc8299874004b50a193bf51649babad9399a55770b"
       }
     },
     "C192": {
@@ -320,17 +316,17 @@
       "fixture": "ServiceProposalTest",
       "source": {
         "pack": "FL-141",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-141.json",
-        "archive_sha256": "e9d36283a539b7e4ff7bc9cbfbadfc39f176f82487b6b015f9bc0baf6d91fb8f",
-        "backend_sha256": "e6635ac4a89021b4b76b3dcc1a46a3387f31668ba44b80c861e258e2a44b8d09"
+        "archive_sha256": "3c0e7eb21cdf4b2e085ebae95373c4704b7df34da7bc578c494bf3893e2fc538",
+        "backend_sha256": "b9a73ce2ec1d0690d1a6647f954afe6f59c2a4365e0975ae8b5e7a801069a2ea"
       },
       "destination": {
         "pack": "FL-245",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-245.json",
-        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
-        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+        "archive_sha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
+        "backend_sha256": "e7a10da804db34627bc838dc8299874004b50a193bf51649babad9399a55770b"
       }
     },
     "C201": {
@@ -341,17 +337,17 @@
       "fixture": "SpecialistRoutesTest",
       "source": {
         "pack": "FL-150",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-150.json",
-        "archive_sha256": "22d2ac2f662ab80c5d0b758c78e5a3cee999c5c1626c82422ecd5e27ee3a3c34",
-        "backend_sha256": "46a637711bafdba0d7afa87fc9b60cbf71fea107cb598d1dfb3ba621a32512e0"
+        "archive_sha256": "24922d0db8c03a513da2ca1aa38c9c65581201d1dbf81624bd4f5ded4fd61ce7",
+        "backend_sha256": "c2e32715e83fb06da958fb12c260be0711ee543ba01f97ca433fa8d81118f537"
       },
       "destination": {
         "pack": "FL-241",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-241.json",
-        "archive_sha256": "c2191ff58987cab340936c1de8befdd21117da2097642d7bfba12f60e3cf8368",
-        "backend_sha256": "16f077e83ef9c8f23ea9ef232befbc00feea2050fb51cb26ccf8ac2d90a44735"
+        "archive_sha256": "f6781ef817dd9d4ff583ddf91935c663ca6237cceae7dbc03a79383bd8f23df8",
+        "backend_sha256": "b95aed5981cd7f3f8932863d0623bc4102f07b20506bbf4305541b4cb6dcfa18"
       }
     },
     "C205": {
@@ -362,17 +358,17 @@
       "fixture": "VacancyTest",
       "source": {
         "pack": "FL-154",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-154.json",
-        "archive_sha256": "07b6442c8b0c5e8f459f9dd7daaf14bef7293454709a3595ebd5ba2c607dff0f",
-        "backend_sha256": "4e3d38fe7d934e2fb8fe29f8d3bf2cfad08dcda3b773f355a3c65b9ad612a67c"
+        "archive_sha256": "490e829881cf82d6e7f8769f6a29b54d971f9d3df7304cadbb690692ca2ae694",
+        "backend_sha256": "e1250150f1c41620aebff676018b66576ed87ff3ec2836e01bfe1c8aafee8067"
       },
       "destination": {
         "pack": "FL-245",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-245.json",
-        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
-        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+        "archive_sha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
+        "backend_sha256": "e7a10da804db34627bc838dc8299874004b50a193bf51649babad9399a55770b"
       }
     },
     "C206": {
@@ -383,17 +379,17 @@
       "fixture": "VacancyTest",
       "source": {
         "pack": "FL-155",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-155.json",
-        "archive_sha256": "15a757d9c587f87f45656cba55f0ecae874e182ce223504b0799e78eb712c24a",
-        "backend_sha256": "66493ccbde011f1b72dd73388171c3aee6a3bb4bf5a7deed02b626cb3061b576"
+        "archive_sha256": "81600be4104abdcf7cda27a5b312d633504ef8b0168e0643835dea1516865693",
+        "backend_sha256": "a20ed804287caed0e31692262d3d5aa2aa5a09eb1d9f10e5c13159ea9140a1bf"
       },
       "destination": {
         "pack": "FL-245",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-245.json",
-        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
-        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+        "archive_sha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
+        "backend_sha256": "e7a10da804db34627bc838dc8299874004b50a193bf51649babad9399a55770b"
       }
     },
     "C208": {
@@ -404,17 +400,17 @@
       "fixture": "VacancyTest",
       "source": {
         "pack": "FL-157",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-157.json",
-        "archive_sha256": "9b264ada84728d811e5dcd5889d02eee6605bd35d17ef48c0359ac3992e8bd6e",
-        "backend_sha256": "f2ce8948a3502eedfd961d443920eb72aa002e84c009789c57b0874555d74872"
+        "archive_sha256": "224fa23a477f3748c011be3eccabd2d08660ca600d1da49c4a9ada85ca503648",
+        "backend_sha256": "b2adb12bdc56f78358a3fcb036ad47d101d2942859af6b14cdfdd036fca4a858"
       },
       "destination": {
         "pack": "FL-245",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-245.json",
-        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
-        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+        "archive_sha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
+        "backend_sha256": "e7a10da804db34627bc838dc8299874004b50a193bf51649babad9399a55770b"
       }
     },
     "C225": {
@@ -425,17 +421,17 @@
       "fixture": "VacancyTest",
       "source": {
         "pack": "FL-174",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-174.json",
-        "archive_sha256": "66bfc1002150ea51fa199af3cf7fa33dc6db7bf981132321282f346b71ef67f3",
-        "backend_sha256": "d129837ec15e853b49c65c0eddb80cfbf0095ae16701f313100d23e6d1f28263"
+        "archive_sha256": "bffb884032dd1e8c20f4910704aaf120099ddb2059dbe0151d318bff53a6e9e4",
+        "backend_sha256": "937c26c8a48ceadd5e1d4a2590554db950e88290380bdbcd2aed9e9ec6c3f73e"
       },
       "destination": {
         "pack": "FL-245",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-245.json",
-        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
-        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+        "archive_sha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
+        "backend_sha256": "e7a10da804db34627bc838dc8299874004b50a193bf51649babad9399a55770b"
       }
     },
     "C229": {
@@ -446,17 +442,17 @@
       "fixture": "SpecialistRoutesTest",
       "source": {
         "pack": "FL-178",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-178.json",
-        "archive_sha256": "91876234ac8fd4b8fef4bf59beb898a2f39ed030f4485ecfa7723171465cb995",
-        "backend_sha256": "b87d653b60c5f5bf212e5a878558bcd180669b412ce1fc6a6cadbf839f223b9f"
+        "archive_sha256": "014f3305b6ee099f767350b070976a60d2c3be124bffcfeaf0d7c89be4327f68",
+        "backend_sha256": "0fb3db4551b0b96b567674b559292e347f1a0ce4e2114da2b00b1c5f00e7b243"
       },
       "destination": {
         "pack": "FL-171",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-171.json",
-        "archive_sha256": "ff3afda1b293e000cdd7b8f7354232f3c93d8a6c885dd01f9f34983ce4a56c98",
-        "backend_sha256": "05a76da1f374fb692573cd414b0205d622ea298dcc426584a1923c40b62197e7"
+        "archive_sha256": "562f3561549726f44d2ea759f1cf4ab978189819264f860567463aecc1052083",
+        "backend_sha256": "48ad351940d861ef166963f27be8d80d8222f905ed0f30f56e3980b9b87f6f50"
       }
     },
     "C242": {
@@ -467,17 +463,17 @@
       "fixture": "SpecialistRoutesTest",
       "source": {
         "pack": "FL-191",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-191.json",
-        "archive_sha256": "166983738d5fb0e025bc0642b2beb7b399173f383f2ea43a0f44ba6d56dd6715",
-        "backend_sha256": "eade61808505ba489f414b692c423c5b07abaa99a22a6dd5fa88cc16d11c2d2f"
+        "archive_sha256": "889a6e1f1e3aba15e04ad0b07ea2313ffdcf4b92e5da82accdaca9c886908911",
+        "backend_sha256": "8a879dd6aa4be078e5a737ec5d35e853a3092453ee2f53a4cfe6388c19e41408"
       },
       "destination": {
         "pack": "FL-078",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-078.json",
-        "archive_sha256": "994817783918e43a0ba83fa39d7b9236c6d2d5b32843b2bbf777399270f6f1ac",
-        "backend_sha256": "ab02b07a5a50f1c6f81a27a4490757c025040538aec286e044026ce58f07a066"
+        "archive_sha256": "d0444dafcaa08d70a206660b164cbffa9af42c4b27b6efa5cc0a3fe430b501d0",
+        "backend_sha256": "680b6d604285cb277a224ff8011386a0441df557280c0dddff699d1427d691ac"
       }
     },
     "C246": {
@@ -488,17 +484,17 @@
       "fixture": "ServiceProposalTest",
       "source": {
         "pack": "FL-195",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-195.json",
-        "archive_sha256": "1af63f779ea61889adaa765aae92179f67ee1a15c1254e5e91445cd4c35ba619",
-        "backend_sha256": "f622380b8327d4325c38f76a0d6f1731df60d15edc057b9c94c3e045de4ca2e8"
+        "archive_sha256": "d64abbe2ba20a401ef897f3f2377756af31a2c3d94b9447fc0e256a7ca26d097",
+        "backend_sha256": "235cb6a752d19e25b6767d024eaeecc1bf745384fe596087793a70397a7adbc0"
       },
       "destination": {
         "pack": "FL-219",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "schema": "docs/connections/schemas/FL-219.json",
-        "archive_sha256": "b5131ec06bec85543ee1af86ceccc6a81483af2c0a7d394c7d17d180c4ff6500",
-        "backend_sha256": "05e174a927d84d87453d1b13236c00ffe77f2af251b45fda0c43ac5f54a84708"
+        "archive_sha256": "dd79151a3a9765a9050ce08ccfa3df00fab287c8431c3fb9521c6c2eca951705",
+        "backend_sha256": "9ab5baf39e32ab1e8df7ae6b5703e99e3f65a26a112465a05d935279df8e27b2"
       }
     },
     "C274": {
@@ -509,17 +505,17 @@
       "fixture": "SpecialistRoutesTest",
       "source": {
         "pack": "FL-222",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-222.json",
-        "archive_sha256": "bab2fddd63bf267f9b68685f8f539aea0a09545c55e3753029f81bb0e11785c5",
-        "backend_sha256": "228e76c4bbe9710c2087382878d8c816d613a2bfd283799d34e815cd1fc274af"
+        "archive_sha256": "e9907c213939060396d80d9dad47e74be9c34420c17436da0f34fd9991024801",
+        "backend_sha256": "ca04880007d4405523c403595bc97b2b4cb01b58b0e15a1eea97290a49e324b2"
       },
       "destination": {
         "pack": "FL-241",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-241.json",
-        "archive_sha256": "c2191ff58987cab340936c1de8befdd21117da2097642d7bfba12f60e3cf8368",
-        "backend_sha256": "16f077e83ef9c8f23ea9ef232befbc00feea2050fb51cb26ccf8ac2d90a44735"
+        "archive_sha256": "f6781ef817dd9d4ff583ddf91935c663ca6237cceae7dbc03a79383bd8f23df8",
+        "backend_sha256": "b95aed5981cd7f3f8932863d0623bc4102f07b20506bbf4305541b4cb6dcfa18"
       }
     },
     "C279": {
@@ -530,17 +526,17 @@
       "fixture": "SpecialistRoutesTest",
       "source": {
         "pack": "FL-227",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-227.json",
-        "archive_sha256": "ea4e44431b34144e0c5df451cbac6914e5e08f34bb85affa34cfeb49bab03c65",
-        "backend_sha256": "e56567a75d1405352b89eb25a9fc85e6b0d97960dc034e6a315f64396f59eb8b"
+        "archive_sha256": "c49a9e1e9b8e89b84f1a80c5e9646f8e728c3fd766e0fc79578377626d47d6bf",
+        "backend_sha256": "fa96907609a714ee21dccf5bec0e140d46a6826056e413a91bba5ff0447d29fe"
       },
       "destination": {
         "pack": "FL-241",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-241.json",
-        "archive_sha256": "c2191ff58987cab340936c1de8befdd21117da2097642d7bfba12f60e3cf8368",
-        "backend_sha256": "16f077e83ef9c8f23ea9ef232befbc00feea2050fb51cb26ccf8ac2d90a44735"
+        "archive_sha256": "f6781ef817dd9d4ff583ddf91935c663ca6237cceae7dbc03a79383bd8f23df8",
+        "backend_sha256": "b95aed5981cd7f3f8932863d0623bc4102f07b20506bbf4305541b4cb6dcfa18"
       }
     },
     "C283": {
@@ -551,17 +547,17 @@
       "fixture": "SpecialistRoutesTest",
       "source": {
         "pack": "FL-231",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-231.json",
-        "archive_sha256": "5e69d099f5b2f71f0c64831d222ade388bd1e5d03e495f8064bec4778598f860",
-        "backend_sha256": "602f0069b5a127a31c684b79e4d5d54dc6220c6d2cf9416892b8fa67a4bbf80b"
+        "archive_sha256": "56b0fab22ac3eb4dc791d14ee8f0da7655035439b3d6c6dd06bbef0ce0e14b2a",
+        "backend_sha256": "dcd5caa60cadbc2ecaa316e8ccc922db86618674be2344093099fcf4acc7d4b0"
       },
       "destination": {
         "pack": "FL-234",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-234.json",
-        "archive_sha256": "42259e42045783e6782063b59a5d4b520a2a33b2417edee273770114af252d05",
-        "backend_sha256": "efefd01e883522f4b36964de87356aace7947ffd93fba8731cfe6620dbcb92f0"
+        "archive_sha256": "b77bbf5204a26ea624ccc75aa21028e7117854b6ca14c37d98f65dfc78e60bb5",
+        "backend_sha256": "d7450e95bdf8e75b0b5be0588c2bbe9dedb66bad12c086d9426141dd6f0248bf"
       }
     },
     "C286": {
@@ -572,17 +568,17 @@
       "fixture": "ServiceProposalTest",
       "source": {
         "pack": "FL-234",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-234.json",
-        "archive_sha256": "42259e42045783e6782063b59a5d4b520a2a33b2417edee273770114af252d05",
-        "backend_sha256": "efefd01e883522f4b36964de87356aace7947ffd93fba8731cfe6620dbcb92f0"
+        "archive_sha256": "b77bbf5204a26ea624ccc75aa21028e7117854b6ca14c37d98f65dfc78e60bb5",
+        "backend_sha256": "d7450e95bdf8e75b0b5be0588c2bbe9dedb66bad12c086d9426141dd6f0248bf"
       },
       "destination": {
         "pack": "FL-250",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-250.json",
-        "archive_sha256": "ee43c12f97c7e7e52e8bbaf6383d9d37503c5a03c3787eefa56339ddb74781f4",
-        "backend_sha256": "ae4689adbfe65c26f4145797c413d61381c369bad0fe9bdcc6726954631e0d05"
+        "archive_sha256": "b108ea33e2a613e05b8b14d87878f9a6c3490799c1689b9d46a810c5d7f3faf8",
+        "backend_sha256": "023d83dab150a06b222e4a071903e106366c31369bdecbca81719231bda2b64d"
       }
     },
     "C292": {
@@ -593,17 +589,17 @@
       "fixture": "SpecialistRoutesTest",
       "source": {
         "pack": "FL-240",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-240.json",
-        "archive_sha256": "2346896d21045527d3d760f5f5ab86eb2b800c2f49ad11c8b770c550ad91df8d",
-        "backend_sha256": "8918e4558ef364a9cb2e9d8cadad2adc2e49c0c1e17838a224e568473792e50c"
+        "archive_sha256": "eb67057194ac95810aea76534f5acae80887bcbe99219cc582a13cb8199db911",
+        "backend_sha256": "1ffd2caf140dd70cda1716d29fe86d1df2707ce68694f0403ab0cbb55ea202fd"
       },
       "destination": {
         "pack": "FL-231",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-231.json",
-        "archive_sha256": "5e69d099f5b2f71f0c64831d222ade388bd1e5d03e495f8064bec4778598f860",
-        "backend_sha256": "602f0069b5a127a31c684b79e4d5d54dc6220c6d2cf9416892b8fa67a4bbf80b"
+        "archive_sha256": "56b0fab22ac3eb4dc791d14ee8f0da7655035439b3d6c6dd06bbef0ce0e14b2a",
+        "backend_sha256": "dcd5caa60cadbc2ecaa316e8ccc922db86618674be2344093099fcf4acc7d4b0"
       }
     },
     "C307": {
@@ -614,17 +610,17 @@
       "fixture": "VacancyTest",
       "source": {
         "pack": "FL-004",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-004.json",
-        "archive_sha256": "72c11af782f129e154e2c46e8fa0f7ef2b964fcb64fdbdf9eaba7607a57d2376",
-        "backend_sha256": "31be24fcbed07a509e0ae343b97f381a0061b1fc7cf87168def3f586e898c4a5"
+        "archive_sha256": "f32168fd38e4bdb1b2af9b720b8d4ab2315422ff35126de14967d134afd58a47",
+        "backend_sha256": "39c145a3e09cc8857dcf9d4d79409bc4366145e5332dedd331ec8aaf78f26d89"
       },
       "destination": {
         "pack": "FL-245",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-245.json",
-        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
-        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+        "archive_sha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
+        "backend_sha256": "e7a10da804db34627bc838dc8299874004b50a193bf51649babad9399a55770b"
       }
     },
     "C314": {
@@ -635,17 +631,17 @@
       "fixture": "ServiceProposalTest",
       "source": {
         "pack": "FL-021",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-021.json",
-        "archive_sha256": "472ff3154da103d88de1754178f011e160fd60a856684bee2afcf7cd6a378290",
-        "backend_sha256": "4569bc086553cedb76e43fa5802b41f222bfb15009fcc6d4a9d275cbad050238"
+        "archive_sha256": "eb1c9b92b402b767bafaaacbcd258542026e198ab7837f9841c53b5e0c3ffff1",
+        "backend_sha256": "36dbee49ab8cc757e57537f00ae41ef134af665f3dfbc8af395f0f1f42bd67c0"
       },
       "destination": {
         "pack": "FL-228",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-228.json",
-        "archive_sha256": "ef052bf95f86eb28c9602df1c3b1fc63e29f57334c08070f508baa01856f9a84",
-        "backend_sha256": "94d775943c072164e272eee20fa5aecf4291aaa3b41514cc6dd1f78731d1ddd5"
+        "archive_sha256": "50a5a3e8f252fe0fde4b52dae443a5a8346a04b0b468031bfa59f33c451ce8bc",
+        "backend_sha256": "ef93ffd7ea42c7eb134468461be1051859888a384183757e13cb52284b2990fa"
       }
     },
     "C350": {
@@ -656,17 +652,17 @@
       "fixture": "VacancyTest",
       "source": {
         "pack": "FL-081",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-081.json",
-        "archive_sha256": "c04a66c3795760ded020ef2ce71b9848af1f3506b9681060a0eb0c14e713d040",
-        "backend_sha256": "65f105716a8e36a3595bf0de2c49b9f9b44535dfe6538f55a5d5b3c8ca14113a"
+        "archive_sha256": "b64c50c6e8e0d9dc62d8b997f753408b1d5529d0aed4090ea2aced6e5ae6f4a8",
+        "backend_sha256": "e3444a35d984fda9bf0cf2e8caf95ad7fd0e3d43f460793e8e97f2f6a9c4f0b2"
       },
       "destination": {
         "pack": "FL-245",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-245.json",
-        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
-        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+        "archive_sha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
+        "backend_sha256": "e7a10da804db34627bc838dc8299874004b50a193bf51649babad9399a55770b"
       }
     },
     "C375": {
@@ -677,17 +673,17 @@
       "fixture": "MiningSupplyTest",
       "source": {
         "pack": "FL-120",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-120.json",
-        "archive_sha256": "347e4a3713523ccfba68a3da3b2a9f370a4da4210cd9b641acfc5afa718c876c",
-        "backend_sha256": "9aa34897f147292a08fb1906a9a9f8c6d2a1c773347b9eb29c7923261668d1c9"
+        "archive_sha256": "b688048e40568ac0e54bd21e511f125096a4465988bf3123018980c27e12a449",
+        "backend_sha256": "c720346a04f9be4398dfd44d3ecf7693d7b1f55230d3f51ee47a7bb6725259ba"
       },
       "destination": {
         "pack": "FL-249",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-249.json",
-        "archive_sha256": "87039107cf2a24cf2acf1beeb5d5d0ae2b9914a88a97af68994656de3f67293a",
-        "backend_sha256": "a726616352e80df930dc989f8a1644458dbbe599ac9a4cc4a1ee865940ab5744"
+        "archive_sha256": "cf51643f349db9d8bebac8834afe6f83cfd98cb7439f848e01590f5243b5aa0c",
+        "backend_sha256": "6b5635c999d174f9897bf839d83cc013bb022fbe7d1b063c4550f1e0031c4462"
       }
     },
     "C384": {
@@ -698,17 +694,17 @@
       "fixture": "VacancyTest",
       "source": {
         "pack": "FL-138",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-138.json",
-        "archive_sha256": "15fd3badb8fac442d423c97c04c1f965572a1f4a2e152b0fc6923634b885c3ba",
-        "backend_sha256": "8343e37fe0f385c3c993129abe1a3774636a3182f5a0049bc402412810b1caca"
+        "archive_sha256": "b0dc4a2a0e33f5f10695b7ac3603c88a81fe233ab37932a896a5c36d4f91cc2d",
+        "backend_sha256": "23cc618cbf3a8b04bd2336f21c94c8cd3d6ed52e228d779a136f4d546eaf739f"
       },
       "destination": {
         "pack": "FL-245",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-245.json",
-        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
-        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+        "archive_sha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
+        "backend_sha256": "e7a10da804db34627bc838dc8299874004b50a193bf51649babad9399a55770b"
       }
     },
     "C391": {
@@ -719,17 +715,17 @@
       "fixture": "VacancyTest",
       "source": {
         "pack": "FL-149",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "schema": "docs/connections/schemas/FL-149.json",
-        "archive_sha256": "d4d130d52645877a8e7d224cfa072d9724278a594ee6a0741ac8971962320cb6",
-        "backend_sha256": "9451584f09e087daeaafac39bbcda870d56c054da3c1ec550792b64c3ce651b5"
+        "archive_sha256": "00477cf2c70bc6da5971db99924020c99a92c74b77944f4ffe74c5f2a6a1294f",
+        "backend_sha256": "26ab67d0ec377dd552487ce2a1b8ad12e6dce7162f1b5074a0da75ea708a99e0"
       },
       "destination": {
         "pack": "FL-245",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-245.json",
-        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
-        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+        "archive_sha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
+        "backend_sha256": "e7a10da804db34627bc838dc8299874004b50a193bf51649babad9399a55770b"
       }
     },
     "C392": {
@@ -740,17 +736,17 @@
       "fixture": "VacancyTest",
       "source": {
         "pack": "FL-151",
-        "version": "1.1.1",
+        "version": "1.2.0",
         "schema": "docs/connections/schemas/FL-151.json",
-        "archive_sha256": "203eedfdb9893298e4c8999d1bc0820be9a3afac832b78aeb30e60e80b251d11",
-        "backend_sha256": "8f312bc56864d0e088763c0b03f7764822dfd8b262ecf8a4b7e0e0fcb036748f"
+        "archive_sha256": "5aadbfbe59014ea27843d94da77460e69a7d78e0410aaa01a27822810c2e8f49",
+        "backend_sha256": "d333a8e49ce3112c16cf1ebc6a431ed774452e76ff07126c75e2f1c5b0935345"
       },
       "destination": {
         "pack": "FL-245",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-245.json",
-        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
-        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+        "archive_sha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
+        "backend_sha256": "e7a10da804db34627bc838dc8299874004b50a193bf51649babad9399a55770b"
       }
     },
     "C399": {
@@ -761,17 +757,17 @@
       "fixture": "VacancyTest",
       "source": {
         "pack": "FL-162",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-162.json",
-        "archive_sha256": "7e632ac1509c580f4c584ee071491b2cea729b289e2a86bc9d55d17dbdf7918f",
-        "backend_sha256": "bf46842d4e82ec3682634b349a2edd46af4f060c73d689fc51a4f6eee404f119"
+        "archive_sha256": "d1ff371ecf1363d5beb585d62bf50087c41c99fca600ebb5fd3fc4d117e769da",
+        "backend_sha256": "d63eef5e5cbe6e77164fc5885a0f68ad936cd73634ef32213ee1c6f0bbb94e7c"
       },
       "destination": {
         "pack": "FL-245",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-245.json",
-        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
-        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+        "archive_sha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
+        "backend_sha256": "e7a10da804db34627bc838dc8299874004b50a193bf51649babad9399a55770b"
       }
     },
     "C407": {
@@ -782,17 +778,17 @@
       "fixture": "VacancyTest",
       "source": {
         "pack": "FL-174",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-174.json",
-        "archive_sha256": "66bfc1002150ea51fa199af3cf7fa33dc6db7bf981132321282f346b71ef67f3",
-        "backend_sha256": "d129837ec15e853b49c65c0eddb80cfbf0095ae16701f313100d23e6d1f28263"
+        "archive_sha256": "bffb884032dd1e8c20f4910704aaf120099ddb2059dbe0151d318bff53a6e9e4",
+        "backend_sha256": "937c26c8a48ceadd5e1d4a2590554db950e88290380bdbcd2aed9e9ec6c3f73e"
       },
       "destination": {
         "pack": "FL-245",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-245.json",
-        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
-        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+        "archive_sha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
+        "backend_sha256": "e7a10da804db34627bc838dc8299874004b50a193bf51649babad9399a55770b"
       }
     },
     "C412": {
@@ -803,17 +799,17 @@
       "fixture": "VacancyTest",
       "source": {
         "pack": "FL-183",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-183.json",
-        "archive_sha256": "0f8100860d7f049c82df4537123384f01d2f200493e2797e5f33e77be3cc37cd",
-        "backend_sha256": "5bd18c88a22d22bf130d3dfd37f804308d9c8d8bb885e61aea6e5c25ec413dd8"
+        "archive_sha256": "6193864a4cc9c714f71ea18ddbdf85755b623fd45e222c036f0ad76e8349b809",
+        "backend_sha256": "28cefc0def01986a762cc772168535620bb9c458e508e7b8773b8d97a71a1e4d"
       },
       "destination": {
         "pack": "FL-245",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-245.json",
-        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
-        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+        "archive_sha256": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af",
+        "backend_sha256": "e7a10da804db34627bc838dc8299874004b50a193bf51649babad9399a55770b"
       }
     }
   }

@@ -3,8 +3,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both installations acting for coworking and AV support",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.1.0"
+      "source": "1.1.0",
+      "destination": "1.2.0"
     },
     "read": "FL-055 confirmed future booking and active meeting space against matching FL-219 operational AV room and calendar",
     "predicate": "Exact site and room code. Time in owner-approved IANA zone. No DST gap, fold, duration change, room overlap or capacity shortfall.",
@@ -49,8 +49,8 @@
     "stage": "pack-tested",
     "owner": "Owner of the courier and freight installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-033 final delivery attempt, receipt and parcel set against an FL-035 in-transit or delivered freight consignment",
     "predicate": "One final receipt, every piece delivered, issue time equals the attempt time. Unique courier external reference equals the destination connote number exactly.",
@@ -89,8 +89,8 @@
     "stage": "pack-tested",
     "owner": "Owner of the calibration and business register installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-100 unique latest check for an active gauge against a single FL-243 tagged asset in an active location at this site",
     "predicate": "Current unambiguous calibration or repair recheck, measurement units agree, unique tag matches exact asset code. Require one unit, approved check period and explicit access expiry.",

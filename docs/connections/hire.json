@@ -3,8 +3,8 @@
     "stage": "pack-tested",
     "owner": "Single owner of both independently enrolled installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.1.1"
+      "source": "1.1.0",
+      "destination": "1.2.0"
     },
     "read": "FL-002 exact reservation component and kit join, FL-001 exact internal bulk asset and depot settings",
     "predicate": "Confirmed non-demo reservation, one matching live kit contribution, quantity unchanged, none returned or damaged, active free-of-charge destination bulk equipment in each units",
@@ -74,8 +74,8 @@
     "stage": "pack-tested",
     "owner": "Single owner of both independently enrolled installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-002 ready load and packed items, FL-033 existing pending stop and assigned consignment",
     "predicate": "One non-demo ready delivery, one eligible reservation, every line fully packed. Same date, unique exact external reference to the load code, assigned consignment and pending delivery stop on a planned run.",

@@ -14,7 +14,7 @@ use PDO;
  */
 final class SuiteRoutes
 {
-    private const PIN = '9b7cd0a9fdea918a7993bdd5519bc14a859cbd657826a30cfc72aaf6dcdccde5';
+    private const PIN = '6a97e9ad8b3adefb961c66bb2bccb22698264bcab2559ef29f6a9f863026d25a';
     private PDO $db;
 
     public function __construct(MySQLConnection $mysql, private WorkspaceService $workspace, private NativeAppService $native)

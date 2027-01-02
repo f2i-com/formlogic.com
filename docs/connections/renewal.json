@@ -30,10 +30,9 @@
     ],
     "limitations": "Planned end is a review date. It never extends a cabin booking, orders a move or resolves a clash.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C020": {
@@ -68,10 +67,9 @@
     ],
     "limitations": "No loaner, student detail, charge or repair history. Verify aliases and finance authority.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C084": {
@@ -105,10 +103,9 @@
     ],
     "limitations": "Actual expiry reconciliation only. Notice and next billing dates do not establish the term end. No unit availability change.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C092": {
@@ -142,10 +139,9 @@
     ],
     "limitations": "No draft amendments, lease execution or notices.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C264": {
@@ -179,10 +175,9 @@
     ],
     "limitations": "Client approval alone is insufficient. No domains, receipts, credentials, costs or renewal commands.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C312": {
@@ -215,10 +210,9 @@
     ],
     "limitations": "Do not inherit service history from a replaced or linked unit.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C319": {
@@ -250,10 +244,9 @@
     ],
     "limitations": "DLP expiry is the planned review date for outstanding retention. No actual release or cumulative claim amount is transmitted.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C385": {
@@ -286,10 +279,9 @@
     ],
     "limitations": "Never apply one site visit to every tank. No reading, client data or dosing information.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C431": {
@@ -323,10 +315,9 @@
     ],
     "limitations": "A billing cycle is not proof of contract expiry. Require explicit owner-confirmed boundary equal to the existing FL-246 end date. No minute or balance changes.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C433": {
@@ -361,10 +352,9 @@
     ],
     "limitations": "Require explicit owner confirmation that the renewal boundary equals the existing FL-246 term end. No seat assignment, subscriber or costs.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   }
 }

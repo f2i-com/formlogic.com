@@ -31,10 +31,9 @@
     ],
     "limitations": "Release reference identifies the arrangement only. Ownership evidence and tracking stay at source. Address, carrier, special handling and consent remain local. Requires host binding before any delivery.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "parcel_count"
@@ -73,10 +72,9 @@
     ],
     "limitations": "The order reference is scoped to a specific bakery pack, never a recurring standing order. Address, carrier, special handling and consent remain local. Requires host binding before any delivery.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "pack_count"
@@ -115,10 +113,9 @@
     ],
     "limitations": "Same-day routes only. Dietary and allergy data stay at source. Address, carrier, special handling and consent remain local. Requires host binding before any delivery.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "chilled_flag"
@@ -157,10 +154,9 @@
     ],
     "limitations": "No purchaser, recipient, card, gift or gate details. Address, carrier, special handling and consent remain local. Requires host binding before any delivery.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "fragile_flag"
@@ -200,10 +196,9 @@
     ],
     "limitations": "Case state dispatched is paired with scheduled dispatch. In-transit work is excluded. No clinical information. Address, carrier, special handling and consent remain local. Requires host binding before any delivery.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "parcel_count"
@@ -241,10 +236,9 @@
     ],
     "limitations": "Pickups are terminal receipts. The alias identifies a planned collection only. Address, carrier, special handling and consent remain local. Requires host binding before any delivery.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "parcel_count"
@@ -280,10 +274,9 @@
     ],
     "limitations": "No intangible benefits. Cash values and supporter details stay at source. Address, carrier, special handling and consent remain local. Requires host binding before any delivery.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "parcel_count"
@@ -320,10 +313,9 @@
     ],
     "limitations": "Collections are terminal. Authorised chilled handling is required locally. Address, carrier, special handling and consent remain local. Requires host binding before any delivery.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "pack_count"
@@ -360,10 +352,9 @@
     ],
     "limitations": "Bulk and competing allocations are outside this mapping. Address, carrier, special handling and consent remain local. Requires host binding before any delivery.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -398,10 +389,9 @@
     ],
     "limitations": "Edition stock, commission, buyer and packing text are excluded. Address, carrier, special handling and consent remain local. Requires host binding before any delivery.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "parcel_count",
@@ -439,10 +429,9 @@
     ],
     "limitations": "Inbound only. Internal records, issue evidence, tracking data and serial numbers stay at source. Address, carrier, special handling and consent remain local. Requires host binding before any delivery.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "parcel_count"

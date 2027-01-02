@@ -3,8 +3,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Latest completed clean per active array",
     "predicate": "Exact active site and customer, single-site assessed lead, matching site and customer on completed visit, active array and cleaned section",
@@ -34,8 +34,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Current issued drawings for a mapped project",
     "predicate": "Exact project_code, active non-demo projects, active drawing, current revision, matching live issued transmittal item and revision snapshot",
@@ -66,8 +66,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Pool vehicle identity",
     "predicate": "Active visible vehicle at settings.default_depot, active target vehicle with unique external_ref_id identical to vehicle_code including zero padding",
@@ -95,8 +95,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Water meter identity with zone",
     "predicate": "Active source meter and zone, exact meter code on an active water utility meter, kL destination unit",
@@ -126,8 +126,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Single reclaimed furniture item",
     "predicate": "Active salvage site, one unique piece, furniture category, current held or available status, exact tag and product code, open non-internal option and active room",
@@ -157,8 +157,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Stable assignment confirmed by a current recorded move",
     "predicate": "Active horse and owner, one active agreement, one latest non-voided move to the current stall, exact horse code",
@@ -187,8 +187,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Sample loan due date",
     "predicate": "Active or partially returned sample loan and collection, exact sample and garment code, active garment and client",
@@ -218,8 +218,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.1.0"
+      "source": "1.1.0",
+      "destination": "1.2.0"
     },
     "read": "Selected or approved take on the current line revision",
     "predicate": "Exact code, visible logged studio take on an active project and tracking track. Current source line and take numbers must agree on revision, with explicit selection or matching approval.",
@@ -250,8 +250,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "2.0.0",
-      "destination": "1.0.0"
+      "source": "2.1.0",
+      "destination": "1.1.0"
     },
     "read": "Open visible import errors for a current test outcome",
     "predicate": "Exact import and local scenario codes, non-internal import, recorded latest outcome on same active build, matching run result and test sequence",
@@ -280,8 +280,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Active verified listings for a mapped supplier",
     "predicate": "Exact active operator and supplier code, verified active listings with no outstanding information update flag",
@@ -310,8 +310,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Recorded hosting service renewal date",
     "predicate": "Active clients mapped by exact code, active service and provider with provider_renewal_date",
@@ -341,8 +341,8 @@
     "stage": "schema-verified",
     "owner": "Release and import owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "2.0.0"
+      "source": "1.1.0",
+      "destination": "2.1.0"
     },
     "read": "Schema review. No approved validation schema available.",
     "predicate": "An issued UAT approval covers a build. Its decision manifest contains result totals and exceptions, but neither an approved schema nor its revision.",

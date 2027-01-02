@@ -3,8 +3,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "First scheduled slot of a locked recital",
     "predicate": "Exactly one non-cancelled opening slot with positive duration and an active work.",
@@ -38,8 +38,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Scheduled broadcast of an active show",
     "predicate": "Active studio and show. Same-day slot clocks and elapsed duration must agree.",
@@ -74,8 +74,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "One allocated powered pitch",
     "predicate": "Approved applicant and exactly one active allocation link to the selected pitch. Verified compliance and sufficient power with no service gap.",
@@ -109,8 +109,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Confirmed show at an active venue",
     "predicate": "Require confirmed status and strict ordering of doors and set on the same date.",
@@ -144,8 +144,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Confirmed entertainment booking with a reserved prop",
     "predicate": "Single reserved prop with a verified onsite interval including setup and packdown. Require exact prop and kit code match.",
@@ -179,8 +179,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.1.0"
+      "source": "1.1.0",
+      "destination": "1.2.0"
     },
     "read": "Single unpacked equipment requirement",
     "predicate": "Confirmed or ready event and active booth. Bound item code and unit, ordered event minutes, clocks matching bump-in and packdown.",
@@ -214,8 +214,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Queued print ticket",
     "predicate": "Current approved proof and signed revision. Check job, client, proof, approval, released checksum, quantity, dimensions, bleed and revision. Exclude revoked or newer revisions.",
@@ -251,8 +251,8 @@
     "stage": "schema-verified",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "No licensed print projection",
     "predicate": "Refuse an otherwise approved selection even with a private grant.",
@@ -288,8 +288,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Sound task on a cut under review",
     "predicate": "Match selected external audio marker to the task on both original cut and timestamp. Require a live project, open marker and unresolved task.",
@@ -323,8 +323,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.1.0"
+      "source": "1.1.0",
+      "destination": "1.2.0"
     },
     "read": "Active podcast segment",
     "predicate": "Segment on a live pre-production episode of an active show. Require unpublished episode and whole positive minutes.",
@@ -359,8 +359,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Approved digital deliverable",
     "predicate": "Approved brief and deliverable for an active client. The selected site and brief must have the same due date.",
@@ -394,8 +394,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Active design brief",
     "predicate": "Design in progress and active client. The deadline must be within both the brief and receiving project dates.",
@@ -428,8 +428,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Available consigned work in an exhibition",
     "predicate": "Available live placement and work. Active artist, positive dimensions, consignment spanning planned or open exhibition.",
@@ -464,8 +464,8 @@
     "stage": "schema-verified",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "No approved edition projection",
     "predicate": "A current delivered chapter with proofread signoff still lacks edition authority.",
@@ -501,8 +501,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Submitted advertisement artwork",
     "predicate": "Confirmed order, open issue, active position and advertiser. Check submitted revision, matching slot geometry, dimensions and deadline.",
@@ -536,8 +536,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.1.0",
-      "destination": "1.0.0"
+      "source": "1.2.0",
+      "destination": "1.1.0"
     },
     "read": "Dispatched approved studio mix",
     "predicate": "Finalized and dispatched manifest excluding raw sessions. Require matching track, deliverable type, approved version and checksum on the manifest item, mix and external decision.",
@@ -572,8 +572,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Approved cake design revision",
     "predicate": "The active design, latest revision, order signoff and active approval must refer to the same version. Exclude superseded or invalidated approvals.",
@@ -605,8 +605,8 @@
     "stage": "schema-verified",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "No cleared poster projection",
     "predicate": "A confirmed show alone cannot supply a print release.",
@@ -640,8 +640,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Confirmed speaker slot on a published session",
     "predicate": "Require confirmed active appearance and active speaker, room and track. Reject overlapping assignments for this speaker on any track.",
@@ -676,8 +676,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Approved booth layout and proof",
     "predicate": "Current recorded approval, ready event, active layout and approved exact revision. Artwork references and revision numbers must agree.",
@@ -709,8 +709,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Approved edit in a locked gallery",
     "predicate": "Active matching selection and visible preview. A paid extra must be explicitly approved.",
@@ -743,8 +743,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.1.0"
+      "source": "1.1.0",
+      "destination": "1.2.0"
     },
     "read": "Single open pickup for a script",
     "predicate": "Script and line require a pickup. Verify the exact current line number and revision and a nonempty pickup due date.",
@@ -776,8 +776,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Locked delivered chapter",
     "predicate": "Current delivery for a delivered book, well-formed file checksum and approved proofreading on this exact file version. Reject pending review work.",

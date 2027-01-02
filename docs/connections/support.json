@@ -31,10 +31,9 @@
     ],
     "limitations": "Require a locally resolved contact. No message, charge, credit, address or identity leaves the guest.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -70,10 +69,9 @@
     ],
     "limitations": "Require a locally resolved contact. No message, charge, credit, address or identity leaves the guest. Do not turn a date into a deadline instant or contact the visitor.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "due_at"
@@ -111,10 +109,9 @@
     ],
     "limitations": "Require a locally resolved contact. No message, charge, credit, address or identity leaves the guest. Use the closed reason vocabulary. Never expose the generated incident number.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "due_at"
@@ -154,10 +151,9 @@
     ],
     "limitations": "Same site and IANA zone, future same-day interval and current operational FL-219 room. No overlaps including existing prep_check_time and configured settings.lead_check_minutes. Reject DST gaps, folds or mismatched minutes. No calendar reservation. Equipment must map to an installed device with no active fault. Practitioner and session title are omitted.",
     "stage": "pack-tested",
-    "version": "1.1.0",
     "installed_pair": {
-      "source": "1.1.0",
-      "destination": "1.1.0"
+      "source": "1.2.0",
+      "destination": "1.2.0"
     },
     "excluded_fields": []
   },
@@ -194,10 +190,9 @@
     ],
     "limitations": "Same site and IANA zone, future same-day interval and current operational FL-219 room. No overlaps including existing prep_check_time and configured settings.lead_check_minutes. Reject DST gaps, folds or mismatched minutes. No calendar reservation.",
     "stage": "pack-tested",
-    "version": "1.1.0",
     "installed_pair": {
-      "source": "1.1.0",
-      "destination": "1.1.0"
+      "source": "1.2.0",
+      "destination": "1.2.0"
     },
     "excluded_fields": []
   },
@@ -234,10 +229,9 @@
     ],
     "limitations": "Same site and IANA zone, future same-day interval and current operational FL-219 room. No overlaps including existing prep_check_time and configured settings.lead_check_minutes. Reject DST gaps, folds or mismatched minutes. No calendar reservation. Excludes post-screening cleaning and ticket data.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.1.0"
+      "source": "1.1.0",
+      "destination": "1.2.0"
     },
     "excluded_fields": []
   },
@@ -274,10 +268,9 @@
     ],
     "limitations": "Review against a mapped local draft release on an active FL-218 site. Never launch or update a release. Reviews lack a row version. Pin the current accepted asset version to the selected immutable review.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -315,10 +308,9 @@
     ],
     "limitations": "The assignment lacks a device ID. Require an explicit destination device selection and no live software check. No assignee information or automatic check pass.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -355,10 +347,9 @@
     ],
     "limitations": "Review against a mapped local draft release on an active FL-218 site. Never launch or update a release. Recompute the native decision manifest checksum. Reject exceptions, waivers and superseded decisions.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -393,10 +384,9 @@
     ],
     "limitations": "Requires a mapped active FL-211 client. No ticket creation or support time billing. The request, URLs and before/after media stay local.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -431,10 +421,9 @@
     ],
     "limitations": "Requires a mapped active FL-211 client. No ticket creation or support time billing. No fault narrative or serial number.",
     "stage": "pack-tested",
-    "version": "1.1.0",
     "installed_pair": {
-      "source": "1.1.0",
-      "destination": "1.0.0"
+      "source": "1.2.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "fault_code"
@@ -472,10 +461,9 @@
     ],
     "limitations": "Requires a mapped active FL-211 client. No ticket creation or support time billing. Queue names are free text. Select an explicit ticket category locally. No email or message content.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -513,10 +501,9 @@
     ],
     "limitations": "Active non-internal project with active client. No files, evidence, free text, fees or contact details are released.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -552,10 +539,9 @@
     ],
     "limitations": "Active non-internal project with active client. No files, evidence, free text, fees or contact details are released. The target language must equal a reviewed code and must match the active project language pair.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "due_at"
@@ -593,10 +579,9 @@
     ],
     "limitations": "Active non-internal project with active client. No files, evidence, free text, fees or contact details are released. The policy, claimant and item descriptions remain private.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -631,10 +616,9 @@
     ],
     "limitations": "A submission is not an award. Require verified award evidence and a contractual delivery date. Paired denial only.",
     "stage": "schema-verified",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "tender_ref",
@@ -675,10 +659,9 @@
     ],
     "limitations": "A mentoring action is outside workforce scheduling scope. Keep induction tasks local pending separately reviewed permission. Paired denial only.",
     "stage": "schema-verified",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "starter_ref",
@@ -718,10 +701,9 @@
     ],
     "limitations": "Device type is explicitly selected locally from enabled Laptop or Tablet choices. No free-text inference, worker account or batch creation.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -759,10 +741,9 @@
     ],
     "limitations": "Match the exact approved revision to a current active submission on a submitted milestone without an existing decision. Never infer acceptance, copy a file or issue a decision.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -796,10 +777,9 @@
     ],
     "limitations": "Require a locally resolved contact. No message, charge, credit, address or identity leaves the guest. No notice sent and no renewal action.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   }

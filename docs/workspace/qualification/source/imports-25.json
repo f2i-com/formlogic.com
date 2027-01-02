@@ -1,0 +1,22 @@
+{
+  "results": {
+    "FL-250": {
+      "sha256": "b108ea33e2a613e05b8b14d87878f9a6c3490799c1689b9d46a810c5d7f3faf8",
+      "installSha256": "1583740401264e23684ef75dff97dfa3d01b2543e1a68d020630c5d27028d5ad",
+      "uninstalled": 3,
+      "ok": true,
+      "softn_only": true,
+      "bundle": true,
+      "link_forms": true
+    },
+    "FoodOrders": {
+      "sha256": "cd9becc06d00b4ff513be16f83aa35a0000677008651c9fdef74e7b7dc621185",
+      "installSha256": "dc87358f9d70caeb0d161956ec6a2806ad849f4a0834cdb1755d353e5a7cdcfb",
+      "uninstalled": 3,
+      "ok": true,
+      "softn_only": true,
+      "bundle": true,
+      "link_forms": true
+    }
+  }
+}

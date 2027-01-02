@@ -30,10 +30,9 @@
     ],
     "limitations": "Needs measured SKU quantities per task, collection instant with time zone and approved pack and property mapping. FL-065 soiled_bags_collected is a bag count. Paired denial only.",
     "stage": "schema-verified",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C099": {
@@ -66,10 +65,9 @@
     ],
     "limitations": "Recheck capacity in the delegated sailing workflow before any booking. Preview never holds seats.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C131": {
@@ -105,10 +103,9 @@
     ],
     "limitations": "A separate fitting approval, calendar and local customer mapping are required for scheduling. Impossible and conflicting dates are blocked.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C161": {
@@ -151,10 +148,9 @@
     ],
     "limitations": "The host verifies the six-field design projection against the exact docket and mapped product before queueing. The existing scoped approval remains required. No sales, write-offs or new grants. Mixed package versions and unattended sweeps remain disabled.",
     "stage": "pack-tested",
-    "version": "1.0.1",
     "installed_pair": {
-      "source": "1.0.1",
-      "destination": "1.0.1"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C162": {
@@ -196,10 +192,9 @@
     ],
     "limitations": "Unposted dispatches cancel when the void is observed during proposal, approval or delivery. A lost acknowledgement requires receipt recovery first. An unmatched void is held as a conflict. No automatic inbound reversal.",
     "stage": "pack-tested",
-    "version": "1.0.1",
     "installed_pair": {
-      "source": "1.0.1",
-      "destination": "1.0.1"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C163": {
@@ -237,10 +232,9 @@
     ],
     "limitations": "No BCM, LCM or inferred densities. Requires current reviewed product crosswalk and external duplicate check. Re-read before finance review.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C164": {
@@ -276,10 +270,9 @@
     ],
     "limitations": "Requires an approved, versioned bill of materials with line identity, quantity, unit and local job crosswalk. Paired-pack denial only.",
     "stage": "schema-verified",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C166": {
@@ -316,10 +309,9 @@
     ],
     "limitations": "FL-115 surveys have no revision column. The trusted host must retain reviewed tuple and period revision, plus current rate and contract mappings.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C168": {
@@ -354,10 +346,9 @@
     ],
     "limitations": "Requires a versioned event-level finance decision, contract and rule to allocate payable non-overlapping minutes, plus decision timestamp. Paired-pack denial only.",
     "stage": "schema-verified",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C170": {
@@ -392,10 +383,9 @@
     ],
     "limitations": "Host must establish currency continuity, approved version, duplicates and independent reviewer. Paid, cancelled and closed periods excluded.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C171": {
@@ -431,10 +421,9 @@
     ],
     "limitations": "Host confirms no pending supply before reading. Excludes partial, substituted and incompatible units. A warehouse pick still requires its own order, bin, wave and approval.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C183": {
@@ -469,10 +458,9 @@
     ],
     "limitations": "Conservative block on all overlapping grooming. No pet, owner or groomer details. Requires fresh source authority and local atomic reservation before any offer.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C186": {
@@ -507,10 +495,9 @@
     ],
     "limitations": "Only a verified extension after the last stop. Cancelled lines have zero duration and cannot imply a gap. No address or route notes. Requires fresh source authority and local atomic reservation before any offer.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C192": {
@@ -547,10 +534,9 @@
     ],
     "limitations": "A current clinic release, atomic source reservation, local practitioner availability and FL-245 booking race protection would be required to write. The capacity preview grants no booking authority.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C201": {
@@ -582,10 +568,9 @@
     ],
     "limitations": "Reviewed purpose and alias bindings required. No live clinical or document portal authorisation.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C205": {
@@ -620,10 +605,9 @@
     ],
     "limitations": "Never reads credits, deposits, designs, client names or notes. Requires fresh source authority and local atomic reservation before any offer.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C206": {
@@ -658,10 +642,9 @@
     ],
     "limitations": "FL-155 has no end time. Require explicit release duration. No client, style or specification details. Requires fresh source authority and local atomic reservation before any offer.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C208": {
@@ -696,10 +679,9 @@
     ],
     "limitations": "No stable therapist or room key. Refuse a day with any live reservations. No voucher or entitlement data. Requires fresh source authority and local atomic reservation before any offer.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C225": {
@@ -736,10 +718,9 @@
     ],
     "limitations": "Only an occurrence with cancellation evidence. No learner or assessment data. Requires fresh source authority and local atomic reservation before any offer.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C229": {
@@ -772,10 +753,9 @@
     ],
     "limitations": "No venue key in FL-178 fixtures. Keep the venue reference local. A lane pair cannot identify an external venue.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C242": {
@@ -808,10 +788,9 @@
     ],
     "limitations": "The source has no final flag. Require a designated final snapshot. A changed count invalidates the old read. Persisting replacement cards needs a reviewed release service and named reviewers.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C246": {
@@ -845,10 +824,9 @@
     ],
     "limitations": "Requires local AV organiser and approval. Does not alter session assignments, resolve failed checks or authorize recording.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.1.0"
+      "source": "1.1.0",
+      "destination": "1.2.0"
     }
   },
   "C274": {
@@ -880,10 +858,9 @@
     ],
     "limitations": "A destination-local client and explicit approval are required before any creation. Ethical walls require separate specialist review.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C279": {
@@ -917,10 +894,9 @@
     ],
     "limitations": "Only verified NDA and active decisions qualify. Waivers require separate review. Do not treat the decision as portal authority.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C283": {
@@ -959,10 +935,9 @@
     ],
     "limitations": "No project key in shifts. Require the independent local job mapping. Only approved actual timesheets may contribute labour cost.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C286": {
@@ -1001,10 +976,9 @@
     ],
     "limitations": "Host must bind existing labour checks to the entry and timesheet before review. No roster, rejected, exported or duplicate labour. Writing would require separate local worker and hours semantics.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C292": {
@@ -1040,10 +1014,9 @@
     ],
     "limitations": "The source stores dates, with no partial-day clock. Reject partial days and ambiguous local times. Anonymous worker aliases must be mapped by authorised administrators.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C307": {
@@ -1078,10 +1051,9 @@
     ],
     "limitations": "Only scheduling capacity. No costume, performer or pickup state. Requires fresh source authority and local atomic reservation before any offer.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C314": {
@@ -1116,10 +1088,9 @@
     ],
     "limitations": "Only whole each quantities and approved active choices before ordering. Supplier selection, pricing, existing order and partial receipt tracking remain local.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C350": {
@@ -1154,10 +1125,9 @@
     ],
     "limitations": "FL-081 fittings lack an end time. Require explicit source release duration. Garments, measurements and customer details excluded. Requires fresh source authority and local atomic reservation before any offer.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C375": {
@@ -1191,10 +1161,9 @@
     ],
     "limitations": "Host confirms no pending supply. Excludes partial or substituted lines. Approved supplier, pack size, current offer and local purchasing authority needed before purchase.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C384": {
@@ -1229,10 +1198,9 @@
     ],
     "limitations": "Session has no duration field. Require explicit owner release for one place. No household or practice information. Requires fresh source authority and local atomic reservation before any offer.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C391": {
@@ -1267,10 +1235,9 @@
     ],
     "limitations": "Only a specific released occurrence without equipment. No practitioner details or portable resource allocation. Requires fresh source authority and local atomic reservation before any offer.",
     "stage": "pack-tested",
-    "version": "1.1.0",
     "installed_pair": {
-      "source": "1.1.0",
-      "destination": "1.0.0"
+      "source": "1.2.0",
+      "destination": "1.1.0"
     }
   },
   "C392": {
@@ -1305,10 +1272,9 @@
     ],
     "limitations": "Conservatively protect the whole day for queue priority. No customer details, service notes or queue writes. Requires fresh source authority and local atomic reservation before any offer.",
     "stage": "pack-tested",
-    "version": "1.1.1",
     "installed_pair": {
-      "source": "1.1.1",
-      "destination": "1.0.0"
+      "source": "1.2.0",
+      "destination": "1.1.0"
     }
   },
   "C399": {
@@ -1343,10 +1309,9 @@
     ],
     "limitations": "Conservative check across the timetable. No package, learner or pickup details. Requires fresh source authority and local atomic reservation before any offer.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C407": {
@@ -1381,10 +1346,9 @@
     ],
     "limitations": "No inferred prior date for cross-weekday transfers. No assessment, attendance or learner details. Requires fresh source authority and local atomic reservation before any offer.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C412": {
@@ -1419,10 +1383,9 @@
     ],
     "limitations": "Strict same-day HH:mm range only. No household, goods, parcel contents, stock updates or funding details. Requires fresh source authority and local atomic reservation before any offer.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   }
 }

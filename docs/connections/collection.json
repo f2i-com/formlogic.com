@@ -31,10 +31,9 @@
     ],
     "limitations": "No household or piece detail leaves the library. The receiving app retains identity, payment and release checks.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -69,10 +68,9 @@
     ],
     "limitations": "No box count, customer, cake design or allergy information. The receiving app retains identity, payment and release checks.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "box_count"
@@ -109,10 +107,9 @@
     ],
     "limitations": "No weight, cost or label information leaves the butcher. Cold storage remains a local requirement. The receiving app retains identity, payment and release checks.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -149,10 +146,9 @@
     ],
     "limitations": "FL-077 pickups are terminal outcomes. Use them only to exclude completed or diverted boxes. No quantity, proof or subscriber details. The receiving app retains identity, payment and release checks.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "quantity",
@@ -190,10 +186,9 @@
     ],
     "limitations": "Latest completed task only. Do not infer collection or whole-ticket readiness. The receiving app retains identity, payment and release checks.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -228,10 +223,9 @@
     ],
     "limitations": "Requires a receiving shelf with free bag capacity. No contractor, tag or locker code is transmitted. The receiving app retains identity, payment and release checks.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -265,10 +259,9 @@
     ],
     "limitations": "No customer, item, vault or payment details. The receiving app retains identity, payment and release checks.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -304,10 +297,9 @@
     ],
     "limitations": "FL-090 releases are terminal. Stage only paid but unreleased reservations. Requires independent finance review. No receipts, collector or ID details. The receiving app retains identity, payment and release checks.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -343,10 +335,9 @@
     ],
     "limitations": "Pair-specific only. No frame, patient, lens, prescription, test or lab details. The receiving app retains identity, payment and release checks.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -382,10 +373,9 @@
     ],
     "limitations": "No bag count, label, child, family, exchange or size data. The receiving app retains identity, payment and release checks.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "bag_count"
@@ -422,10 +412,9 @@
     ],
     "limitations": "A raw arrival does not select a recipient. No title, ISBN, reader or queue data. The receiving app retains identity, payment and release checks.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -459,10 +448,9 @@
     ],
     "limitations": "No personal details, history, measurements or specifications. The receiving app retains identity, payment and release checks.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -498,10 +486,9 @@
     ],
     "limitations": "No runner details, bib number, fee, chip or timing data. The receiving app retains identity, payment and release checks.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   }

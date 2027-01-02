@@ -31,10 +31,9 @@
     ],
     "limitations": "Key return time is not a schedule window. Reconcile receipts locally, retaining security details in FL-054. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
     "stage": "schema-verified",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "key_ref",
@@ -77,10 +76,9 @@
     ],
     "limitations": "Requires active mapped asset at the stocktake location and no prior count. Provides review evidence only, never substitutes for a physical scan.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -116,10 +114,9 @@
     ],
     "limitations": "Acknowledgement is the reviewed custody event. The asset must be unassigned, destination custodian active, with no intervening or reversed transfers.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -159,10 +156,9 @@
     ],
     "limitations": "A uniform loan is neither availability nor eligibility. Reconcile unreturned quantities in FL-233. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
     "stage": "schema-verified",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "worker_ref",
@@ -204,10 +200,9 @@
     ],
     "limitations": "Requires current mapped holder. Same-day or later transfers require local reconciliation. No invented midnight, departure clearance or historical write.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "returned_at"
@@ -244,10 +239,9 @@
     ],
     "limitations": "Require unique destination code, serial and approved location. Never use gear name as model code.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "model_code"
@@ -283,10 +277,9 @@
     ],
     "limitations": "Only the revocable instrument alias may leave. Reconcile serials locally before registration.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "serial_no"
@@ -321,10 +314,9 @@
     ],
     "limitations": "The bay alias must match a reviewed active destination location. No address or customer property.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -358,10 +350,9 @@
     ],
     "limitations": "The rack alias must match the destination location. No sample history, depth or exploration data.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -399,10 +390,9 @@
     ],
     "limitations": "Issued accessory history is outside schedule permissions. Resolve remaining quantities in FL-215. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
     "stage": "schema-verified",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "worker_ref",
@@ -442,10 +432,9 @@
     ],
     "limitations": "Owner-only registration proposal with reviewed room mapping and unique serial and code, including prior disposed assets.",
     "stage": "pack-tested",
-    "version": "1.1.0",
     "installed_pair": {
-      "source": "1.1.0",
-      "destination": "1.0.0"
+      "source": "1.2.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -481,10 +470,9 @@
     ],
     "limitations": "A desk or asset confirmation lacks an unambiguous physical obligation and row version. Keep manual reconciliation in FL-235. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
     "stage": "schema-verified",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "worker_ref",

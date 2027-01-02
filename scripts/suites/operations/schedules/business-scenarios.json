@@ -1,123 +1,123 @@
 {
-  "scope": "Disposable guest API scenarios only. The two catalogues require separate qualification.",
+  "scope": "Disposable guest API scenarios on the release build only.",
   "sources": {
-    "ClubScenario.php": "613d1777ed82471b372ffa651f36b8b3cf23bb96adba6ea561f49c4a0c1222ac",
-    "CommunityScenario.php": "a858a675152adaae6ba450c46fa889a7043addbe6b84ed2d33d1974dc1133345",
-    "PetBoardingScenario.php": "6ff8ee5dfde4f85e048dc52bd9098e8284725e9d428664750d9b04eb983e76d1",
-    "RecoveryScenario.php": "50fa075cbf075cb20a70b01d160cdf3f3766a02ed071501e6705083d23c62f25",
-    "ScheduleOutcomesTest.php": "5544ba58e6d068ebcce7cade8fb9fd72cb9c18ce24f1801d3fd92ebddb80df94",
-    "TrainingAndAgencyScenario.php": "b77ae027683fd0a594d8ea9cbdd86317b61b3c21c9ac0628072f6b372e93150b"
+    "ClubScenario.php": "d93f582a3b6ebeea989644804d586f79ebe6e8b685e928c18231cce4a8262366",
+    "CommunityScenario.php": "37507f53044d3b12cef134845a038b0fe56a193d6763c83232bef89a1fbbc35e",
+    "PetBoardingScenario.php": "a47fb39a25d7371a330eab0576485df1335dc8cd89181d4b9bdf1f49e5e8478d",
+    "RecoveryScenario.php": "bb6953050937be3c7401429c2b80748ddd5427e51b10c7d730094e970b8bf991",
+    "ScheduleOutcomesTest.php": "69ed8e4fce1c2f23723940e2346c54acc4ec26f4b8cc29383258e815d84b2e95",
+    "TrainingAndAgencyScenario.php": "fc1d2f6e1dc27fddf422847c5826ba6524fdb465735da4ad652697f73504057b"
   },
-  "site14WithCandidateEngine": {
-    "pins": "36206798c08a661f4bc64b52864570b67ea5be55abc47bdaa86c3827e29e7794",
-    "catalogue": "09c5e12d4aa4e255d5c60187bd363dd2bf1e011f2e6024e0a18b093317dae9e8",
+  "release": {
+    "pins": "8fe6b361db4c0835f9e43379da767a75488883187e5d1a37ef21f57c30fe0ba3",
+    "catalogue": "0fee9e87bbe5833102a9d1adc4cd937e272b9b2bb1dc8364fcd6db6c8bc422dc",
     "archives": {
       "FL-015": {
-        "version": "1.0.0",
-        "archive": "0fc5d62690b6e698ae85838148348537c694bae088a4e445033c37567af12443"
+        "version": "1.1.0",
+        "archive": "4f7c9ff83c553e42c61a0d6a9036ac5448f08c0b61ec02096a1334f40d891a60"
       },
       "FL-033": {
-        "version": "1.0.0",
-        "archive": "763bcffd44fe9e49873e58f460f8798629acbb33880b088f60a4377af75559a8"
+        "version": "1.1.0",
+        "archive": "a8e99c95a81c06d1b3290b0bc37d968ba5cfacf53c57fa0a1673f0bf96f2654f"
       },
       "FL-097": {
-        "version": "1.0.0",
-        "archive": "4e1f6ddb5961004a29f5704dec5ec8d31f2118a5ef9bf53f37da25a8dd072ec9"
+        "version": "1.1.0",
+        "archive": "c10326dfa0224dc479d81a5d4134ccf8f6784f05918b1485d28473e053fe427a"
       },
       "FL-098": {
-        "version": "1.0.0",
-        "archive": "c6b0ea2f41a6f80bc7f692667b3f4f9f9ba7192774c5570928f7d4bf5d46f44a"
+        "version": "1.1.0",
+        "archive": "427702f817d7ff431a1633ebcee4a28dbe6f258c514b661d8cef0c5fa463abf5"
       },
       "FL-130": {
-        "version": "1.0.0",
-        "archive": "4597b79a4feccb8e71a600f80ae0c184f4606d19614ecffbff6a28eb39d820c5"
+        "version": "1.1.0",
+        "archive": "47bbda6d8b926953720df87573dc620e3bc01a37d1f8c95e04d88fd11cf87f6d"
       },
       "FL-131": {
-        "version": "1.0.0",
-        "archive": "2d0223b5bb24134df00ab428ca3f6382155da7f07905b86efab2d65bff88bb19"
+        "version": "1.1.0",
+        "archive": "4b2923e17171148e8afb5ddedb1433e74199f468cfe151e2325e783f54338dc7"
       },
       "FL-132": {
-        "version": "1.0.0",
-        "archive": "f921b7e059ff8013dc06edfdfa67b9a7b43924c7981e2e34b5ad7720df6d1d73"
+        "version": "1.1.0",
+        "archive": "b19c78d407cb667c695370c4335014c4688c7d67e01ab53ca67dfd0d32101d3b"
       },
       "FL-137": {
-        "version": "1.0.0",
-        "archive": "bad8f55a29e80e95e2425a06b068af0fb10206d017535a2a18503231b9adb064"
+        "version": "1.1.0",
+        "archive": "5bd23487d1c500b51bd9846aae213c0888dc170852860dcfd0eb6185c6e738ef"
       },
       "FL-142": {
-        "version": "1.0.0",
-        "archive": "bc97a6b1eb5316e7401d58d68c789827aebcf44db423bfeaa1679bcb441fbc6c"
+        "version": "1.1.0",
+        "archive": "1d45004ea2aae73c858f9a714c7de7e3d3d5c50e52b4895e8584715259d08b4a"
       },
       "FL-148": {
-        "version": "1.0.0",
-        "archive": "1b35016fc588272ea3ae905b4c80632b48ac1c61bc8b7f704a173b84c2b9a220"
+        "version": "1.1.0",
+        "archive": "12a35511af0e69b8b4f8ca41ca781154e580b728cb7036916f4a03632353c597"
       },
       "FL-164": {
-        "version": "1.0.2",
-        "archive": "84c470ffd3714093d9518120f253ca1ce0154d3c32fbfef139fdfde7168f6a86"
+        "version": "1.1.0",
+        "archive": "41ebcd352fed95f9422dfcbfa9e621ef8820c6b60912c1b0706a404fa28a4e8a"
       },
       "FL-167": {
-        "version": "1.0.2",
-        "archive": "c96ec814f466b77a0d93e8d006cf6a2c3135fa70f0f9a102ed525a7406f2adf9"
+        "version": "1.1.0",
+        "archive": "baa0bdc02c283e5b84a194017dff5b0d71e1bc27c85de3ce0bc6a6f9ed762c99"
       },
       "FL-169": {
-        "version": "1.0.2",
-        "archive": "123f6a04d21ac281602a67811ebbf4c553ceea372cc75560da57630cdff5282f"
+        "version": "1.1.0",
+        "archive": "16b544a353b6d347786db1925445081ac1903a5d872f688310ddba8cef19e652"
       },
       "FL-171": {
-        "version": "1.0.0",
-        "archive": "ff3afda1b293e000cdd7b8f7354232f3c93d8a6c885dd01f9f34983ce4a56c98"
+        "version": "1.1.0",
+        "archive": "562f3561549726f44d2ea759f1cf4ab978189819264f860567463aecc1052083"
       },
       "FL-180": {
-        "version": "1.0.0",
-        "archive": "eb1bfb459b86b0a8736c247d6ec77635dd3b0e022643891f5e0999239c51e889"
+        "version": "1.1.0",
+        "archive": "4c04c001cfe010e8894f02f61541b94a2ccc5c0228cf59b9dc19f9834f112e37"
       },
       "FL-181": {
-        "version": "1.0.0",
-        "archive": "81d624cb0ce6afbdb6ebf2f38f2a8fe64a844046f5616591254f68902c446a47"
+        "version": "1.1.0",
+        "archive": "fb853a9a392ac49ad79464b2e23358ab819fd40327aa136460e9b91c98a0ecec"
       },
       "FL-187": {
-        "version": "1.0.0",
-        "archive": "0c683b53b50e64a3f3434f332c76ad84a6f296a4bce3415c35893e835b3abd5a"
+        "version": "1.1.0",
+        "archive": "f51fd9f53580d90e6636e451f13bcc165e9b611b0e0a5edd385fc3ce54c5b219"
       },
       "FL-231": {
-        "version": "1.0.0",
-        "archive": "5e69d099f5b2f71f0c64831d222ade388bd1e5d03e495f8064bec4778598f860"
+        "version": "1.1.0",
+        "archive": "56b0fab22ac3eb4dc791d14ee8f0da7655035439b3d6c6dd06bbef0ce0e14b2a"
       },
       "FL-232": {
-        "version": "1.0.2",
-        "archive": "74f220186f7105e1097effbd1c7859cf3ff1f974bf2e0fc0791c052d359acf65"
+        "version": "1.1.0",
+        "archive": "273c25bb30673e0722979010098a945b9ddc7973c5bdd048f37cdd327ab5333f"
       },
       "FL-234": {
-        "version": "1.0.2",
-        "archive": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6"
+        "version": "1.1.0",
+        "archive": "b77bbf5204a26ea624ccc75aa21028e7117854b6ca14c37d98f65dfc78e60bb5"
       },
       "FL-240": {
-        "version": "1.0.2",
-        "archive": "e3609a68ce9c40c48ca52768e2d7c2366c46fba378d68ccb834b327b05c944ed"
+        "version": "1.1.0",
+        "archive": "eb67057194ac95810aea76534f5acae80887bcbe99219cc582a13cb8199db911"
       },
       "FL-242": {
-        "version": "1.0.2",
-        "archive": "5c343e4eebedde77f880e77dac718e34149ebf8a5fa801d67ad377154824c28e"
+        "version": "1.1.0",
+        "archive": "20c96b6aa60f22145035ff8d2d27221ec5bb12f7abbb63064a02d10076ee5a0a"
       },
       "FL-243": {
-        "version": "1.0.0",
-        "archive": "7c4eb3181773cb4c5beb87dbad6070e22e4380454cda66045bd0ea315367bb8c"
+        "version": "1.1.0",
+        "archive": "fe4321541693941cdf5f7f9843171fa19fe640dd0d511f3981c789305daecc64"
       },
       "FL-245": {
-        "version": "1.0.0",
-        "archive": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3"
+        "version": "1.1.0",
+        "archive": "3f4d770d882733a793f2e237de24eb18ffa421d8cff75bda7765655f472760af"
       },
       "FL-250": {
-        "version": "1.0.2",
-        "archive": "81471c001af7537e1cff705897ebdc94965b5901bbc7e1fe4f7edffa492a8a4b"
+        "version": "1.1.0",
+        "archive": "b108ea33e2a613e05b8b14d87878f9a6c3490799c1689b9d46a810c5d7f3faf8"
       }
     },
-    "engine": "736dc83d641226fbeb329ba29e634a02e777d108fd491fd16a744f8fda4cc787",
-    "glue": "7fef00fbea2e95e4359832ec7fd2c940080e2084c2305e1f056aef72ca8d42b3",
-    "backend": "1d61ebf7fd3d4cff1b43a48516f1c60e68b73910269c37fd38480ae7afaecdf8",
-    "guestRuntime": "11d8a3edd7cdf7485a53c775663382c531c600f098e30140e04dee0cf6d4b28e",
-    "runner": "62d307faeae484ad2de1526526ea806fc1569c6b7cb1e9335229c58297ffc3d4",
+    "engine": "e6ed8bf780e62e89df7567cd0707c09edc312c3e7b8233d6dff149e46c40a9fb",
+    "glue": "91530c0b35a4d3826f99afee7aa3846809a9147998fa293988477e33d792c092",
+    "backend": "4af16db9085b7d8b8f4265811aa6111af5af1eb00423efbcc52c03b0e4bc7b4c",
+    "guestRuntime": "293c714a2d77ab866665447ce007f772c4621a7ab48869a2fe07a01cdd9fb5c3",
+    "runner": "e2ce7a926adb266c3129534badabd3756b169e9ec5fe3c5c75f9109a0de985da",
     "tests": {
       "testS02FieldService": {
         "suite": "S02",
@@ -129,7 +129,7 @@
           "C286"
         ],
         "assertions": 199,
-        "seconds": 32.03436
+        "seconds": 57.095073
       },
       "testS13ApplianceRelease": {
         "suite": "S13",
@@ -140,7 +140,7 @@
           "C238"
         ],
         "assertions": 115,
-        "seconds": 19.249335
+        "seconds": 34.529783
       },
       "testS14Boarding": {
         "suite": "S14",
@@ -152,7 +152,7 @@
           "C382"
         ],
         "assertions": 141,
-        "seconds": 20.087156
+        "seconds": 37.214795
       },
       "testS15SignedEquipmentVisit": {
         "suite": "S15",
@@ -162,7 +162,7 @@
           "C199"
         ],
         "assertions": 90,
-        "seconds": 12.544279
+        "seconds": 22.114891
       },
       "testS17SignedApprenticeEntry": {
         "suite": "S17",
@@ -171,7 +171,17 @@
           "C402"
         ],
         "assertions": 72,
-        "seconds": 10.73907
+        "seconds": 22.831986
+      },
+      "testS17Training": {
+        "suite": "S17",
+        "routeIds": [
+          "C401",
+          "C215",
+          "C220"
+        ],
+        "assertions": 104,
+        "seconds": 26.99884
       },
       "testS18OneKitIssueForRevisedFixture": {
         "suite": "S18",
@@ -181,7 +191,7 @@
           "C231"
         ],
         "assertions": 86,
-        "seconds": 12.173279
+        "seconds": 24.5151
       },
       "testS24FutureAgencyVacancy": {
         "suite": "S24",
@@ -190,7 +200,7 @@
           "C442"
         ],
         "assertions": 64,
-        "seconds": 9.430612
+        "seconds": 22.986527
       },
       "testS24Workforce": {
         "suite": "S24",
@@ -201,53 +211,9 @@
           "C286"
         ],
         "assertions": 175,
-        "seconds": 27.43082
+        "seconds": 44.533193
       }
     },
-    "assertions": 942
-  },
-  "separateCourseCandidate": {
-    "pins": "3149ab46aec71c4ffb2f6104011c28aa394482702436cc7206d9e8d66b45285a",
-    "catalogue": "09c5e12d4aa4e255d5c60187bd363dd2bf1e011f2e6024e0a18b093317dae9e8",
-    "archives": {
-      "FL-164": {
-        "version": "1.0.2",
-        "archive": "84c470ffd3714093d9518120f253ca1ce0154d3c32fbfef139fdfde7168f6a86"
-      },
-      "FL-167": {
-        "version": "1.0.2",
-        "archive": "c96ec814f466b77a0d93e8d006cf6a2c3135fa70f0f9a102ed525a7406f2adf9"
-      },
-      "FL-169": {
-        "version": "1.0.3",
-        "archive": "2625e32c753ad1e14013b47cd4ea20e1667e3e91e312b1cfb6813827aa9765dc"
-      },
-      "FL-231": {
-        "version": "1.0.0",
-        "archive": "5e69d099f5b2f71f0c64831d222ade388bd1e5d03e495f8064bec4778598f860"
-      },
-      "FL-234": {
-        "version": "1.0.2",
-        "archive": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6"
-      }
-    },
-    "engine": "736dc83d641226fbeb329ba29e634a02e777d108fd491fd16a744f8fda4cc787",
-    "glue": "7fef00fbea2e95e4359832ec7fd2c940080e2084c2305e1f056aef72ca8d42b3",
-    "backend": "5fbca5a3b2652827abaf4b97b8ddd5f55f050730b71f7e66ee032f18cae3ae48",
-    "guestRuntime": "11d8a3edd7cdf7485a53c775663382c531c600f098e30140e04dee0cf6d4b28e",
-    "runner": "62d307faeae484ad2de1526526ea806fc1569c6b7cb1e9335229c58297ffc3d4",
-    "tests": {
-      "testS17Training": {
-        "suite": "S17",
-        "routeIds": [
-          "C401",
-          "C215",
-          "C220"
-        ],
-        "assertions": 104,
-        "seconds": 20.46982
-      }
-    },
-    "assertions": 104
+    "assertions": 1046
   }
 }

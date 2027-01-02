@@ -3,8 +3,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-014 active site and next scheduled routine visit against FL-246 account and agreement",
     "predicate": "Unique site external reference equals the agreement code. No earlier or same-day scheduled visit. Today and the next appointment fall inside the agreement.",
@@ -45,8 +45,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-046 installation, completed request and accessory catalogue against FL-247 delivered line",
     "predicate": "Non-substituted completed handover, exact unique fitted serial, SKU and current warranty expiry, one delivered unit without returns or replacements",
@@ -86,8 +86,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-063 confirmed booking and scheduled departure against FL-064 selected itinerary",
     "predicate": "Unsplit confirmation on an active tour. Departure and guest count valid. Exact supplier reference, date and time on the confirmed activity.",
@@ -129,8 +129,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-066 open departure from an active vessel against FL-064 selected cruise service",
     "predicate": "Exact supplier reference, day, departure time and current selected trip. Active vessel, open sailing, clear weather status and valid capacity.",
@@ -172,8 +172,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-133 assigned lesson with active rider, horse and arena against FL-136 boarded horse",
     "predicate": "Active owner and horse. Exact horse codes, no overlapping assignments or reallocation. Scheduled future lesson and verified clocks.",
@@ -215,8 +215,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.1.1",
-      "destination": "1.0.0"
+      "source": "1.2.0",
+      "destination": "1.1.0"
     },
     "read": "FL-151 completed session against FL-158 booked or completed styling chair rental block",
     "predicate": "Exact chair code and date. Session wholly contained by the rental block. Active agreement and renter. Check zone against enabled phone settings.",
@@ -257,8 +257,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.1.1"
+      "source": "1.1.0",
+      "destination": "1.2.0"
     },
     "read": "FL-158 released chair block and FL-151 chair, appointment and open session conflicts",
     "predicate": "Active styling chair and agreement. One released interval without competing blocks or active sessions. Exclude assigned and unassigned appointment conflicts. Explicit expiry at or before start.",
@@ -300,8 +300,8 @@
     "stage": "pack-tested",
     "owner": "Owner of both single-site installations",
     "installed_pair": {
-      "source": "1.1.0",
-      "destination": "1.0.0"
+      "source": "1.2.0",
+      "destination": "1.1.0"
     },
     "read": "FL-188 active room-specific closure against FL-195 conference dates and active room",
     "predicate": "Exact room code and site. Future closure during conference dates. Lifted, archived and venue-wide closures excluded.",

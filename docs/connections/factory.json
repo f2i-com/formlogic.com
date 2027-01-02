@@ -3,8 +3,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.1.0",
-      "destination": "1.0.0"
+      "source": "1.2.0",
+      "destination": "1.1.0"
     },
     "read": "Hire charge with a separately approved internal costing decision",
     "predicate": "Paid hire only, fully returned booking, no active adjustment, identical approved amount and currency and active target job",
@@ -35,8 +35,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Finished stock from the final route step only",
     "predicate": "orders.completed and batches.completed, no open rework, rejected total consistent, checked final accepted quantity",
@@ -68,8 +68,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "BOM release for a planned order",
     "predicate": "Single most recent released revision for active product and matched exact output unit",
@@ -99,8 +99,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Approved part quantity for fabrication",
     "predicate": "Converted approved quote, selected price break, matching queued job and active part",
@@ -133,8 +133,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "One direct shipment line and one input lot",
     "predicate": "Dispatched or delivered shipment, active line, completed run, one direct lot and matching quantity unit",
@@ -164,8 +164,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Matching production approval and current specification",
     "predicate": "Active specification, current and latest approved production revision, exact approved sample, supplier and approval",
@@ -195,8 +195,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Current packaging release for a planned trace run",
     "predicate": "Active product, label and variant, exact approved effective revision, matching size and language",
@@ -227,8 +227,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Part request checked against outstanding maintenance work",
     "predicate": "Active part, awaiting-parts work order, current approved demand and no issued part for that order",
@@ -260,8 +260,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Threshold and target levels across active bins with pending supply",
     "predicate": "Single site, active SKU and purchasing item, matching units, below minimum, positive uncovered quantity",
@@ -292,8 +292,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "One accepted wholesale line",
     "predicate": "Confirmed order with frozen prices, complete carton split and active mapped SKU",
@@ -325,8 +325,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Active gauge hold for a work operation",
     "predicate": "Held gauge points to this active hold and receiving operation is active",
@@ -356,8 +356,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Latest recorded fleet odometer for a service meter",
     "predicate": "Visible vehicle and reading, current odometer, exact delta, target kilometre meter and strictly higher reading",
@@ -389,8 +389,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Supplier offer price per explicitly linked pack",
     "predicate": "Active visible offer, supplier, item and pack. Unexpired, matching denominator, units and currencies",
@@ -424,8 +424,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Approved aggregate of completed jobs with finalised reviews",
     "predicate": "Exact permitted service tag and closed reporting dates, one review per completed job, minimum group, approved count and total, exact mean, active draft option denominated per job",
@@ -457,8 +457,8 @@
     "stage": "schema-verified",
     "owner": "Factory and timesheet owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-091 work log schema review only. No log-to-timesheet release.",
     "predicate": "Blocked because a production log records elapsed work, not a published schedule or approved eligibility decision.",
@@ -494,8 +494,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Current maintenance job and exact mapped shutdown job",
     "predicate": "Open or awaiting parts, same equipment code and work order in a planned or kitting shutdown, due date within shutdown window",
@@ -526,8 +526,8 @@
     "stage": "pack-tested",
     "owner": "Factory and supply owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Last complete pick for a mapped undelivered consignment",
     "predicate": "Order picked, final non-short pick, every order line reconciled against recorded picks, and explicit ready-on-completion decision",

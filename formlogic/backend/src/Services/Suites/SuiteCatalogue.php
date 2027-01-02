@@ -5,7 +5,7 @@ namespace FormLogic\Services\Suites;
 /** Build-time, reviewed metadata. Guests and imported packs cannot define a suite. */
 final class SuiteCatalogue
 {
-    public const DIGEST = '09c5e12d4aa4e255d5c60187bd363dd2bf1e011f2e6024e0a18b093317dae9e8';
+    public const DIGEST = '0fee9e87bbe5833102a9d1adc4cd937e272b9b2bb1dc8364fcd6db6c8bc422dc';
 
     public static function release(): array
     {

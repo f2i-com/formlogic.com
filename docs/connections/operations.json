@@ -3,8 +3,8 @@
     "stage": "pack-tested",
     "owner": "Catering and bakery supervisors",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-078 latest matching frozen course against FL-071 active standing order",
     "predicate": "Frozen group, current snapshot, every place resolved, approved course, account, product, standing weekday and no existing active exception",
@@ -39,8 +39,8 @@
     "stage": "pack-tested",
     "owner": "Cup station and stock supervisors",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-080 one physical return against FL-076 mapped returnable product",
     "predicate": "Non-demo returned issue, same cup and station, matching return time, good condition and still dirty at the receiving station",
@@ -76,8 +76,8 @@
     "stage": "pack-tested",
     "owner": "Club membership owner and designated destination reviewer",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-181 member and renewal coverage through the mapped season against FL-171 players",
     "predicate": "One current coverage in the mapped open season, active member, plan, matching role and active renewal for that individual or household. Current approved destination record.",
@@ -115,8 +115,8 @@
     "stage": "pack-tested",
     "owner": "Warranty and purchasing supervisors",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-247 completed decision through inspection and request against FL-249 active item",
     "predicate": "Recorded inspection with warranty, serial and fault confirmed. Completed request. Issued replacement covers a positive quantity within the request.",
@@ -151,8 +151,8 @@
     "stage": "pack-tested",
     "owner": "Branch and support supervisors",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-248 exception via completed run, failed answer and locked template version against FL-211 active client",
     "predicate": "Open equipment exception with a matching failed task in a locked published or superseded version and explicitly approved IT classification",
@@ -185,8 +185,8 @@
     "stage": "pack-tested",
     "owner": "Club membership owner and designated destination reviewer",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-181 member and renewal coverage through the mapped season against FL-008 households",
     "predicate": "One current coverage in the mapped open season, active member, plan, matching role and active renewal for that individual or household. Current approved destination record.",
@@ -223,8 +223,8 @@
     "stage": "pack-tested",
     "owner": "Bakery and traceability supervisors",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-071 baked batch with exact FL-094 material lot",
     "predicate": "Baked locked batch with reconciled quantities and active product in packs. Exact supplier lot reference and quantity on a mapped active lot.",
@@ -260,8 +260,8 @@
     "stage": "pack-tested",
     "owner": "Club membership owner and designated destination reviewer",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-181 member and renewal coverage through the mapped season against FL-179 anglers",
     "predicate": "One current coverage in the mapped open season, active member, plan, matching role and active renewal for that individual or household. Current approved destination record.",
@@ -298,8 +298,8 @@
     "stage": "pack-tested",
     "owner": "Club membership owner and designated destination reviewer",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-181 member and renewal coverage through the mapped season against FL-172 players",
     "predicate": "One current coverage in the mapped open season, active member, plan, matching role and active renewal for that individual or household. Current approved destination record.",
@@ -336,8 +336,8 @@
     "stage": "pack-tested",
     "owner": "Club membership owner and designated destination reviewer",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "FL-181 member and renewal coverage through the mapped season against FL-186 members",
     "predicate": "One current coverage in the mapped open season, active member, plan, matching role and active renewal for that individual or household. Current approved destination record.",

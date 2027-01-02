@@ -12,7 +12,7 @@ use FormLogic\Services\{FolderPackCatalog, NativeAppService, PackService, SoftnI
  */
 final class SuitePackage
 {
-    public const DIGEST = 'e24cf8874341676c1dc93b02d849ac977e973f4a1cda96c0d80c53ca19d01212';
+    public const DIGEST = '8fe6b361db4c0835f9e43379da767a75488883187e5d1a37ef21f57c30fe0ba3';
 
     public static function pins(): array
     {

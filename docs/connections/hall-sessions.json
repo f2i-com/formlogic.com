@@ -3,8 +3,8 @@
     "stage": "pack-tested",
     "owner": "Same owner of both independently enrolled primary apps at the confirmed site",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.1.0"
+      "source": "1.1.0",
+      "destination": "1.2.0"
     },
     "read": "FL-067 sessions to FL-188 sessions",
     "predicate": "Active retreat with scheduled session. Current source version, owner approval, expiry, destination availability, live local mapping.",
@@ -62,8 +62,8 @@
     "stage": "pack-tested",
     "owner": "Same owner of both independently enrolled primary apps at the confirmed site",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.1.0"
+      "source": "1.1.0",
+      "destination": "1.2.0"
     },
     "read": "FL-172 bookings to FL-188 sessions",
     "predicate": "Confirmed court booking with matching minute offsets. Current source version, owner approval, expiry, destination availability, live local mapping.",
@@ -121,8 +121,8 @@
     "stage": "pack-tested",
     "owner": "Same owner of both independently enrolled primary apps at the confirmed site",
     "installed_pair": {
-      "source": "1.1.0",
-      "destination": "1.1.0"
+      "source": "1.2.0",
+      "destination": "1.2.0"
     },
     "read": "FL-188 sessions to FL-219 events",
     "predicate": "Scheduled non-demo session in active AV space with active group and no closure. Current source version, owner approval, expiry, destination availability, live local mapping.",
@@ -182,8 +182,8 @@
     "stage": "pack-tested",
     "owner": "Same owner of both independently enrolled primary apps at the confirmed site",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.1.0"
+      "source": "1.1.0",
+      "destination": "1.2.0"
     },
     "read": "FL-195 sessions joined to tracks and rooms to FL-219 events",
     "predicate": "Published non-break session with active room and track. No other scheduled or published session in that room overlaps. Current source version, owner approval, expiry, destination availability and live local mapping.",
@@ -242,8 +242,8 @@
     "stage": "pack-tested",
     "owner": "Same owner of both independently enrolled primary apps at the confirmed site",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.1.0"
+      "source": "1.1.0",
+      "destination": "1.2.0"
     },
     "read": "FL-199 screenings to FL-219 events",
     "predicate": "Scheduled or on-sale screening, active film and screen, runtime verified, cleaning excluded. Current source version, owner approval, expiry, destination availability, live local mapping.",
@@ -303,8 +303,8 @@
     "stage": "pack-tested",
     "owner": "Same owner of both independently enrolled primary apps at the confirmed site",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.1.0"
+      "source": "1.1.0",
+      "destination": "1.2.0"
     },
     "read": "FL-055 bookings to FL-188 sessions",
     "predicate": "Confirmed booking with checked duration in minutes. Current source version, owner approval, expiry, destination availability, live local mapping.",

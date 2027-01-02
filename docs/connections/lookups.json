@@ -3,8 +3,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Selected inspection on an active listing",
     "predicate": "Exact campaign code on the staged property. Scheduled inspection within installation and pickup dates, no past dates.",
@@ -36,8 +36,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Active cup return kiosk",
     "predicate": "Match station zone exactly to the approved pitch. Window must include the event day being queried.",
@@ -67,8 +67,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Scheduled or in-progress road work",
     "predicate": "Match the chosen downtime event by work order code and require an active road, primary section and asset.",
@@ -100,8 +100,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Original planting census",
     "predicate": "Single recorded original in the active plot and cohort. Verify species code against the approved variety and validate cohort count and date.",
@@ -133,8 +133,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.1.0"
+      "source": "1.1.0",
+      "destination": "1.2.0"
     },
     "read": "Confirmed or packed reservation for same-day delivery",
     "predicate": "Require matching event, delivery and scheduled session dates. Exclude inactive spaces, groups and conflicting closures.",
@@ -166,8 +166,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Current drawing issued for tender",
     "predicate": "Active project and drawing. Matching current revision code and approved ID, issued tender transmittal and matching 64-digit hexadecimal file checksum.",
@@ -197,8 +197,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Available packed coffee for one reviewed bag line",
     "predicate": "Check active blend, lot, roast, pack date and expiry. Validate all packed weights against roast output less samples and wastage.",
@@ -231,8 +231,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Current raw material lot balance",
     "predicate": "Active received and unexpired lot. Match total consumed to positive same-unit input rows. Exclude derived outputs.",
@@ -265,8 +265,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Current nursery stock",
     "predicate": "Saleable batch and active variety. Reconcile recorded count deltas, losses, dispatches and potted quantities.",
@@ -299,8 +299,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Crew swing timing",
     "predicate": "An open, handed-over or acknowledged shift must start and finish within the approved swing boundary.",
@@ -333,8 +333,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Available device alias",
     "predicate": "Available device in acceptable condition. Match exact asset tag and non-empty serial to one active asset in the approved site.",
@@ -365,8 +365,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Active role-to-skill requirement",
     "predicate": "A single active requirement must join an active role and an active skill. Exact approved skill code match.",
@@ -397,8 +397,8 @@
     "stage": "pack-tested",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Open grant round closing instant",
     "predicate": "Open today and closing on or after the planned meeting date. A current calendar decision must match the exact close date.",
@@ -428,12 +428,15 @@
     "stage": "schema-verified",
     "owner": "Source owner and approved recipient",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "No release from a staffing request",
     "predicate": "Reject the role and skill projection even for an authorized pair.",
-    "paths": {"role_ref": "Unavailable. Exclude requests.role_title", "skill_ref": "No authoritative staffing skill binding"},
+    "paths": {
+      "role_ref": "Unavailable. Exclude requests.role_title",
+      "skill_ref": "No authoritative staffing skill binding"
+    },
     "transforms": "No mapping from role_title. No unsupported inference from a staffing request.",
     "command": "No projection. Explicit refusal only.",
     "destination": "A seeded role and skill requirement remains unchanged.",

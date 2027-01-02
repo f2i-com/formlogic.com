@@ -29,10 +29,9 @@
     ],
     "limitations": "No native inspection due date exists. Requires explicit source scheduling approval tied to record, version, installation and zone. No inventory availability change.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C228": {
@@ -65,10 +64,9 @@
     ],
     "limitations": "Only the day exists natively. Requires explicit source clock confirmation on the same day. No wall reopening or feedback migration.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C251": {
@@ -103,10 +101,9 @@
     ],
     "limitations": "Missing or damaged props remain for the native staff workflow. The preview cannot mark rooms ready.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C290": {
@@ -140,10 +137,9 @@
     ],
     "limitations": "Private alias and date only. No suggestion text, contributor identities or edits to locked template versions.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C308": {
@@ -176,10 +172,9 @@
     ],
     "limitations": "Blocked visits cannot mark the unit serviced. No service completion, fee or evidence update.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   },
   "C337": {
@@ -212,10 +207,9 @@
     ],
     "limitations": "Long-rig mismatch only. Priority is set by the local reviewer. No relocation, guest data or site reservation.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     }
   }
 }

@@ -2,7 +2,7 @@
   "scope": "Local disposable MySQL + imported FormLogic guest installations only. Synthetic records. No new routes enabled. Coverage pertains to the named operations only.",
   "runs": {
     "CollectionTest": {
-      "command": "FORMLOGIC_SPECIALIST_PROJECTS=1 python scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/CollectionTest.php",
+      "command": "python scripts/connections/recheck.py --all --run (tests/Integration/CollectionTest.php)",
       "passed": 13,
       "assertions": 316,
       "scope": "Read-only, pair-scoped counter previews in separate installed packs. No contact, bag release, stock, payment or fee actions."
@@ -17,17 +17,17 @@
       "fixture": "CollectionTest",
       "source": {
         "pack": "FL-008",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-008.json",
-        "archive_sha256": "7334a0e50c21d2cac40621a64f500dd4f3b9576b450be89eee830883fc938c3a",
-        "backend_sha256": "708095915b2cbce24386d6c088e044f4e4d64d80a19320ef257a2547ff6bab7e"
+        "archive_sha256": "593f403d1f44223f205c78e0e148792de523282c08e8d3297ecca4a532fdd985",
+        "backend_sha256": "a6b8bc1fbb4623c70a6df0e216a3792f7b47edf225b12172b977c1392560abf1"
       },
       "destination": {
         "pack": "FL-244",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-244.json",
-        "archive_sha256": "d297e7f4697c096eba1b54714adf82218091f5cb16b03f02d4b5a9dc2490322a",
-        "backend_sha256": "5c6f95f7736381f2a5b629b272a7ed8702f3453fd33a0bef600de402456306d7"
+        "archive_sha256": "d96e77723b34d625a989b4595b86fb106eba0e589d9d80f870a16a7e8001e57f",
+        "backend_sha256": "e731d71bc7d62dfa704d47758cdac80836b8f4c2fbe4ceba5670c0d3b37f5cae"
       }
     },
     "C109": {
@@ -38,17 +38,17 @@
       "fixture": "CollectionTest",
       "source": {
         "pack": "FL-072",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-072.json",
-        "archive_sha256": "145723f72c434ae88d5baac3f97ea4d297bbc0aab24c6ea2bfc7aaa7abf06f5b",
-        "backend_sha256": "d53ee4cd2cec730c5dc40cf891a075a2510531e9fd9f89d54ed563c290d5482d"
+        "archive_sha256": "68f620bd9ce1b1788bba9b0eb08ba3b5e6bea56014ccfd3306a79d9baf153a88",
+        "backend_sha256": "81de38a4cd125827e26dc54e42bc6582a61bcb6254370dac176a9f89f60d50d6"
       },
       "destination": {
         "pack": "FL-244",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-244.json",
-        "archive_sha256": "d297e7f4697c096eba1b54714adf82218091f5cb16b03f02d4b5a9dc2490322a",
-        "backend_sha256": "5c6f95f7736381f2a5b629b272a7ed8702f3453fd33a0bef600de402456306d7"
+        "archive_sha256": "d96e77723b34d625a989b4595b86fb106eba0e589d9d80f870a16a7e8001e57f",
+        "backend_sha256": "e731d71bc7d62dfa704d47758cdac80836b8f4c2fbe4ceba5670c0d3b37f5cae"
       }
     },
     "C113": {
@@ -59,17 +59,17 @@
       "fixture": "CollectionTest",
       "source": {
         "pack": "FL-075",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-075.json",
-        "archive_sha256": "fb0af3632f2c75c811cfb385c252e44d81a11d71dcbc2f7b2732efd92216bba0",
-        "backend_sha256": "7ec84a1e99c3142115afb4f8842380c4bee5fbd18b5ee51a92de33bc95fb86d1"
+        "archive_sha256": "8d8987dd88694d80b74f6f2378997b968d1e034660e961acaf12a4aaa2402f51",
+        "backend_sha256": "ab912003e6b7c8b8c1fda07897850e8f7141400187797896b765260fe732b60b"
       },
       "destination": {
         "pack": "FL-244",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-244.json",
-        "archive_sha256": "d297e7f4697c096eba1b54714adf82218091f5cb16b03f02d4b5a9dc2490322a",
-        "backend_sha256": "5c6f95f7736381f2a5b629b272a7ed8702f3453fd33a0bef600de402456306d7"
+        "archive_sha256": "d96e77723b34d625a989b4595b86fb106eba0e589d9d80f870a16a7e8001e57f",
+        "backend_sha256": "e731d71bc7d62dfa704d47758cdac80836b8f4c2fbe4ceba5670c0d3b37f5cae"
       }
     },
     "C116": {
@@ -80,17 +80,17 @@
       "fixture": "CollectionTest",
       "source": {
         "pack": "FL-077",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-077.json",
-        "archive_sha256": "b6fce287668867b8e887bf1b3144135a85e2dbc80f0f2f7eec9cabaf5a1f117e",
-        "backend_sha256": "6d645e5b9699ff14b301400b3f4876ef9b7c99511810dee1a3f3445fe5c49142"
+        "archive_sha256": "02705a30a2ae8728085897913e36efdcd8b8efed32c9a8122b516144342def2e",
+        "backend_sha256": "7d28fdea888b8ca94d9c08b9b77c9a5d42897c436fb8cde6cbf2a6666e9b8057"
       },
       "destination": {
         "pack": "FL-244",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-244.json",
-        "archive_sha256": "d297e7f4697c096eba1b54714adf82218091f5cb16b03f02d4b5a9dc2490322a",
-        "backend_sha256": "5c6f95f7736381f2a5b629b272a7ed8702f3453fd33a0bef600de402456306d7"
+        "archive_sha256": "d96e77723b34d625a989b4595b86fb106eba0e589d9d80f870a16a7e8001e57f",
+        "backend_sha256": "e731d71bc7d62dfa704d47758cdac80836b8f4c2fbe4ceba5670c0d3b37f5cae"
       }
     },
     "C122": {
@@ -101,17 +101,17 @@
       "fixture": "CollectionTest",
       "source": {
         "pack": "FL-081",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-081.json",
-        "archive_sha256": "c04a66c3795760ded020ef2ce71b9848af1f3506b9681060a0eb0c14e713d040",
-        "backend_sha256": "65f105716a8e36a3595bf0de2c49b9f9b44535dfe6538f55a5d5b3c8ca14113a"
+        "archive_sha256": "b64c50c6e8e0d9dc62d8b997f753408b1d5529d0aed4090ea2aced6e5ae6f4a8",
+        "backend_sha256": "e3444a35d984fda9bf0cf2e8caf95ad7fd0e3d43f460793e8e97f2f6a9c4f0b2"
       },
       "destination": {
         "pack": "FL-244",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-244.json",
-        "archive_sha256": "d297e7f4697c096eba1b54714adf82218091f5cb16b03f02d4b5a9dc2490322a",
-        "backend_sha256": "5c6f95f7736381f2a5b629b272a7ed8702f3453fd33a0bef600de402456306d7"
+        "archive_sha256": "d96e77723b34d625a989b4595b86fb106eba0e589d9d80f870a16a7e8001e57f",
+        "backend_sha256": "e731d71bc7d62dfa704d47758cdac80836b8f4c2fbe4ceba5670c0d3b37f5cae"
       }
     },
     "C123": {
@@ -122,17 +122,17 @@
       "fixture": "CollectionTest",
       "source": {
         "pack": "FL-082",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-082.json",
-        "archive_sha256": "da4b2d2a1e5c598fd6ed632fa893b4ad712f363d2aa695ffeb6839cf4e075411",
-        "backend_sha256": "6c5669d74cca8db45201e05fb87c2a87c9a723b3ea4066b2bbe31648f303ac37"
+        "archive_sha256": "8fea1bd40806589107ae966ceb59f0735d153c1ee5efce39e42cd6f20a7d3fba",
+        "backend_sha256": "4d2e3b6fbccae388b4b96c5806c8a524995f423189433647df4ccad022e3040d"
       },
       "destination": {
         "pack": "FL-244",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-244.json",
-        "archive_sha256": "d297e7f4697c096eba1b54714adf82218091f5cb16b03f02d4b5a9dc2490322a",
-        "backend_sha256": "5c6f95f7736381f2a5b629b272a7ed8702f3453fd33a0bef600de402456306d7"
+        "archive_sha256": "d96e77723b34d625a989b4595b86fb106eba0e589d9d80f870a16a7e8001e57f",
+        "backend_sha256": "e731d71bc7d62dfa704d47758cdac80836b8f4c2fbe4ceba5670c0d3b37f5cae"
       }
     },
     "C128": {
@@ -143,17 +143,17 @@
       "fixture": "CollectionTest",
       "source": {
         "pack": "FL-086",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-086.json",
-        "archive_sha256": "7e2d1481b47e31ced8924c44345f2d027b82f9bf4a92c86b5f1ed29df68326a0",
-        "backend_sha256": "b0ffa6a24d56972ff9db0337a02aa81b604803c144ded8b248a6be2404015f76"
+        "archive_sha256": "85191a05940cf7946588dcb1556d677935893bf534e486d8309da0ebbd82b045",
+        "backend_sha256": "d3eda091cbc6a743b2a487f9df37d1aab5794f942ca294020be98194b545dd23"
       },
       "destination": {
         "pack": "FL-244",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-244.json",
-        "archive_sha256": "d297e7f4697c096eba1b54714adf82218091f5cb16b03f02d4b5a9dc2490322a",
-        "backend_sha256": "5c6f95f7736381f2a5b629b272a7ed8702f3453fd33a0bef600de402456306d7"
+        "archive_sha256": "d96e77723b34d625a989b4595b86fb106eba0e589d9d80f870a16a7e8001e57f",
+        "backend_sha256": "e731d71bc7d62dfa704d47758cdac80836b8f4c2fbe4ceba5670c0d3b37f5cae"
       }
     },
     "C132": {
@@ -164,17 +164,17 @@
       "fixture": "CollectionTest",
       "source": {
         "pack": "FL-090",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-090.json",
-        "archive_sha256": "14b5e754e2264fcb35ce9ca519d785acd84e83d4f34048f298947ad3fed8bc14",
-        "backend_sha256": "c0437bb2ab48fdeea8051c79c1877acf14a7c611b212ee1e8d74c496c0d68626"
+        "archive_sha256": "69aeaad08ea74282a475853b14ee426d48c39d253e45fb0a50e6c3e073e4a4bc",
+        "backend_sha256": "c4e828703401681a9e20927898627d33e75cd25e1481e1d1caa6c569b94125d5"
       },
       "destination": {
         "pack": "FL-244",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-244.json",
-        "archive_sha256": "d297e7f4697c096eba1b54714adf82218091f5cb16b03f02d4b5a9dc2490322a",
-        "backend_sha256": "5c6f95f7736381f2a5b629b272a7ed8702f3453fd33a0bef600de402456306d7"
+        "archive_sha256": "d96e77723b34d625a989b4595b86fb106eba0e589d9d80f870a16a7e8001e57f",
+        "backend_sha256": "e731d71bc7d62dfa704d47758cdac80836b8f4c2fbe4ceba5670c0d3b37f5cae"
       }
     },
     "C198": {
@@ -185,17 +185,17 @@
       "fixture": "CollectionTest",
       "source": {
         "pack": "FL-147",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-147.json",
-        "archive_sha256": "ed6ade7e596fb803c9590f826b3beb454561ab7e7ed35c121652db82c348a355",
-        "backend_sha256": "06db64a0b099fa6eef19190031de13629d20a400e1659ab3e4cc946e7de5d88a"
+        "archive_sha256": "033c91160c07b6a6ff19c671fea52498bf30213a15ccdd6726463ada2110273e",
+        "backend_sha256": "7b57a3d5cecdf265f688933d3378f604b290c4f5469e12edaf77b9a49b301855"
       },
       "destination": {
         "pack": "FL-244",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-244.json",
-        "archive_sha256": "d297e7f4697c096eba1b54714adf82218091f5cb16b03f02d4b5a9dc2490322a",
-        "backend_sha256": "5c6f95f7736381f2a5b629b272a7ed8702f3453fd33a0bef600de402456306d7"
+        "archive_sha256": "d96e77723b34d625a989b4595b86fb106eba0e589d9d80f870a16a7e8001e57f",
+        "backend_sha256": "e731d71bc7d62dfa704d47758cdac80836b8f4c2fbe4ceba5670c0d3b37f5cae"
       }
     },
     "C219": {
@@ -206,17 +206,17 @@
       "fixture": "CollectionTest",
       "source": {
         "pack": "FL-168",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-168.json",
-        "archive_sha256": "76cffa3f1df46c34ce1921b46e0278cc6569ba6d8bbc78bc30ec8876ea351c12",
-        "backend_sha256": "4cca257c3d92baea951e4f7f382cfb942f37a1b5204b3995cb89f67f2590e6b4"
+        "archive_sha256": "a8e13890a650a0ce52c1514a5ecd02c2e7491ba41f4b092de65cfc56a163942b",
+        "backend_sha256": "af601f42c378e3fa1743ba97c77d3e67a0e93d856ea47f0b767b0e30897ac746"
       },
       "destination": {
         "pack": "FL-244",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-244.json",
-        "archive_sha256": "d297e7f4697c096eba1b54714adf82218091f5cb16b03f02d4b5a9dc2490322a",
-        "backend_sha256": "5c6f95f7736381f2a5b629b272a7ed8702f3453fd33a0bef600de402456306d7"
+        "archive_sha256": "d96e77723b34d625a989b4595b86fb106eba0e589d9d80f870a16a7e8001e57f",
+        "backend_sha256": "e731d71bc7d62dfa704d47758cdac80836b8f4c2fbe4ceba5670c0d3b37f5cae"
       }
     },
     "C353": {
@@ -227,17 +227,17 @@
       "fixture": "CollectionTest",
       "source": {
         "pack": "FL-087",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-087.json",
-        "archive_sha256": "7886a7f8f6a41bbb557ce54689a9710b0f110cf727ad2aadba883b97a8275692",
-        "backend_sha256": "dadd4e1f36a56a5dcfb4cd29018ec639c006b41d8372bbdf4471755e8f7ec543"
+        "archive_sha256": "cc99b7338e2ff1fe6a0bb2364a047ff4ab360e4c5870ef3816d64668faf64f5c",
+        "backend_sha256": "df470d8ce1218f760b0322a7d4f4d5077c1e6a71fc6cced872d57142c04a2b2a"
       },
       "destination": {
         "pack": "FL-244",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-244.json",
-        "archive_sha256": "d297e7f4697c096eba1b54714adf82218091f5cb16b03f02d4b5a9dc2490322a",
-        "backend_sha256": "5c6f95f7736381f2a5b629b272a7ed8702f3453fd33a0bef600de402456306d7"
+        "archive_sha256": "d96e77723b34d625a989b4595b86fb106eba0e589d9d80f870a16a7e8001e57f",
+        "backend_sha256": "e731d71bc7d62dfa704d47758cdac80836b8f4c2fbe4ceba5670c0d3b37f5cae"
       }
     },
     "C395": {
@@ -248,17 +248,17 @@
       "fixture": "CollectionTest",
       "source": {
         "pack": "FL-155",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-155.json",
-        "archive_sha256": "15a757d9c587f87f45656cba55f0ecae874e182ce223504b0799e78eb712c24a",
-        "backend_sha256": "66493ccbde011f1b72dd73388171c3aee6a3bb4bf5a7deed02b626cb3061b576"
+        "archive_sha256": "81600be4104abdcf7cda27a5b312d633504ef8b0168e0643835dea1516865693",
+        "backend_sha256": "a20ed804287caed0e31692262d3d5aa2aa5a09eb1d9f10e5c13159ea9140a1bf"
       },
       "destination": {
         "pack": "FL-244",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-244.json",
-        "archive_sha256": "d297e7f4697c096eba1b54714adf82218091f5cb16b03f02d4b5a9dc2490322a",
-        "backend_sha256": "5c6f95f7736381f2a5b629b272a7ed8702f3453fd33a0bef600de402456306d7"
+        "archive_sha256": "d96e77723b34d625a989b4595b86fb106eba0e589d9d80f870a16a7e8001e57f",
+        "backend_sha256": "e731d71bc7d62dfa704d47758cdac80836b8f4c2fbe4ceba5670c0d3b37f5cae"
       }
     },
     "C408": {
@@ -269,17 +269,17 @@
       "fixture": "CollectionTest",
       "source": {
         "pack": "FL-176",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-176.json",
-        "archive_sha256": "abda40420d0f14286d054baf3d87a722d43b3ee9df09920a6542691d43591122",
-        "backend_sha256": "9313399877d45e58c8545b9e9999497ac3edc2a7b88f322f92a8f58e910a38be"
+        "archive_sha256": "bf9b928ca45527578c47698e1a2f2b76a9048780eafbf065789a6bc3d6574a34",
+        "backend_sha256": "e316535002e715f21da10f9b20555ea9bd09d569a984e58619698eb2ca5e1bf4"
       },
       "destination": {
         "pack": "FL-244",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-244.json",
-        "archive_sha256": "d297e7f4697c096eba1b54714adf82218091f5cb16b03f02d4b5a9dc2490322a",
-        "backend_sha256": "5c6f95f7736381f2a5b629b272a7ed8702f3453fd33a0bef600de402456306d7"
+        "archive_sha256": "d96e77723b34d625a989b4595b86fb106eba0e589d9d80f870a16a7e8001e57f",
+        "backend_sha256": "e731d71bc7d62dfa704d47758cdac80836b8f4c2fbe4ceba5670c0d3b37f5cae"
       }
     }
   }

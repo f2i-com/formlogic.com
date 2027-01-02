@@ -2,8 +2,8 @@
   "C024": {
     "owner": "Source publisher and named roster reviewer",
     "stage": "pack-tested",
-    "read": "SELECT c.id cycle_ref, s.scheduled_date service_date, p.estimated_minutes duration_min FROM stops s JOIN cycles c ON c.id=s.cycle_id AND s.property_id=c.property_id JOIN services p ON p.id=c.service_id AND p.id=s.service_id WHERE s.id=? AND s.version=? AND s.status IN ('scheduled','rescheduled') AND c.status='active' AND p.active=1 AND c.is_demo=0 AND p.is_demo=0 AND s.is_demo=0",
-    "predicate": "s.id=? AND s.version=? AND s.status IN ('scheduled','rescheduled') AND c.status='active' AND p.active=1 AND c.is_demo=0 AND p.is_demo=0 AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "read": "SELECT s.id,s.version,s.id code,c.id cycle_ref, s.scheduled_date service_date, p.estimated_minutes duration_min FROM stops s JOIN cycles c ON c.id=s.cycle_id AND s.property_id=c.property_id JOIN services p ON p.id=c.service_id AND p.id=s.service_id WHERE s.status IN ('scheduled','rescheduled') AND c.status='active' AND p.active=1 AND c.is_demo=0 AND p.is_demo=0 AND s.is_demo=0",
+    "predicate": "s.status IN ('scheduled','rescheduled') AND c.status='active' AND p.active=1 AND c.is_demo=0 AND p.is_demo=0 AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
     "paths": {
       "cycle_ref": "c.id cycle_ref",
       "service_date": "s.scheduled_date service_date",
@@ -70,8 +70,8 @@
   "C204": {
     "owner": "Source publisher and named roster reviewer",
     "stage": "pack-tested",
-    "read": "SELECT e.id event_ref, e.event_date day, s.start_min first_min, s.end_min last_min, s.duration_min minutes FROM sessions s JOIN events e ON e.id=s.event_id WHERE s.id=? AND s.version=? AND e.status='confirmed' AND s.status='scheduled' AND e.is_demo=0 AND s.is_demo=0",
-    "predicate": "s.id=? AND s.version=? AND e.status='confirmed' AND s.status='scheduled' AND e.is_demo=0 AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "read": "SELECT s.id,s.version,s.session_code code,e.id event_ref, e.event_date day, s.start_min first_min, s.end_min last_min, s.duration_min minutes FROM sessions s JOIN events e ON e.id=s.event_id WHERE e.status='confirmed' AND s.status='scheduled' AND e.is_demo=0 AND s.is_demo=0",
+    "predicate": "e.status='confirmed' AND s.status='scheduled' AND e.is_demo=0 AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
     "paths": {
       "event_ref": "e.id event_ref",
       "role_ref": "Local roles.id at approved revision",
@@ -138,8 +138,8 @@
   "C217": {
     "owner": "Source publisher and named roster reviewer",
     "stage": "pack-tested",
-    "read": "SELECT s.session_id session_ref, s.room_id room_ref, s.duty_date day, s.start_min first_min, s.end_min last_min FROM duties s JOIN sessions x ON x.id=s.session_id WHERE s.id=? AND s.version=? AND s.status='assigned' AND x.status='locked' AND x.exam_date=s.duty_date AND s.room_id IS NOT NULL AND s.is_demo=0 AND x.is_demo=0",
-    "predicate": "s.id=? AND s.version=? AND s.status='assigned' AND x.status='locked' AND x.exam_date=s.duty_date AND s.room_id IS NOT NULL AND s.is_demo=0 AND x.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "read": "SELECT s.id,s.version,s.duty_code code,s.session_id session_ref, s.room_id room_ref, s.duty_date day, s.start_min first_min, s.end_min last_min FROM duties s JOIN sessions x ON x.id=s.session_id WHERE s.status='assigned' AND x.status='locked' AND x.exam_date=s.duty_date AND s.room_id IS NOT NULL AND s.is_demo=0 AND x.is_demo=0",
+    "predicate": "s.status='assigned' AND x.status='locked' AND x.exam_date=s.duty_date AND s.room_id IS NOT NULL AND s.is_demo=0 AND x.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
     "paths": {
       "session_ref": "s.session_id session_ref",
       "room_ref": "s.room_id room_ref",
@@ -177,8 +177,8 @@
   "C245": {
     "owner": "Source publisher and named roster reviewer",
     "stage": "pack-tested",
-    "read": "SELECT s.production_id production_ref, s.call_date day, s.call_time first_time, s.duration_min minutes FROM calls s JOIN editions e ON e.id=s.edition_id AND e.production_id=s.production_id WHERE s.id=? AND s.version=? AND s.status='scheduled' AND e.status='issued' AND s.ack_status='acknowledged' AND s.is_demo=0 AND e.is_demo=0",
-    "predicate": "s.id=? AND s.version=? AND s.status='scheduled' AND e.status='issued' AND s.ack_status='acknowledged' AND s.is_demo=0 AND e.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "read": "SELECT s.id,s.version,s.call_code code,s.production_id production_ref, s.call_date day, s.call_time first_time, s.duration_min minutes FROM calls s JOIN editions e ON e.id=s.edition_id AND e.production_id=s.production_id WHERE s.status='scheduled' AND e.status='issued' AND s.ack_status='acknowledged' AND s.is_demo=0 AND e.is_demo=0",
+    "predicate": "s.status='scheduled' AND e.status='issued' AND s.ack_status='acknowledged' AND s.is_demo=0 AND e.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
     "paths": {
       "production_ref": "s.production_id production_ref",
       "role_ref": "Local roles.id at approved revision",
@@ -214,8 +214,8 @@
   "C284": {
     "owner": "Source publisher and named roster reviewer",
     "stage": "pack-tested",
-    "read": "SELECT s.worker_id worker_ref, s.site_id site_ref, s.shift_date day, s.start_time first_time, s.end_time last_time, s.shift_minutes minutes FROM placements s JOIN offers o ON o.id=s.offer_id AND o.request_id=s.request_id AND o.worker_id=s.worker_id AND o.site_id=s.site_id WHERE s.id=? AND s.version=? AND s.status='confirmed' AND s.is_internal=0 AND o.status='accepted' AND o.is_internal=0 AND s.is_demo=0 AND o.is_demo=0",
-    "predicate": "s.id=? AND s.version=? AND s.status='confirmed' AND s.is_internal=0 AND o.status='accepted' AND o.is_internal=0 AND s.is_demo=0 AND o.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "read": "SELECT s.id,s.version,s.placement_code code,s.worker_id worker_ref, s.site_id site_ref, s.shift_date day, s.start_time first_time, s.end_time last_time, s.shift_minutes minutes FROM placements s JOIN offers o ON o.id=s.offer_id AND o.request_id=s.request_id AND o.worker_id=s.worker_id AND o.site_id=s.site_id WHERE s.status='confirmed' AND s.is_internal=0 AND o.status='accepted' AND o.is_internal=0 AND s.is_demo=0 AND o.is_demo=0",
+    "predicate": "s.status='confirmed' AND s.is_internal=0 AND o.status='accepted' AND o.is_internal=0 AND s.is_demo=0 AND o.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
     "paths": {
       "worker_ref": "s.worker_id worker_ref",
       "role_ref": "Local roles.id at approved revision",
@@ -501,8 +501,8 @@
   "C420": {
     "owner": "Source publisher and named roster reviewer",
     "stage": "pack-tested",
-    "read": "SELECT s.id booking_ref, s.party_date day, s.start_min-s.setup_mins first_min, s.end_min+s.packdown_mins last_min FROM bookings s WHERE s.id=? AND s.version=? AND s.status='confirmed' AND s.confirmed_at<>'' AND s.is_demo=0",
-    "predicate": "s.id=? AND s.version=? AND s.status='confirmed' AND s.confirmed_at<>'' AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "read": "SELECT s.id,s.version,s.booking_code code,s.id booking_ref, s.party_date day, s.start_min-s.setup_mins first_min, s.end_min+s.packdown_mins last_min FROM bookings s WHERE s.status='confirmed' AND s.confirmed_at<>'' AND s.is_demo=0",
+    "predicate": "s.status='confirmed' AND s.confirmed_at<>'' AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
     "paths": {
       "booking_ref": "s.id booking_ref",
       "role_ref": "Local roles.id at approved revision",
@@ -538,8 +538,8 @@
   "C423": {
     "owner": "Source publisher and named roster reviewer",
     "stage": "pack-tested",
-    "read": "SELECT s.room_id room_ref, s.session_date day, s.start_min first_min, s.end_min last_min, s.duration_min minutes FROM sessions s WHERE s.id=? AND s.version=? AND s.status='booked' AND s.is_demo=0",
-    "predicate": "s.id=? AND s.version=? AND s.status='booked' AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "read": "SELECT s.id,s.version,s.session_code code,s.room_id room_ref, s.session_date day, s.start_min first_min, s.end_min last_min, s.duration_min minutes FROM sessions s WHERE s.status='booked' AND s.is_demo=0",
+    "predicate": "s.status='booked' AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
     "paths": {
       "room_ref": "s.room_id room_ref",
       "role_ref": "Local roles.id at approved revision",
@@ -606,8 +606,8 @@
   "C441": {
     "owner": "Source publisher and named roster reviewer",
     "stage": "pack-tested",
-    "read": "SELECT s.scheduled_date day, s.scheduled_time first_time, s.duration_mins minutes FROM meetings s WHERE s.id=? AND s.version=? AND s.status='scheduled' AND s.is_internal=0 AND s.is_demo=0",
-    "predicate": "s.id=? AND s.version=? AND s.status='scheduled' AND s.is_internal=0 AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "read": "SELECT s.id,s.version,s.meeting_code code,s.scheduled_date day, s.scheduled_time first_time, s.duration_mins minutes FROM meetings s WHERE s.status='scheduled' AND s.is_internal=0 AND s.is_demo=0",
+    "predicate": "s.status='scheduled' AND s.is_internal=0 AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
     "paths": {
       "role_ref": "Local roles.id at approved revision",
       "start_at": "day and first_time or first_min",

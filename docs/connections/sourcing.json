@@ -3,8 +3,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Unresolved toy piece inventory",
     "predicate": "Quarantined box, active missing-piece incidents on exact piece, sum missing less resolved agrees with remaining quantity",
@@ -37,8 +37,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Stock below approved reorder point",
     "predicate": "Active named pool supply with non-negative stock in tenths, threshold and reorder quantity set on the local item",
@@ -69,8 +69,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Outstanding fence material",
     "predicate": "Pending line of the exact accepted estimate on an active job",
@@ -101,8 +101,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Sheet group on a draft supplier order",
     "predicate": "Exact order and line, accepted job and quote with matching snapshot seal, current order colour separately approved",
@@ -133,8 +133,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Unordered repair part",
     "predicate": "Pending stage on approved vehicle, matched part type, units, quantity and fully approved estimate authority",
@@ -165,8 +165,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Uncovered bicycle component demand",
     "predicate": "Selected build option, stock shortage, no attached supplier PO, open supply, active reservation or fitted unit",
@@ -198,8 +198,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Draft special-title request",
     "predicate": "Single draft PO for active title and supplier, no received or conflicting orders",
@@ -231,8 +231,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Requested tank spare",
     "predicate": "Active tank under exact site, pending part request with no installation or cancellation",
@@ -261,12 +261,14 @@
     "limitations": "No equipment service, installation or invoice action."
   },
   "C221": {
-    "verified_hints": {"source": "kit_components"},
+    "verified_hints": {
+      "source": "kit_components"
+    },
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Missing required kit component",
     "predicate": "Incomplete or quarantined kit, required component, open exceptions reconcile against required minus present",
@@ -299,8 +301,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Draft belt demand after completed grading",
     "predicate": "Exact draft order, approved size and minimum group, one attended and explicitly passed decision per recipient with a recorded award for that rank",
@@ -332,8 +334,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Confirmed missing item in a closed stocktake",
     "predicate": "Exact missing single unit at the chosen active location, latest closed stocktake, unique counted assets reconcile, no scan of this unit, explicit replacement approval",
@@ -364,8 +366,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Approved like-for-like replacement candidate",
     "predicate": "Exact current component on active caravan, replacement recommended and separate owner approval",
@@ -396,8 +398,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Outstanding ingredient quantity",
     "predicate": "Selected forecast, recipe, active pitch and truck on a planned or prepping shift",
@@ -428,8 +430,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Optical frame replenishment",
     "predicate": "One active frame SKU below its reorder level",
@@ -461,8 +463,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Selected fabric shortfall",
     "predicate": "Frozen cutting commission, exact current fabric and matching frozen measurement ID, separately approved cut length",
@@ -493,8 +495,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "School uniform backorders",
     "predicate": "Active non-bundled product and exact variant, open backorder lines reconciled per family, group threshold met",
@@ -527,8 +529,8 @@
     "stage": "pack-tested",
     "owner": "Source and purchasing owners",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "read": "Uniform variant shortfall",
     "predicate": "Active package, allowance and variant below reorder level",

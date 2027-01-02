@@ -6106,7 +6106,7 @@
       "stage": "pack-tested",
       "workflow": null,
       "limit": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
-      "trigger": "s.id=? AND s.version=? AND s.status IN ('scheduled','rescheduled') AND c.status='active' AND p.active=1 AND c.is_demo=0 AND p.is_demo=0 AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
+      "trigger": "s.status IN ('scheduled','rescheduled') AND c.status='active' AND p.active=1 AND c.is_demo=0 AND p.is_demo=0 AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
     },
     "C025": {
       "id": "C025",
@@ -7961,7 +7961,7 @@
       ],
       "stage": "eligible",
       "workflow": "native",
-      "limit": "FL-188 1.1.0. Single active space, no closure or overlap. ASCII title only. No group creation, payment or key handover.",
+      "limit": "Single active space, no closure or overlap. ASCII title only. No group creation, payment or key handover.",
       "trigger": "s.id=? AND s.version=? AND s.status='scheduled' AND r.status='active' AND r.is_demo=0 AND s.is_demo=0 plus active mapped space with no conflicting closure or session."
     },
     "C103": {
@@ -9257,7 +9257,7 @@
       ],
       "stage": "eligible",
       "workflow": "native",
-      "limit": "Private FL-113 1.0.2 only. Owner chooses a removed core from the exact machine. No replacement, costing, plant release or safety closure.",
+      "limit": "Owner chooses a removed core from the exact machine. No replacement, costing, plant release or safety closure.",
       "trigger": "Unresolved live action, exact equipment and site, committed revision."
     },
     "C157": {
@@ -9380,7 +9380,7 @@
       ],
       "stage": "eligible",
       "workflow": "native",
-      "limit": "Exact FL-112 and FL-115 1.0.1 pairing only. The host verifies the six-field design projection against the exact docket and mapped product before queueing. The existing scoped approval remains required. No sales, write-offs or new grants. Mixed package versions and unattended sweeps remain disabled.",
+      "limit": "Exact reviewed FL-112 and FL-115 releases only. The host verifies the six-field design projection against the exact docket and mapped product before queueing. The existing scoped approval remains required. No sales, write-offs or new grants. Mixed package versions and unattended sweeps remain disabled.",
       "trigger": "Issued, exact source ID and version, live product, same approved site, compatible mass units, open receiving period and no manual or orphaned receipt."
     },
     "C162": {
@@ -9406,7 +9406,7 @@
       ],
       "stage": "eligible",
       "workflow": "native",
-      "limit": "Exact FL-112 and FL-115 1.0.1 pairing only. Unposted dispatches cancel when the void is observed during proposal, approval or delivery. A lost acknowledgement requires receipt recovery first. An unmatched void is held as a conflict. No automatic inbound reversal.",
+      "limit": "Exact reviewed FL-112 and FL-115 releases only. Unposted dispatches cancel when the void is observed during proposal, approval or delivery. A lost acknowledgement requires receipt recovery first. An unmatched void is held as a conflict. No automatic inbound reversal.",
       "trigger": "Voided docket, nonempty approving staff field and matching reversal quantity, date no earlier than dispatch, exact original movement, matching mapping and open reversal period."
     },
     "C163": {
@@ -10425,7 +10425,7 @@
       "stage": "pack-tested",
       "workflow": null,
       "limit": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
-      "trigger": "s.id=? AND s.version=? AND e.status='confirmed' AND s.status='scheduled' AND e.is_demo=0 AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
+      "trigger": "e.status='confirmed' AND s.status='scheduled' AND e.is_demo=0 AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
     },
     "C205": {
       "id": "C205",
@@ -10739,7 +10739,7 @@
       "stage": "pack-tested",
       "workflow": null,
       "limit": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
-      "trigger": "s.id=? AND s.version=? AND s.status='assigned' AND x.status='locked' AND x.exam_date=s.duty_date AND s.room_id IS NOT NULL AND s.is_demo=0 AND x.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
+      "trigger": "s.status='assigned' AND x.status='locked' AND x.exam_date=s.duty_date AND s.room_id IS NOT NULL AND s.is_demo=0 AND x.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
     },
     "C218": {
       "id": "C218",
@@ -10886,7 +10886,7 @@
       ],
       "stage": "eligible",
       "workflow": "native",
-      "limit": "FL-188 1.1.0. Single active space, no closure or overlap. ASCII title only. No group creation, payment or key handover.",
+      "limit": "Single active space, no closure or overlap. ASCII title only. No group creation, payment or key handover.",
       "trigger": "id=? AND version=? AND status='confirmed' AND is_demo=0 plus active mapped space with no conflicting closure or session."
     },
     "C224": {
@@ -11417,7 +11417,7 @@
       "stage": "pack-tested",
       "workflow": null,
       "limit": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
-      "trigger": "s.id=? AND s.version=? AND s.status='scheduled' AND e.status='issued' AND s.ack_status='acknowledged' AND s.is_demo=0 AND e.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
+      "trigger": "s.status='scheduled' AND e.status='issued' AND s.ack_status='acknowledged' AND s.is_demo=0 AND e.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
     },
     "C246": {
       "id": "C246",
@@ -12354,7 +12354,7 @@
       "stage": "pack-tested",
       "workflow": null,
       "limit": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
-      "trigger": "s.id=? AND s.version=? AND s.status='confirmed' AND s.is_internal=0 AND o.status='accepted' AND o.is_internal=0 AND s.is_demo=0 AND o.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
+      "trigger": "s.status='confirmed' AND s.is_internal=0 AND o.status='accepted' AND o.is_internal=0 AND s.is_demo=0 AND o.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
     },
     "C285": {
       "id": "C285",
@@ -13520,7 +13520,7 @@
       ],
       "stage": "eligible",
       "workflow": "native",
-      "limit": "FL-188 1.1.0. Single active space, no closure or overlap. ASCII title only. No group creation, payment or key handover.",
+      "limit": "Single active space, no closure or overlap. ASCII title only. No group creation, payment or key handover.",
       "trigger": "id=? AND version=? AND status='confirmed' AND is_demo=0 plus active mapped space with no conflicting closure or session."
     },
     "C334": {
@@ -15576,7 +15576,7 @@
       "stage": "pack-tested",
       "workflow": null,
       "limit": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
-      "trigger": "s.id=? AND s.version=? AND s.status='confirmed' AND s.confirmed_at<>'' AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
+      "trigger": "s.status='confirmed' AND s.confirmed_at<>'' AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
     },
     "C421": {
       "id": "C421",
@@ -15649,7 +15649,7 @@
       "stage": "pack-tested",
       "workflow": null,
       "limit": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
-      "trigger": "s.id=? AND s.version=? AND s.status='booked' AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
+      "trigger": "s.status='booked' AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
     },
     "C424": {
       "id": "C424",
@@ -16074,7 +16074,7 @@
       "stage": "pack-tested",
       "workflow": null,
       "limit": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
-      "trigger": "s.id=? AND s.version=? AND s.status='scheduled' AND s.is_internal=0 AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
+      "trigger": "s.status='scheduled' AND s.is_internal=0 AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping."
     },
     "C442": {
       "id": "C442",

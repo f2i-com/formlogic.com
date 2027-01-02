@@ -2,7 +2,7 @@
   "scope": "Local disposable MySQL + imported FormLogic guest installations only. Synthetic records. No new routes enabled. Coverage pertains to the named operations only.",
   "runs": {
     "RenewalTest": {
-      "command": "FORMLOGIC_SPECIALIST_PROJECTS=1 python scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/RenewalTest.php",
+      "command": "python scripts/connections/recheck.py --all --run (tests/Integration/RenewalTest.php)",
       "passed": 10,
       "assertions": 221,
       "scope": "Read-only agreement, end-date and reminder preparation on ten isolated FL-246 pairs."
@@ -17,17 +17,17 @@
       "fixture": "RenewalTest",
       "source": {
         "pack": "FL-009",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-009.json",
-        "archive_sha256": "6809c195c2064252b9bf8d22deedfc9ac8760ca2faa7dbfe89b632a3b452ad28",
-        "backend_sha256": "c4b568f75eba0e36de88110564d91075577a21bf8c91746c7979a08e072767dc"
+        "archive_sha256": "1c2c754c2835ed489105254f193cf3f1ca35927be7db674e9883db65bde52338",
+        "backend_sha256": "4809b0ef0c11425297945196670238645511b85cfd590fa37c49b7dc3bb95329"
       },
       "destination": {
         "pack": "FL-246",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-246.json",
-        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
-        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+        "archive_sha256": "4bd844d34150adce0473b29d4e8f7f807aec0ebc2bf64ea9bebdd9474e49bfa1",
+        "backend_sha256": "e8370ecf145ec38151c0a78db7bf83156a169b4478985eb1fb2c4cd2a3cdfed4"
       }
     },
     "C020": {
@@ -38,17 +38,17 @@
       "fixture": "RenewalTest",
       "source": {
         "pack": "FL-010",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-010.json",
-        "archive_sha256": "293715b17b6953aeb529d72012900e24c940623b2a275b9dc6f056e4de3d9e24",
-        "backend_sha256": "b5d681c099fce77583c7cf46cd67ae8c944e6fc088927d4efe82d8ca214f9889"
+        "archive_sha256": "59cc262028a1c6d8590e6e5c32eafc2dd9c89efd5fea0559a62bd2c44545b1a5",
+        "backend_sha256": "45d41b4ef753e11aa541b7f6a911b51c340279092f72f3c1c441f0b47b3af9c3"
       },
       "destination": {
         "pack": "FL-246",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-246.json",
-        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
-        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+        "archive_sha256": "4bd844d34150adce0473b29d4e8f7f807aec0ebc2bf64ea9bebdd9474e49bfa1",
+        "backend_sha256": "e8370ecf145ec38151c0a78db7bf83156a169b4478985eb1fb2c4cd2a3cdfed4"
       }
     },
     "C084": {
@@ -59,17 +59,17 @@
       "fixture": "RenewalTest",
       "source": {
         "pack": "FL-051",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-051.json",
-        "archive_sha256": "5cc755e43b8c06dc283a4b14dacf799b3b253829c9b63079e658326ca3c4bfa4",
-        "backend_sha256": "4ee65d18840e1bd26a140c4888f42ef174d521a7ec14edd160e1830814b7b813"
+        "archive_sha256": "c8d648386e4ef9f352efda4f82881f671ee7fce952f776fa385844632fe29963",
+        "backend_sha256": "294e813b21bf26799c2b395031b57eaf740e3b112162e3b0b20b7f12e5ddc9f8"
       },
       "destination": {
         "pack": "FL-246",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-246.json",
-        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
-        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+        "archive_sha256": "4bd844d34150adce0473b29d4e8f7f807aec0ebc2bf64ea9bebdd9474e49bfa1",
+        "backend_sha256": "e8370ecf145ec38151c0a78db7bf83156a169b4478985eb1fb2c4cd2a3cdfed4"
       }
     },
     "C092": {
@@ -80,17 +80,17 @@
       "fixture": "RenewalTest",
       "source": {
         "pack": "FL-057",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-057.json",
-        "archive_sha256": "787e363646893fed95ff1a07a2bf27a4a9f8bb08161d509041072f90d24def0d",
-        "backend_sha256": "a7f9923d96a233f8aeaeec1c34841593d2c79f51e8a36c3216c34833e848b1f7"
+        "archive_sha256": "cb4842be8e3f490e97783eb0c8a7e66a1716fcb1a12b5b7aa709b15a0abcd385",
+        "backend_sha256": "af52fb8552ffe489e88a2570fc9321f37bc18ef83d5c426b12898fd66ae051d3"
       },
       "destination": {
         "pack": "FL-246",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-246.json",
-        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
-        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+        "archive_sha256": "4bd844d34150adce0473b29d4e8f7f807aec0ebc2bf64ea9bebdd9474e49bfa1",
+        "backend_sha256": "e8370ecf145ec38151c0a78db7bf83156a169b4478985eb1fb2c4cd2a3cdfed4"
       }
     },
     "C264": {
@@ -101,17 +101,17 @@
       "fixture": "RenewalTest",
       "source": {
         "pack": "FL-212",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-212.json",
-        "archive_sha256": "66fe6c3e6b571bdc2800b3ef97b8eb8ab71f821b57dae18603ccb0a7a3734995",
-        "backend_sha256": "0fe1c093a36b44e7c67bec1d3c45f03ca7237ed327e170ef6c1e3001c7cee526"
+        "archive_sha256": "9a921316dc21fb49f2c62986d49fc31b889253e9d41e8ea15da69aadc1cf1e17",
+        "backend_sha256": "729caa6bd658709d4ca8078e3a968bcdc14a41cf1e32cd8c4dc10a34925d7b9d"
       },
       "destination": {
         "pack": "FL-246",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-246.json",
-        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
-        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+        "archive_sha256": "4bd844d34150adce0473b29d4e8f7f807aec0ebc2bf64ea9bebdd9474e49bfa1",
+        "backend_sha256": "e8370ecf145ec38151c0a78db7bf83156a169b4478985eb1fb2c4cd2a3cdfed4"
       }
     },
     "C312": {
@@ -122,17 +122,17 @@
       "fixture": "RenewalTest",
       "source": {
         "pack": "FL-016",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-016.json",
-        "archive_sha256": "30b556efd4c65ffd1fe93803e371488b51fd7934ac6727dcccaf1f5ea66de46f",
-        "backend_sha256": "c0e84ebf3f40efed84c818e0a58c9b2c2514b6a1e680196eec03ccc918da9568"
+        "archive_sha256": "b808197f7910279cd078d4b0fdb4ec8fd78a54747f959cbc31170205582516c7",
+        "backend_sha256": "a97b3034f8c9b11e99e90c936d2faf20cbbe249bf9bdf9517a858c99e99ae01d"
       },
       "destination": {
         "pack": "FL-246",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-246.json",
-        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
-        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+        "archive_sha256": "4bd844d34150adce0473b29d4e8f7f807aec0ebc2bf64ea9bebdd9474e49bfa1",
+        "backend_sha256": "e8370ecf145ec38151c0a78db7bf83156a169b4478985eb1fb2c4cd2a3cdfed4"
       }
     },
     "C319": {
@@ -143,17 +143,17 @@
       "fixture": "RenewalTest",
       "source": {
         "pack": "FL-030",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-030.json",
-        "archive_sha256": "a22388447229623ee465f0ec7fcdc73826b072a5b4811f2f645cf9f4ff15138a",
-        "backend_sha256": "f0e9b9984e76eff762ca12f1c8cf081e030da28417ef74a422ba61d7441c439a"
+        "archive_sha256": "e1ff879b4094495a3fedcc112ba3cd6c3f8d6907e2814e7daebdd3c5dd7b9d69",
+        "backend_sha256": "601151e67fa1c209dae4fe43598870936ba93bc59438ed4640e673b0a2aba137"
       },
       "destination": {
         "pack": "FL-246",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-246.json",
-        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
-        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+        "archive_sha256": "4bd844d34150adce0473b29d4e8f7f807aec0ebc2bf64ea9bebdd9474e49bfa1",
+        "backend_sha256": "e8370ecf145ec38151c0a78db7bf83156a169b4478985eb1fb2c4cd2a3cdfed4"
       }
     },
     "C385": {
@@ -164,17 +164,17 @@
       "fixture": "RenewalTest",
       "source": {
         "pack": "FL-139",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-139.json",
-        "archive_sha256": "00c649ad83bc26f45a938ce66b5e43953ae8f60aaeed38d9a68538cc0c8dab47",
-        "backend_sha256": "7a907161a4a994358cd7afca04bd9ad828ec74aee009a9958c1172a8672babbf"
+        "archive_sha256": "13162bf48f74d4df8b62d1c32689a9afb5c8c77d4b6992c0972713be4d4ccd67",
+        "backend_sha256": "0b5b23154735dc353e96fadbcda8b9bf24c24d5b84bf717ad3692bf57fcb9659"
       },
       "destination": {
         "pack": "FL-246",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-246.json",
-        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
-        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+        "archive_sha256": "4bd844d34150adce0473b29d4e8f7f807aec0ebc2bf64ea9bebdd9474e49bfa1",
+        "backend_sha256": "e8370ecf145ec38151c0a78db7bf83156a169b4478985eb1fb2c4cd2a3cdfed4"
       }
     },
     "C431": {
@@ -185,17 +185,17 @@
       "fixture": "RenewalTest",
       "source": {
         "pack": "FL-211",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-211.json",
-        "archive_sha256": "8cb698052096ce914bb113e01dcd2c1168b7705f4893982b16803cfcb4a514c2",
-        "backend_sha256": "28d76414c13998cbb978133b254b72b0b93a69441da77b5ed245f253ce6ad61f"
+        "archive_sha256": "58227de631efb539bccaea2ca307d2e794d184f4d8981b4742cbb0e15004f1bb",
+        "backend_sha256": "8752990d816aa5fd662d43b2ca8bb2748309e1656b05ac89d95e79b687a14b57"
       },
       "destination": {
         "pack": "FL-246",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-246.json",
-        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
-        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+        "archive_sha256": "4bd844d34150adce0473b29d4e8f7f807aec0ebc2bf64ea9bebdd9474e49bfa1",
+        "backend_sha256": "e8370ecf145ec38151c0a78db7bf83156a169b4478985eb1fb2c4cd2a3cdfed4"
       }
     },
     "C433": {
@@ -206,17 +206,17 @@
       "fixture": "RenewalTest",
       "source": {
         "pack": "FL-214",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-214.json",
-        "archive_sha256": "a582d762e7e097c925e56ddb89342990f2d0522679e354c416c9987e1a118ed8",
-        "backend_sha256": "cd9f8e804f76973126ce6040db8365b9c33079291e4ab67784e2134ff1511a02"
+        "archive_sha256": "c67f163f12c73a46dc4d58395c39e4e0cceb6a92d54996eac9206fd40f144c84",
+        "backend_sha256": "bb3e9940728525a610a714a4ed22c41bb239505f64d7d8974d7df5338bb97ca1"
       },
       "destination": {
         "pack": "FL-246",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-246.json",
-        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
-        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+        "archive_sha256": "4bd844d34150adce0473b29d4e8f7f807aec0ebc2bf64ea9bebdd9474e49bfa1",
+        "backend_sha256": "e8370ecf145ec38151c0a78db7bf83156a169b4478985eb1fb2c4cd2a3cdfed4"
       }
     }
   }

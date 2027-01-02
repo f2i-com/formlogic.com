@@ -31,10 +31,9 @@
     ],
     "limitations": "Only a strictly formatted interval is usable. No visitor identity, seals, bay details or ID evidence. FL-237 has no pre-registration state. Front desk alone controls real access.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -70,10 +69,9 @@
     ],
     "limitations": "A gate pass is a completed release, so any existing pass blocks the preview. No inferred arrival time, identity or amount. FL-237 has no pre-registration state. Front desk alone controls real access.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": [
       "pass_ref"
@@ -113,10 +111,9 @@
     ],
     "limitations": "Regular visitor bays only. No household, vehicle, resident permit or contact details. FL-237 has no pre-registration state. Front desk alone controls real access.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -154,10 +151,9 @@
     ],
     "limitations": "No insurance document, licence, exhibitor, contractor or vehicle details. FL-237 has no pre-registration state. Front desk alone controls real access.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -195,10 +191,9 @@
     ],
     "limitations": "No standby or delayed booking. No vehicle, driver, proof or delivery details. FL-237 has no pre-registration state. Front desk alone controls real access.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -232,10 +227,9 @@
     ],
     "limitations": "FL-192 may have no arrival until actual check-in. A recorded arrival blocks another visit. No stall owner, vehicle, permit or pitch details. FL-237 has no pre-registration state. Front desk alone controls real access.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   },
@@ -271,10 +265,9 @@
     ],
     "limitations": "No guessed appointment from the episode date. No biography, fee, contact data, publication or content edits. FL-237 has no pre-registration state. Front desk alone controls real access.",
     "stage": "pack-tested",
-    "version": "1.0.0",
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "excluded_fields": []
   }

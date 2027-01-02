@@ -1,12 +1,12 @@
 {
     "food-orders": {
-        "version": "1.2.2",
-        "revision": "c1684d9e4542467cf3af944c0131888461ea40c02c3ec9fb942c0135e8c1cdb6",
-        "project": "6bee6b421c107d80fdc3f7f4c6d79481de59a8853b289ef086ca657c7dec1738",
+        "version": "1.3.1",
+        "revision": "3571bcda5dfcfab7d3ed2ba700d9988a562d81174fc1571e893fa2cfc3884b1a",
+        "project": "658861dac86351cbb2244ceb17720995c5da855d936d93e04ecdaea090776a34",
         "runtime": "php",
         "schema": 2,
         "currency": "AUD",
         "priceCents": 0,
-        "storageBytes": 127819
+        "storageBytes": 512422
     }
 }

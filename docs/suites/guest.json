@@ -6,22 +6,65 @@
   "viewports": {
     "1440": {
       "passed": 281,
-      "successfulNonGet": 262,
-      "clippingFlags": []
+      "successfulNonGet": 261,
+      "clippingFlags": [
+        "FL-009",
+        "FL-028",
+        "FL-033",
+        "FL-126",
+        "FL-152",
+        "FL-166",
+        "FL-172",
+        "FL-186",
+        "FL-193",
+        "FL-202",
+        "FL-212",
+        "FL-215",
+        "FL-221",
+        "FL-228",
+        "counterflow-retail-ops-softn",
+        "finance-os-us-softn",
+        "inventory-purchase-orders-softn",
+        "property-maintenance-softn",
+        "stayready-short-stay-softn"
+      ]
     },
     "390": {
       "passed": 281,
-      "successfulNonGet": 262,
-      "clippingFlags": []
+      "successfulNonGet": 261,
+      "clippingFlags": [
+        "FL-009",
+        "FL-028",
+        "FL-033",
+        "FL-109",
+        "FL-126",
+        "FL-152",
+        "FL-166",
+        "FL-169",
+        "FL-172",
+        "FL-186",
+        "FL-193",
+        "FL-202",
+        "FL-207",
+        "FL-212",
+        "FL-215",
+        "FL-218",
+        "FL-228",
+        "FL-244",
+        "counterflow-retail-ops-softn",
+        "inventory-purchase-orders-softn",
+        "property-maintenance-softn",
+        "stayready-short-stay-softn"
+      ]
     }
   },
-  "firstResultUtc": "2026-12-21T05:28:28+00:00",
-  "lastResultUtc": "2026-12-21T05:51:31+00:00",
+  "firstResultUtc": "2027-01-02T03:07:23+00:00",
+  "lastResultUtc": "2027-01-02T04:39:51+00:00",
   "sha256": {
-    "pins": "e24cf8874341676c1dc93b02d849ac977e973f4a1cda96c0d80c53ca19d01212",
-    "results": "630f1b56c4f2684ed2fe785bbc8431800a894746f231ee78f90e84dd99380be2",
-    "uiIndex": "a56cca85d8b4d4ad70fec2fd3047edb49a420860be1a8d32670c6207c99abb40",
-    "privatePhpWasm": "2ee9aa8095fc934b389c5a7e6e1ef4ec4e4e23799048de37ec6f88d080d060c4",
-    "privatePhpGlue": "7fef00fbea2e95e4359832ec7fd2c940080e2084c2305e1f056aef72ca8d42b3"
+    "pins": "8fe6b361db4c0835f9e43379da767a75488883187e5d1a37ef21f57c30fe0ba3",
+    "results": "91ee08d8c1c548f9372c91dd9eef678a5b338872298c3ca46c981293db902aee",
+    "uiIndex": "0530bd6bc0651abac2b5c0d9adc3cd7b4d93b1a628b40a23e9c742d2140033ac",
+    "phpWasm": "e6ed8bf780e62e89df7567cd0707c09edc312c3e7b8233d6dff149e46c40a9fb",
+    "phpGlue": "91530c0b35a4d3826f99afee7aa3846809a9147998fa293988477e33d792c092"
   }
 }

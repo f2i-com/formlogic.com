@@ -2,7 +2,7 @@
   "scope": "Local disposable MySQL + imported FormLogic guest installations only. Synthetic records. No new routes enabled. Coverage pertains to the named operations only.",
   "runs": {
     "CourierTest": {
-      "command": "FORMLOGIC_SPECIALIST_PROJECTS=1 python scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/CourierTest.php",
+      "command": "python scripts/connections/recheck.py --all --run (tests/Integration/CourierTest.php)",
       "passed": 11,
       "assertions": 304,
       "scope": "Read-only dispatch proposals for eleven installed pairs. Includes duplicate, stale, handling, privacy and source eligibility denials."
@@ -17,17 +17,17 @@
       "fixture": "CourierTest",
       "source": {
         "pack": "FL-068",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-068.json",
-        "archive_sha256": "f318b4fe60ab6a56376ba46d975eb73594d34429387dc62f6738e9e6e4b61e2c",
-        "backend_sha256": "727affde940b5b2ab778b409a9aa940f4978e36c8e793514d2acd263e9af9e7e"
+        "archive_sha256": "8add97b1e42919b6ea958eb95812c2b44dcc9dd5ecd02346d8523c57c84f9829",
+        "backend_sha256": "375741d29406eb003c3dfe1be570026303d9fb4d0c076f19af702c9bc8d6afdc"
       },
       "destination": {
         "pack": "FL-033",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-033.json",
-        "archive_sha256": "763bcffd44fe9e49873e58f460f8798629acbb33880b088f60a4377af75559a8",
-        "backend_sha256": "6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a"
+        "archive_sha256": "a8e99c95a81c06d1b3290b0bc37d968ba5cfacf53c57fa0a1673f0bf96f2654f",
+        "backend_sha256": "3718a1d8796c77ef183ee87244869ea7b4bf6964b2214534c26a6a11abfcf7c9"
       }
     },
     "C107": {
@@ -38,17 +38,17 @@
       "fixture": "CourierTest",
       "source": {
         "pack": "FL-071",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-071.json",
-        "archive_sha256": "3e7b83032ec9c3f8826817d2e8b44cab305f9992dce4f5751ac64e34c14f1f32",
-        "backend_sha256": "389579dd31a66887cf833ef290744637f8cb5922fddb8ae1c149aa3977ba226c"
+        "archive_sha256": "6d9299396dfb9880e56bce848f21a86db09e1b734f78d67d0a9c47827b2c2a0d",
+        "backend_sha256": "3acb9a014db08a4f8925f428c1b54a1d95450c80e08176aae5504ff839bae8f3"
       },
       "destination": {
         "pack": "FL-033",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-033.json",
-        "archive_sha256": "763bcffd44fe9e49873e58f460f8798629acbb33880b088f60a4377af75559a8",
-        "backend_sha256": "6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a"
+        "archive_sha256": "a8e99c95a81c06d1b3290b0bc37d968ba5cfacf53c57fa0a1673f0bf96f2654f",
+        "backend_sha256": "3718a1d8796c77ef183ee87244869ea7b4bf6964b2214534c26a6a11abfcf7c9"
       }
     },
     "C112": {
@@ -59,17 +59,17 @@
       "fixture": "CourierTest",
       "source": {
         "pack": "FL-074",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-074.json",
-        "archive_sha256": "cf3b78804fbce7e782749396b88e1a6e4df585aa835a3ffed8ac98f55d53ce62",
-        "backend_sha256": "b7b5755d184dbe01495af636f04a73529787a1935364bf8c900a3394f9951ce2"
+        "archive_sha256": "740f14f26775250a02ef63d66d98fcedd1e057f6c3071423a9db8b7d76bb93fe",
+        "backend_sha256": "2aa7c5ca5ebcb6115552d373ca35ccd41c526195b359f76b2614250cf2f970b4"
       },
       "destination": {
         "pack": "FL-033",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-033.json",
-        "archive_sha256": "763bcffd44fe9e49873e58f460f8798629acbb33880b088f60a4377af75559a8",
-        "backend_sha256": "6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a"
+        "archive_sha256": "a8e99c95a81c06d1b3290b0bc37d968ba5cfacf53c57fa0a1673f0bf96f2654f",
+        "backend_sha256": "3718a1d8796c77ef183ee87244869ea7b4bf6964b2214534c26a6a11abfcf7c9"
       }
     },
     "C124": {
@@ -80,17 +80,17 @@
       "fixture": "CourierTest",
       "source": {
         "pack": "FL-083",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-083.json",
-        "archive_sha256": "ecabfe861c59ffe87d433910489ecf730593ced767a9da1952719c965e8a6a7b",
-        "backend_sha256": "ff1547cf89fe01decc7cd4ee64eff1e2a25826c6a32b7d94429aabdec1d1f557"
+        "archive_sha256": "5f38f511ea549c0ee0064d859a0365e3e57f88f0e7a3e55292765391b50530f7",
+        "backend_sha256": "6f48e4f007aecc499cd9a439c1bcf893b3023fe37ce7c59155c7fa017a29431e"
       },
       "destination": {
         "pack": "FL-033",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-033.json",
-        "archive_sha256": "763bcffd44fe9e49873e58f460f8798629acbb33880b088f60a4377af75559a8",
-        "backend_sha256": "6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a"
+        "archive_sha256": "a8e99c95a81c06d1b3290b0bc37d968ba5cfacf53c57fa0a1673f0bf96f2654f",
+        "backend_sha256": "3718a1d8796c77ef183ee87244869ea7b4bf6964b2214534c26a6a11abfcf7c9"
       }
     },
     "C194": {
@@ -101,17 +101,17 @@
       "fixture": "CourierTest",
       "source": {
         "pack": "FL-143",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-143.json",
-        "archive_sha256": "2fdc821f07718481339c4a3df5e94136ab6ed65f69da5d7d560ee29fe71c9ebd",
-        "backend_sha256": "3ca20edc865e3ba467f982e6abe04a8b727383cdca7e8cbb42faeed7bf88b9e7"
+        "archive_sha256": "c0180de186f5b735aebaad727838d19cfaf0cf492f99e0e2db9df4981588dbde",
+        "backend_sha256": "67af85b6f76c80dfb73f987435d412feccd6a81057c86452e2cab8fcdaf0debb"
       },
       "destination": {
         "pack": "FL-033",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-033.json",
-        "archive_sha256": "763bcffd44fe9e49873e58f460f8798629acbb33880b088f60a4377af75559a8",
-        "backend_sha256": "6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a"
+        "archive_sha256": "a8e99c95a81c06d1b3290b0bc37d968ba5cfacf53c57fa0a1673f0bf96f2654f",
+        "backend_sha256": "3718a1d8796c77ef183ee87244869ea7b4bf6964b2214534c26a6a11abfcf7c9"
       }
     },
     "C238": {
@@ -122,17 +122,17 @@
       "fixture": "CourierTest",
       "source": {
         "pack": "FL-187",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-187.json",
-        "archive_sha256": "0c683b53b50e64a3f3434f332c76ad84a6f296a4bce3415c35893e835b3abd5a",
-        "backend_sha256": "2a80876219f4d7e3e17bb837537ea055e2ab1b6c33889fcb298528639e6be846"
+        "archive_sha256": "f51fd9f53580d90e6636e451f13bcc165e9b611b0e0a5edd385fc3ce54c5b219",
+        "backend_sha256": "0e9ace59a6a5651e4ce9ec1081dd910046b73df9fbca9a0d419cfa0046d1478e"
       },
       "destination": {
         "pack": "FL-033",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-033.json",
-        "archive_sha256": "763bcffd44fe9e49873e58f460f8798629acbb33880b088f60a4377af75559a8",
-        "backend_sha256": "6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a"
+        "archive_sha256": "a8e99c95a81c06d1b3290b0bc37d968ba5cfacf53c57fa0a1673f0bf96f2654f",
+        "backend_sha256": "3718a1d8796c77ef183ee87244869ea7b4bf6964b2214534c26a6a11abfcf7c9"
       }
     },
     "C240": {
@@ -143,17 +143,17 @@
       "fixture": "CourierTest",
       "source": {
         "pack": "FL-189",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-189.json",
-        "archive_sha256": "c91bf753269dc6ca9989c8198f0477fd4f752159223c0f330ae918189669d672",
-        "backend_sha256": "13045f5d5f004557d3840fc40986f913c0bffd3a7aa95b7b66ec607cb4112446"
+        "archive_sha256": "9cf8f21942dd458e702326298d6da2dc2e2847500013d3648f779578be7c2f0b",
+        "backend_sha256": "a457d5ef2cdca13001e41bb682d11a4bf8435ef34ebfbc91c55dc4cf7b2d3a5e"
       },
       "destination": {
         "pack": "FL-033",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-033.json",
-        "archive_sha256": "763bcffd44fe9e49873e58f460f8798629acbb33880b088f60a4377af75559a8",
-        "backend_sha256": "6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a"
+        "archive_sha256": "a8e99c95a81c06d1b3290b0bc37d968ba5cfacf53c57fa0a1673f0bf96f2654f",
+        "backend_sha256": "3718a1d8796c77ef183ee87244869ea7b4bf6964b2214534c26a6a11abfcf7c9"
       }
     },
     "C347": {
@@ -164,17 +164,17 @@
       "fixture": "CourierTest",
       "source": {
         "pack": "FL-075",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-075.json",
-        "archive_sha256": "fb0af3632f2c75c811cfb385c252e44d81a11d71dcbc2f7b2732efd92216bba0",
-        "backend_sha256": "7ec84a1e99c3142115afb4f8842380c4bee5fbd18b5ee51a92de33bc95fb86d1"
+        "archive_sha256": "8d8987dd88694d80b74f6f2378997b968d1e034660e961acaf12a4aaa2402f51",
+        "backend_sha256": "ab912003e6b7c8b8c1fda07897850e8f7141400187797896b765260fe732b60b"
       },
       "destination": {
         "pack": "FL-033",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-033.json",
-        "archive_sha256": "763bcffd44fe9e49873e58f460f8798629acbb33880b088f60a4377af75559a8",
-        "backend_sha256": "6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a"
+        "archive_sha256": "a8e99c95a81c06d1b3290b0bc37d968ba5cfacf53c57fa0a1673f0bf96f2654f",
+        "backend_sha256": "3718a1d8796c77ef183ee87244869ea7b4bf6964b2214534c26a6a11abfcf7c9"
       }
     },
     "C377": {
@@ -185,17 +185,17 @@
       "fixture": "CourierTest",
       "source": {
         "pack": "FL-123",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-123.json",
-        "archive_sha256": "870a3ebce7b4769f3997961158540f734f1d8d9f4a063b97dbccf6732bf8615e",
-        "backend_sha256": "aec434ff6c960a755881e7d2d4b55543f413cb7999fc16c27f7a78f52a1eb959"
+        "archive_sha256": "3dcaae495bb5d82d9053dad6a869116a33b8f21a9e751aa0373f77a027789520",
+        "backend_sha256": "6cdca9db127d7a9f1c8f3e5054fde80cc28a78fbf46609a1d3faa2fece1e1f87"
       },
       "destination": {
         "pack": "FL-033",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-033.json",
-        "archive_sha256": "763bcffd44fe9e49873e58f460f8798629acbb33880b088f60a4377af75559a8",
-        "backend_sha256": "6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a"
+        "archive_sha256": "a8e99c95a81c06d1b3290b0bc37d968ba5cfacf53c57fa0a1673f0bf96f2654f",
+        "backend_sha256": "3718a1d8796c77ef183ee87244869ea7b4bf6964b2214534c26a6a11abfcf7c9"
       }
     },
     "C427": {
@@ -206,17 +206,17 @@
       "fixture": "CourierTest",
       "source": {
         "pack": "FL-206",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-206.json",
-        "archive_sha256": "13ed182b2a4c4a5e3f6ab0bb22b02d36d6f853133f25039a4d23cffaec047df4",
-        "backend_sha256": "3fef8c12f7f2a22f73458cf9b168a1d687b532b8c91b0d58dbf202c9b1fa0148"
+        "archive_sha256": "23be0be514a3fa5da1e899fb24b04af3385650749c5d7ac2b63db186936f8a22",
+        "backend_sha256": "ee515507edcd88ebe4f5fab8100033581cb1f248d271372d07d15adec295506c"
       },
       "destination": {
         "pack": "FL-033",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-033.json",
-        "archive_sha256": "763bcffd44fe9e49873e58f460f8798629acbb33880b088f60a4377af75559a8",
-        "backend_sha256": "6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a"
+        "archive_sha256": "a8e99c95a81c06d1b3290b0bc37d968ba5cfacf53c57fa0a1673f0bf96f2654f",
+        "backend_sha256": "3718a1d8796c77ef183ee87244869ea7b4bf6964b2214534c26a6a11abfcf7c9"
       }
     },
     "C449": {
@@ -227,17 +227,17 @@
       "fixture": "CourierTest",
       "source": {
         "pack": "FL-247",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-247.json",
-        "archive_sha256": "fac76a68b12d2742b9632ccbd855fcbce48fe8bca84b602828db01b04962372a",
-        "backend_sha256": "de4ca616f27f7d326b487f35828578cf5944c7ef0b0cac9b5a11039f4b0e4d1c"
+        "archive_sha256": "acaf216d90c6836c80f7d2a42ea159c80b2bd19cbbd954a2e4387bb472d3c24a",
+        "backend_sha256": "f326b0d77afed8e857d0b9fa0fd4546472412d2efdd9ce7dc666d61fb6b1b319"
       },
       "destination": {
         "pack": "FL-033",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "schema": "docs/connections/schemas/FL-033.json",
-        "archive_sha256": "763bcffd44fe9e49873e58f460f8798629acbb33880b088f60a4377af75559a8",
-        "backend_sha256": "6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a"
+        "archive_sha256": "a8e99c95a81c06d1b3290b0bc37d968ba5cfacf53c57fa0a1673f0bf96f2654f",
+        "backend_sha256": "3718a1d8796c77ef183ee87244869ea7b4bf6964b2214534c26a6a11abfcf7c9"
       }
     }
   }

@@ -28,8 +28,8 @@
       "SettlementEvidenceTest::testSettlement#C014"
     ],
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "evidence": [
       "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
@@ -70,8 +70,8 @@
       "SettlementEvidenceTest::testSettlement#C044"
     ],
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "evidence": [
       "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
@@ -112,8 +112,8 @@
       "SettlementEvidenceTest::testSettlement#C045"
     ],
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "evidence": [
       "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
@@ -155,8 +155,8 @@
       "SettlementEvidenceTest::testSettlement#C067"
     ],
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "evidence": [
       "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
@@ -198,8 +198,8 @@
       "SettlementEvidenceTest::testSettlement#C073"
     ],
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "evidence": [
       "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
@@ -240,8 +240,8 @@
       "SettlementEvidenceTest::testSettlement#C100"
     ],
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "evidence": [
       "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
@@ -284,8 +284,8 @@
       "SettlementEvidenceTest::testSettlement#C111"
     ],
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "evidence": [
       "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
@@ -326,8 +326,8 @@
       "SettlementEvidenceTest::testSettlement#C125"
     ],
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "evidence": [
       "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
@@ -368,8 +368,8 @@
       "SettlementEvidenceTest::testSettlement#C235"
     ],
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "evidence": [
       "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
@@ -409,8 +409,8 @@
       "SettlementEvidenceTest::testSettlement#C355"
     ],
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "evidence": [
       "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
@@ -451,8 +451,8 @@
       "SettlementEvidenceTest::testSettlement#C357"
     ],
     "installed_pair": {
-      "source": "1.0.0",
-      "destination": "1.0.0"
+      "source": "1.1.0",
+      "destination": "1.1.0"
     },
     "evidence": [
       "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
