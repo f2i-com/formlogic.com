@@ -223,12 +223,12 @@ final class SoftnPackCatalog
     // These pilot archives ship generated catalogue labels. Restrict the display
     // correction to the published builds, leaving index and install metadata intact.
     private const PILOT_LABELS = [
-        'fl-001-equipment-hire' => ['1.1.1', '9f8f431e76cd0ff5e128de90af161e3309eadc9b709ffef6b28216ddb3a5f3d3'],
-        'fl-111-mine-shift-handover' => ['1.0.1', '9ecae95ba4224d6ff3c61dec315093f5d1b3e9424fe3b577273371032034e04c'],
-        'fl-112-quarry-weighbridge-dockets' => ['1.0.1', '03eb91968a81be46813c52bc331173b276f3daf18dd2fb094f5c11a7cb763cd9'],
-        'fl-113-mining-component-rebuilds' => ['1.0.2', 'c4c42b34b5d10ec3d9968969ace840e25efa41b1ae40870c84fc9a78350fa7a5'],
-        'fl-115-ore-stockpile-reconciliation' => ['1.0.1', '2e23bc24ba77b6e6ac8ca76685f0d80a1c903cb529b143e60602792bf7e50d0d'],
-        'fl-116-haul-road-maintenance' => ['1.0.1', '8a5d868d56a368dd31532f9fb942df6de0f72c207f69d9e9c18b07f0b7332be9'],
+        'fl-001-equipment-hire' => ['1.2.0', 'e046038be4a3263de7b83a59ec12307da3e6a26508eac6571b6e9dfae4e55111'],
+        'fl-111-mine-shift-handover' => ['1.1.0', 'fa788e3290a314751433da206528ef69f08f1a37407545371141b7db6ecf9650'],
+        'fl-112-quarry-weighbridge-dockets' => ['1.1.0', 'ec4a2fcb22a52ad40c74bae11d6b6569dc8faefdaaf7673a8145bc4d017866f8'],
+        'fl-113-mining-component-rebuilds' => ['1.1.0', '20582771ebb2c7bd5a6e5c2718d9701ddc12aabedaf54c6859ef895ce6b421fd'],
+        'fl-115-ore-stockpile-reconciliation' => ['1.1.0', 'da57da09b22f552e314268e8357680fb8aede2a73c4456d8ab124a839bebb5ed'],
+        'fl-116-haul-road-maintenance' => ['1.1.0', '3f49bc9cd5e65d79d8a99d3ceec295399ebc5abcf1d5d3d416ae730be17dd163'],
     ];
 
     /** Browse and sort without probing preview files for hundreds of unseen cards. */

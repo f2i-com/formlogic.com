@@ -89,14 +89,30 @@ final class LocalSoftnPackCatalogTest extends TestCase
         self::assertNull((new SoftnPackCatalog())->localPreview('dog-walking', 'desktop'));
     }
 
+    /** A new version of an app is another build: its name has to be looked at again. */
+    public function testNoAppOfTheRepositorysCatalogueIsShownWithItsCode(): void
+    {
+        $_ENV['APP_ENV'] = 'production';
+        $_ENV['PUBLISHED_SOFTN_PACKS_DIR'] = $root = dirname(__DIR__, 4) . '/catalogue/apps';
+        $_ENV['PUBLISHED_SOFTN_PACKS_REVISION'] = hash_file('sha256', $root . '/.formlogic-index.json');
+        try {
+            $shown = array_map(SoftnPackCatalog::listing(...), (new SoftnPackCatalog())->loadMeta());
+            self::assertGreaterThan(471, count($shown));
+            $coded = array_filter($shown, static fn(array $row): bool => preg_match('/^FL-\d+/i', $row['name']) === 1);
+            self::assertSame([], array_keys($coded));
+        } finally {
+            unset($_ENV['PUBLISHED_SOFTN_PACKS_DIR'], $_ENV['PUBLISHED_SOFTN_PACKS_REVISION']);
+        }
+    }
+
     public function testPublishedPilotPresentationSurvivesIndexingWithoutChangingInstallerMetadata(): void
     {
         $slug = 'fl-001-equipment-hire';
         $title = 'Equipment Hire & Rental Management';
         $generated = 'FL-001 · ' . $title;
         $archive = $this->project('FL-001', $slug, [
-            'shortName' => $generated, 'version' => '1.1.1',
-            'softnArchiveSha256' => '9f8f431e76cd0ff5e128de90af161e3309eadc9b709ffef6b28216ddb3a5f3d3',
+            'shortName' => $generated, 'version' => '1.2.0',
+            'softnArchiveSha256' => 'e046038be4a3263de7b83a59ec12307da3e6a26508eac6571b6e9dfae4e55111',
             'tags' => ['fl-001', 'FL-001', 'tool rental', 'plant hire', 'softn', 'sqlite', 'shared-database'],
         ]);
         $local = new SoftnPackCatalog();
@@ -125,7 +141,7 @@ final class LocalSoftnPackCatalogTest extends TestCase
             self::assertSame($row['tags'], $detail['tags']);
             self::assertSame($title, $catalog->asDemoCatalogRecord($slug)['name']);
             self::assertSame('first revision', file_get_contents($archive));
-            foreach ([['slug'=>'fl-001-alternate'], ['version'=>'1.1.2'], ['softnArchiveSha256'=>str_repeat('0',64)],
+            foreach ([['slug'=>'fl-001-alternate'], ['version'=>'1.1.1'], ['softnArchiveSha256'=>str_repeat('0',64)],
                        ['shortName'=>'Custom hire']] as $override) {
                 $other = SoftnPackCatalog::listing($override + $raw);
                 self::assertSame($override['shortName'] ?? $generated, $other['name']);
