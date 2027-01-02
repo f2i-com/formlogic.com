@@ -432,13 +432,10 @@ final class SoftnPackCatalog
             // and returns a sanitised configuration error before it can mint any new token.
             $slug .= ':invalid-demo-configuration';
         }
-        // A bundled demo is installed once and reused. Rebuilt local archives need a fresh
-        // demo without invalidating the bundled demos or modifying any user's installed app.
-        foreach ([self::localDirectory(), self::publishedDirectory()] as $root) {
-            if ($root !== null && $archivePath !== null && str_starts_with($archivePath, $root . '/')) {
-                $slug .= ':' . hash_file('sha256', $archivePath);
-                break;
-            }
+        // A demo is installed once and reused. A changed archive needs a fresh one, also when it came
+        // with a FormLogic update: the old demo would go on showing the old app. Installed apps stay as they are.
+        if ($archivePath !== null && is_file($archivePath)) {
+            $slug .= ':' . hash_file('sha256', $archivePath);
         }
         return 'mkt_sbp_' . substr(hash('sha256', $slug), 0, 20);
     }

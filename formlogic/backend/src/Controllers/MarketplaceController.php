@@ -68,7 +68,7 @@ class MarketplaceController
                 'visibility' => 'public',
                 'source_visibility' => 'private',
                 'demo_enabled' => 1,
-                'demo_app_id' => SoftnPackCatalog::demoAppIdFor('landing-pottery-studio'),
+                'demo_app_id' => SoftnPackCatalog::demoAppIdFor('landing-pottery-studio', $archivePath),
                 '_archivePath' => $archivePath,
             ];
             if ($ensureInstalled) {

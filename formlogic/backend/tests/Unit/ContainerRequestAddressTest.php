@@ -218,7 +218,7 @@ final class ContainerRequestAddressTest extends TestCase
         $zip->close();
 
         $demoAppId = $sandbox->ensureBundledDemoInstalled('shop', $archive, 'Shop', 'http://localhost:8080');
-        $this->assertSame(SoftnPackCatalog::demoAppIdFor('shop'), $demoAppId);
+        $this->assertSame(SoftnPackCatalog::demoAppIdFor('shop', $archive), $demoAppId);
         // Named before the install, whose own check runs the backend, and before both set-up calls.
         $this->assertSame([['ownedBy', $demoAppId, MarketplaceSandboxService::DEMO_OWNER], ['install', $demoAppId, null]], [$calls[0], $calls[1]]);
         $this->assertSame(['containerRequest', 'containerRequest'], [$calls[2][0], $calls[3][0]]);

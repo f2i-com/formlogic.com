@@ -71,6 +71,17 @@ final class MarketplaceDemoPlanTest extends TestCase
         $this->sandbox()->ensureBundledDemoInstalled('shop', $this->archive(), 'Shop');
     }
 
+    public function testAChangedAppGetsAFreshDemoWhereverItCameFrom(): void
+    {
+        $this->metadata();
+        file_put_contents($this->archive(), 'the app as it was');
+        $first = SoftnPackCatalog::demoAppIdFor('shop', $this->archive());
+        file_put_contents($this->archive(), 'the app with new screens');
+        $second = SoftnPackCatalog::demoAppIdFor('shop', $this->archive());
+        self::assertNotSame($first, $second);
+        self::assertSame($second, SoftnPackCatalog::demoAppIdFor('shop', $this->archive()));
+    }
+
     public function testLocalNameFieldsUseFreshTemplatesWithoutChangingUnrelatedPreviews(): void
     {
         foreach ([
