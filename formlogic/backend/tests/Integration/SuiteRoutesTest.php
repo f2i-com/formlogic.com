@@ -4,7 +4,7 @@ namespace FormLogic\Tests\Integration;
 
 use FormLogic\Services\{AppUserService, FileStorageService, PlanService, SoftnPackCatalog};
 use FormLogic\Services\Suites\{SuiteCatalogue, SuiteFailure, SuiteRoutes, SuiteStore, SuiteJobs, SuitePlanner, SuiteWorker, SuiteHome};
-use FormLogic\Tests\Suites\CombinedSuiteBuild;
+use FormLogic\Tests\Suites\SuitePackFixture;
 use FormLogic\Services\Workspace\{MiningContract, WorkspaceService};
 use PDO;
 use PHPUnit\Framework\TestCase;
@@ -25,8 +25,8 @@ final class SuiteRoutesTest extends TestCase
 
     protected function setUp(): void
     {
-        if (!getenv('FORMLOGIC_SUITE_REBUILD') || !getenv('WORKSPACE_TEST_ROOT')) {
-            self::markTestSkipped('Stage the isolated candidate and reference packs first.');
+        if (!getenv('WORKSPACE_TEST_ROOT')) {
+            self::markTestSkipped('Use scripts/test-workspace.py with the reviewed catalogue.');
         }
         $this->prepare();
         foreach (['SUITES_REVIEW_INBOX','SUITES_EXTRA_LOOKUPS'] as $key) {
@@ -50,7 +50,7 @@ final class SuiteRoutesTest extends TestCase
 
     private function guest(int $n): string
     {
-        $base=getenv('FORMLOGIC_SUITE_REBUILD');
+        $base=getenv('WORKSPACE_TEST_PACKS');
         $src="$base/FL-$n/pack";
         $meta=json_decode(file_get_contents("$src/pack.json"),true,32,JSON_THROW_ON_ERROR);
         $slug=$meta['slug'];
@@ -417,7 +417,7 @@ final class SuiteRoutesTest extends TestCase
     {
         $plans=new PlanService($this->mysql,new FileStorageService(['storagePath'=>"$this->tmp/uploads"]),[]);
         $store=new SuiteStore($this->mysql,$plans);
-        $importer=CombinedSuiteBuild::importer($this->mysql,$this->pack,$plans,$this->native,$private);
+        $importer=SuitePackFixture::importer($this->mysql,$this->pack,$plans,$this->native,$private);
         $this->planner=new SuitePlanner($store,$importer);
         $this->jobs=new SuiteJobs($store,$this->planner);
         $this->worker=new SuiteWorker($store,$importer,$this->routes);
@@ -456,6 +456,10 @@ final class SuiteRoutesTest extends TestCase
         $asset=$this->api($standby,'/api/assets',['asset_code'=>$code,'name'=>'Haul truck','fleet_class'=>'haul_truck',
             'circuit_area'=>'North pit','owner_contractor'=>'Test crew'])['asset']['id'];
         $this->api($road,'/api/setup',['version'=>1,'site_name'=>'Site A','currency'=>'AUD']);
+        // A mine keeps no roads until somebody enters them.
+        $roadId=$this->api($road,'/api/roads',['road_code'=>'HR-NORTH','road_name'=>'North haul road','length_metres'=>4800])['road']['id'];
+        $this->section=$this->api($road,'/api/sections',['road_id'=>$roadId,'section_code'=>'SEC-N1','section_name'=>'North exit ramp',
+            'chainage_start_m'=>0,'chainage_end_m'=>1600,'target_grade_pct_tenths'=>100,'review_category'=>'corrugations'])['section']['id'];
         self::assertCount(9,$this->routes->routes($this->suite,$this->user));
         try {
             $this->routes->routes($this->suite,'other-account');
@@ -513,18 +517,20 @@ final class SuiteRoutesTest extends TestCase
         $this->denied('mapping_changed',fn()=>$this->view($standby,$components));
         $this->host->run($plant,$this->user,['operation'=>'pause']+$components);
         self::assertSame([],$this->view($standby,$this->connect('C371',$machine,$asset))['state']['references']);
-        $request=$this->api($road,'/api/requests',['section_id'=>'sec_n1','reported_date'=>'2026-04-10',
+        $request=$this->api($road,'/api/requests',['section_id'=>$this->section,'reported_date'=>'2026-04-10',
             'chainage_m'=>450,'location_ref'=>'North bend','review_category'=>'corrugations','severity'=>'high',
             'hazard_summary'=>'Private note'])['request'];
-        $work=$this->api($road,'/api/work-orders',['primary_section_id'=>'sec_n1','planned_date'=>'2026-04-11',
+        $work=$this->api($road,'/api/work-orders',['primary_section_id'=>$this->section,'planned_date'=>'2026-04-11',
             'grader_unit'=>'Unit 1','crew_name'=>'Crew A','task_summary'=>'Grade corrugations',
             'estimated_hours_tenths'=>10,'request_ids'=>[$request['id']]])['work_order'];
         $this->api($road,'/api/inspections',['work_order_id'=>$work['id'],'request_id'=>$request['id'],
             'inspection_date'=>'2026-04-11','outcome'=>'pass','surface_rating'=>5,'inspector_name'=>'Private inspector','inspection_note'=>'Private details']);
-        $inspection=$this->view($shift,$this->connect('C160','sec_n1',$entry))['state'];
+        $inspection=$this->view($shift,$this->connect('C160',$this->section,$entry))['state'];
         self::assertSame('pass',$inspection['references'][0]['status']);
         self::assertArrayNotHasKey('inspected_at',$inspection['references'][0]);
     }
+
+    private string $section='';
 
     private function assessment(string $shift,string $plant,string $machine,array $action,array $day): void
     {
@@ -538,7 +544,7 @@ final class SuiteRoutesTest extends TestCase
             ['action_id'=>$ref,'assigned_owner_name'=>'Sam','note'=>'Review on night shift']]]);
         $carried=$this->api($shift,"/api/actions/$ref")['action'];
         self::assertSame([$day['id'],'Alex','Sam'],[$carried['origin_shift_id'],$carried['original_owner_name'],$carried['current_owner_name']]);
-        $this->connect('C159',$ref,'sec_n1');
+        $this->connect('C159',$ref,$this->section);
         $ctx=$this->connect('C156',$ref,$machine);
         $task=$this->host->run($shift,$this->user,$ctx+['operation'=>'propose','record'=>$ref,'version'=>$carried['version']]);
         $id=$task['id'];

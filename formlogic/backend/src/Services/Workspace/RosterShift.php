@@ -23,21 +23,21 @@ final class RosterShift extends ReviewedReader
     ];
 
     private const PACKS=[
-        'FL-015'=>['fl-015-window-cleaning-quotes','settings','business_name','11ab09078b75ad8514de0cb1f0ec0077423a99a03a8545007f1002257f3bd5a5'],
-        'FL-039'=>['fl-039-newspaper-delivery-rounds','settings','business_name','c5442a537fbe43bc1e832b299fb28314580d11fda1969a42f778062879c12465'],
-        'FL-048'=>['fl-048-boat-yard-haul-out','settings','business_name','f3e84dd4033f15b4118edc2e15cf7e7651d746cf24097ebbd68a39e8e4c47716'],
-        'FL-104'=>['fl-104-farm-machinery-scheduling','settings','business_name','84741e4f675b2fc13027e12d902176acb37b6c428a9ee708524f7e93cf46e5cf'],
-        'FL-118'=>['fl-118-remote-work-camp-rooms','settings','camp_name','a4c1202450a5a0f1bc2e6a9444e3c26165b1121fa2bc5da1b1ff55e6d572c889'],
-        'FL-131'=>['fl-131-pet-boarding-kennel','settings','facility_name','8f3768a7646de001b199a694d31e4b38ec7c8cd5671432e021988523dd0a0759'],
-        'FL-144'=>['fl-144-community-transport-bookings','settings','service_name','88233dbcacb91f77ea45c1c027c78a27ebbceea6a57ee1953a61dc6d80cc371e'],
-        'FL-220'=>['fl-220-shared-inbox-response-review','settings','team_name','58b58d111bbc0fc7ccf5d5e0629cd7ef4243bb128c88af64b642e7adcb7c2bc4'],
+        'FL-015'=>['fl-015-window-cleaning-quotes','settings','business_name',ReviewedApps::HASH['FL-015']],
+        'FL-039'=>['fl-039-newspaper-delivery-rounds','settings','business_name',ReviewedApps::HASH['FL-039']],
+        'FL-048'=>['fl-048-boat-yard-haul-out','settings','business_name',ReviewedApps::HASH['FL-048']],
+        'FL-104'=>['fl-104-farm-machinery-scheduling','settings','business_name',ReviewedApps::HASH['FL-104']],
+        'FL-118'=>['fl-118-remote-work-camp-rooms','settings','camp_name',ReviewedApps::HASH['FL-118']],
+        'FL-131'=>['fl-131-pet-boarding-kennel','settings','facility_name',ReviewedApps::HASH['FL-131']],
+        'FL-144'=>['fl-144-community-transport-bookings','settings','service_name',ReviewedApps::HASH['FL-144']],
+        'FL-220'=>['fl-220-shared-inbox-response-review','settings','team_name',ReviewedApps::HASH['FL-220']],
     ];
 
     public static function packs(): array
     {
         $out=[];
         foreach (self::PACKS as $family=>[$slug,$settings,$site,$hash]) {
-            $out[$family]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'version'=>'1.0.0','schema'=>2];
+            $out[$family]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'version'=>ReviewedApps::VERSION[$family],'schema'=>ReviewedApps::SCHEMA[$family]];
         }
         return $out;
     }

@@ -2,7 +2,22 @@
 
 **Hold for independent sign-off.** This is an offline release candidate. No deployment, account changes, environment changes on a public host or customer access are part of this work. An installation success grants no access to another app. Production starts with discovery, installation, delivery and experiments off. See [current results](OPERATIONAL-STATUS.md) before scheduling a pilot.
 
-## Reconstruct the release
+## Build the release
+
+> **Since January 2027 there is one reviewed release of each app, in `catalogue/apps` and `formlogic/backend/resources/softn-packs`.** The pins, adapters and trials are moved with [MOVING-PINS.md](MOVING-PINS.md). The suite release is built from this checkout alone:
+
+```powershell
+$rc = '.git/workspace/rc37'
+python -B scripts/suites/release/build.py --out $rc
+python -B scripts/suites/operations/matrix.py --host $rc
+python -B scripts/suites/operations/matrix.py --check
+python -B scripts/suites/operations/test_operations.py
+python -B scripts/suites/release/package.py --host $rc --out .git/workspace/suite-release.zip
+```
+
+The private inputs, the overlay archive and the separate PHP engine of December 2026 are no longer needed: the packages in the checkout contain those changes and SoftN ships the corrected engine. The scripts that rebuilt and rehearsed that first archive (`bundle.py`, `rehearse.py`, `guest_php.py`, `course_candidate.py`) only accepted its package pins. They are in the history of this repository up to release 0.1.63.
+
+## How the first release was reconstructed, December 2026
 
 The tracked stock catalogue has package pins `e24cf8874341676c1dc93b02d849ac977e973f4a1cda96c0d80c53ca19d01212`. Shipping it by itself would lose the upgrades in the [site receipt](site-14.json). The 37 affected packages combine legacy wizard, authority and paired guest changes, including overlapping changes to FL-117 and FL-125. Use the combined pins `36206798c08a661f4bc64b52864570b67ea5be55abc47bdaa86c3827e29e7794` and catalogue index `656121ab4efc3f649e2aa04a892463e3388fbaa7ac4e4179e9a3aae8c59d9603`. [Archived qualification](site-14-qualification.json) belongs to the original deployment. New local test totals are kept separately.
 
@@ -75,20 +90,19 @@ python -B scripts/suites/operations/profile.py production S12
 
 ## Refresh qualification evidence
 
-Use a disposable checkout and an unused log directory for each command. The stock checkout, combined test host and numbered application source fixtures are different inputs. Supply the pre-patch numbered pack sources for FL-052, FL-096 and FL-195 to reviews.py from the original staged project tree. The other projects are loaded from the combined host. Run the existing 37-path release scripts, [browser and industry runs](owner-journeys.md), [dashboard tests](ui.md) and [scheduling tests](../../scripts/suites/operations/schedules/README.md) as well. Compare generated receipts to their previous versions before updating any evidence.
+Use a disposable checkout and an unused log directory for each command. The apps are read from the host. `$apps` is the tree of the app sources with their own tests, see [MOVING-PINS.md](MOVING-PINS.md). Run the existing 37-path release scripts, [browser and industry runs](owner-journeys.md), [dashboard tests](ui.md) and [scheduling tests](../../scripts/suites/operations/schedules/README.md) as well. Compare generated receipts to their previous versions before updating any evidence.
 
 ~~~powershell
-$apps = 'E:/turnkey_apps/apps'
-$projects = "$work/staged"
+$apps = "$work/projects"
 $proof = "$work/new-proof"
 python -B "$ops/qualify.py" --host $rc --out "$proof/installs" --jobs 3
 python -B "$rc/scripts/suites/verify-imports.py" --projects "$rc/catalogue" --out "$proof/imports" --jobs 8
-python -B "$ops/reviews.py" --host $rc --projects $projects --logs "$proof/reviews" --jobs 4
-python -B "$ops/pairs.py" --host $rc --projects "$proof/reviews/projects" --logs "$proof/pairs" --jobs 5
+python -B "$ops/reviews.py" --host $rc --logs "$proof/reviews" --jobs 4
+python -B "$ops/pairs.py" --host $rc --logs "$proof/pairs" --jobs 5
 python -B "$ops/workloads.py" --host $rc --apps $apps --logs "$proof/apps" --jobs 4
-python -B "$ops/collect.py" --apps $apps "$proof/apps/result.json"
+python -B "$ops/collect.py" --host $rc --apps $apps "$proof/apps/result.json"
 ~~~
 
-Stop on any unsuccessful exit. A failed workload must run again on the same build. Use --resume only for an unchanged job, or supply distinct successful retry groups alongside the original result to collect.py. A changed guest, assertion, fixture, API, runtime or catalogue requires a fresh qualification. The workload driver executes the contiguous guest API section of each trusted local container-suite.mjs. It verifies the archived package and pinned schema. On upgrades it adjusts the health assertion to require the exact newer schema. It excludes later browser, persistence and migration sections, which require their own testing.
+Stop on any unsuccessful exit. A failed workload must run again on the same build. Use --resume only for an unchanged job, or supply distinct successful retry groups alongside the original result to collect.py. A changed guest, assertion, fixture, API, runtime or catalogue requires a fresh qualification. The workload driver executes the contiguous guest API section of each trusted local container-suite.mjs. It verifies the archived package and pinned schema. It first adds the records that some tests work with, `tests/starting-records.sql`, as an install starts without them. It excludes later browser, persistence and migration sections, which require their own testing.
 
 The installer writes operational-installations.json directly. Compare imports/imports.json, reviews/combined.json and pairs/result.json with operational-imports.json, operational-reviews.json and operational-pairs.json before replacing their respective copies in docs/suites. Verify all affected archives, source stamps, case IDs and decision types. Run matrix.py --host with the guarded release, matrix.py --check and test_operations.py. Cold and warm service timings vary and belong to the machine that ran the test. Never carry over a passing release decision when an input changes.

@@ -15,10 +15,10 @@ final class ServiceReminder
 {
     public const PACKS=[
         'FL-139'=>['family'=>'FL-139','slug'=>'fl-139-aquarium-maintenance-tanks','manifest'=>'fl-139-aquarium-maintenance-tanks',
-            'version'=>'1.0.0','schema'=>2,'hash'=>'7a907161a4a994358cd7afca04bd9ad828ec74aee009a9958c1172a8672babbf',
+            'version'=>ReviewedApps::VERSION['FL-139'],'schema'=>ReviewedApps::SCHEMA['FL-139'],'hash'=>ReviewedApps::HASH['FL-139'],
             'settings'=>'settings','site'=>'business_name'],
         'FL-246'=>['family'=>'renewals','slug'=>'fl-246-service-contract-renewals','manifest'=>'fl-246-service-contract-renewals',
-            'version'=>'1.0.0','schema'=>2,'hash'=>'8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55',
+            'version'=>ReviewedApps::VERSION['FL-246'],'schema'=>ReviewedApps::SCHEMA['FL-246'],'hash'=>ReviewedApps::HASH['FL-246'],
             'settings'=>'settings','site'=>'organisation_name'],
     ];
     public const PLANS=[

@@ -100,10 +100,6 @@ final class MiningWorkspaceTest extends TestCase
     private function install(int $number,string $mode='softn_only'): string
     {
         $root=getenv('WORKSPACE_TEST_PACKS');
-        if (in_array($number,[243,1,29,100],true)) {
-            $root=getenv('FORMLOGIC_REFERENCE_PROJECTS');
-            if (!$root) self::markTestSkipped('Set FORMLOGIC_REFERENCE_PROJECTS to the reviewed staged catalogue.');
-        }
         $src=$root.sprintf('/FL-%03d/pack',$number);
         $meta=json_decode(file_get_contents("$src/pack.json"),true,32,JSON_THROW_ON_ERROR);
         $slug=$meta['slug'];
@@ -117,6 +113,15 @@ final class MiningWorkspaceTest extends TestCase
         $id=$bundle['apps'][0]['id'];
         $this->api($id,'/api/bootstrap');
         return $id;
+    }
+
+    /** A mine keeps no roads until somebody enters them. */
+    private function haulRoad(string $road): string
+    {
+        $this->api($road,'/api/setup',['version'=>1,'site_name'=>'Site A','currency'=>'AUD']);
+        $roadId=$this->api($road,'/api/roads',['road_code'=>'HR-NORTH','road_name'=>'North haul road','length_metres'=>4800])['road']['id'];
+        return $this->api($road,'/api/sections',['road_id'=>$roadId,'section_code'=>'SEC-N1','section_name'=>'North exit ramp',
+            'chainage_start_m'=>0,'chainage_end_m'=>1600,'target_grade_pct_tenths'=>100,'review_category'=>'corrugations'])['section']['id'];
     }
 
     private function api(string $id,string $path,?array $body=null): array
@@ -228,7 +233,6 @@ final class MiningWorkspaceTest extends TestCase
 
     public function testRegisterReferencesAtReceivingInstallations(): void
     {
-        if (!getenv('FORMLOGIC_REFERENCE_PROJECTS')) self::markTestSkipped('Requires staged FL-243 and FL-001.');
         [$register,$ref]=$this->registerFixture();
         $this->checkRegisterReferences($register,$ref);
     }
@@ -335,16 +339,16 @@ final class MiningWorkspaceTest extends TestCase
         $this->links->run($plant,$this->user,['operation'=>'pause','link'=>$link['id'],'revision'=>$link['revision']]);
         self::assertSame([],$read('C371',$plant,$machine,$standby,$asset)()['references']);
         $road=$this->install(116);
-        $this->api($road,'/api/setup',['version'=>1,'site_name'=>'Site A','currency'=>'AUD']);
-        $request=$this->api($road,'/api/requests',['section_id'=>'sec_n1','reported_date'=>'2026-04-10',
+        $section=$this->haulRoad($road);
+        $request=$this->api($road,'/api/requests',['section_id'=>$section,'reported_date'=>'2026-04-10',
             'chainage_m'=>450,'location_ref'=>'North bend','review_category'=>'corrugations','severity'=>'high',
             'hazard_summary'=>'Private note'])['request'];
-        $work=$this->api($road,'/api/work-orders',['primary_section_id'=>'sec_n1','planned_date'=>'2026-04-11',
+        $work=$this->api($road,'/api/work-orders',['primary_section_id'=>$section,'planned_date'=>'2026-04-11',
             'grader_unit'=>'Unit 1','crew_name'=>'Crew A','task_summary'=>'Grade corrugations',
             'estimated_hours_tenths'=>10,'request_ids'=>[$request['id']]])['work_order'];
         $this->api($road,'/api/inspections',['work_order_id'=>$work['id'],'request_id'=>$request['id'],
             'inspection_date'=>'2026-04-11','outcome'=>'pass','surface_rating'=>5,'inspector_name'=>'Private inspector','inspection_note'=>'Private inspection details']);
-        $inspection=$read('C160',$road,'sec_n1',$shift,$entry)();
+        $inspection=$read('C160',$road,$section,$shift,$entry)();
         self::assertSame('pass',$inspection['references'][0]['status']);
         self::assertStringNotContainsString('Private',json_encode($inspection,JSON_THROW_ON_ERROR));
         self::assertArrayNotHasKey('inspected_at',$inspection['references'][0]);
@@ -448,25 +452,17 @@ final class MiningWorkspaceTest extends TestCase
         for ($day=12;$day<=15;$day++) {
             $this->api($plant,"/api/rebuilds/{$job['id']}/advance",['entered_at'=>'2026-04-'.$day]);
         }
-        $done=$this->api($plant,"/api/rebuilds/{$job['id']}/complete",['completed_at'=>'2026-04-16',
-            'outcome'=>'serviceable','actual_cost_cents'=>19240000])['rebuild'];
-        $completion=$this->connect($plant,$shift,'C157',$job['id'],$ref);
-        $offer=$this->links->run($plant,$this->user,$completion+['operation'=>'propose','record'=>$job['id'],'version'=>$done['version']]);
-        self::assertSame('review',$offer['status']);
-        $proof=$this->links->run($shift,$this->user,$completion+['operation'=>'inspect'])['events'][0]['reviewToken'];
-        $this->links->run($shift,$this->user,$completion+['operation'=>'acknowledge','event'=>$offer['id'],'reviewToken'=>$proof]);
-        $query=$this->db->prepare('SELECT causation_id,payload_json FROM workspace_events WHERE id=?');
-        $query->execute([$offer['id']]);
-        $proposal=$query->fetch(PDO::FETCH_ASSOC);
-        self::assertSame($task['id'],$proposal['causation_id']);
-        self::assertStringNotContainsString('19240000',$proposal['payload_json']);
+        $this->api($plant,"/api/rebuilds/{$job['id']}/complete",['completed_at'=>'2026-04-16',
+            'outcome'=>'serviceable','actual_cost_cents'=>19240000]);
+        // Only a rebuild that the workshop opened from a reviewed request can go back to the shift. See RebuildOperationTest.
+        $this->denied('mapping_missing',fn()=>$this->connect($plant,$shift,'C157',$job['id'],$ref));
         self::assertSame($after['status'],$this->api($shift,"/api/actions/$ref")['action']['status']);
         $road=$this->install(116);
-        $this->api($road,'/api/setup',['version'=>1,'site_name'=>'Site A','currency'=>'AUD']);
-        $request=$this->api($road,'/api/requests',['section_id'=>'sec_n1','reported_date'=>'2026-04-10',
+        $section=$this->haulRoad($road);
+        $request=$this->api($road,'/api/requests',['section_id'=>$section,'reported_date'=>'2026-04-10',
             'chainage_m'=>450,'location_ref'=>'North bend','review_category'=>'corrugations','severity'=>'high',
             'hazard_summary'=>'Severe corrugations on bend'])['request'];
-        $roadCtx=$this->connect($shift,$road,'road',$ref,'sec_n1');
+        $roadCtx=$this->connect($shift,$road,'road',$ref,$section);
         $issue=$this->links->run($shift,$this->user,$roadCtx+['operation'=>'propose','record'=>$ref,'version'=>$after['version']]);
         $roadView=$this->links->run($shift,$this->user,$roadCtx+['operation'=>'inspect']);
         self::assertSame($request['id'],$roadView['state']['issues'][0]['id']);
@@ -571,7 +567,7 @@ final class MiningWorkspaceTest extends TestCase
                 $q->execute([$app]);
                 $seed[$side.'Slug']=$q->fetchColumn();
             }
-        } elseif (getenv('FORMLOGIC_REFERENCE_PROJECTS')) {
+        } else {
             [$seed['register'],$seed['assetRef']]=$this->registerFixture();
         }
         self::assertGreaterThan(0,file_put_contents(getenv('WORKSPACE_TEST_ROOT').'/browser.json',json_encode($seed,JSON_THROW_ON_ERROR)));

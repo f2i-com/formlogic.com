@@ -31,7 +31,7 @@ A process interrupted before commit leaves no committed pack or receipt. Retry t
 Run from the repository root with PHP 8.4, PHPUnit, MySQL 8.4, the matching prepared native runtime, and [the reviewed release stage](../../scripts/demo-workflows/README.md). Use a fast disposable directory for both MySQL and native files. Never use the directory containing live databases. The runner initializes its own local-only database and refuses an ordinary server.
 
 ```powershell
-$catalogue = (Resolve-Path .git/workspace/live7/catalogue).Path
+$catalogue = (Resolve-Path catalogue/apps).Path
 $env:MYSQL_HOME = 'C:/wamp64/bin/mysql/mysql8.4.7'
 $tempRoot = New-Item -ItemType Directory -Path (Join-Path .git/workspace ('suite-tmp-' + [guid]::NewGuid()))
 $env:TEMP = $env:TMP = $tempRoot.FullName
@@ -39,38 +39,35 @@ php scripts/suites/pin-packs.php --projects=$catalogue
 python -B scripts/suites/verify-imports.py --projects $catalogue --out .git/workspace/suites-import-proofs --jobs 2 --report docs/suites/imports.json
 ```
 
-Use `--resume` with the same output location to retain completed shards. The verifier checks the reviewed public pins first, compares source and fixture hashes and records only successful imports with a matching token replay. A completed [import report](imports.json) establishes installation and recovery only. It gives no approval for a connection, customer transaction or deployment. The private fixture overlays are excluded.
+Use `--resume` with the same output location to retain completed shards. The verifier checks the reviewed public pins first, compares source and fixture hashes and records only successful imports with a matching token replay. A completed [import report](imports.json) establishes installation and recovery only. It gives no approval for a connection, customer transaction or deployment.
 
-For an intentional release update run the pin command with `--write` against a new reviewed catalogue. Inspect the exact revision, project, policy, schema and version differences. Update `SuitePackage::DIGEST` only after approval and rerun the checks. The command never changes a host installation.
+For an intentional release update follow [MOVING-PINS.md](MOVING-PINS.md). Nothing in it changes a host installation.
 
 ### Private integration fixtures
 
-The [test fixture](../../formlogic/backend/tests/Suites/SuitePackFixture.php) is CLI-only and verifies the temporary MySQL data directory. Prepare the isolated [mining and hire builds](../connections/installed.md). Then use the actual output directories for the three reviewed stages.
+The [test fixture](../../formlogic/backend/tests/Suites/SuitePackFixture.php) is CLI-only and verifies the temporary MySQL data directory. The only build that is not part of the release is the kitchen pickup trial.
 
 ```powershell
-$env:FORMLOGIC_SUITE_PILOT = (Resolve-Path .git/workspace/mining3/staged).Path
-$env:FORMLOGIC_SUITE_REBUILD = (Resolve-Path .git/workspace/rebuild5/staged).Path
-$env:FORMLOGIC_SUITE_HIRE = (Resolve-Path .git/workspace/hire-candidate-2/staged).Path
 $fixture = Join-Path .git/workspace ('suite-review-' + [guid]::NewGuid())
 php scripts/suites/pin-packs.php --test-output=$fixture
 python -B scripts/test-workspace.py --projects $catalogue tests/Integration/SuiteImporterTest.php -- --fail-on-skipped
 ```
 
-Use a fresh shell for the separate private pickup fixture. Set `FORMLOGIC_PICKUP_PROJECTS` to the directory containing the candidate `FoodOrders/pack` from [stage-pickup.py](../../scripts/suites/stage-pickup.py) and run the private pin check with a fresh output location. The candidate overlays have separate files under `tests/fixtures/suites`. Only the test importer can select them.
+Use a fresh shell for the separate private pickup fixture. Set `FORMLOGIC_PICKUP_PROJECTS` to the directory containing the candidate `FoodOrders/pack` from [stage-pickup.py](../../scripts/suites/stage-pickup.py) and run the private pin check with a fresh output location. Its pin is a separate file under `tests/fixtures/suites`. Only the test importer can select them.
 
 ## Dashboard and existing installation checks
 
-Use the same reviewed stage and a fresh local dashboard build. The [guest harness](../../scripts/demo-workflows/README.md) uses a private PHP WebAssembly runtime and copies of the sample databases. Keep the same build, engine, stage and application sources until verification finishes.
+Use the same reviewed stage and a fresh local dashboard build. The [guest harness](../../scripts/demo-workflows/README.md) uses the PHP engine of the checkout and copies of the sample databases. `$sources` is the tree of the app sources with their own tests, see [MOVING-PINS.md](MOVING-PINS.md). Keep the same build, engine, stage and sources until verification finishes.
 
 ```powershell
 $label = 'suites-guest-' + [guid]::NewGuid()
-$engine = (Resolve-Path .git/workspace/zipp-id/crates/zipp-wasm/run-php).Path
-$dist = (Resolve-Path .git/workspace/sui-dist).Path
-python scripts/demo-workflows/host.py --mysql $env:MYSQL_HOME --dist $dist --staged $catalogue --projects E:/turnkey_apps/apps --php-engine $engine --workers 3 --dashboard --label $label all
-python -B scripts/suites/verify-guest.py --projects $catalogue --dist $dist --php-engine $engine --results ".git/workspace/workflows/$label" --report docs/suites/guest.json
+$sources = (Resolve-Path .git/workspace/projects).Path
+$dist = (Resolve-Path formlogic/ui/dist).Path
+python scripts/demo-workflows/host.py --mysql $env:MYSQL_HOME --dist $dist --staged $catalogue --projects $sources --workers 3 --dashboard --label $label all
+python -B scripts/suites/verify-guest.py --projects $catalogue --dist $dist --results ".git/workspace/workflows/$label" --report docs/suites/guest.json
 ```
 
-Repeat the host command with the same label to retry pending cases only. The host checks its own loopback API before launching Chromium and retries a slow first schema initialisation for up to 90 seconds. The verifier requires all 281 slugs at both 1440 × 960 and 390 × 844, a fresh sample session, one business scenario, custom colours, rendered logo, design reset and return to the dashboard. It refuses a missing or failed case. The [summary](guest.json) counts successful non-GET requests separately because some scenarios are read-only and some POST requests are queries. It includes checksums of the private runtime and build entry point. These checks used sample data and local guest endpoints only.
+Repeat the host command with the same label to retry pending cases only. The host checks its own loopback API before launching Chromium and retries a slow first schema initialisation for up to 90 seconds. The verifier requires all 281 slugs at both 1440 × 960 and 390 × 844, a fresh sample session, one business scenario, custom colours, rendered logo, design reset and return to the dashboard. It refuses a missing or failed case. The [summary](guest.json) counts successful non-GET requests separately because some scenarios are read-only and some POST requests are queries. It includes checksums of the PHP engine and the build entry point. These checks used sample data and local guest endpoints only.
 
 The existing [download contract test](../../formlogic/backend/tests/Unit/SoftnInstallContractTest.php) still requires the downloaded file to match the original archive's SHA-256. It now compares the new installation with the extracted project after the normal `CataloguePresentation` screen decoration. This reflects the existing distinction between signed-off download bytes and the host's display styles. [Suite package tests](../../formlogic/backend/tests/Unit/SuitePackageTest.php) verify all 29 built-in projects against the pins, deterministic copy keys, listing precedence, line endings and changed assets.
 

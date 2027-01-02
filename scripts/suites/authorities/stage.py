@@ -1,4 +1,9 @@
-"""Build private SoftN authority candidates and run installed pair checks on a disposable CLI host."""
+"""Run the owner-release checks of five pinned apps, and their installed pairs, on a disposable CLI host.
+
+The five source apps carry scripts/suites/authorities/<app>/SuiteAuthority.php and its migration since their
+packages were upgraded. Nothing is patched into an app here: the package must hold exactly the reviewed files.
+Only the host is private, because the live routes of these five pairs are registered by the release build.
+"""
 import argparse
 import hashlib
 import io
@@ -15,7 +20,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BACKEND = ROOT / 'formlogic/backend'
 SCHEMAS = ROOT / 'docs/connections/schemas'
-VERSION = '1.0.1'
 CASES = {'045': ('098', 'C075'), '202': ('201', 'C253'), '229': ('224', 'C281'),
          '125': ('129', 'C176'), '208': ('201', 'C260')}
 SITE = {'045': 'business_name', '202': 'studio_name', '229': 'practice_name', '224': 'practice_name',
@@ -56,70 +60,55 @@ def backend(files):
     return sha(json.dumps(source, separators=(',', ':')).replace('/', '\\/').encode())
 
 
-def prepare(base, out, number):
-    key = 'FL-' + number
-    origin = base / key / 'pack'
-    dest = out / 'catalogue' / key / 'pack'
-    dest.mkdir(parents=True)
-    schema = read(SCHEMAS / (key + '.json'))
+def package(base, code):
+    """The pinned package of one app: its two descriptions, files and schema evidence, all verified."""
+    origin = base / code / 'pack'
+    schema = read(SCHEMAS / (code + '.json'))
     info = read(origin / 'pack.json')
     install = read(origin / 'install.json')
-    check(info['version'] == schema['version'] == install['packMeta']['version'] == '1.0.0', key)
-    check(info['slug'] == schema['slug'], key)
     name = info['softnArchive']
-    check(Path(name).name == name and name.endswith('.softn'), key)
+    check(Path(name).name == name and name == info['slug'] + '.softn' and info['slug'] == schema['slug'], code)
     packed = (origin / name).read_bytes()
-    check(sha(packed) == info['softnArchiveSha256'] == schema['staged_archive_sha256'], key)
+    check(sha(packed) == info['softnArchiveSha256'] == schema['staged_archive_sha256'], 'Probe the schema of ' + code)
     with zipfile.ZipFile(io.BytesIO(packed)) as z:
-        files = {k: z.read(k) for k in z.namelist() if not k.endswith('/')}
-    check(backend(files) == schema['backend_sha256'], 'Verify backend of ' + key)
-    if number not in CASES:
-        for file in ('install.json', 'pack.json', name):
-            shutil.copyfile(origin / file, dest / file)
-        return schema
-    source = out / 'guests' / key
-    for filename, data in files.items():
-        path = (source / filename).resolve()
-        check(source in path.parents, 'Unexpected guest file path')
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(data)
-    manifest = read(source / 'manifest.json')
-    db = manifest['databases'][0]
-    check(manifest['version'] == '1.0.0' and db['schemaVersion'] == 2, key)
-    info['version'] = install['packMeta']['version'] = manifest['version'] = VERSION
-    db['schemaVersion'] = 3
-    migration = 'backend/migrations/003_authority.sql'
-    db['migrations'].append({'version': 3, 'file': migration, 'description': 'Explicit scoped owner evidence'})
-    (source / 'manifest.json').write_bytes(encoded(manifest))
-    (source / migration).write_bytes(normal(HERE / key / '003_authority.sql'))
-    api = source / 'backend'
-    (api / 'src/SuiteAuthority.php').write_bytes(normal(HERE / key / 'SuiteAuthority.php'))
-    factory = api / 'src/AppFactory.php'
-    marker = '$db = Db::shared();' if number in ('045', '125') else 'self::ensureTriggers($db);'
-    edits = [(marker, marker + "\n        require_once __DIR__ . '/SuiteAuthority.php';\n"
-                              "        \\App\\SuiteAuthority::register($app, $db);")]
-    if number in ('202', '208'):
-        edits.append(('$targetVersion = 2;', '$targetVersion = 3;'))
-    else:
-        version = re.findall(r"'/migrations',\s+2,", normal(factory).decode())
-        check(len(version) == 1, key)
-        edits.append((version[0], version[0].replace('2,', '3,')))
-    change(factory, edits)
-    if number == '229':
-        change(api / 'src/TenderController.php', [("'schema_version' => 2", "'schema_version' => 3")])
-    files = {path.relative_to(source).as_posix(): path.read_bytes() for path in source.rglob('*') if path.is_file()}
-    blob = io.BytesIO()
-    with zipfile.ZipFile(blob, 'w') as z:
-        for filename, data in sorted(files.items()):
-            entry = zipfile.ZipInfo(filename)
-            entry.create_system = 3
-            z.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
-    info['softnArchiveSha256'] = sha(blob.getvalue())
-    (dest / name).write_bytes(blob.getvalue())
-    (dest / 'pack.json').write_bytes(encoded(info))
-    (dest / 'install.json').write_bytes(encoded(install))
-    return dict(schema, version=VERSION, schema_version=3, staged_archive_sha256=info['softnArchiveSha256'],
-                backend_sha256=backend(files))
+        names = [k for k in z.namelist() if not k.endswith('/')]
+        check(len(names) == len(set(names)), code)
+        files = {k: z.read(k) for k in names}
+    manifest = json.loads(files['manifest.json'])
+    check(info['version'] == schema['version'] == install['packMeta']['version'] == manifest['version'], code)
+    check(manifest['databases'][0]['schemaVersion'] == schema['schema_version'], code)
+    check(backend(files) == schema['backend_sha256'], 'Verify backend of ' + code)
+    return info, files, schema
+
+
+def guest(files, code):
+    """The reviewed owner-release code, byte for byte, registered once and migrated last."""
+    folder = HERE / code
+    steps = json.loads(files['manifest.json'])['databases'][0]['migrations']
+    check(steps[-1]['file'].endswith('_authority.sql') and steps[-1]['version'] >= 3, code + ' migration')
+    check(files[steps[-1]['file']] == normal(folder / '003_authority.sql'), code + ' has another authority migration')
+    check(files['backend/src/SuiteAuthority.php'] == normal(folder / 'SuiteAuthority.php'), code + ' has another SuiteAuthority.php')
+    factory = files['backend/src/AppFactory.php'].decode().replace('\r\n', '\n')
+    check(factory.count("require_once __DIR__ . '/SuiteAuthority.php';") == 1
+          and factory.count('\\App\\SuiteAuthority::register($app, $db);') == 1, code + ' does not register its owner releases')
+
+
+def prepare(base, out, number):
+    key = 'FL-' + number
+    info, files, schema = package(base, key)
+    dest = out / 'catalogue' / key / 'pack'
+    dest.mkdir(parents=True)
+    for file in ('install.json', 'pack.json', info['softnArchive']):
+        shutil.copyfile(base / key / 'pack' / file, dest / file)
+    if number in CASES:
+        guest(files, key)
+        source = out / 'guests' / key
+        for filename, data in files.items():
+            path = (source / filename).resolve()
+            check(source in path.parents, 'Unexpected guest file path')
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+    return schema
 
 
 def guest_test(out, number):
@@ -131,56 +120,21 @@ def guest_test(out, number):
                    env=env, cwd=out, check=True, timeout=120)
 
 
-def host(out, schemas, selected):
-    # No dotenv, developer storage, public HTTP routes, CI configuration or worker.
-    api = out / 'formlogic/backend'
-    for path in ['resources','vendor','src','config','database','tests']:
-        shutil.copytree(BACKEND / path, api / path, ignore=shutil.ignore_patterns('.env*','*.log'))
-    shutil.copy2(BACKEND / 'phpunit.xml', api / 'phpunit.xml')
-    (out / 'scripts').mkdir()
-    shutil.copy2(ROOT / 'scripts/test-workspace.py', out / 'scripts/test-workspace.py')
-    shutil.copytree(SCHEMAS.parent / 'design', out / 'docs/connections/design')
-    fixtures = out / 'docs/connections/schemas'
-    fixtures.mkdir()
-    for n, item in schemas.items():
-        (fixtures / f'FL-{n}.json').write_bytes(encoded(item))
-    suites = api / 'src/Services/Suites'
-    w = api / 'src/Services/Workspace'
-    pins = api / 'resources/suites/pack-pins.json'
-    public = read(pins)
-    private = json.loads(subprocess.check_output(['php', HERE / 'inspect.php', api, out / 'catalogue',
-                                                  *[item['slug'] for item in schemas.values()]], cwd=out))
-    for n, record in schemas.items():
-        slug = record['slug']
-        check(private[slug]['version'] == record['version'], slug)
-        if n in selected:
-            check(private[slug]['schema'] == 3 and public[slug]['schema'] == 2, slug)
-        else:
-            check(private[slug] == public[slug], 'Receiver pin mismatch ' + slug)
-    old = sha(normal(pins))
-    pins.write_bytes(encoded({**public, **private}))
-    change(suites / 'SuitePackage.php', [(old, sha(pins.read_bytes()))])
-    # Only these three route IDs can use these exact, private source versions.
-    routes = ','.join("'"+CASES[n][1]+"'" for n in selected)
-    change(suites / 'SuiteRoutes.php', [('        $additional = match ($id) {',
-            "        $additional = match ($id) {\n            "+routes+" => ['source'=>'1.0.1','destination'=>'1.0.0'],")])
-    hashes = []
-    for n in selected:
-        hashes.append((read(SCHEMAS / f'FL-{n}.json')['backend_sha256'], schemas[n]['backend_sha256']))
-    allowed = ','.join("'FL-"+n+"'=>'"+CASES[n][1]+"'" for n in selected)
-    change(w / 'ReviewedReader.php', hashes + [("        [$version,$schema]=match($code) {",
-        "        $private=["+allowed+"];\n        if (isset($private[$code])) PolicyFailure::check($route===$private[$code]);\n"
-        "        [$version,$schema]=isset($private[$code]) ? ['1.0.1',3] : match($code) {")])
-    (w / 'AcceptedAuthority.php').write_bytes(normal(HERE / 'AcceptedAuthority.php'))
-    profile = {'routes': [CASES[n][1] for n in selected], 'apps': {}}
-    for n, item in schemas.items():
-        if n not in SITE:
-            continue
+def accepted(schemas, routes):
+    """Which installed app answers for each of these routes, and where it keeps its business name."""
+    profile = {'routes': routes, 'apps': {}}
+    for n, site in SITE.items():
         code = 'FL-' + n
-        profile['apps'][code] = dict(manifest=item['manifest_id'], family=code, slug=item['slug'],
-            version=item['version'], schema=item['schema_version'], hash=item['backend_sha256'],
-            settings='app_settings' if n == '129' else 'settings', site=SITE[n])
-    (w / 'authority.json').write_bytes(encoded(profile))
+        item = schemas.get(code)
+        if item:
+            profile['apps'][code] = dict(manifest=item['manifest_id'], family=code, slug=item['slug'],
+                version=item['version'], schema=item['schema_version'], hash=item['backend_sha256'],
+                settings='app_settings' if n == '129' else 'settings', site=site)
+    return profile
+
+
+def hooks(w):
+    """Register the five owner-release routes in the two host classes that know the other release routes."""
     change(w / 'RequestCatalogue.php', [
         ('        if (SuiteFlags::reviewInbox() && isset(DutyReview::packs()[$code]))',
          '        if (isset(AcceptedAuthority::packs()[$code])) return AcceptedAuthority::packs()[$code];\n'
@@ -199,6 +153,27 @@ def host(out, schemas, selected):
          "            return AcceptedAuthority::project($entry,$c,$p,$op,$read,$a,$b);\n        }\n"
          "        $entry=$this->verifyContext("),
     ])
+
+
+def host(out, schemas, selected):
+    # No dotenv, developer storage, public HTTP routes, CI configuration or worker.
+    api = out / 'formlogic/backend'
+    for path in ['resources','vendor','src','config','database','tests']:
+        shutil.copytree(BACKEND / path, api / path, ignore=shutil.ignore_patterns('.env*','*.log'))
+    shutil.copy2(BACKEND / 'phpunit.xml', api / 'phpunit.xml')
+    (out / 'scripts').mkdir()
+    shutil.copy2(ROOT / 'scripts/test-workspace.py', out / 'scripts/test-workspace.py')
+    shutil.copytree(SCHEMAS.parent / 'design', out / 'docs/connections/design')
+    shutil.copytree(SCHEMAS, out / 'docs/connections/schemas')
+    w = api / 'src/Services/Workspace'
+    pins = read(api / 'resources/suites/pack-pins.json')
+    found = json.loads(subprocess.check_output(['php', HERE / 'inspect.php', api, out / 'catalogue',
+                                                *[item['slug'] for item in schemas.values()]], cwd=out))
+    check(found == {slug: pins[slug] for slug in found} and len(found) == len(schemas), 'Use the pinned packages')
+    (w / 'AcceptedAuthority.php').write_bytes(normal(HERE / 'AcceptedAuthority.php'))
+    profile = accepted({'FL-' + n: item for n, item in schemas.items()}, [CASES[n][1] for n in selected])
+    (w / 'authority.json').write_bytes(encoded(profile))
+    hooks(w)
     shutil.copy2(HERE / 'SuiteAuthorityTest.php', api / 'tests/Integration/SuiteAuthorityTest.php')
     return profile
 
@@ -224,15 +199,17 @@ def inputs():
 def installed_report(proof, routes):
     expected = {key: {'source': 'FL-' + n, 'destination': 'FL-' + other}
                 for n, (other, key) in CASES.items()}
-    check(proof['inputs'] == inputs(), 'Private candidate inputs changed. Repeat the installed trial.')
+    check(proof['inputs'] == inputs(), 'Owner-release inputs changed. Repeat the installed trial.')
     check(set(proof['cases']) == set(expected) and proof['tests'] == 2 * len(expected)
           and proof['assertions'] > 0, 'Incomplete private guest verification')
     for key, pair in expected.items():
         case = proof['cases'][key]
         check(all(pair[k] == case[k] for k in pair), key)
-        check(case['sourceVersion'] == VERSION and case['destinationVersion'] == '1.0.0'
-              and case['decisions'] == ['acknowledge', 'decline']
-              and re.fullmatch('[a-f0-9]{64}', case['sourceArchive']), key)
+        for end in ('source', 'destination'):
+            app = read(SCHEMAS / (case[end] + '.json'))
+            check(case[end + 'Version'] == app['version'], f'{key} was tried on another release of {case[end]}')
+        check(case['decisions'] == ['acknowledge', 'decline']
+              and case['sourceArchive'] == read(SCHEMAS / (case['source'] + '.json'))['staged_archive_sha256'], key)
         if routes is not None:
             check(routes[key]['source'] == pair['source'] and routes[key]['destination'] == pair['destination'], key)
     return proof['cases']
@@ -240,7 +217,7 @@ def installed_report(proof, routes):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--catalogue', type=Path)
+    parser.add_argument('--catalogue', type=Path, default=ROOT / 'catalogue/apps')
     parser.add_argument('--out', type=Path)
     parser.add_argument('--record', action='store_true')
     parser.add_argument('--check', action='store_true')
@@ -251,7 +228,7 @@ def main():
         check(not args.record and not args.only and not args.guest_only, 'Check the full recorded set separately')
         print('Verified private trials', *installed_report(read(REPORT), None))
         return
-    check(args.out and args.catalogue, 'Supply --out and --catalogue')
+    check(args.out, 'Supply --out')
     check(not args.record or (not args.only and not args.guest_only), 'Record only a complete test run')
     initial = inputs()
     out = args.out.resolve()
@@ -278,10 +255,10 @@ def main():
     check(counts and int(counts[1]) == 2 * len(selected) and sorted(markers) == sorted(profile['routes'] * 2),
           'Require both isolated decision outcomes for every selected pair')
     if args.record:
-        cases = {key: dict(source='FL-'+n,destination='FL-'+other,sourceVersion=VERSION,destinationVersion='1.0.0',
+        cases = {key: dict(source='FL-'+n,destination='FL-'+other,sourceVersion=schemas[n]['version'],destinationVersion=schemas[other]['version'],
                           sourceArchive=schemas[n]['staged_archive_sha256'],decisions=['acknowledge','decline'])
                  for n,(other,key) in CASES.items()}
-        proof = dict(scope='Private CLI guest and host builds only. Synthetic owner evidence. No native transactions.',
+        proof = dict(scope='Pinned packages on a private CLI host. Synthetic owner evidence. No native transactions.',
                      inputs=initial,cases=cases,tests=int(counts[1]),assertions=int(counts[2]))
         installed_report(proof, None)
         REPORT.write_bytes(encoded(proof))

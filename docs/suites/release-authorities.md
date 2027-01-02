@@ -29,14 +29,14 @@ The host checks ownership, site, installed package pins, route, gates and curren
 
 ## Reproduce locally
 
-Use PHP with SQLite and ZIP, the backend dependencies, the FormLogic native guest runtime, Python and a local MySQL distribution via `MYSQL_HOME`. Start from the approved public catalogue and the independent [legacy candidate catalogue](candidates.md). Use fresh output paths under `.git/workspace`.
+Use PHP with SQLite and ZIP, the backend dependencies, the FormLogic native guest runtime, Python and a local MySQL distribution via `MYSQL_HOME`. Start from the approved public catalogue. Use fresh output paths under `.git/workspace`.
 
 ```powershell
-python -B scripts/suites/authorities/stage.py --catalogue .git/workspace/live7/catalogue --out .git/workspace/owner-guest-v3 --guest-only
-python -B scripts/suites/release/build.py --catalogue .git/workspace/live7/catalogue --legacy .git/workspace/suite-combined-local/catalogue --out .git/workspace/owner-combined
+python -B scripts/suites/authorities/stage.py --out .git/workspace/owner-guest-v3 --guest-only
+python -B scripts/suites/release/build.py --out .git/workspace/owner-combined
 php scripts/suites/release/authority-native.php --stage .git/workspace/owner-guest-v3 --candidate .git/workspace/owner-combined
-python -B scripts/suites/release/authority-wizard.py --stage .git/workspace/owner-guest-v3 --candidate .git/workspace/owner-combined
-python -B scripts/suites/release/qualify.py --stage .git/workspace/owner-guest-v3 --host .git/workspace/owner-combined --out .git/workspace/owner-qualification --only C075 --only C176 --only C253 --only C260 --only C281
+python -B scripts/suites/release/authority-wizard.py --candidate .git/workspace/owner-combined
+python -B scripts/suites/release/qualify.py --host .git/workspace/owner-combined --out .git/workspace/owner-qualification --only C075 --only C176 --only C253 --only C260 --only C281
 ```
 
 The original v3 stage supplies synthetic prerequisites through the pinned source applications. Only business records are carried across. The installed test source starts with no authority. FL-125 uses schema 4 in the combined build so its receipt and handoff migrations coexist. FL-208 restores its circular delivery and pass references within a single transaction while keeping the guest triggers enabled. The wizard test creates the setup journal from `002_setup.sql` on its disposable database. It also simulates journal drift after a real reviewer decision to check restrictions on existing links.

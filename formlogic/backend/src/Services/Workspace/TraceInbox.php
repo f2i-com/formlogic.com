@@ -24,17 +24,17 @@ final class TraceInbox
     ];
 
     public const PACKS=[
-        'FL-037'=>['fl-037-pallet-crate-exchange','settings','business_name','e9307ceb3fc35181f979493a357df83df8fff7e71dd77f6352d656847c757d44'],
-        'FL-076'=>['fl-076-market-stall-sales','settings','stall_name','715209fe4024bdf030e3c4ee2e10224345f4ac991eec4dc50d54bb93dc645727'],
-        'FL-077'=>['fl-077-csa-box-orders','settings','farm_name','6d645e5b9699ff14b301400b3f4876ef9b7c99511810dee1a3f3445fe5c49142'],
-        'FL-094'=>['fl-094-product-batch-traceability','app_settings','producer_name','47ac7d23a5191b5973e3df1e19ea604211c71706a12d566886f6c047981289dc'],
-        'FL-102'=>['fl-102-orchard-picking-bin-traceability','app_settings','orchard_name','05c741c9294d200c7085d3708a0fb42e5178356ff105041a8400b1942b17758a'],
-        'FL-105'=>['fl-105-beekeeping-apiary-honey','settings','business_name','6a49488865de9e08e85e783ab83e392625261ecc9024366b7792ab44bc649d22'],
-        'FL-107'=>['fl-107-farm-gate-egg-sales','settings','farm_name','51b681fbb50c15100abc51edb41d5e34fc680efa1686ac7c6080ccf85e3047d3'],
-        'FL-108'=>['fl-108-vineyard-harvest-winery','settings','winery_name','d26fa775b570f99c6641a652d5a2059b8d61a0fb7934ad3c34976bc3a3146bdc'],
-        'FL-110'=>['fl-110-shearing-shed-bales','settings','shed_name','4e9a07e6f68748b68b448ad9042c814591001179ec52445e071c41a48fe3bfae'],
-        'FL-122'=>['fl-122-scrap-metal-purchasing','app_settings','yard_name','a66f1a912e960828e46b43bd3c398190cd468c178ce154893c5ed82ccd846b25'],
-        'FL-124'=>['fl-124-community-compost-tracking','settings','hub_name','c6730967ba89959f61c3cc87fa1ed4a14285bb016242e9c3d51f3a297c3c0bf9'],
+        'FL-037'=>['fl-037-pallet-crate-exchange','settings','business_name',ReviewedApps::HASH['FL-037']],
+        'FL-076'=>['fl-076-market-stall-sales','settings','stall_name',ReviewedApps::HASH['FL-076']],
+        'FL-077'=>['fl-077-csa-box-orders','settings','farm_name',ReviewedApps::HASH['FL-077']],
+        'FL-094'=>['fl-094-product-batch-traceability','app_settings','producer_name',ReviewedApps::HASH['FL-094']],
+        'FL-102'=>['fl-102-orchard-picking-bin-traceability','app_settings','orchard_name',ReviewedApps::HASH['FL-102']],
+        'FL-105'=>['fl-105-beekeeping-apiary-honey','settings','business_name',ReviewedApps::HASH['FL-105']],
+        'FL-107'=>['fl-107-farm-gate-egg-sales','settings','farm_name',ReviewedApps::HASH['FL-107']],
+        'FL-108'=>['fl-108-vineyard-harvest-winery','settings','winery_name',ReviewedApps::HASH['FL-108']],
+        'FL-110'=>['fl-110-shearing-shed-bales','settings','shed_name',ReviewedApps::HASH['FL-110']],
+        'FL-122'=>['fl-122-scrap-metal-purchasing','app_settings','yard_name',ReviewedApps::HASH['FL-122']],
+        'FL-124'=>['fl-124-community-compost-tracking','settings','hub_name',ReviewedApps::HASH['FL-124']],
     ];
 
     // The source selector binds the exact record and each local subject used

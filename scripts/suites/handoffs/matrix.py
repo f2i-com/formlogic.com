@@ -1,6 +1,10 @@
-"""Versioned, opt-in SoftN handoffs on an isolated FormLogic host. No live catalogue or customer access."""
+"""Reviewed handoffs between 27 pinned apps, on an isolated FormLogic host. No customer access.
+
+The apps carry scripts/suites/handoffs (Guest.php, Rule.php, rules/, 003_handoff.sql) since their packages were
+upgraded. Nothing is patched into an app here: the package must hold exactly these files. Only the host is
+private, because the release build is what turns the handoff routes on.
+"""
 import argparse
-import io
 import json
 import os
 from pathlib import Path
@@ -8,16 +12,14 @@ import re
 import shutil
 import subprocess
 import sys
-import zipfile
 
 HERE = Path(__file__).resolve().parent
 if __name__ == '__main__':
     sys.path.insert(0, str(HERE.parent))
-from authorities.stage import ROOT, BACKEND, SCHEMAS, backend, change, check, encoded, normal, read, sha
+from authorities.stage import ROOT, BACKEND, SCHEMAS, change, check, encoded, normal, package, read, sha
 
 DESIGN = SCHEMAS.parent / 'design/connections.json'
 REPORT = ROOT / 'docs/suites/handoffs.json'
-VERSION = '1.0.2'
 GROUPS = {
     'Time': ['C026','C356','C388','C389','C402'],
     'Learning': ['C218','C220'],
@@ -33,7 +35,7 @@ check(len(DESIGNS) == 20 and len(APPS) == 27, 'Review the handoff inventory')
 
 
 def inputs():
-    paths = [p for p in HERE.rglob('*') if p.suffix in ('.php','.py','.sql') and p.name!='upgrade.php']
+    paths = [p for p in HERE.rglob('*') if p.suffix in ('.php','.py','.sql')]
     paths.extend([BACKEND/'src/Controllers/SuiteHandoffController.php',BACKEND/'src/Controllers/Concerns/JsonResponseTrait.php'])
     paths.extend(BACKEND / f for f in ('src/Services/NativeAppService.php','src/Services/AppUserService.php',
         'tests/Integration/SpecialistFixture.php','tests/Integration/SuiteReviewerFixture.php',
@@ -47,66 +49,30 @@ def inputs():
     return {p.relative_to(ROOT).as_posix():sha(normal(p)) for p in sorted(paths)}
 
 
-def pack(base, out, code):
-    schema = read(SCHEMAS / (code+'.json'))
-    origin = base / code / 'pack'
-    info, install = read(origin/'pack.json'), read(origin/'install.json')
-    name = info['softnArchive']
-    check(name.endswith('.softn') and Path(name).name == name and info['slug'] == schema['slug'], code)
-    raw = (origin / name).read_bytes()
-    check(sha(raw) == info['softnArchiveSha256'] == schema['staged_archive_sha256'], code)
-    with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        files = {k:z.read(k) for k in z.namelist() if not k.endswith('/')}
-    check(backend(files) == schema['backend_sha256'] and all(
-        sha(files[f]) == h for f,h in schema['sql'].items()), code)
-    manifest = json.loads(files['manifest.json'])
-    db = manifest['databases'][0]
-    check(info['version'] == schema['version'] == install['packMeta']['version'] == manifest['version'] == '1.0.0'
-          and db['schemaVersion'] == schema['schema_version'] == 2, code)
-    info['version'] = install['packMeta']['version'] = manifest['version'] = VERSION
-    db['schemaVersion'] = 3
-    sql = 'backend/migrations/003_handoff.sql'
-    db['migrations'].append(dict(version=3,file=sql,description='Scoped suite owner releases and review receipts'))
-    files['manifest.json'] = encoded(manifest)
-    files[sql] = normal(HERE/'003_handoff.sql')
-    src = 'backend/src/'
+def guest(files, code):
+    """The reviewed handoff code, byte for byte, registered once for the routes this app sends."""
     outgoing = [key for key,d in DESIGNS.items() if d['source']==code]
-    for file in ['Rule.php','Guest.php'] + ['rules/'+g+'.php' for g in sorted({RULES[key] for key in outgoing})]:
-        files[src+'handoff/'+file] = normal(HERE/file)
-    factory = src+'AppFactory.php'
-    text = files[factory].decode()
-    marker = 'return $app;' if 'return $app;' in text else 'return ['
-    check(text.count(marker)==1, code)
-    singleton = 'Db::shared()' if code=='FL-091' else '$db'
-    text = text.replace(marker,"require_once __DIR__ . '/handoff/Guest.php';\n        "+
-        "\\App\\Handoff\\Guest::register($app, "+singleton+", "+json.dumps(outgoing)+");\n        "+marker)
-    if code=='FL-167':
-        repo = src+'LogbookRepository.php'
-        check(files[repo].count(b'$targetVersion = 2;')==1,code)
-        files[repo] = files[repo].replace(b'$targetVersion = 2;', b'$targetVersion = 3;')
-    elif code=='FL-164':
-        check('const SCHEMA_VERSION = 2;' in text,code)
-        text = text.replace('const SCHEMA_VERSION = 2;', 'const SCHEMA_VERSION = 3;')
-    elif '$targetVersion = 2;' in text:
-        text = text.replace('$targetVersion = 2;', '$targetVersion = 3;')
-    else:
-        text,n = re.subn(r"('/migrations'|\$migrationsDir)(,\s*)2,",r'\1\g<2>3,',text)
-        check(n==1,code)
-    files[factory] = text.encode()
-    blob = io.BytesIO()
-    with zipfile.ZipFile(blob,'w') as z:
-        for path,raw in sorted(files.items()):
-            entry = zipfile.ZipInfo(path)
-            entry.create_system = 3
-            z.writestr(entry,raw,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+    src = 'backend/src/handoff/'
+    wanted = {src+name:HERE/name for name in ['Rule.php','Guest.php']
+              + ['rules/'+g+'.php' for g in sorted({RULES[key] for key in outgoing})]}
+    wanted['backend/migrations/003_handoff.sql'] = HERE/'003_handoff.sql'
+    check({k for k in files if k.startswith(src)} == wanted.keys()-{'backend/migrations/003_handoff.sql'}, code+' has other handoff files')
+    for name,path in wanted.items():
+        check(files.get(name)==normal(path), f'{code} has another {name}')
+    steps = json.loads(files['manifest.json'])['databases'][0]['migrations']
+    check([s['version'] for s in steps if s['file']=='backend/migrations/003_handoff.sql']==[3], code+' migration')
+    found = re.findall(r'\\App\\Handoff\\Guest::register\(\$app,\s*([^,]+),\s*(\[[^\]]*\])\)', files['backend/src/AppFactory.php'].decode())
+    check(len(found)==1 and json.loads(found[0][1].replace("'",'"'))==outgoing, code+' registers other routes')
+
+
+def pack(base, out, code):
+    info, files, schema = package(base, code)
+    guest(files, code)
     dest = out/'catalogue'/code/'pack'
     dest.mkdir(parents=True)
-    info['softnArchiveSha256'] = sha(blob.getvalue())
-    (dest/name).write_bytes(blob.getvalue())
-    (dest/'pack.json').write_bytes(encoded(info))
-    (dest/'install.json').write_bytes(encoded(install))
-    return dict(schema,version=VERSION,schema_version=3,backend_sha256=backend(files),
-                staged_archive_sha256=info['softnArchiveSha256'])
+    for name in ('pack.json','install.json',info['softnArchive']):
+        shutil.copyfile(base/code/'pack'/name,dest/name)
+    return schema
 
 
 def prepare(out, schemas):
@@ -117,30 +83,26 @@ def prepare(out, schemas):
     (out/'scripts').mkdir()
     shutil.copy2(ROOT/'scripts/test-workspace.py',out/'scripts/test-workspace.py')
     shutil.copytree(DESIGN.parent,out/'docs/connections/design')
-    tests = out/'docs/connections/schemas'
-    tests.mkdir()
-    for code,item in schemas.items():
-        (tests/(code+'.json')).write_bytes(encoded(item))
-    pins = api/'resources/suites/pack-pins.json'
-    new = json.loads(subprocess.check_output(['php',HERE.parent/'authorities/inspect.php',api,out/'catalogue',
+    shutil.copytree(SCHEMAS,out/'docs/connections/schemas')
+    pins = read(api/'resources/suites/pack-pins.json')
+    found = json.loads(subprocess.check_output(['php',HERE.parent/'authorities/inspect.php',api,out/'catalogue',
         *[item['slug'] for item in schemas.values()]],cwd=out))
-    prior = read(pins)
-    for slug,record in new.items():
-        check(record['version']==VERSION and record['schema']==3 and prior[slug]['schema']==2,slug)
-    old = sha(normal(pins))
-    pins.write_bytes(encoded({**prior, **new}))
-    change(api/'src/Services/Suites/SuitePackage.php',[(old,sha(pins.read_bytes()))])
+    check(found=={slug:pins[slug] for slug in found} and len(found)==len(schemas),'Use the pinned packages')
+    bundle(api)
+    shutil.copy2(HERE/'SuiteHandoffTest.php',api/'tests/Integration/SuiteHandoffTest.php')
+
+
+def bundle(api):
+    """Give a private host the handoff code. The ordinary checkout has none, so it can never offer these routes."""
     private = api/'src/Services/Handoffs/private'
-    private.mkdir()
-    for name in ['Guest.php','Rule.php']:
-        (private/name).write_bytes(normal(HERE/name))
-    shutil.copytree(HERE/'rules',private/'rules')
+    (private/'rules').mkdir(parents=True,exist_ok=True)
+    for path in [HERE/'Guest.php',HERE/'Rule.php',*(HERE/'rules').glob('*.php')]:
+        (private/path.relative_to(HERE)).write_bytes(normal(path))
     # Only the private build can advertise the new permissions. Never enable a legacy recipe.
     change(api/'src/Services/Suites/SuiteRoutes.php',[
         ('        $d = self::localDescriptor($id);',
          '        $candidate = \\FormLogic\\Services\\Handoffs\\SuiteHandoff::capability($id,$sourceVersion,$destinationVersion);\n'
          '        if ($candidate !== null) return $candidate;\n        $d = self::localDescriptor($id);')])
-    shutil.copy2(HERE/'SuiteHandoffTest.php',api/'tests/Integration/SuiteHandoffTest.php')
 
 
 def verify_report(proof,ledger=None):
@@ -149,7 +111,9 @@ def verify_report(proof,ledger=None):
     for key,d in DESIGNS.items():
         case = proof['cases'][key]
         for end in ('source','destination'):
-            check(case[end]==d[end] and case[end+'Version']==VERSION and re.fullmatch('[a-f0-9]{64}',case[end+'Archive']),key)
+            app = read(SCHEMAS/(d[end]+'.json'))
+            check(case[end]==d[end] and case[end+'Version']==app['version']
+                  and case[end+'Archive']==app['staged_archive_sha256'],f'{key} was tried on another release of {d[end]}')
             if ledger is not None:
                 check(ledger[key][end]==d[end],key)
         check(case['fields']==d['fields'] and case['scope']==RULES[key]
@@ -160,7 +124,7 @@ def verify_report(proof,ledger=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out',type=Path)
-    p.add_argument('--catalogue',type=Path)
+    p.add_argument('--catalogue',type=Path,default=ROOT/'catalogue/apps')
     p.add_argument('--only',action='append',choices=RULES)
     p.add_argument('--record',action='store_true')
     p.add_argument('--check',action='store_true')
@@ -169,7 +133,7 @@ def main():
         check(not args.only and not args.record,'Check all records')
         print('Verified private handoffs',*verify_report(read(REPORT)))
         return
-    check(args.out and args.catalogue and not (args.record and args.only),'Choose a new output path and catalogue')
+    check(args.out and not (args.record and args.only),'Choose a new output path')
     out=args.out.resolve()
     check((ROOT/'.git/workspace').resolve() in out.parents and not out.exists(),'Use a fresh disposable output folder')
     initial=inputs()
@@ -200,9 +164,9 @@ def main():
             cases[key]=dict(fields=d['fields'],scope=RULES[key],decisions=[o for k,o in expected if k==key])
             for end in ('source','destination'):
                 cases[key][end]=d[end]
-                cases[key][end+'Version']=VERSION
+                cases[key][end+'Version']=schemas[d[end]]['version']
                 cases[key][end+'Archive']=schemas[d[end]]['staged_archive_sha256']
-        proof=dict(scope='Local candidate pairs. Synthetic owner attestations. Review receipts and one read-only lookup.',
+        proof=dict(scope='Pinned packages on a private host. Synthetic owner attestations. Review receipts and one read-only lookup.',
                    inputs=initial,cases=cases,tests=len(expected),assertions=int(tests[2]))
         verify_report(proof)
         REPORT.write_bytes(encoded(proof))

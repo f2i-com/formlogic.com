@@ -26,7 +26,7 @@ if (isset($args['projects'])) {
     $slugs = SuitePackFixture::stage($args['test-output']);
     $catalog = new SoftnPackCatalog($args['test-output']);
     $overlays = SuitePackFixture::overlays();
-    if (count($overlays) !== 1) throw new RuntimeException('Review one fixture overlay at a time');
+    if (count($overlays) !== 1) throw new RuntimeException('Set FORMLOGIC_PICKUP_PROJECTS to the staged pickup trial');
     $target = "$api/tests/fixtures/suites/{$overlays[0]}.json";
 }
 $folders = (new FolderPackCatalog())->load();

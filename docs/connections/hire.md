@@ -26,11 +26,10 @@ The handoff grant permits only an opaque load reference scoped to the pair, stop
 
 ## Local verification
 
-Use a new private output folder and the verified standalone release archives. The runner checks the isolated database, imports real packs and uses the guest APIs for setup. The recorded candidate archive SHA-256 is `9f8f431e76cd0ff5e128de90af161e3309eadc9b709ffef6b28216ddb3a5f3d3`.
+Use the reviewed packages of the checkout. The runner checks the isolated database, imports real packs and uses the guest APIs for setup.
 
 ```powershell
-python scripts/connections/stage-hire.py --projects E:/turnkey_apps/apps --staged .git/workspace/staged --out .git/workspace/private-hire
-python scripts/test-workspace.py --projects .git/workspace/private-hire/staged tests/Integration/HireConnectionsTest.php
+python scripts/test-workspace.py --projects catalogue/apps tests/Integration/HireConnectionsTest.php
 php scripts/connections/workspace-manifests.php --check
 ```
 

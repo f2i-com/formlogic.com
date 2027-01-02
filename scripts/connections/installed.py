@@ -108,7 +108,7 @@ def record(rid, row, current, files):
                  UI+'HallSessionReview.tsx',UI+'HallSessionReview.test.tsx','docs/connections/hall-sessions.md',
                  'docs/connections/hall-sessions.json','docs/connections/guest-text.md'],
                  'HallSessionTest','Optional POST /api/sessions after acceptance and explicit local group and title approval.',
-                 'FL-188 1.1.0. Single active space, no closure or overlap. ASCII title only. No group creation, payment or key handover.',approve=True)
+                 'Single active space, no closure or overlap. ASCII title only. No group creation, payment or key handover.',approve=True)
     elif rid in ('C312','C385'):
         row['grants']=['read','propose','review','accept','reject']
         mark('review',INBOX+[PHP+'ServiceReminder.php',PHP+'RenewalReader.php',TEST+'ServiceReminderTest.php',
@@ -121,15 +121,13 @@ def record(rid, row, current, files):
                                 fault_code='optional local workspace_fault_codes.code')
             row['transforms'].update(component_ref='Receiver selection and current fitment revision',
                                      fault_code='Active configured code or explicit omission')
-            row['installed_pair']['destination']='1.0.2'
             row['grants'].append('assess')
             mark('native',REBUILD,'RebuildOperationTest',
                  'One internal component assessment on the selected removed core across handovers.',
-                 'Private FL-113 1.0.2 only. Owner chooses a removed core from the exact machine. No replacement, costing, plant release or safety closure.',approve=True)
+                 'Owner chooses a removed core from the exact machine. No replacement, costing, plant release or safety closure.',approve=True)
         else:
             row['paths']['completion_at']='workspace_rebuild_completions.recorded_at'
             row['transforms']['completion_at']='Optional recorded UTC completion on the native assessed rebuild only.'
-            row['installed_pair']['source']='1.0.2'
             mark('return',REBUILD,'RebuildOperationTest',
                  'Review recorded completion against the still-open original action and matched native assessment receipt.',
                  'Separate reverse grant. No safety closure or automatic edits to the shift. A date alone cannot supply a completion time.',approve=True)
@@ -144,7 +142,7 @@ def record(rid, row, current, files):
     elif rid in ('C161','C162'):
         mark('native',[PHP+'StockTransfer.php',TEST+'MiningWorkspaceTest.php'],
              'MiningWorkspaceTest::testReopenedPeriodAndLostReceiptsAcrossPauseAndVoid',
-             row['command'],'Exact FL-112 and FL-115 1.0.1 pairing only. '+row['limitations'],approve=True)
+             row['command'],'Exact reviewed FL-112 and FL-115 releases only. '+row['limitations'],approve=True)
     elif rid in ('C136','C137'):
         row['grants']=['read','lookup']
         mark('lookup',[PHP+'FactoryLookup.php',PHP+'FactoryReader.php',TEST+'FactoryRoutesTest.php'],

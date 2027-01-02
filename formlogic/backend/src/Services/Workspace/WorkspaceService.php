@@ -223,7 +223,7 @@ final class WorkspaceService
             $business=self::input($in,'business');
             PolicyFailure::check((bool)$this->one('SELECT id FROM workspace_businesses WHERE id=? AND owner_id=?',[$business,$actor]));
             $contract=MiningContract::recipe(self::input($in,'recipe'));
-            PolicyFailure::check($current['type']===$contract['source'] && ($id===$app ||
+            PolicyFailure::check(self::recipeFamily($in['recipe'],$current)===$contract['source'] && ($id===$app ||
                 self::matchesReceiver($in['recipe'],$contract,$instance)),'wrong_family',409);
             foreach ([$current,$instance] as $item) PolicyFailure::check(!$item['business'] || $item['business']===$business,'cross_business');
             PolicyFailure::check($current['site']===$instance['site'],'cross_site',409);
@@ -234,7 +234,7 @@ final class WorkspaceService
                 return self::page($scope,$this->adapter->matchingTargets($app,$id,$ref,self::decodeCursor($scope,$in['cursor']??''),$in['recipe']));
             }
             $after=self::decodeCursor($scope,$in['cursor'] ?? '');
-            return self::page($scope,$this->adapter->choices($id,$instance['type'],$after,$in['recipe']));
+            return self::page($scope,$this->adapter->choices($id,self::recipeFamily($in['recipe'],$instance),$after,$in['recipe']));
         }
         if ($op==='preview' || $op==='activate') {
             return $this->negotiate($app,$actor,$in,$op==='activate');
@@ -361,13 +361,31 @@ final class WorkspaceService
         return $this->negotiate($source, $actor, $in, $op === 'activate', $binding);
     }
 
+    /**
+     * Seven apps gained a wider family when their mining or kit-hire adapter was added. These recipes were
+     * written for the older name and still use it. Nothing is matched by version here: describe() has already
+     * refused an app whose version, schema or PHP source is not the reviewed one.
+     */
+    private static function recipeFamily(string $recipe,array $instance): string
+    {
+        return match ([$recipe,$instance['type']]) {
+            ['C002','kitHire'],['C003','kitHire'],['C248','kitHire'],['C303','kitHire'],['C304','kitHire']=>'hire',
+            ['C370','shift']=>'FL-111',
+            ['C163','weighbridge']=>'FL-112',
+            ['C164','rebuild']=>'FL-113',
+            ['C166','stockpile']=>'FL-115',
+            ['C167','road'],['C373','road']=>'FL-116',
+            ['C167','standby']=>'FL-117',
+            default=>$instance['type'],
+        };
+    }
+
     private static function matchesReceiver(string $recipe, array $contract, array $receiver): bool
     {
         // The private hire release extends the same assets table. The inverse
         // is deliberately false: an older depot cannot accept kit reservations.
-        return $receiver['type']===$contract['destination']
-            || ($recipe==='C001' && $contract['destination']==='hire'
-                && $receiver['type']==='kitHire' && $receiver['version']==='1.1.1');
+        return self::recipeFamily($recipe,$receiver)===$contract['destination']
+            || ($recipe==='C001' && $contract['destination']==='hire' && $receiver['type']==='kitHire');
     }
 
     private function negotiate(string $source,string $actor,array $in,bool $activate, ?array $suite=null): array
@@ -380,7 +398,7 @@ final class WorkspaceService
         PolicyFailure::check((bool)$this->one('SELECT id FROM workspace_businesses WHERE id=? AND owner_id=? FOR UPDATE',[$business,$actor]));
         $left=$this->instance($source,$actor);
         $right=$this->instance($destination,$actor);
-        PolicyFailure::check($left['type']===$contract['source'] && self::matchesReceiver($recipe,$contract,$right),'wrong_family',409);
+        PolicyFailure::check(self::recipeFamily($recipe,$left)===$contract['source'] && self::matchesReceiver($recipe,$contract,$right),'wrong_family',409);
         foreach ([$left,$right] as $item) PolicyFailure::check(!$item['business'] || $item['business']===$business,'cross_business');
         PolicyFailure::check($left['site']===$right['site'],'cross_site',409);
         if ($contract['confirmSite']??false) {

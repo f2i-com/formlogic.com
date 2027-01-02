@@ -29,7 +29,7 @@ final class RebuildOperationTest extends TestCase
         $root=getenv('WORKSPACE_TEST_ROOT');
         if (!$root) self::markTestSkipped('Use scripts/test-workspace.py with local mining projects.');
         $meta=getenv('WORKSPACE_TEST_PACKS').'/FL-113/pack/pack.json';
-        if (!is_file($meta) || json_decode(file_get_contents($meta),true)['version']!=='1.0.2') self::markTestSkipped('Use stage-rebuild.py first.');
+        if (!is_file($meta)) self::markTestSkipped('Use the reviewed catalogue.');
         $this->tmp=$root.'/'.bin2hex(random_bytes(6));
         mkdir($this->tmp,0700,true);
         $database=getenv('DB_DATABASE');

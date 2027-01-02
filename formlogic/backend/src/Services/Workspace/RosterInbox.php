@@ -23,17 +23,17 @@ final class RosterInbox extends ReviewedReader
     ];
 
     private const PACKS=[
-        'FL-012'=>['fl-012-lawn-mowing','settings','business_name','da5b2dfc6c839130c4ee77e93a25222c9cd4a0bf2425a21857b26c9143c1124e'],
-        'FL-153'=>['fl-153-mobile-wedding-beauty','app_settings','organisation_name','cb1bae2188cc2ac9106f4faa5ed52d5775d71b2a058fb667cbbb240448bd3ccf'],
-        'FL-166'=>['fl-166-exam-invigilation-seating','settings','institution_name','3ea6668d8cd280fa04c86d3e0b1ad2168a583b0376dd6d20c8fdb823bf4bc1f2'],
-        'FL-194'=>['fl-194-stage-crew-cues','settings','company_name','cee332e4c8fdea87f13a4093e21db9d0b4a2c0587f6d1b4b572a89a2d2b4682f'],
-        'FL-196'=>['fl-196-party-entertainment','app_settings','agency_name','077c4ae98a18cfbe2895de78af2a2241b1a2bf1f110ff1d32fbe932de02b9a57'],
-        'FL-200'=>['fl-200-escape-room-sessions','settings','venue_name','8da8fab71c7a6f3e76c16fc7fc2b0bffb265f6b5b3eeed06339234e533d1054f'],
-        'FL-230'=>['fl-230-induction-mentoring-programmes','settings','programme_name','cc3a59cd3fdd7ba83f119943cdde8ebaf95b3f7ca6ea07b86dad08b232319ef5'],
-        'FL-231'=>['fl-231-staff-rostering-swaps','settings','org_name','602f0069b5a127a31c684b79e4d5d54dc6220c6d2cf9416892b8fa67a4bbf80b'],
-        'FL-232'=>['fl-232-casual-labour-placements','settings','agency_name','95b6849a87fb1aa4d9b9b11bfca03eb3d97117db23fc7db203a422ccf20ab88a'],
-        'FL-234'=>['fl-234-timesheet-project-allocation','settings','organisation_name','efefd01e883522f4b36964de87356aace7947ffd93fba8731cfe6620dbcb92f0'],
-        'FL-240'=>['fl-240-employee-leave-planning','settings','organisation_name','8918e4558ef364a9cb2e9d8cadad2adc2e49c0c1e17838a224e568473792e50c'],
+        'FL-012'=>['fl-012-lawn-mowing','settings','business_name',ReviewedApps::HASH['FL-012']],
+        'FL-153'=>['fl-153-mobile-wedding-beauty','app_settings','organisation_name',ReviewedApps::HASH['FL-153']],
+        'FL-166'=>['fl-166-exam-invigilation-seating','settings','institution_name',ReviewedApps::HASH['FL-166']],
+        'FL-194'=>['fl-194-stage-crew-cues','settings','company_name',ReviewedApps::HASH['FL-194']],
+        'FL-196'=>['fl-196-party-entertainment','app_settings','agency_name',ReviewedApps::HASH['FL-196']],
+        'FL-200'=>['fl-200-escape-room-sessions','settings','venue_name',ReviewedApps::HASH['FL-200']],
+        'FL-230'=>['fl-230-induction-mentoring-programmes','settings','programme_name',ReviewedApps::HASH['FL-230']],
+        'FL-231'=>['fl-231-staff-rostering-swaps','settings','org_name',ReviewedApps::HASH['FL-231']],
+        'FL-232'=>['fl-232-casual-labour-placements','settings','agency_name',ReviewedApps::HASH['FL-232']],
+        'FL-234'=>['fl-234-timesheet-project-allocation','settings','organisation_name',ReviewedApps::HASH['FL-234']],
+        'FL-240'=>['fl-240-employee-leave-planning','settings','organisation_name',ReviewedApps::HASH['FL-240']],
     ];
 
     public static function supports(string $id): bool
@@ -46,7 +46,7 @@ final class RosterInbox extends ReviewedReader
         $out=[];
         foreach (self::PACKS as $family=>[$slug,$settings,$site,$hash]) {
             $out[$family]=compact('family','slug','settings','site','hash')
-                +['manifest'=>$family==='FL-231'?null:$slug,'version'=>'1.0.0','schema'=>2];
+                +['manifest'=>$family==='FL-231'?null:$slug,'version'=>ReviewedApps::VERSION[$family],'schema'=>ReviewedApps::SCHEMA[$family]];
         }
         return $out+RosterShift::packs();
     }

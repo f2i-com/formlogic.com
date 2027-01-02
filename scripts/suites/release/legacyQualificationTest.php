@@ -23,7 +23,6 @@ final class legacyQualificationTest extends TestCase
     {
         $before=$_ENV;
         try {
-            self::assertSame('1',getenv('FORMLOGIC_SUITE_COMBINED'));
             self::assertMatchesRegularExpression('/^fl_test_[a-f0-9]{16}$/D',(string)getenv('DB_DATABASE'));
             foreach (['SUITES_DELIVERY','SUITES_REVIEW_INBOX','SUITES_EXTRA_LOOKUPS','SUITES_PRIVATE_LOOKUPS',
                 'SUITES_FINANCE_REVIEW','SUITES_ASSET_REVIEW','SUITES_RELEASE_REVIEW',
@@ -34,6 +33,11 @@ final class legacyQualificationTest extends TestCase
             $pins=SuitePackage::pins();
             $a=$pins[$apps[$route['source']]['slug']]['version'];
             $b=$pins[$apps[$route['destination']]['slug']]['version'];
+            // The packages that the workflows beside this test install must be the pinned ones.
+            $packs=getenv('WORKSPACE_TEST_PACKS');
+            $tested=array_map(static fn(string $code)=>json_decode((string)file_get_contents("$packs/$code/pack/pack.json"),true)['version']??null,
+                [$route['source'],$route['destination']]);
+            self::assertSame([$a,$b],$tested,$id.' runs on other packages than the pinned ones');
             $candidate=SuiteRoutes::capability($id,$a,$b);
             self::assertTrue($candidate['ready'],$id.' '.json_encode($candidate));
             self::assertFalse($candidate['enabled']);

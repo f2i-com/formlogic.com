@@ -124,7 +124,7 @@ module.exports = async function checkHomes({ page, origin, backend, errors, scre
       for (const width of proof.widths) {
         await page.setViewportSize({ width, height: 910 });
         await page.reload();
-        await expect(page.locator('.su-title h1')).toHaveText(suite.name);
+        await expect(page.locator('.su-title h2')).toHaveText(suite.name);
         await expect(page.locator('.su-shortcuts [data-suite-app]')).toHaveCount(home.apps.length);
         await expect(page.locator('.su-tiles h2')).toHaveText(home.tiles.map(t => String(t.value ?? 'Unavailable')));
         await fits();

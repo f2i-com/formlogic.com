@@ -5,7 +5,7 @@ declare(strict_types=1);
  * Generate a non-authoritative UI visibility hint from the host's reviewed identities.
  * No enabled flags, customer data, private backend files or runtime registration.
  */
-use FormLogic\Services\Workspace\{CalendarLookup,FactoryLookup,HireHost,MiningContract,PickupReview,ShiftAssessment};
+use FormLogic\Services\Workspace\{FactoryLookup,HireHost,MiningContract,PickupReview,ShiftAssessment,WorkspaceService};
 
 $root=dirname(__DIR__,2);
 require $root.'/formlogic/backend/vendor/autoload.php';
@@ -41,13 +41,28 @@ foreach ($inventory['apps'] as $app) {
     if ($app['status']==='verified') $check($app['slug'],$app['version'],$app['schema_version']);
 }
 $mining=MiningContract::manifest();
-foreach ($mining['apps'] as $slug) $check($slug,$mining['appVersion'],$mining['schemaVersion'],true);
+$apps=array_column($inventory['apps'],null,'slug');
+foreach ($mining['apps'] as $slug) $check($slug,$apps[$slug]['version'],$apps[$slug]['schema_version'],true);
 $assessment=ShiftAssessment::candidate();
 $check($assessment['slug'],$assessment['version'],$assessment['schema']);
 foreach (HireHost::PACKS as [$slug,$version,$schema]) $check($slug,$version,$schema);
 foreach (array_merge(PickupReview::PACKS,FactoryLookup::PACKS) as $pack) $check($pack['slug'],$pack['version'],$pack['schema']);
-[$conference,,$schema]=CalendarLookup::PACKS['conference'];
-$check($conference,'1.0.1',$schema);
+// The suite release build opens private routes that this checkout keeps closed. It has the same UI, so their apps are listed as well.
+$suites=json_decode(file_get_contents($root.'/formlogic/backend/resources/suites/catalogue.v1.json'),true,64,JSON_THROW_ON_ERROR);
+$linked=array_flip(array_merge(array_column($suites['routes'],'source'),array_column($suites['routes'],'destination')));
+foreach ($inventory['apps'] as $code=>$app) {
+    if ($app['status']==='verified' && isset($linked[$code])) {
+        $rows["{$app['slug']}/{$app['version']}/{$app['schema_version']}"]??=[$app['slug'],$app['version'],$app['schema_version'],'id',false];
+    }
+}
+// Some recipes still name the older family of an app. The host knows which of them its one reviewed release answers.
+$answers=new ReflectionMethod(WorkspaceService::class,'recipeFamily');
+$known=array_keys(array_filter($families));
+foreach (MiningContract::recipes() as $id=>$recipe) foreach (['source','destination'] as $side) {
+    foreach ($families[$recipe[$side]]?[]:$known as $type) {
+        if ($answers->invoke(null,$id,['type'=>$type])===$recipe[$side]) $families[$recipe[$side]]=true;
+    }
+}
 $missing=array_keys(array_filter($families,static fn(bool $v)=>!$v));
 if ($missing) throw new RuntimeException('Missing approved package identity for '.implode(', ',$missing));
 ksort($rows);

@@ -1,6 +1,7 @@
 """Join guarded API workload receipts without counting a repeated fixture as another app."""
 import argparse
 from collections import Counter
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -42,39 +43,33 @@ def verify(report, release):
     require(report['counts']==totals(report['runs'],release['models']), 'Workload counts drifted')
 
 
-def collect(inputs, apps):
+def collect(inputs, apps, host):
     stamps, groups, batches = {}, {}, []
     driver = HERE/'guest-api.mjs'
     current = digest(driver)
-    # The earlier driver cannot instrument a local assertion or omit the FL-151 import.
-    # Keep its identity and accept it only for source files unaffected by either fix.
-    prior = '091f6b589fd0e8c5e38f6325e797ec11a4d22a594bb6f67b5c77b87e87ee6225'
     for f in inputs:
         require(WORK in f.resolve().parents,'Expected scratch proof')
         data = read(f)
         start = data['inputs']
         used = start['api']['guest-api.mjs']
-        require(used==current or (used==prior and current==
-                'b068b98b2da73efc5eff9326acef9dc97a4df2026586dfa7b604e11647871f21'), 'Unknown harness')
+        require(used==current, 'Unknown harness')
         require(data['runs'] and set(data['runs']).isdisjoint(data['failed']), 'Invalid batch')
         for key,rows in data['runs'].items():
             require(key not in groups,'Duplicate workload '+key)
             for row in rows:
                 script = apps/row['id']/'tests/container-suite.mjs'
                 require(digest(script)==row['fingerprint'], 'Source fixture drift '+key)
-                if used!=current:
-                    require('FL-151'!=row['id'] and "import { readFileSync } from 'node:fs';" not in script.read_text('utf8'),
-                            'Rerun the fixture with the archive import')
-                    require('function assert(cond, msg) {' not in script.read_text('utf8'),
-                            'Rerun with the metered local assertion')
             groups[key]=rows
         batches.append(dict(driver=used, cases=sorted(data['runs']), retryRequired=data['failed'], evidence=digest(f)))
-        start['api']['guest-api.mjs']=current
         if not stamps:
             stamps=start
         require(start==stamps,'Incompatible releases or tests')
     require(all(k in groups for b in batches for k in b['retryRequired']), 'Unresolved failures')
-    release = read(DOC/'operational-matrix.json')['release']
+    # The matrix is compiled from this receipt, so read the packages and the engine from the host itself.
+    from matrix import inspect_apps
+    native = host/'formlogic/backend/resources/softn-native/wasm/container'
+    release = dict(models=inspect_apps(host),phpEngine={name:sha256((native/name).read_bytes()).hexdigest()
+                                                       for name in ('zipp-php.wasm','zipp-php.glue.js')})
     result = dict(scope='Installed API sections only. No DOM, cold reload, migration or permission claims.',
                   inputs=stamps,batches=batches,counts=totals(groups,release['models']), runs=dict(sorted(groups.items())))
     verify(result,release)
@@ -84,8 +79,9 @@ def collect(inputs, apps):
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--apps', type=Path, required=True)
+    cli.add_argument('--host', type=Path, required=True)
     cli.add_argument('results', nargs='+', type=Path)
     a=cli.parse_args()
-    report=collect(a.results, a.apps)
+    report=collect(a.results, a.apps, a.host.resolve(strict=True))
     OUT.write_bytes((json.dumps(report,indent=2)+'\n').encode())
     print(report['counts'])

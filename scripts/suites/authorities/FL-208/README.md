@@ -51,7 +51,7 @@ Only scoped references for `book_ref`, `edition_ref` and `proof_ref`, plus `quan
 Run from the repository root with a staged public catalogue and a fresh disposable output path.
 
 ```sh
-python -B scripts/suites/authorities/stage.py --catalogue .git/workspace/live7/catalogue --out .git/workspace/staged208-example --guest-only --only 208
+python -B scripts/suites/authorities/stage.py --out .git/workspace/staged208-example --guest-only --only 208
 ```
 
 The standard PHP test migrates a v2 in-memory database, verifies preservation, and exercises the normal book, chapter, delivery, pass and final-delivery handlers. It checks two chapters, rejection of metadata-only checksums, malformed or absent inputs, account and installation isolation, stale versions, current references, audit, retries and revocation. Rollback-only probes verify that changes to the manifest, file, proofread approval or setup close the view. It checks operational tables before and after authority decisions.

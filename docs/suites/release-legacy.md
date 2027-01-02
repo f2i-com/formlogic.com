@@ -10,10 +10,10 @@ The combined package inventory had SHA-256 `36206798c08a661f4bc64b52864570b67ea5
 
 ## Reproduce
 
-From the repository root, using the disposable MySQL and PHP tooling used by `scripts/test-workspace.py`, run the following. The paths are examples of local, reviewed catalogues. Supply the actual source paths and choose new scratch directories.
+From the repository root, using the disposable MySQL and PHP tooling used by `scripts/test-workspace.py`, run the following. Choose new scratch directories.
 
 ```powershell
-python -B scripts/suites/release/build.py --catalogue .git/workspace/live7/catalogue --legacy .git/workspace/suite-combined-local/catalogue --out .git/workspace/local-legacy
+python -B scripts/suites/release/build.py --out .git/workspace/local-legacy
 python -B scripts/suites/release/legacy.py --host .git/workspace/local-legacy --out .git/workspace/local-legacy-report
 ```
 

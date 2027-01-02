@@ -49,9 +49,9 @@ From the repository root with the local application sources and the [isolated pa
 
 ```powershell
 python -B scripts/connections/ledger.py --check --resume
-python -B scripts/suites/extensions.py --projects E:/turnkey_apps/apps --check
+python -B scripts/suites/extensions.py --projects catalogue/apps --check
 php scripts/suites/adapters.php --check
-python -B scripts/suites/verify-pickup.py --projects E:/turnkey_apps/apps
+python -B scripts/suites/verify-pickup.py --projects catalogue/apps
 Push-Location formlogic/backend
 php vendor/bin/phpunit --no-progress tests/Unit/SuiteAdapterTest.php tests/Unit/SuiteExtensionTest.php tests/Unit/ReviewJournalTest.php tests/Unit/RouteInventoryTest.php tests/Unit/SuiteCatalogueTest.php
 Pop-Location
@@ -64,14 +64,11 @@ The unit and catalogue checks passed 1,386 tests with 69,494 assertions. Each of
 Use a fresh shell. The runner creates its own disposable MySQL host and each application has a separate SQLite primary. The tests initialise and restore their own feature flags. No customer database is used.
 
 ```powershell
-python -B scripts/suites/stage-pickup.py --projects E:/turnkey_apps/apps --out .git/workspace/suite-pickup
+python -B scripts/suites/stage-pickup.py --projects catalogue/apps --out .git/workspace/suite-pickup
 $env:FORMLOGIC_SPECIALIST_PROJECTS = '1'
 $env:FORMLOGIC_PICKUP_PROJECTS = (Resolve-Path .git/workspace/suite-pickup/staged).Path
-$env:FORMLOGIC_SUITE_PILOT = (Resolve-Path .git/workspace/mining3/staged).Path
-$env:FORMLOGIC_SUITE_REBUILD = (Resolve-Path .git/workspace/rebuild5/staged).Path
-$env:FORMLOGIC_SUITE_HIRE = (Resolve-Path .git/workspace/hire-candidate-2/staged).Path
-python -B scripts/test-workspace.py --projects .git/workspace/live7/catalogue tests/Integration/SuiteRoutesTest.php tests/Integration/SuitePickupReviewTest.php -- --filter="testOwnerReviewCurrentMappingsAndRecovery|testReadyQueueIsOptInAndReviewOnly" --fail-on-skipped
-python -B scripts/test-workspace.py --projects .git/workspace/live7/catalogue tests/Integration/SuiteQuarryTest.php -- --fail-on-skipped
+python -B scripts/test-workspace.py --projects catalogue/apps tests/Integration/SuiteRoutesTest.php tests/Integration/SuitePickupReviewTest.php -- --filter="testOwnerReviewCurrentMappingsAndRecovery|testReadyQueueIsOptInAndReviewOnly" --fail-on-skipped
+python -B scripts/test-workspace.py --projects catalogue/apps tests/Integration/SuiteQuarryTest.php -- --fail-on-skipped
 ```
 
 The mining and private pickup scenarios passed together with 169 assertions. A suspended release rejected both reads and new decisions. The separate S12-M01 installation passed 36 assertions. It required explicit paired consent, posted a ten-tonne movement and kept it in place until the compensating movement was separately reviewed. Replays returned the original receipts and the final balance matched the initial quantity.
@@ -82,7 +79,7 @@ Use a clean shell and the reviewed release catalogue without any candidate overl
 
 ```powershell
 $env:FORMLOGIC_SPECIALIST_PROJECTS = '1'
-python -B scripts/test-workspace.py --projects .git/workspace/live7/catalogue tests/Integration/SuiteFactoryTest.php -- --fail-on-skipped
+python -B scripts/test-workspace.py --projects catalogue/apps tests/Integration/SuiteFactoryTest.php -- --fail-on-skipped
 ```
 
 The S10 test passed 64 assertions. It installed eight apps, denied preview on six unqualified routes and kept command and event delivery off. Guest APIs created a supplier, specification, sample, finding and local component. Before approval the source picker was empty. After approval C137 exposed the current specification reference, revision reference and approval time. The receiving component stayed unchanged. Creating revision B left it unreviewed and blocked access to the stale revision. This checks one lookup. Production release against a bill of materials, gauge clearance, label approval and traceable batch posting still need qualified actions.
@@ -92,7 +89,7 @@ The S10 test passed 64 assertions. It installed eight apps, denied preview on si
 Run in a fresh shell against the reviewed archives in [the numbered connection instructions](../connections/README.md). The five independent hosts cover reference projects, mining, road, rebuild and hire. The pilot excludes its separate browser data seed. Every selected test runs with skipped tests treated as failures.
 
 ```powershell
-python -B scripts/connections/recheck.py --all --run --projects .git/workspace/staged --pilot .git/workspace/mining3/staged --rebuild .git/workspace/rebuild5/staged --hire .git/workspace/hire-candidate-2/staged
+python -B scripts/connections/recheck.py --all --run
 python -B scripts/connections/ledger.test.py
 python -B scripts/connections/probe-schemas.test.py
 ```
@@ -101,7 +98,7 @@ The initial 472 selected installed tests passed with 17,449 assertions. The five
 
 ```powershell
 $env:FORMLOGIC_SPECIALIST_PROJECTS = '1'
-python -B scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/TicketDeliveryTest.php tests/Integration/ServiceReminderTest.php tests/Integration/GateArrivalTest.php -- --fail-on-skipped
+python -B scripts/test-workspace.py --projects catalogue/apps tests/Integration/TicketDeliveryTest.php tests/Integration/ServiceReminderTest.php tests/Integration/GateArrivalTest.php -- --fail-on-skipped
 ```
 
 If a file hash or version changes, inspect its source and re-run the affected tests before updating the corresponding evidence. Rebuild the adapter descriptors only after verifying that the permission and field changes are intentional. Never generate an approval from a passing test.

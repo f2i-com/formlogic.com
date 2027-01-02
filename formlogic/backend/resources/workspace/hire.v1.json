@@ -2,21 +2,21 @@
   "apps": {
     "FL-001": {
       "slug": "fl-001-equipment-hire",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "schema_version": 3,
-      "backend_sha256": "149fea0e995b45edbe4465170acf0608767f7f82b0d374d88aa97a47bd2e2924"
+      "backend_sha256": "6226dd1fc678c03d595d51a7fd6ded5ba532f16deaba5390f1237ee4c0d0ca95"
     },
     "FL-002": {
       "slug": "fl-002-party-hire-packages",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "schema_version": 2,
-      "backend_sha256": "186cb9169585480ae1f7d9c7ec5f21bb9d216d05ccd8928e6f7ccb3f08242f82"
+      "backend_sha256": "3380f39f7ded1d897cb413c52c81a0337313f339e777ece77809b756354286f7"
     },
     "FL-033": {
       "slug": "fl-033-courier-dispatch-pod",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "schema_version": 2,
-      "backend_sha256": "6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a"
+      "backend_sha256": "3718a1d8796c77ef183ee87244869ea7b4bf6964b2214534c26a6a11abfcf7c9"
     }
   }
 }

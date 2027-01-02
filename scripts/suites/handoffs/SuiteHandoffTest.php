@@ -8,7 +8,7 @@ use FormLogic\Services\Handoffs\SuiteHandoff;
 use FormLogic\Controllers\SuiteHandoffController;
 use Slim\Psr7\Factory\ServerRequestFactory;
 use Slim\Psr7\Response;
-use FormLogic\Services\Suites\{SuiteCatalogue,SuiteImporter,SuiteJobs,SuitePlanner,SuiteRoutes,SuiteStore,SuiteWorker};
+use FormLogic\Services\Suites\{SuiteCatalogue,SuiteImporter,SuiteJobs,SuitePackage,SuitePlanner,SuiteRoutes,SuiteStore,SuiteWorker};
 use FormLogic\Services\Workspace\{WorkspaceService,PolicyFailure};
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -37,8 +37,11 @@ final class SuiteHandoffTest extends TestCase
         return $this->native->withDatabase($a,fn(PDO $left)=>$this->native->withDatabase($b,
             function(PDO $right) use ($left,$id) {
                 $fixture=Rows::seed($id,$left,$right);
-                foreach ([$left,$right] as $db) {
-                    self::assertSame(3,(int)$db->query('PRAGMA user_version')->fetchColumn());
+                $release=SuiteCatalogue::release();
+                foreach (['source'=>$left,'destination'=>$right] as $side=>$db) {
+                    $schema=SuitePackage::pins()[$release['apps'][SuiteCatalogue::route($id)[$side]]['slug']]['schema'];
+                    self::assertGreaterThanOrEqual(3,$schema);
+                    self::assertSame($schema,(int)$db->query('PRAGMA user_version')->fetchColumn());
                     $table=$db->query("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('settings','app_settings')")->fetchColumn();
                     if (!$db->query("SELECT COUNT(*) FROM $table")->fetchColumn()) Rows::fill($db,[$table=>[]]);
                     $db->exec("UPDATE $table SET setup_completed=1");

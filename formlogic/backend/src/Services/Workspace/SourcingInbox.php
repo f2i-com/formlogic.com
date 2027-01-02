@@ -19,12 +19,12 @@ final class SourcingInbox extends ReviewedReader
         'C443'=>['FL-233','FL-249','Uniform variant shortage'],
     ];
     private const PACKS=[
-        'FL-008'=>['fl-008-community-toy-library','settings','library_name','708095915b2cbce24386d6c088e044f4e4d64d80a19320ef257a2547ff6bab7e'],
-        'FL-170'=>['fl-170-school-resource-kits','settings','school_name','83fdbf3107398850049a8ee8017a86cb3bd017f175bdef75a6729eaaaab8d2de'],
-        'FL-175'=>['fl-175-martial-arts-grading','app_settings','dojo_name','f0fb9cbc71b8cca1373e23faee584cf6fd21f07e8add83d96b3ba14399df5732'],
-        'FL-147'=>['fl-147-optical-frame-orders','settings','practice_name','06db64a0b099fa6eef19190031de13629d20a400e1659ab3e4cc946e7de5d88a'],
-        'FL-168'=>['fl-168-school-uniform-orders','app_settings','school_name','4cca257c3d92baea951e4f7f382cfb942f37a1b5204b3995cb89f67f2590e6b4'],
-        'FL-233'=>['fl-233-employee-uniform-entitlements','settings','organisation_name','0fb74ab3440e2b1042fd979b04b2fb3ad7fcc6883c5cd461de1339b71626b06f'],
+        'FL-008'=>['fl-008-community-toy-library','settings','library_name',ReviewedApps::HASH['FL-008']],
+        'FL-170'=>['fl-170-school-resource-kits','settings','school_name',ReviewedApps::HASH['FL-170']],
+        'FL-175'=>['fl-175-martial-arts-grading','app_settings','dojo_name',ReviewedApps::HASH['FL-175']],
+        'FL-147'=>['fl-147-optical-frame-orders','settings','practice_name',ReviewedApps::HASH['FL-147']],
+        'FL-168'=>['fl-168-school-uniform-orders','app_settings','school_name',ReviewedApps::HASH['FL-168']],
+        'FL-233'=>['fl-233-employee-uniform-entitlements','settings','organisation_name',ReviewedApps::HASH['FL-233']],
     ];
 
     public static function supports(string $id): bool
@@ -50,7 +50,7 @@ final class SourcingInbox extends ReviewedReader
     {
         $out=[];
         foreach (self::PACKS as $family=>[$slug,$settings,$site,$hash]) {
-            $out[$family]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'version'=>'1.0.0','schema'=>2];
+            $out[$family]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'version'=>ReviewedApps::VERSION[$family],'schema'=>ReviewedApps::SCHEMA[$family]];
         }
         return $out;
     }

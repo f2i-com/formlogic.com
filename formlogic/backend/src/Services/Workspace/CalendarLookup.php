@@ -12,16 +12,16 @@ use PDO;
 final class CalendarLookup
 {
     public const PACKS = [
-        'workshop'=>['fl-046-caravan-service-accessories','1.0.0',2,'d07c5307e4e6ba1923dbbe0efd5aaec1c9c7394638aaceacf4b2b4ed21607f73','business_name'],
-        'returns'=>['fl-247-customer-warranty-returns','1.0.0',2,'de4ca616f27f7d326b487f35828578cf5944c7ef0b0cac9b5a11039f4b0e4d1c','business_name'],
-        'tour'=>['fl-063-guided-tour-departures','1.0.0',2,'fafa420e5e023dbb2d25417ead61f6ae948880121804d2264c2925b007def3fc','business_name'],
-        'sailings'=>['fl-066-charter-boat-seat-sales','1.0.0',2,'fbcd497e355c13e3caf08f250f51b467cb669d84ce0c127b9f2109533e490bcb','operator_name'],
-        'pest'=>['fl-014-pest-control-visits','1.0.0',2,'991e3ec568e448da7f907627b7e172132d04dcc9d303e1a0fb4295ae4482e675','business_name'],
-        'renewals'=>['fl-246-service-contract-renewals','1.0.0',2,'8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55','organisation_name'],
-        'barber'=>['fl-151-barber-walk-in-queue','1.1.1',3,'8f312bc56864d0e088763c0b03f7764822dfd8b262ecf8a4b7e0e0fcb036748f','shop_name'],
-        'beauty'=>['fl-158-beauty-chair-rentals','1.0.0',2,'93bb7b13275af6075b53e2d5282b1b2c694915cba287bb6abe1b96299f19aec0','studio_name'],
-        'hall'=>['fl-188-community-hall-bookings','1.1.0',3,'0c32be84c512d7d6e354b44bd438ed6cb22ebe46b0e844b5628816627d794c8c','hall_name'],
-        'conference'=>['fl-195-conference-programme','1.0.0',2,'f622380b8327d4325c38f76a0d6f1731df60d15edc057b9c94c3e045de4ca2e8','venue_name'],
+        'workshop'=>['fl-046-caravan-service-accessories',ReviewedApps::VERSION['FL-046'],ReviewedApps::SCHEMA['FL-046'],ReviewedApps::HASH['FL-046'],'business_name'],
+        'returns'=>['fl-247-customer-warranty-returns',ReviewedApps::VERSION['FL-247'],ReviewedApps::SCHEMA['FL-247'],ReviewedApps::HASH['FL-247'],'business_name'],
+        'tour'=>['fl-063-guided-tour-departures',ReviewedApps::VERSION['FL-063'],ReviewedApps::SCHEMA['FL-063'],ReviewedApps::HASH['FL-063'],'business_name'],
+        'sailings'=>['fl-066-charter-boat-seat-sales',ReviewedApps::VERSION['FL-066'],ReviewedApps::SCHEMA['FL-066'],ReviewedApps::HASH['FL-066'],'operator_name'],
+        'pest'=>['fl-014-pest-control-visits',ReviewedApps::VERSION['FL-014'],ReviewedApps::SCHEMA['FL-014'],ReviewedApps::HASH['FL-014'],'business_name'],
+        'renewals'=>['fl-246-service-contract-renewals',ReviewedApps::VERSION['FL-246'],ReviewedApps::SCHEMA['FL-246'],ReviewedApps::HASH['FL-246'],'organisation_name'],
+        'barber'=>['fl-151-barber-walk-in-queue',ReviewedApps::VERSION['FL-151'],ReviewedApps::SCHEMA['FL-151'],ReviewedApps::HASH['FL-151'],'shop_name'],
+        'beauty'=>['fl-158-beauty-chair-rentals',ReviewedApps::VERSION['FL-158'],ReviewedApps::SCHEMA['FL-158'],ReviewedApps::HASH['FL-158'],'studio_name'],
+        'hall'=>['fl-188-community-hall-bookings',ReviewedApps::VERSION['FL-188'],ReviewedApps::SCHEMA['FL-188'],ReviewedApps::HASH['FL-188'],'hall_name'],
+        'conference'=>['fl-195-conference-programme',ReviewedApps::VERSION['FL-195'],ReviewedApps::SCHEMA['FL-195'],ReviewedApps::HASH['FL-195'],'venue_name'],
     ];
 
     private const LINKS = [

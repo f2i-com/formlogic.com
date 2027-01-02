@@ -63,7 +63,7 @@ Use a disposable database and the reviewed local catalogue. From the repository 
 
 ```powershell
 $env:FORMLOGIC_SPECIALIST_PROJECTS='1'
-python -B scripts/test-workspace.py --projects .git/workspace/live7/catalogue tests/Integration/SuiteAssetReviewTest.php tests/Integration/SuiteServiceReviewTest.php tests/Integration/SuiteTransportReviewTest.php tests/Integration/SuiteScheduleReviewTest.php -- --fail-on-skipped --fail-on-warning
+python -B scripts/test-workspace.py --projects catalogue/apps tests/Integration/SuiteAssetReviewTest.php tests/Integration/SuiteServiceReviewTest.php tests/Integration/SuiteTransportReviewTest.php tests/Integration/SuiteScheduleReviewTest.php -- --fail-on-skipped --fail-on-warning
 ```
 
 The integration tests install the selected apps through the suite planner, job and worker. They seed synthetic records in the installed guest schemas, run the host review and delivery operations, exercise negative decisions and compare all guest table contents before and after. The generated [inbox evidence](inbox.json) tracks recorded proof separately. Synthetic fixture coverage does not establish external authority, real-world availability, operational completion or production approval.

@@ -10,8 +10,8 @@ use PDO;
 final class TicketRequest
 {
     public const PACKS=[
-        'agency'=>['fl-218-agency-maintenance-portal','1.0.0',2,'2a1b18eb276e0f5be4dd29e4e482d838d93b7c14d1a0883980ca530ea297dfd9'],
-        'branchOps'=>['fl-248-branch-opening-checklists','1.0.0',2,'149cc8b07e0de9beec9cee6108f20d368fdf0c2d32c5445e9ae3c0d29d502774'],
+        'agency'=>['fl-218-agency-maintenance-portal',ReviewedApps::VERSION['FL-218'],ReviewedApps::SCHEMA['FL-218'],ReviewedApps::HASH['FL-218']],
+        'branchOps'=>['fl-248-branch-opening-checklists',ReviewedApps::VERSION['FL-248'],ReviewedApps::SCHEMA['FL-248'],ReviewedApps::HASH['FL-248']],
     ];
     private const ROUTES=[
         'C270'=>['agency','FL-218','requests','Submitted maintenance request and site',['request_ref','site_ref','priority_code']],

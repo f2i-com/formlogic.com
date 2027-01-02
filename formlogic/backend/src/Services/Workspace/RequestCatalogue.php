@@ -92,9 +92,7 @@ final class RequestCatalogue
             $matches=$pack['manifest']!==null ? $declared===$pack['manifest']
                 : ($manifest['slug']??null)===$pack['slug'] && ($app===null
                     ? !array_key_exists('id',$manifest) : $app!=='' && $declared==='formlogic.app.'.$app);
-            // The lot-directory UI update kept the existing v2 schema and reviewed backend.
-            $version = $code==='FL-052' && ($manifest['version']??null)==='1.0.1' ? '1.0.1' : $pack['version'];
-            if ($matches && ($manifest['version']??null)===$version
+            if ($matches && ($manifest['version']??null)===$pack['version']
                 && ($manifest['databases'][0]['schemaVersion']??null)===$pack['schema']) return $code;
         }
         return null;

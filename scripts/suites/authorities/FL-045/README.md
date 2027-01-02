@@ -50,7 +50,7 @@ A receiving adapter must bind `app_id` and `actor_id` to the authorized source i
 From the FormLogic checkout, choose a fresh directory beneath `.git/workspace`.
 
 ```powershell
-python -B scripts/suites/authorities/stage.py --catalogue .git/workspace/live7/catalogue --out .git/workspace/staged045-01 --only 045 --guest-only
+python -B scripts/suites/authorities/stage.py --out .git/workspace/staged045-01 --only 045 --guest-only
 ```
 
 The staged SoftN guest passed 142 local PHP checks against in-memory SQLite, including fresh and v2 upgrade paths, real API reservation, access denials, stale decisions, exact replay, assignment, withdrawal, reassignment, stock preservation and invalidation after a native pick. These checks cover the source guest. Installed cross-app approval is a separate host test.

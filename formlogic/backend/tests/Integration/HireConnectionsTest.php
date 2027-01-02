@@ -26,9 +26,8 @@ final class HireConnectionsTest extends TestCase
     {
         $root = getenv('WORKSPACE_TEST_ROOT');
         $packs = getenv('WORKSPACE_TEST_PACKS');
-        if (!$root || !$packs || !is_file("$packs/FL-001/pack/pack.json")
-            || json_decode(file_get_contents("$packs/FL-001/pack/pack.json"), true)['version'] !== '1.1.1') {
-            self::markTestSkipped('Use scripts/test-workspace.py with the private stage-hire.py output.');
+        if (!$root || !$packs || !is_file("$packs/FL-001/pack/pack.json")) {
+            self::markTestSkipped('Use scripts/test-workspace.py with the reviewed catalogue.');
         }
         self::assertMatchesRegularExpression('/^fl_test_[a-f0-9]{16}$/D', getenv('DB_DATABASE'));
         self::assertNotEquals(3306, (int)getenv('DB_PORT'));

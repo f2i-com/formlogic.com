@@ -34,7 +34,7 @@ foreach (array_slice($argv,1) ?: array_merge(...array_values(Rule::GROUPS)) as $
         $db=new PDO('sqlite::memory:');
         $db->exec('PRAGMA foreign_keys=ON');
         $schema=$read($root."/docs/connections/schemas/$code.json");
-        $path=(getenv('FORMLOGIC_TEST_CATALOGUE')?:$root.'/.git/workspace/live7/catalogue')."/$code/pack/";
+        $path=(getenv('FORMLOGIC_TEST_CATALOGUE')?:$root.'/catalogue/apps')."/$code/pack/";
         $file=$path.$read($path.'pack.json')['softnArchive'];
         ensure(hash_file('sha256',$file)===$schema['staged_archive_sha256'],$file);
         $z=new ZipArchive();

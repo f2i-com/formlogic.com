@@ -46,7 +46,8 @@ def main():
         targets = groups[key] if key in groups else [key]
         require(key in groups or key in all_codes, 'Unknown test')
         cases = {k:digest(apps/k/'tests/container-suite.mjs') for k in targets}
-        fingerprint = sha256(json.dumps([before,cases],sort_keys=True).encode()).hexdigest()
+        records = {k:digest(f) for k in targets if (f:=apps/k/'tests/starting-records.sql').is_file()}
+        fingerprint = sha256(json.dumps([before,cases,records],sort_keys=True).encode()).hexdigest()
         log, stamp = logs/(key+'.log'), logs/(key+'.verified.json')
         if a.resume and log.exists() and stamp.exists() and read(stamp)==[fingerprint,digest(log)]:
             print('Resumed',key,flush=True)

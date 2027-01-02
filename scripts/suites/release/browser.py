@@ -148,7 +148,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--stage', type=Path, default=WORKSPACE / 'authoritiesFinal13')
     groups = parser.add_mutually_exclusive_group()
     groups.add_argument('--only', choices=ROUTES, action='append')
     groups.add_argument('--legacy', choices=['all', *LEGACY])
@@ -165,8 +164,6 @@ def main():
         args.only = args.only or list(ROUTES)
     check(len(set(args.only)) == len(args.only), 'Duplicate route')
     args.host = args.host.resolve(strict=True)
-    args.stage = args.stage.resolve(strict=True)
-    check(WORKSPACE in args.stage.parents and (args.stage / 'catalogue').is_dir(), 'Expected a local authority stage')
     args.out = args.out.resolve()
     args.dist = args.dist.resolve(strict=True)
     check(WORKSPACE in args.out.parents and args.host not in args.out.parents and not args.out.exists(),
@@ -179,7 +176,6 @@ def main():
     clean = {key: value for key, value in os.environ.items() if key.upper() in ALLOWED}
     clean.update(FORMLOGIC_SPECIALIST_PROJECTS='1', FORMLOGIC_TEST_CATALOGUE=str(catalogue),
                  FORMLOGIC_HANDOFF_ROOT=str(HERE.parent / 'handoffs'), FORMLOGIC_RELEASE_ROOT=str(HERE),
-                 FORMLOGIC_AUTHORITY_STAGE=str(args.stage),
                  FORMLOGIC_HANDOFF_IDS=','.join(args.only))
     args.flags = ('DISCOVERY', 'INSTALL', 'DELIVERY') if args.legacy else FLAGS
     clean.update({'SUITES_' + flag: '1' for flag in args.flags})

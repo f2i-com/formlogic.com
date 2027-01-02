@@ -38,7 +38,7 @@ Run from the repository root with a reviewed local catalogue and isolated test d
 
 ```powershell
 $env:FORMLOGIC_SPECIALIST_PROJECTS = '1'
-python -B scripts/test-workspace.py --projects .git/workspace/live7/catalogue tests/Integration/SuiteVacancyTest.php -- --fail-on-skipped --fail-on-warning
+python -B scripts/test-workspace.py --projects catalogue/apps tests/Integration/SuiteVacancyTest.php -- --fail-on-skipped --fail-on-warning
 ```
 
 [SuiteVacancyTest](../../formlogic/backend/tests/Integration/SuiteVacancyTest.php) installs each pair via the suite planner, queue and worker. It uses disposable settings and representative source records, creates the clinic slot through FL-141, and creates every service and subsequent conflicting opening through FL-245 guest APIs. It exercises host choices, preview, approval, send, inspection, duplicate acknowledgement, disabled access and denial after a conflicting opening. Each proof also checks that an altered private or vacancy grant blocks acknowledgement and that the review creates no openings or offers.

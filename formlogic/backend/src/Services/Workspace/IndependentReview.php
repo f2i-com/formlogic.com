@@ -43,7 +43,7 @@ trait IndependentReview
         $dest=self::input($in,isset($in['destination'])?'destination':'instance');
         $a=$this->instance($source,$actor);
         $b=$this->instance($dest,$actor);
-        PolicyFailure::check($source!==$dest && $a['type']===$contract['source'] && self::matchesReceiver($recipe,$contract,$b)
+        PolicyFailure::check($source!==$dest && self::recipeFamily($recipe,$a)===$contract['source'] && self::matchesReceiver($recipe,$contract,$b)
             && $a['site']===$b['site'] && (!$a['business'] || !$b['business'] || $a['business']===$b['business']));
         if (isset($in['business'])) {
             $business=self::input($in,'business');

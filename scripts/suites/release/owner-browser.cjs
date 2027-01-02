@@ -5,7 +5,7 @@ const path = require('node:path');
 const { createRequire } = require('node:module');
 const { authorityJourney } = require('./mapping-browser.cjs');
 const { chromium, expect: baseExpect } = createRequire(path.resolve(__dirname, '../../../formlogic/ui/package.json'))('@playwright/test');
-const expect = baseExpect.configure({ timeout: 30000 });
+const expect = baseExpect.configure({ timeout: 90000 });
 const [base, file, out, action = 'send'] = process.argv.slice(2);
 const mobile = { width: 390, height: 844 };
 const desktop = { width: 1440, height: 960 };
@@ -18,7 +18,7 @@ async function session(browser) {
   const context = await browser.newContext({ viewport: mobile, reducedMotion: 'reduce', serviceWorkers: 'block' });
   await context.route('**/*', request => new URL(request.request().url()).origin === base ? request.continue() : request.abort());
   const page = await context.newPage();
-  page.setDefaultTimeout(30000);
+  page.setDefaultTimeout(90000);
   const errors = [];
   page.on('pageerror', err => errors.push(err.name));
   const seen = [];

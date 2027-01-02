@@ -8,7 +8,7 @@ import sys
 from handoffs.matrix import BACKEND, DESIGNS, HERE, ROOT, Path, change, check, pack, prepare
 
 p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('--catalogue',type=Path,required=True)
+p.add_argument('--catalogue',type=Path,default=ROOT/'catalogue/apps')
 p.add_argument('--out',type=Path,required=True)
 p.add_argument('--route',choices=[*DESIGNS,'all'],default='C168')
 p.add_argument('--dist',type=Path,help='Current private production build under .git/workspace')

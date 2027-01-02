@@ -10,12 +10,6 @@ use FormLogic\Services\Suites\SuiteImporter;
 /** Private candidates exist in the test tree only. A production process cannot opt in by setting an env var. */
 final class SuitePackFixture
 {
-    public const CANDIDATES = [
-        'PILOT' => ['FL-111','FL-112','FL-115','FL-116','FL-117'],
-        'REBUILD' => ['FL-113'],
-        'HIRE' => ['FL-001'],
-    ];
-
     public static function importer(MySQLConnection $mysql, PackService $packs, PlanService $plans, NativeAppService $native,
         bool $private = false): SuiteImporter
     {
@@ -25,7 +19,7 @@ final class SuitePackFixture
             || realpath("$tmp/data") !== realpath($db->query('SELECT @@datadir')->fetchColumn())) {
             throw new \RuntimeException('Use scripts/test-workspace.py');
         }
-        if (!$private) {
+        if (!$private || !self::overlays()) {
             $_ENV['PUBLISHED_SOFTN_PACKS_DIR'] = (string)getenv('WORKSPACE_TEST_PACKS');
             $_ENV['PUBLISHED_SOFTN_PACKS_REVISION'] = '';
             return new SuiteImporter($mysql, $packs, new SoftnPackCatalog(), $plans, $native);
@@ -47,9 +41,7 @@ final class SuitePackFixture
 
     public static function overlays(): array
     {
-        $pickup = getenv('FORMLOGIC_PICKUP_PROJECTS');
-        if (!$pickup) return ['candidates'];
-        return getenv('FORMLOGIC_SUITE_REBUILD') ? ['candidates', 'pickup'] : ['pickup'];
+        return getenv('FORMLOGIC_PICKUP_PROJECTS') ? ['pickup'] : [];
     }
 
     /** Copy only the installable files into a self-contained SoftnPackCatalog test fixture. */
@@ -60,13 +52,6 @@ final class SuitePackFixture
         if ($base !== null) {
             $inputs = glob(dirname(__DIR__, 2) . '/resources/softn-packs/*/pack.json');
             foreach (glob("$base/*/pack/pack.json") as $file) $inputs[basename(dirname($file, 2))] = $file;
-        }
-        if (in_array('candidates', self::overlays(), true)) {
-            foreach (self::CANDIDATES as $key => $ids) {
-                $path = getenv('FORMLOGIC_SUITE_' . $key);
-                if (!$path || !is_dir($path)) throw new \RuntimeException("Missing FORMLOGIC_SUITE_$key");
-                foreach ($ids as $id) $inputs[$id] = "$path/$id/pack/pack.json";
-            }
         }
         if (in_array('pickup', self::overlays(), true)) {
             $path = getenv('FORMLOGIC_PICKUP_PROJECTS');

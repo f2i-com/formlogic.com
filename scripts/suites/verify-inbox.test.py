@@ -34,7 +34,7 @@ class Evidence(unittest.TestCase):
 
     def test_only_one_batch_owns_each_id(self):
         config = runner['inventory']()
-        ids = [k for keys, _, _ in runner['cases'](config).values() for k in keys]
+        ids = [k for keys, _ in runner['cases'](config).values() for k in keys]
         self.assertEqual(sorted(k for k, row in config.items() if row['trial']), sorted(ids))
 
 

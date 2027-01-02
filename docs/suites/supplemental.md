@@ -26,7 +26,7 @@ The combined installed trial run passed 14 tests with 541 assertions. Run from t
 
 ```powershell
 $env:FORMLOGIC_SPECIALIST_PROJECTS = '1'
-python -B scripts/test-workspace.py --projects .git/workspace/live7/catalogue tests/Integration/SuiteLookupTest.php tests/Integration/SuiteDecisionLookupTest.php -- --fail-on-skipped --fail-on-warning
+python -B scripts/test-workspace.py --projects catalogue/apps tests/Integration/SuiteLookupTest.php tests/Integration/SuiteDecisionLookupTest.php -- --fail-on-skipped --fail-on-warning
 ```
 
 [SuiteLookupTest](../../formlogic/backend/tests/Integration/SuiteLookupTest.php) exercises suite planning, explicit exclusions, queued installation, home bindings, setup through the installed apps, source and destination choices, consent failures, preview, approval, destination read, absence of events, disabled trial access and stale or invalid records. Adverse states after the read are injected into disposable databases to check defensive behaviour. The standard runtime test for C229 starts with an existing away team inserted into the disposable database. The home team, both fixtures and all decisions are created through the apps or host services.
@@ -57,13 +57,13 @@ Private lookups remain subject to the separate consent, purpose, alias and role 
 
 ## Repeated writes in the guest runtime
 
-On the isolated host with the distributed engine, FL-096 1.0.1 returned HTTP 500 on the second stage of a label review. FL-178 1.0.0 failed on the second team creation. These requests can reuse an ID across guest invocations. Setting `FORMLOGIC_TEST_REPEAT_WRITES=1` exercises both paths using guest APIs. Use the [isolated runtime runner](../../scripts/suites/test-native-php.py) to test the same public application archives with a digest-checked private PHP engine in a temporary backend. This leaves the original runtime, applications, databases and suite pins unchanged.
+On the isolated host with the distributed engine, FL-096 1.0.1 returned HTTP 500 on the second stage of a label review. FL-178 1.0.0 failed on the second team creation. These requests can reuse an ID across guest invocations. Setting `FORMLOGIC_TEST_REPEAT_WRITES=1` exercises both paths using guest APIs. The PHP engine in the checkout gives every request its own random numbers, so the test runs on the checkout as it is.
 
 ```powershell
 $env:FORMLOGIC_SPECIALIST_PROJECTS = '1'
 $env:FORMLOGIC_TEST_REPEAT_WRITES = '1'
-python -B scripts/suites/test-native-php.py --php-engine .git/workspace/zipp-id/crates/zipp-wasm/run-php --projects .git/workspace/live7/catalogue tests/Integration/SuiteLookupTest.php -- --filter="testCurrentLabel|testScheduledFixture" --fail-on-skipped
+python -B scripts/suites/../test-workspace.py --projects catalogue/apps tests/Integration/SuiteLookupTest.php -- --filter="testCurrentLabel|testScheduledFixture" --fail-on-skipped
 Remove-Item Env:FORMLOGIC_TEST_REPEAT_WRITES
 ```
 
-The label workflow checks that the first decision leaves the revision under review, that the second approves it with two distinct review records, and that the release can then be queued. The bowling workflow requires two distinct teams before either app records a fixture. Both used the same suite approval path as the standard tests. The [combined run with X001](candidates.md) passed three tests with 135 assertions. The distributed PHP runtime still requires a reviewed upstream fix before these repeated writes are supported there.
+The label workflow checks that the first decision leaves the revision under review, that the second approves it with two distinct review records, and that the release can then be queued. The bowling workflow requires two distinct teams before either app records a fixture. Both used the same suite approval path as the standard tests. The [combined run with X001](candidates.md) passed three tests with 135 assertions.

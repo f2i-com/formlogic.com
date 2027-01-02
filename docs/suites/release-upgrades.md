@@ -22,14 +22,14 @@ From SoftN 0.0.63 the host applies the migrations a package declares in `databas
 
 ## Run locally
 
-Use the reviewed public inventory in `.git/workspace/live7/catalogue` and a guarded release builder output in `.git/workspace/rc37`. From the repository root, choose a fresh output directory for each run.
+Use the packages of an earlier release, in the same folders as `catalogue/apps`, and a guarded release builder output in `.git/workspace/rc37`. From the repository root, choose a fresh output directory for each run. `--all` takes every reviewed app, without it only the 37 of the first suite release run.
 
 ```powershell
-python -B scripts/suites/release/native-upgrade.py --out .git/workspace/native-upgrade-merged --only FL-125 FL-117
-python -B scripts/suites/release/native-upgrade.py --out .git/workspace/native-upgrade-all --jobs 3
+python -B scripts/suites/release/native-upgrade.py --from .git/workspace/older --out .git/workspace/native-upgrade-merged --only FL-125 FL-117
+python -B scripts/suites/release/native-upgrade.py --from .git/workspace/older --out .git/workspace/native-upgrade-all --jobs 3
 ```
 
-The default processes one app at a time. Up to three apps can run in parallel, each with fresh disposable storage and its own SQLite database. The runner needs the repository's working PHP, Composer dependencies, Node and SoftN runtime. It checks both release digests and the exact set of 37 changed pins. Each isolated package copy must match the input files byte for byte. The normal catalogue and suite inspector recheck listing eligibility, the declared revision, the project digest and the manifest. No customer credentials are required.
+The default processes one app at a time. Up to three apps can run in parallel, each with fresh disposable storage and its own SQLite database. The runner needs the repository's working PHP, Composer dependencies, Node and SoftN runtime. It checks the pins of the new release and the archives of both. Each isolated package copy must match the input files byte for byte. The normal catalogue and suite inspector recheck listing eligibility, the declared revision, the project digest and the manifest. No customer credentials are required.
 
 The runner updates `results.json` after every completed app. Check that the selected list covers the intended codes, every selected app has a result, and every result reached `complete`. A failed stage or interrupted run is incomplete. Rerun failed app codes using `--only` and a new report directory. Snapshots and host keys remain in temporary storage and are excluded from the report.
 

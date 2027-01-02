@@ -49,15 +49,12 @@ class TestLedger(unittest.TestCase):
         rows=list(self.entries.values())
         recorded=[row for row in rows if row['stage']!='brief-only']
         suites=recheck.suites(recorded)
-        self.assertEqual({'projects','pilot','hire','road','rebuild'},set(suites))
-        self.assertIn('tests/Integration/RebuildOperationTest.php',suites['rebuild'])
-        self.assertIn('tests/Integration/RoadRequestTest.php',suites['road'])
-        self.assertEqual(['tests/Integration/MiningWorkspaceTest.php'],suites['pilot'])
-        self.assertIn('tests/Integration/HireConnectionsTest.php',suites['hire'])
+        for name in ('RebuildOperation','RoadRequest','MiningWorkspace','HireConnections'):
+            self.assertIn('tests/Integration/'+name+'Test.php',suites)
         for row in recorded:
             self.assertTrue(row['checkpoint'])
             self.assertTrue(row['installed_pair'],row['id'])
-            self.assertEqual({'source','destination'},set(row['installed_pair']))
+            self.assertEqual({side:self.schemas[row[side]]['version'] for side in ('source','destination')},row['installed_pair'])
             if row['stage']=='schema-verified':
                 self.assertFalse(row['eligible'])
                 self.assertTrue(row['reason'])
@@ -113,7 +110,7 @@ class TestLedger(unittest.TestCase):
             self.assertEqual('native',self.entries[key]['runtime'])
             self.assertTrue(self.entries[key]['eligible'])
         self.assertEqual('return',self.entries['C157']['runtime'])
-        self.assertEqual('1.0.2',self.entries['C157']['installed_pair']['source'])
+        self.assertEqual(self.schemas['FL-113']['version'],self.entries['C157']['installed_pair']['source'])
         for key in ['C062','C136','C137']:
             self.assertEqual('lookup',self.entries[key]['runtime'])
             self.assertNotIn('apply',self.entries[key]['grants'])

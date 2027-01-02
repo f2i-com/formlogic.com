@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace FormLogic\Tests\Unit;
 
 use FormLogic\Services\Suites\{SuiteCatalogue, SuitePackage, SuitePlanner, SuiteReport, SuiteRoutes};
-use FormLogic\Services\Workspace\{MiningContract, OperationalLookup, PickupReview, RequestCatalogue};
+use FormLogic\Services\Workspace\{MiningContract, OperationalLookup, PickupReview, RequestCatalogue, ReviewedApps};
 use PDO;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -80,16 +80,20 @@ final class SuiteAdapterTest extends TestCase
         $_ENV['SUITES_X002_TRIAL']='1';
         self::assertTrue(PickupReview::available());
         self::assertTrue(RequestCatalogue::supports('X002'));
-        self::assertTrue(SuiteRoutes::capability('X002','1.2.2','1.0.0')['ready']);
-        self::assertFalse(SuiteRoutes::capability('X002','1.2.1','1.0.0')['ready']);
-        self::assertFalse(SuiteRoutes::capability('X002','1.2.2','1.0.1')['ready']);
+        $pickup=ReviewedApps::PICKUP['version'];
+        $desk=ReviewedApps::VERSION['FL-244'];
+        $public=SuitePackage::pins()['food-orders']['version'];
+        self::assertNotSame($public,$pickup);
+        self::assertTrue(SuiteRoutes::capability('X002',$pickup,$desk)['ready']);
+        self::assertFalse(SuiteRoutes::capability('X002',$public,$desk)['ready']);
+        self::assertFalse(SuiteRoutes::capability('X002',$pickup,'next')['ready']);
         foreach (array_keys(SuiteCatalogue::release()['routes']) as $id) {
             if ($id[0]!=='X' || $id==='X002') continue;
             self::assertFalse(RequestCatalogue::supports($id));
-            self::assertSame('extension_unqualified',SuiteRoutes::capability($id,'1.2.2','1.0.0')['reason']);
+            self::assertSame('extension_unqualified',SuiteRoutes::capability($id,$pickup,$desk)['reason']);
         }
         $_ENV['WORKSPACE_EVENTS']='0';
-        self::assertFalse(SuiteRoutes::capability('X002','1.2.2','1.0.0')['ready']);
+        self::assertFalse(SuiteRoutes::capability('X002',$pickup,$desk)['ready']);
         $_ENV['SUITES_DELIVERY']='0';
         self::assertFalse(PickupReview::available());
         self::assertArrayNotHasKey('X002',MiningContract::recipes());
@@ -115,13 +119,13 @@ final class SuiteAdapterTest extends TestCase
         foreach (SuiteCatalogue::release()['apps'] as $id=>$app) $versions[$id]=$pins[$app['slug']]['version'];
         $inventory=static fn()=>SuiteReport::inventory($versions,true);
         $off=$inventory();
-        self::assertSame(33,SuiteReport::totals($off)['available']);
+        self::assertSame(45,SuiteReport::totals($off)['available']);
         $independent=[];
         foreach (['SUITES_REVIEW_INBOX'=>104,'SUITES_EXTRA_LOOKUPS'=>15,'SUITES_PRIVATE_LOOKUPS'=>0] as $flag=>$count) {
             $_ENV[$flag]='1';
             $rows=$inventory();
             $totals=SuiteReport::totals($rows);
-            self::assertSame(33+$count,$totals['available']);
+            self::assertSame(45+$count,$totals['available']);
             self::assertSame($count,$totals['limitedAvailable']);
             self::assertSame(45,$totals['eligibleSubset']);
             $review=$flag==='SUITES_REVIEW_INBOX';
@@ -147,7 +151,7 @@ final class SuiteAdapterTest extends TestCase
         }
         $_ENV['SUITES_PRIVATE_LOOKUPS']=$_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='1';
         $all=$inventory();
-        self::assertSame(210,SuiteReport::totals($all)['available']);
+        self::assertSame(222,SuiteReport::totals($all)['available']);
         $restricted=['lookup'=>0,'review'=>0];
         foreach ($all as $id=>$row) {
             if (!$row['available'] || $off[$id]['available'] || isset($independent[$id])) continue;
@@ -232,7 +236,7 @@ final class SuiteAdapterTest extends TestCase
         foreach (self::REVIEWS as $name=>$_) $_ENV["SUITES_{$name}_REVIEW"]='1';
         $active=SuiteReport::inventory($versions,true);
         $totals=SuiteReport::totals($active);
-        self::assertSame(413,$totals['available']);
+        self::assertSame(425,$totals['available']);
         self::assertSame(380,$totals['limitedAvailable']);
         self::assertSame(112,$totals['independentReviews']);
         self::assertSame(425,$totals['installedTestPath']);

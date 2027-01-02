@@ -8,13 +8,13 @@ final class DecisionLookups
 {
     public const PACKS=[
         'FL-116'=>['family'=>'FL-116','slug'=>'fl-116-haul-road-maintenance','manifest'=>'fl-116-haul-road-maintenance',
-            'version'=>'1.0.0','schema'=>2,'hash'=>'11495d652bdbcd9f49ebfbbbb632b30c312acf6c9da7b72cd79c9b194a2d5878','settings'=>'settings','site'=>'site_name'],
+            'version'=>ReviewedApps::VERSION['FL-116'],'schema'=>ReviewedApps::SCHEMA['FL-116'],'hash'=>ReviewedApps::HASH['FL-116'],'settings'=>'settings','site'=>'site_name'],
         'FL-117'=>['family'=>'FL-117','slug'=>'fl-117-heavy-equipment-standby','manifest'=>'fl-117-heavy-equipment-standby',
-            'version'=>'1.0.0','schema'=>2,'hash'=>'b6235ff902df75b7322e8fc9380ac4cd0860fc026a80cff036aca05abac89201','settings'=>'settings','site'=>'site_name'],
+            'version'=>ReviewedApps::VERSION['FL-117'],'schema'=>ReviewedApps::SCHEMA['FL-117'],'hash'=>ReviewedApps::HASH['FL-117'],'settings'=>'settings','site'=>'site_name'],
         'FL-184'=>['family'=>'FL-184','slug'=>'fl-184-community-grant-review','manifest'=>'fl-184-community-grant-review',
-            'version'=>'1.0.0','schema'=>2,'hash'=>'42b98ab82ab16d04ef69bcc43e71b7b6468acbc7c230ca6e53a1286b610c1121','settings'=>'app_settings','site'=>'organisation_name'],
+            'version'=>ReviewedApps::VERSION['FL-184'],'schema'=>ReviewedApps::SCHEMA['FL-184'],'hash'=>ReviewedApps::HASH['FL-184'],'settings'=>'app_settings','site'=>'organisation_name'],
         'FL-185'=>['family'=>'FL-185','slug'=>'fl-185-committee-meetings-minutes','manifest'=>'fl-185-committee-meetings-minutes',
-            'version'=>'1.0.0','schema'=>2,'hash'=>'a14822bfc4469305f67967fe507f11efb3310c6b3744e3e59214dc0127dd3c83','settings'=>'settings','site'=>'org_name'],
+            'version'=>ReviewedApps::VERSION['FL-185'],'schema'=>ReviewedApps::SCHEMA['FL-185'],'hash'=>ReviewedApps::HASH['FL-185'],'settings'=>'settings','site'=>'org_name'],
     ];
 
     public const ROUTES=[

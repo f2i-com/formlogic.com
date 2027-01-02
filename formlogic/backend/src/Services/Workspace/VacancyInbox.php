@@ -26,18 +26,18 @@ final class VacancyInbox extends ReviewedReader
     ];
 
     private const PACKS=[
-        'FL-132'=>['fl-132-pet-grooming-styles','app_settings','salon_name','8f752eb6d3028f83f521d8a35f8b214edba52a588473472f492b8a5118152731','1.0.0',2],
-        'FL-141'=>['fl-141-allied-health-waitlist','settings','business_name','e6635ac4a89021b4b76b3dcc1a46a3387f31668ba44b80c861e258e2a44b8d09','1.0.0',2],
-        'FL-154'=>['fl-154-tattoo-enquiries-deposits','app_settings','studio_name','4e3d38fe7d934e2fb8fe29f8d3bf2cfad08dcda3b773f355a3c65b9ad612a67c','1.0.0',2],
-        'FL-155'=>['fl-155-wig-hairpiece-orders','settings','studio_name','66493ccbde011f1b72dd73388171c3aee6a3bb4bf5a7deed02b626cb3061b576','1.0.0',2],
-        'FL-174'=>['fl-174-swimming-school-progression','settings','school_name','d129837ec15e853b49c65c0eddb80cfbf0095ae16701f313100d23e6d1f28263','1.0.0',2],
-        'FL-004'=>['fl-004-costume-hire','settings','studio_name','31be24fcbed07a509e0ae343b97f381a0061b1fc7cf87168def3f586e898c4a5','1.0.0',2],
-        'FL-081'=>['fl-081-clothing-alterations-orders','settings','studio_name','65f105716a8e36a3595bf0de2c49b9f9b44535dfe6538f55a5d5b3c8ca14113a','1.0.0',2],
-        'FL-138'=>['fl-138-dog-training-progress','settings','school_name','8343e37fe0f385c3c993129abe1a3774636a3182f5a0049bc402412810b1caca','1.0.0',2],
-        'FL-149'=>['fl-149-practice-room-bookings','app_settings','practice_name','9451584f09e087daeaafac39bbcda870d56c054da3c1ec550792b64c3ce651b5','1.1.0',3],
-        'FL-151'=>['fl-151-barber-walk-in-queue','settings','shop_name','8f312bc56864d0e088763c0b03f7764822dfd8b262ecf8a4b7e0e0fcb036748f','1.1.1',3],
-        'FL-162'=>['fl-162-driving-lesson-packages','settings','school_name','bf46842d4e82ec3682634b349a2edd46af4f060c73d689fc51a4f6eee404f119','1.0.0',2],
-        'FL-183'=>['fl-183-food-pantry-parcels','settings','pantry_name','5bd18c88a22d22bf130d3dfd37f804308d9c8d8bb885e61aea6e5c25ec413dd8','1.0.0',2],
+        'FL-132'=>['fl-132-pet-grooming-styles','app_settings','salon_name',ReviewedApps::HASH['FL-132'],ReviewedApps::VERSION['FL-132'],ReviewedApps::SCHEMA['FL-132']],
+        'FL-141'=>['fl-141-allied-health-waitlist','settings','business_name',ReviewedApps::HASH['FL-141'],ReviewedApps::VERSION['FL-141'],ReviewedApps::SCHEMA['FL-141']],
+        'FL-154'=>['fl-154-tattoo-enquiries-deposits','app_settings','studio_name',ReviewedApps::HASH['FL-154'],ReviewedApps::VERSION['FL-154'],ReviewedApps::SCHEMA['FL-154']],
+        'FL-155'=>['fl-155-wig-hairpiece-orders','settings','studio_name',ReviewedApps::HASH['FL-155'],ReviewedApps::VERSION['FL-155'],ReviewedApps::SCHEMA['FL-155']],
+        'FL-174'=>['fl-174-swimming-school-progression','settings','school_name',ReviewedApps::HASH['FL-174'],ReviewedApps::VERSION['FL-174'],ReviewedApps::SCHEMA['FL-174']],
+        'FL-004'=>['fl-004-costume-hire','settings','studio_name',ReviewedApps::HASH['FL-004'],ReviewedApps::VERSION['FL-004'],ReviewedApps::SCHEMA['FL-004']],
+        'FL-081'=>['fl-081-clothing-alterations-orders','settings','studio_name',ReviewedApps::HASH['FL-081'],ReviewedApps::VERSION['FL-081'],ReviewedApps::SCHEMA['FL-081']],
+        'FL-138'=>['fl-138-dog-training-progress','settings','school_name',ReviewedApps::HASH['FL-138'],ReviewedApps::VERSION['FL-138'],ReviewedApps::SCHEMA['FL-138']],
+        'FL-149'=>['fl-149-practice-room-bookings','app_settings','practice_name',ReviewedApps::HASH['FL-149'],ReviewedApps::VERSION['FL-149'],ReviewedApps::SCHEMA['FL-149']],
+        'FL-151'=>['fl-151-barber-walk-in-queue','settings','shop_name',ReviewedApps::HASH['FL-151'],ReviewedApps::VERSION['FL-151'],ReviewedApps::SCHEMA['FL-151']],
+        'FL-162'=>['fl-162-driving-lesson-packages','settings','school_name',ReviewedApps::HASH['FL-162'],ReviewedApps::VERSION['FL-162'],ReviewedApps::SCHEMA['FL-162']],
+        'FL-183'=>['fl-183-food-pantry-parcels','settings','pantry_name',ReviewedApps::HASH['FL-183'],ReviewedApps::VERSION['FL-183'],ReviewedApps::SCHEMA['FL-183']],
     ];
 
     public static function packs(): array

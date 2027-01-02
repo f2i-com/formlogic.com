@@ -59,25 +59,63 @@ def load_runs(paths, suites, packages, pins, lifecycle):
     return timings, receipts
 
 
+def folder(root):
+    files = sorted(p for p in root.rglob('*') if p.is_file())
+    lines = ''.join(f'{digest(p)}  {p.relative_to(root).as_posix()}\n' for p in files)
+    return {'files': len(files), 'sha256': hashlib.sha256(lines.encode()).hexdigest()}
+
+
+def launches(args, suites, packages, homes, receipts, summary):
+    """The standard run on its own: what the operations matrix needs about the build that was opened."""
+    api = 'formlogic/backend/resources/'
+    names = [api + name for name in ('suites/pack-pins.json', 'suites/catalogue.v1.json', 'softn-native/provenance.json',
+                                     'softn-native/wasm/container/zipp-php.wasm', 'softn-native/wasm/container/zipp-php.glue.js')]
+    return {
+        'scope': 'Guarded release build, disposable MySQL and Chromium. Core selection and app launch with sharing disabled.',
+        'limit': 'No cross-app business transaction, permission grant, independent review, upgrade or restore tested in this run.',
+        'checks': ['Single standard installation confirmation after target selection', 'Refresh queued job and use the CLI worker',
+                   'Compare installed apps, KPI values and ungranted core connection inventory',
+                   'Open each app in the sandbox at both widths and check interactive guest content',
+                   'Repair and compare retained installation and app identifiers'],
+        'command': 'python -B scripts/suite-browser.py --business-homes --combined --staged <host>/catalogue --dist <dist> '
+                   '--mysql <mysql> --two-workers --industries <selection> --screenshots <output>',
+        'widths': WIDTHS, 'files': {name: digest(args.host / name) for name in names},
+        'uiIndex': digest(args.dist / 'index.html'), 'uiDist': folder(args.dist), 'catalogue': folder(args.host / 'catalogue'),
+        'directoryDigest': 'SHA-256 over sorted files. Each line contains the lowercase SHA-256, two spaces, the relative POSIX path, and LF.',
+        'verifier': 'formlogic/ui/scripts/suite-homes-report.py load_runs(..., lifecycle=False)',
+        'counts': {'cores': len(homes), 'distinctApps': len(packages),
+                   'installedAppLaunches': sum(len(s['core']['apps']) for s in suites.values()),
+                   'ungrantedConnectionUses': sum(len(s['core']['routes']) for s in suites.values())},
+        'receipts': receipts,
+        'timingColumnsMs': ['navigationToPlan', 'confirmationToHome', 'totalIncludingLaunchesAndRepair'],
+        'browserTimingsMs': {'navigationToPlan': summary(0), 'confirmationToHome': summary(1)},
+        'packages': dict(sorted(packages.items())),
+        'verified': {k: dict(opened=sorted(suites[k]['core']['apps']), connections=sorted(suites[k]['core']['routes']),
+                             timingMs=homes[k]) for k in sorted(suites)},
+    }
+
+
 def report(args):
     resources = args.host / 'formlogic/backend/resources/suites'
     inventory = resources / 'catalogue.v1.json'
     pin_file = resources / 'pack-pins.json'
     pins = digest(pin_file)
-    require(pins == read(ROOT / 'docs/suites/site-14.json')['packagePins'], 'Not the reviewed combined catalogue')
+    require(pins == hashlib.sha256((ROOT / 'formlogic/backend/resources/suites/pack-pins.json').read_bytes()
+                                   .replace(b'\r\n', b'\n')).hexdigest(), 'Not the reviewed catalogue of this checkout')
     catalogue, versions = read(inventory), read(pin_file)
     suites = {s['id']: s for s in catalogue['suites'].values()}
     require(len(suites) == 25, 'Review changed suite count')
     packages = {app: versions[catalogue['apps'][app]['slug']]['version']
                 for suite in suites.values() for app in suite['core']['apps']}
     homes, first = load_runs(args.homes, suites, packages, pins, False)
-    life, second = load_runs(args.lifecycle, suites, packages, pins, True)
-
     def summary(index):
         times = sorted(row[index] for row in homes.values())
         return dict(minimum=times[0], median=statistics.median(times),
                     p95=times[math.ceil(0.95 * len(times)) - 1], maximum=times[-1])
 
+    if args.dist:
+        return launches(args, suites, packages, homes, first, summary)
+    life, second = load_runs(args.lifecycle, suites, packages, pins, True)
     return {
         'scope': 'Loopback Chromium, disposable PHP and MySQL, sharing disabled. Core app launches and selection recovery only.',
         'limits': 'No business sign-off, app transaction, independent review, schema upgrade or customer data restoration.',
@@ -98,7 +136,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', type=Path, required=True, help='Guarded combined test host')
     parser.add_argument('--homes', type=Path, required=True, nargs='+', help='Completed standard test directories')
-    parser.add_argument('--lifecycle', type=Path, required=True, nargs='+', help='Completed lifecycle test directories')
+    kind = parser.add_mutually_exclusive_group(required=True)
+    kind.add_argument('--lifecycle', type=Path, nargs='+', help='Completed lifecycle test directories (suite-homes-evidence.json)')
+    kind.add_argument('--dist', type=Path, help='The UI build that was opened. Writes the launch receipt (docs/suites/rc-homes.json) instead')
     parser.add_argument('--out', type=Path, required=True, help='Destination for the anonymised summary')
     args = parser.parse_args()
     checked = report(args)

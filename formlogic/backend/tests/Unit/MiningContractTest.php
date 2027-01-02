@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace FormLogic\Tests\Unit;
 
 use FormLogic\Database\WorkspaceSchema;
-use FormLogic\Services\Workspace\{MiningAdapter, MiningContract, PolicyFailure, StockTransfer};
+use FormLogic\Services\Workspace\{MiningAdapter, MiningContract, PolicyFailure, ReviewedApps, StockTransfer};
 use PDO;
 use PHPUnit\Framework\TestCase;
 
@@ -15,12 +15,13 @@ final class MiningContractTest extends TestCase
     {
         $manifest = MiningContract::manifest();
         self::assertTrue(MiningContract::accepts(array_reverse($manifest,true)));
-        $guest = ['id'=>$manifest['apps']['shift'],'version'=>$manifest['appVersion'],
-            'backend'=>['runtime'=>'php'],'databases'=>[['schemaVersion'=>2]]];
+        $guest = ['id'=>$manifest['apps']['shift'],'version'=>ReviewedApps::VERSION['FL-111'],
+            'backend'=>['runtime'=>'php'],'databases'=>[['schemaVersion'=>ReviewedApps::SCHEMA['FL-111']]]];
         self::assertSame('shift',MiningContract::identity($guest));
         self::assertNull(MiningContract::identity(['version'=>'1.0.0']+$guest));
+        self::assertNull(MiningContract::identity(['version'=>'next']+$guest));
         self::assertNull(MiningContract::identity(['id'=>'unknown']+$guest));
-        self::assertNull(MiningContract::identity(['databases'=>[['schemaVersion'=>3]]]+$guest));
+        self::assertNull(MiningContract::identity(['databases'=>[['schemaVersion'=>ReviewedApps::SCHEMA['FL-111']+1]]]+$guest));
         $manifest['recipes']['stockpile']['fields'][]='price';
         self::assertNull(MiningContract::identity($guest+['workspace'=>$manifest]));
         $this->expectException(PolicyFailure::class);

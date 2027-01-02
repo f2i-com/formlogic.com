@@ -50,7 +50,7 @@ final class LearningFixture
                 'courses'=>['title'=>'Skill course','attendance_threshold_pct'=>80,'start_date'=>'2026-01-05',
                     'end_date'=>'2026-01-05','status'=>'completed'],
                 'sessions'=>['session_date'=>'2026-01-05','status'=>'completed'],
-                'registrations'=>['status'=>'completed','attended_sessions'=>1,'total_sessions'=>1,'attendance_bps'=>10000,
+                'registrations'=>['status'=>'enrolled','attended_sessions'=>1,'total_sessions'=>1,'attendance_bps'=>10000,
                     'review_status'=>'certified'],
                 'attendance'=>['mark'=>'present','minutes_attended'=>120],
                 'certificates'=>['certificate_number'=>$code,'course_title_snapshot'=>'Skill course','status'=>'issued',

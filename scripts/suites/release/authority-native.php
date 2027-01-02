@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// php scripts/suites/release/authority-native.php --stage .git/workspace/authoritiesFinal13 [--candidate .git/workspace/rc37]
+// php scripts/suites/release/authority-native.php --host .git/workspace/rc37 [--only C075]
 use FormLogic\Services\NativeAppService;
 use FormLogic\Services\SuiteSetup\AuthorityForms;
 use FormLogic\Services\Workspace\PolicyFailure;
@@ -36,15 +36,14 @@ function rejectsForm(callable $fn): void
     throw new RuntimeException('Invalid form accepted');
 }
 
-$opts=getopt('',['stage:','candidate:','only:']);
-$stage=realpath($opts['stage']??'missing');
-$base=realpath($opts['candidate']??$opts['stage']??'missing');
-verifyNativeForm($stage && $base && is_dir($base.'/catalogue'),'Provide original --stage and optional --candidate');
+$opts=getopt('',['host:','only:']);
+$base=realpath($opts['host']??'missing');
+verifyNativeForm($base && is_dir($base.'/catalogue'),'Provide the release --host');
 $dir=sys_get_temp_dir().'/fl-workspace-'.bin2hex(random_bytes(10));
 verifyNativeForm(mkdir($dir,0700),'Create private temporary root');
 putenv('WORKSPACE_TEST_ROOT='.$dir);
 putenv('APP_ENV=testing');
-putenv('FORMLOGIC_AUTHORITY_STAGE='.$stage);
+putenv('FORMLOGIC_TEST_CATALOGUE='.$base.'/catalogue');
 $read=fn($f)=>json_decode(file_get_contents($f),true,64,JSON_THROW_ON_ERROR);
 $cases=$read("$root/docs/suites/authority-trials.json")['cases'];
 if (isset($opts['only'])) $cases=array_intersect_key($cases,array_flip(explode(',',$opts['only'])));
@@ -61,7 +60,7 @@ foreach ($cases as $id=>$case) {
         $folder="$base/catalogue/$pack/pack";
         $info=$read("$folder/pack.json");
         $archive=$folder.'/'.$info['softnArchive'];
-        $sha=isset($opts['candidate'])?$read("$base/docs/connections/schemas/$pack.json")['staged_archive_sha256']:$case['sourceArchive'];
+        $sha=$case['sourceArchive'];
         verifyNativeForm(basename($archive)===$info['softnArchive'] && $info['softnArchiveSha256']===$sha
             && hash_file('sha256',$archive)===$sha,"Changed candidate $pack");
         $native->install($app,NativeAppService::extractProjectFromArchive($archive),0);

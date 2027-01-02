@@ -1,7 +1,5 @@
 {
   "version": 1,
-  "appVersion": "1.0.1",
-  "schemaVersion": 2,
   "apps": {
     "shift": "fl-111-mine-shift-handover",
     "weighbridge": "fl-112-quarry-weighbridge-dockets",

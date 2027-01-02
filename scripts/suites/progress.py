@@ -35,30 +35,34 @@ def require(condition, message):
         raise SystemExit(message)
 
 
-def site_receipt(candidate):
-    """Keep deployment evidence separate from the stock package and test inventories."""
+def site_receipt():
+    """What FormLogic.com really received. A receipt is checked against the qualification it was made from and is
+    never rewritten: a later release of the packages needs a deployment and a receipt of its own."""
     receipt = read(DOC / 'site-14.json')
-    require(receipt['packagePins'] == candidate['pins']
-            and receipt['staging']['routes'] == sorted(candidate['routes'])
-            and receipt['live']['verifiedVersions'] == {k: v['version'] for k, v in candidate['apps'].items()},
-            'The site receipt covers a different release. Reconcile before reporting live coverage.')
     archived = DOC / 'site-14-qualification.json'
     require(digest(archived) == '3655bf5fb05b371708878c5352ec4305e8f55bb2d22ce5b7404e621982b038ca',
             'Unexpected historical qualification. Do not rewrite production evidence.')
     prior = read(archived)
+    require(receipt['packagePins'] == prior['pins']
+            and receipt['staging']['routes'] == sorted(prior['routes'])
+            and receipt['live']['verifiedVersions'] == {k: v['version'] for k, v in prior['apps'].items()},
+            'The site receipt covers another release than its archived qualification.')
     results = receipt['staging']['reports']
     require({k: {field: row[field] for field in ('count', 'assertions')} for k, row in results.items()}
             == prior['tests'], 'Deployment receipt and archived tests disagree.')
-    require(prior['pins'] == candidate['pins'] and prior['apps'] == candidate['apps']
-            and set(prior['routes']) == set(candidate['routes'])
-            and all(prior['routes'][k]['checks'] == v['checks'] for k,v in candidate['routes'].items()),
-            'Deployment did not qualify this set of packages and checks.')
+    return receipt, prior
+
+
+def same_coverage(candidate, prior):
+    """A new qualification may not test less than the one that was deployed."""
+    require(set(prior['routes']) == set(candidate['routes']) and set(prior['apps']) == set(candidate['apps'])
+            and all(prior['routes'][k]['checks'] == v['checks'] for k, v in candidate['routes'].items()),
+            'The release covers other routes, apps or checks than the deployed one.')
     require(prior['tests'].keys() == candidate['tests'].keys()
             and all(candidate['tests'][key]['count'] == baseline['count']
                     and candidate['tests'][key]['assertions'] >= baseline['assertions']
                     for key, baseline in prior['tests'].items()),
             'Missing checks or reduced assertion coverage since site qualification.')
-    return receipt
 
 
 def emit(p, v, check=False):
@@ -158,7 +162,7 @@ def trial_gates(trial, policies):
     return gates
 
 
-def remaining_report(pending, ledger, progress, private):
+def remaining_report(pending, ledger, progress, private, site):
     lines = ['# Suite connections unavailable on the released packages', '',
              'The released packages cannot perform these workflows. Earlier guest or policy tests may cover only part of a route. '
              'Each row links to the recorded evidence and describes the outstanding requirement. '
@@ -167,14 +171,12 @@ def remaining_report(pending, ledger, progress, private):
              'Run `python -B scripts/suites/progress.py --check --resume C442` with any ID below for its app versions, fields and test references. '
              'Use `python -B scripts/connections/recheck.py ID` to list the existing installed tests. '
              'Re-run them in isolated databases using [the verification instructions](route-verification.md).', '']
-    lines += ['## Private guest builds only', '',
-              'The [site receipt](site-14.json) records the release of all 37 combined versions to FormLogic.com. '
-              'Installation and delivery stayed paused. The following tables describe the earlier stock and private trials. '
-              'See the [original qualification report](release-37.md) for migration and workflow limits.', '',
-              'Five source upgrades use [private owner releases](authority-trials.md). '
-              'The other 20 use [paired SoftN upgrades](paired-handoffs.md) with separate review permissions or a read-only lookup. '
-              'These workflows still fail closed in the stock catalogue.', '',
-              '| ID | Source → destination | Private versions | Missing from the released build |', '|---|---|---|---|']
+    lines += ['## Suite release build only', '',
+              'The published apps hold the code for these 25 workflows. An ordinary FormLogic release refuses them, because only '
+              '[the suite release build](release-37.md) has the host side. ' + site,  '',
+              'Five use [owner releases](authority-trials.md) of the source app. '
+              'The other 20 use [paired handoffs](paired-handoffs.md) with separate review permissions or a read-only lookup.', '',
+              '| ID | Source → destination | Tested versions | Missing from an ordinary release |', '|---|---|---|---|']
     for key, pair in sorted(private.items()):
         reason = ledger[key]['reason'].replace('|', r'\|').replace('\n', ' ')
         versions = pair['sourceVersion'] + ' → ' + pair['destinationVersion']
@@ -333,12 +335,11 @@ def main():
                 bucket = 'privateAuthority'
                 command = 'python -B scripts/suites/authorities/stage.py --check'
                 evidence = 'docs/suites/authority-trials.json#' + key
-                todo = 'Private guest and CLI host only. Verify a supported owner UI, upgraded installations and reviewed package versions.'
+                todo = 'Suite release build only. Review membership, app versions and scopes before an owner releases a record.'
                 if key in handoffs:
                     command = 'python -B scripts/suites/handoffs/matrix.py --check'
                     evidence = 'docs/suites/handoffs.json#' + key
-                    todo = ('Private paired builds only. Qualify the host permission and user interface, external evidence, '
-                            'populated upgrades and release pins before adoption.')
+                    todo = 'Suite release build only. Review the host permission and the external evidence before adoption.'
             elif bucket == 'noInstalledPath':
                 todo = original['reason'] + ' Recheck the installed pair before adding an owner workflow.'
         else:
@@ -347,7 +348,7 @@ def main():
             command = ('php formlogic/backend/vendor/bin/phpunit -c formlogic/backend/phpunit.xml '
                        'formlogic/backend/tests/Unit/SuiteExtensionTest.php')
             evidence = 'formlogic/backend/resources/workspace/suite-extensions.v1.json#' + key
-            todo = ('Qualify the private Food Orders 1.2.2 transition on a released pack. Review only.'
+            todo = ('Qualify the private Food Orders transition on a released pack. Review only.'
                     if key == 'X002' else 'Replace the synthetic proposal with an installed, scoped review and replay test.')
             if key == 'X001':
                 evidence = 'formlogic/backend/tests/Integration/SuiteSiteDiaryTest.php'
@@ -403,16 +404,24 @@ def main():
             progress[key]['mode'] = ledger[key]['mode']
             progress[key]['policies'] = ledger[key]['policies']
     candidate = verify_combined_release(read(DOC / 'release-37.json'))
-    site = site_receipt(candidate)
-    require(set(candidate['routes']) == set(lists['privateVersionRequired'] + lists['privateAuthority']),
-            'Combined package exceptions changed')
+    site, deployed = site_receipt()
+    same_coverage(candidate, deployed)
+    published = candidate['pins'] == site['packagePins']
+    site_text = (f"The [site receipt](site-14.json) records FormLogic.com build {site['build']} with "
+                 + ('these' if published else 'an earlier release of the')
+                 + ' packages. Installation and delivery stayed paused.'
+                 + ('' if published else ' The present packages have not been deployed yet.'))
+    require(not lists['privateVersionRequired'], 'An eligible route was reviewed on other versions than the pinned ones')
+    require(set(lists['privateAuthority']) < set(candidate['routes'])
+            and set(candidate['routes']) - set(lists['privateAuthority']) <= set(lists['publicVersionMatch']),
+            'The release covers other routes than the suite build adds')
     for key, row in candidate['routes'].items():
         item = progress[key]
         require(all(row[k] == item[k] for k in ('source', 'destination')), 'Changed endpoints ' + key)
         item['candidate'] = dict(path=row['path'], evidence='docs/suites/release-37.json#'+key,
                                  sourceVersion=row['sourceVersion'], destinationVersion=row['destinationVersion'],
                                  ownerBrowser='browser' in row, deployed=False)
-        item['site'] = dict(build=site['build'], evidence='docs/suites/site-14.json', packagesPublished=True,
+        item['site'] = dict(build=site['build'], evidence='docs/suites/site-14.json', packagesPublished=published,
                             ownerSetup=site['ownerSetup'], delivery=site['delivery'])
         item['next'] = 'Before customer activation, review membership, app versions and scopes for each installation.'
     denied = lists['noInstalledPath'] + lists['privateAuthority']
@@ -451,7 +460,7 @@ def main():
     else:
         industries.write_bytes(lines.encode())
     remaining = DOC / 'remaining.md'
-    queue = remaining_report(pending, ledger, progress, private)
+    queue = remaining_report(pending, ledger, progress, private, site_text)
     if args.check:
         require(remaining.exists() and remaining.read_text(encoding='utf8') == queue, 'Regenerate remaining.md')
     else:
@@ -465,7 +474,8 @@ def main():
             print(json.dumps({key: progress[key]}, indent=2, ensure_ascii=False))
             return
         print('Read docs/suites/README.md and route-verification.md. Verify pins before editing.')
-        print('FormLogic.com', site['build'], 'published 37 package upgrades. See docs/suites/site-14.json for activation status.')
+        print('FormLogic.com', site['build'], 'has the present packages.' if published else 'has an earlier release of the packages.',
+              'See docs/suites/site-14.json for activation status.')
         for mode, keys in sorted(pending.items()):
             print(mode, len(keys), 'remaining.', keys[0], progress[keys[0]]['next'])
         for group in ['privateAuthority', 'installedIneligible', 'privateReviewTrial', 'proposalOnly']:

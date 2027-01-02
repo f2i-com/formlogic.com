@@ -36,6 +36,10 @@ def test(code, app, expected, projects, previous):
             if digest(phone) != PHONE[code]:
                 return report | dict(reason='phone test revision changed')
             report['phone_fixture'] = PHONE[code]
+        # Records some tests work with. A real install starts without them, so they stand beside the test.
+        records = fixture.with_name('starting-records.sql')
+        if records.is_file():
+            report['starting_records'] = digest(records.read_bytes())
         if previous == report | {'result':'passed'}:
             return previous
         with TemporaryDirectory(prefix='fl-cases-') as d:
@@ -46,6 +50,8 @@ def test(code, app, expected, projects, previous):
                 path.write_bytes(content)
             (root / 'tests').mkdir()
             (root / 'tests/acceptance.test.php').write_bytes(source)
+            if records.is_file():
+                (root / 'tests' / records.name).write_bytes(records.read_bytes())
             if code in PHONE:
                 (root / 'tests/phone.test.php').write_bytes(phone)
             env = {k: os.environ[k] for k in ('PATH','WINDIR','SystemRoot') if k in os.environ}
@@ -64,12 +70,13 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--projects', type=Path, required=True)
     cli.add_argument('--resume', action='store_true', help='Only retry changed, missing and unsuccessful fixtures')
+    cli.add_argument('--jobs', type=int, default=4, choices=range(1, 9))
     args = cli.parse_args()
     destination = BASE / 'regression.json'
     prior = load(destination)['apps'] if args.resume and destination.is_file() else {}
     apps = load(BASE / 'design/connections.json')['apps']
     rows = PROBE['trusted_revisions']('source')
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(args.jobs) as pool:
         jobs = {k: pool.submit(test, k, app, rows[app['slug']], args.projects, prior.get(k)) for k, app in apps.items()}
         results = {k:v.result() for k,v in jobs.items()}
     counts = Counter(v['result'] for v in results.values())

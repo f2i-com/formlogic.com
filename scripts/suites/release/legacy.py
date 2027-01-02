@@ -1,4 +1,4 @@
-"""Validate the seven legacy releases and run 24 installed route checks on a guarded build."""
+"""Inspect the seven equipment and mining apps and run their 29 installed route checks on a guarded build."""
 import argparse
 import hashlib
 import json
@@ -9,20 +9,28 @@ import sys
 import xml.etree.ElementTree as ET
 import zipfile
 
-if __package__:
-    from .legacy_merge import APPS, ROOT, backend, check, merged
-else:
-    from legacy_merge import APPS, ROOT, backend, check, merged
-
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+if not __package__:
+    sys.path.insert(0, str(HERE.parent))
+from authorities.stage import backend, check
+
 API = ROOT / 'formlogic/backend'
 SCRATCH = (ROOT / '.git/workspace').resolve()
 PINS = Path('resources/suites/pack-pins.json')
+# The seven apps and the older lookup routes that still name their first family: WorkspaceService::recipeFamily.
+APPS = {
+    'FL-001': ('C002', 'C003', 'C248', 'C303', 'C304'),
+    'FL-111': ('C370',),
+    'FL-112': ('C163',),
+    'FL-113': ('C164',),
+    'FL-115': ('C166',),
+    'FL-116': ('C167', 'C373'),
+    'FL-117': ('C167',),
+}
 LEGACY = ['C004', *[f'C{n}' for n in range(153, 163)], 'C371']
-READERS = sorted({'C001'} | {id for *_, routes in APPS.values() for id in routes})
+READERS = sorted({'C001'} | {id for routes in APPS.values() for id in routes})
 FACTORY_READERS = ['C133','C134','C135','C142','C302']
-APPROVED = '8370d2078277e7c755e1751ea21ffbd41bef1232831ff70a8b2cd8353b528002'
-MERGED_PROJECT = '4e3bcee17a75283d0b9b131105a288735331167204b6f30e8426beede3419aeb'
 WORKFLOWS = {
     'C001': 'testHireUsesExistingRegisterWithoutSerialOrAutomaticRepair',
     'C004': 'testHireReservationAndDamagedReturnThroughSuite',
@@ -53,11 +61,8 @@ def metadata(host):
           and 'suite-candidate-guard.php' in (api / 'src/Services/Suites/SuitePackage.php').read_text(),
           'Expected a guarded trial below .git/workspace')
     marker = read(host / 'candidate-build.json')
-    check(sha(api / PINS, True) == marker['pins'] and marker['public'] == sha(API / PINS, True),
-          'Release or public inventory changed')
-    fixture = API / 'tests/fixtures/suites/candidates.json'
-    check(sha(fixture, True) == APPROVED, 'Review the original seven fixture pins')
-    base, pins, pilot = read(API / PINS), read(api / PINS), read(fixture)
+    check(sha(api / PINS, True) == marker['pins'] == sha(API / PINS, True), 'The pinned inventory changed')
+    pins = read(api / PINS)
     routes = read(api / 'resources/workspace/suite-adapters.v1.json')['routes']
     affected = {id for id, row in routes.items() if {row['source'], row['destination']}.intersection(APPS)}
     check(affected == set(LEGACY + READERS + ['C168']), 'Review the affected endpoints and their test ownership')
@@ -74,27 +79,20 @@ def metadata(host):
               and info['version'] == pin['version'], f'Review archive for {code}')
         with zipfile.ZipFile(archive) as z:
             manifest = json.loads(z.read('manifest.json'))
-            digest = backend(z)
+            digest = backend({name: z.read(name) for name in z.namelist() if not name.endswith('/')})
             check(len(set(z.namelist())) == len(z.namelist()) and manifest['version'] == pin['version']
                   and manifest['databases'][0]['schemaVersion'] == pin['schema'], f'Invalid guest {code}')
         if code in APPS:
-            expected, version, schema, reviewed, *_ = APPS[code]
-            check(slug == expected == manifest['id'] and digest == reviewed and pin['schema'] == schema
-                  and pin['version'] == version and marker['changes'][slug] == pin, f'Unreviewed guest {code}')
-            if code == 'FL-117':
-                merged(api, read(host / 'docs/connections/schemas/FL-117.json'))
-                check(pin['project'] == MERGED_PROJECT, 'Review merged standby project')
-            else:
-                check(pin == pilot[slug], f'Reviewed pilot changed {code}')
-        elif slug not in marker['changes']:
-            check(base[slug] == pin, f'Public pin changed {code}')
+            check(manifest['id'] == slug and marker['apps'][slug] == pin, f'Unreviewed guest {code}')
+        evidence = read(host / 'docs/connections/schemas' / (code + '.json'))
+        check(evidence['version'] == pin['version'] and evidence['backend_sha256'] == digest, f'Probe the schema of {code}')
         apps[code] = dict(slug=slug, manifest_id=manifest.get('id'), pack_path=str(folder),
                           archive=str(archive), staged_archive_sha256=sha(archive),
                           backend_sha256=digest, version=pin['version'], schema_version=pin['schema'], pin=pin)
     inspected = json.loads(subprocess.check_output(['php', HERE.parent / 'authorities/inspect.php', API,
                                                   projects, *[r['slug'] for r in apps.values()]], cwd=host))
     check(inspected == {r['slug']: r['pin'] for r in apps.values()}, 'Package inspector rejected a pin')
-    return dict(scope='Private trial only', pins=marker['pins'], public=marker['public'], host=str(host),
+    return dict(scope='Private trial only', pins=marker['pins'], host=str(host),
                 separate=['C168'], factory_readers=FACTORY_READERS,
                 legacy=LEGACY, retained=READERS, apps=apps, routes=pairs)
 
@@ -102,9 +100,8 @@ def metadata(host):
 def run(report, out):
     host = Path(report['host'])
     catalogue = str(host / 'catalogue')
-    env = dict(os.environ, FORMLOGIC_SUITE_COMBINED='1', FORMLOGIC_SPECIALIST_PROJECTS='1',
-               FORMLOGIC_TEST_INBOX='1', FORMLOGIC_TEST_CATALOGUE=catalogue, FORMLOGIC_SUITE_PILOT=catalogue,
-               FORMLOGIC_SUITE_HIRE=catalogue, FORMLOGIC_SUITE_REBUILD=catalogue, SUITES_EXTRA_LOOKUPS='0',
+    env = dict(os.environ, FORMLOGIC_SPECIALIST_PROJECTS='1', FORMLOGIC_TEST_INBOX='1',
+               FORMLOGIC_TEST_CATALOGUE=catalogue, SUITES_EXTRA_LOOKUPS='0',
                SUITES_REVIEW_INBOX='0', SUITES_X002_TRIAL='0')
     env.pop('FORMLOGIC_PICKUP_PROJECTS', None)
     xml = out / 'results.xml'

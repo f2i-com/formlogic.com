@@ -43,27 +43,27 @@ final class HandoffInbox extends ReviewedReader
     ];
 
     private const PACKS=[
-        'FL-008'=>['fl-008-community-toy-library','settings','library_name','708095915b2cbce24386d6c088e044f4e4d64d80a19320ef257a2547ff6bab7e'],
-        'FL-033'=>['fl-033-courier-dispatch-pod','settings','depot_name','6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a'],
-        'FL-036'=>['fl-036-loading-dock-appointments','settings','warehouse_name','37c5875fb773cd51cb18daaa0caa93417870acafed82455d4bd7a53482f9f34a'],
-        'FL-038'=>['fl-038-mobile-storage-containers','business_settings','depot_name','234b3461b82b17352a6578c16f064fd0fc4f7258044aaba4c38b4841e0c74dfd'],
-        'FL-049'=>['fl-049-vehicle-auction-intake','settings','auction_house_name','81d583033dae499b0c57fde96719deaae19a3d906c73856c7d01f8d24616d0b6'],
-        'FL-059'=>['fl-059-parking-permits-visitor-bookings','settings','building_name','125519c170669b3b337ab138d23ab2edaab7a3f4a7023a887d06b5089b8142b4'],
-        'FL-068'=>['fl-068-hotel-lost-property','settings','hotel_name','727affde940b5b2ab778b409a9aa940f4978e36c8e793514d2acd263e9af9e7e'],
-        'FL-075'=>['fl-075-butcher-cut-sheets','app_settings','shop_name','7ec84a1e99c3142115afb4f8842380c4bee5fbd18b5ee51a92de33bc95fb86d1'],
-        'FL-123'=>['fl-123-reusable-building-salvage','settings','yard_name','aec434ff6c960a755881e7d2d4b55543f413cb7999fc16c27f7a78f52a1eb959'],
-        'FL-086'=>['fl-086-jewellery-repairs-valuables','settings','atelier_name','b0ffa6a24d56972ff9db0337a02aa81b604803c144ded8b248a6be2404015f76'],
-        'FL-143'=>['fl-143-dental-lab-case-tracking','app_settings','lab_name','3ca20edc865e3ba467f982e6abe04a8b727383cdca7e8cbb42faeed7bf88b9e7'],
-        'FL-147'=>['fl-147-optical-frame-orders','settings','practice_name','06db64a0b099fa6eef19190031de13629d20a400e1659ab3e4cc946e7de5d88a'],
-        'FL-155'=>['fl-155-wig-hairpiece-orders','settings','studio_name','66493ccbde011f1b72dd73388171c3aee6a3bb4bf5a7deed02b626cb3061b576'],
-        'FL-168'=>['fl-168-school-uniform-orders','app_settings','school_name','4cca257c3d92baea951e4f7f382cfb942f37a1b5204b3995cb89f67f2590e6b4'],
-        'FL-176'=>['fl-176-community-race-timing','settings','organiser_name','9313399877d45e58c8545b9e9999497ac3edc2a7b88f322f92a8f58e910a38be'],
-        'FL-187'=>['fl-187-charity-donation-sorting','app_settings','charity_name','2a80876219f4d7e3e17bb837537ea055e2ab1b6c33889fcb298528639e6be846'],
-        'FL-189'=>['fl-189-fundraising-pledges-benefits','app_settings','org_name','13045f5d5f004557d3840fc40986f913c0bffd3a7aa95b7b66ec607cb4112446'],
-        'FL-192'=>['fl-192-festival-stallholders','app_settings','organisation_name','54accbd2f785409f9f8dfdcc168bb83042c56d875191fbcb2bc606406b3efe5e'],
-        'FL-198'=>['fl-198-exhibition-stand-orders','settings','event_name','e05454fa6ee97dbab27bc3b3249bdec8d14f21dcf6345115ed3409fa69c501b5'],
-        'FL-204'=>['fl-204-podcast-production','app_settings','studio_name','9bcab371386bff002359bead550ec864c22c3db58b9dc49081ab786d492ded5d'],
-        'FL-237'=>['fl-237-workplace-visitor-signin','settings','site_name','e748647b2d6a5918a52dfb960d05dddb014b3135eea18101ab1b8ed96942d0e0'],
+        'FL-008'=>['fl-008-community-toy-library','settings','library_name',ReviewedApps::HASH['FL-008']],
+        'FL-033'=>['fl-033-courier-dispatch-pod','settings','depot_name',ReviewedApps::HASH['FL-033']],
+        'FL-036'=>['fl-036-loading-dock-appointments','settings','warehouse_name',ReviewedApps::HASH['FL-036']],
+        'FL-038'=>['fl-038-mobile-storage-containers','business_settings','depot_name',ReviewedApps::HASH['FL-038']],
+        'FL-049'=>['fl-049-vehicle-auction-intake','settings','auction_house_name',ReviewedApps::HASH['FL-049']],
+        'FL-059'=>['fl-059-parking-permits-visitor-bookings','settings','building_name',ReviewedApps::HASH['FL-059']],
+        'FL-068'=>['fl-068-hotel-lost-property','settings','hotel_name',ReviewedApps::HASH['FL-068']],
+        'FL-075'=>['fl-075-butcher-cut-sheets','app_settings','shop_name',ReviewedApps::HASH['FL-075']],
+        'FL-123'=>['fl-123-reusable-building-salvage','settings','yard_name',ReviewedApps::HASH['FL-123']],
+        'FL-086'=>['fl-086-jewellery-repairs-valuables','settings','atelier_name',ReviewedApps::HASH['FL-086']],
+        'FL-143'=>['fl-143-dental-lab-case-tracking','app_settings','lab_name',ReviewedApps::HASH['FL-143']],
+        'FL-147'=>['fl-147-optical-frame-orders','settings','practice_name',ReviewedApps::HASH['FL-147']],
+        'FL-155'=>['fl-155-wig-hairpiece-orders','settings','studio_name',ReviewedApps::HASH['FL-155']],
+        'FL-168'=>['fl-168-school-uniform-orders','app_settings','school_name',ReviewedApps::HASH['FL-168']],
+        'FL-176'=>['fl-176-community-race-timing','settings','organiser_name',ReviewedApps::HASH['FL-176']],
+        'FL-187'=>['fl-187-charity-donation-sorting','app_settings','charity_name',ReviewedApps::HASH['FL-187']],
+        'FL-189'=>['fl-189-fundraising-pledges-benefits','app_settings','org_name',ReviewedApps::HASH['FL-189']],
+        'FL-192'=>['fl-192-festival-stallholders','app_settings','organisation_name',ReviewedApps::HASH['FL-192']],
+        'FL-198'=>['fl-198-exhibition-stand-orders','settings','event_name',ReviewedApps::HASH['FL-198']],
+        'FL-204'=>['fl-204-podcast-production','app_settings','studio_name',ReviewedApps::HASH['FL-204']],
+        'FL-237'=>['fl-237-workplace-visitor-signin','settings','site_name',ReviewedApps::HASH['FL-237']],
     ];
 
     private const TARGETS=[
@@ -77,7 +77,7 @@ final class HandoffInbox extends ReviewedReader
         $out=['FL-244'=>PickupReview::PACKS['FL-244']];
         foreach (self::PACKS as $code=>[$slug,$settings,$site,$hash]) {
             $family=match ($code) {'FL-036'=>'dock','FL-033'=>'courier','FL-123'=>'salvage',default=>$code};
-            $out[$code]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'version'=>'1.0.0','schema'=>2];
+            $out[$code]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'version'=>ReviewedApps::VERSION[$code],'schema'=>ReviewedApps::SCHEMA[$code]];
         }
         return $out;
     }

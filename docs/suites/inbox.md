@@ -45,13 +45,13 @@ See [browser evidence](reviewer-browser.md) for an actual two-account quote revi
 
 ## Reproduce
 
-Use the original reviewed staged packs, the complete released catalogue and the isolated hire candidate tree. Only C005 uses the hire test tree. The FL-052 and FL-195 cases first check the staged archive, then use the matching pinned release package. No live configuration or customer data is needed.
+Use the reviewed packages of the checkout. No live configuration or customer data is needed.
 
 ```powershell
-python -B scripts/suites/verify-inbox.py --projects .git/workspace/staged --catalogue .git/workspace/live7/catalogue --hire .git/workspace/hire-candidate-2/staged --jobs 3 --record
+python -B scripts/suites/verify-inbox.py --jobs 3 --record
 python -B scripts/suites/verify-inbox.py --check
 $env:FORMLOGIC_SPECIALIST_PROJECTS='1'
-python -B scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/SuiteUnavailableTest.php -- --fail-on-skipped --fail-on-warning *> .git/workspace/suite-unavailable.log
+python -B scripts/test-workspace.py --projects catalogue/apps tests/Integration/SuiteUnavailableTest.php -- --fail-on-skipped --fail-on-warning *> .git/workspace/suite-unavailable.log
 if ($LASTEXITCODE -ne 0) { throw 'Unavailable route checks failed' }
 python -B scripts/suites/authorities/stage.py --check
 python -B scripts/suites/progress.py --record-denials .git/workspace/suite-unavailable.log

@@ -46,7 +46,7 @@ Recheck `suite_active_authorities` for the trusted `app_id`, exact `id` and `ver
 Run from the repository root with a fresh output directory.
 
 ```powershell
-python -B scripts/suites/authorities/stage.py --catalogue .git/workspace/live7/catalogue --out .git/workspace/verify202 --guest-only --only 202
+python -B scripts/suites/authorities/stage.py --out .git/workspace/verify202 --guest-only --only 202
 ```
 
 The PHP acceptance test migrates an in-memory v2 studio, exercises the regular guest handlers and checks access, exact revisions, retries, replacement, expiry, revocation and preservation of studio data.

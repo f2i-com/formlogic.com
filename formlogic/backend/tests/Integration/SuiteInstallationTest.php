@@ -24,10 +24,10 @@ final class SuiteInstallationTest extends TestCase
     private string $actor;
     private array $previous = [];
 
-    private function start(bool $private = false, bool $hosted = false): void
+    private function start(bool $hosted = false): void
     {
         $root = getenv('WORKSPACE_TEST_ROOT');
-        if (!$root || !getenv('FORMLOGIC_SUITE_REBUILD')) self::markTestSkipped('Use scripts/test-workspace.py with suite fixtures');
+        if (!$root) self::markTestSkipped('Use scripts/test-workspace.py with suite fixtures');
         $this->previous = $_ENV;
         $dbName = getenv('DB_DATABASE');
         self::assertMatchesRegularExpression('/^fl_test_[a-f0-9]{16}$/D',$dbName);
@@ -53,7 +53,7 @@ final class SuiteInstallationTest extends TestCase
         foreach (['WORKSPACE_READ','WORKSPACE_WRITE','WORKSPACE_EVENTS','SUITES_INSTALL','SUITES_DELIVERY','SUITES_DISCOVERY'] as $key) $_ENV[$key]='1';
         $_ENV['WORKSPACE_CONNECTION_EPOCH'] = bin2hex(random_bytes(16));
         $this->store = new SuiteStore($mysql,$plans);
-        $importer = SuitePackFixture::importer($mysql,$packs,$plans,$this->native,$private);
+        $importer = SuitePackFixture::importer($mysql,$packs,$plans,$this->native);
         $this->routes = new SuiteRoutes($mysql,new WorkspaceService($mysql,$this->native,$users),$this->native);
         $this->planner = new SuitePlanner($this->store,$importer);
         $this->jobs = new SuiteJobs($this->store,$this->planner);
@@ -235,7 +235,7 @@ final class SuiteInstallationTest extends TestCase
 
     public function testMiningRestartQuarryAndRemoval(): void
     {
-        $this->start(true);
+        $this->start();
         $s = $this->store;
         $actor = $this->actor;
         $input = ['selections'=>['S12'],'businessName'=>'South Mining','siteName'=>'North'];
@@ -508,7 +508,7 @@ final class SuiteInstallationTest extends TestCase
         self::assertSame(281,$view['verifiedPackages']);
         self::assertSame(0,$view['healthErrors']);
         self::assertSame(2,$view['routes']['C271']['references']);
-        self::assertSame(33,$view['counts']['available']);
+        self::assertSame(45,$view['counts']['available']);
         self::assertSame(0,$view['counts']['active']);
         self::assertSame(0,$view['counts']['reviewed']);
         self::assertStringNotContainsString($this->actor,json_encode($view));
@@ -580,10 +580,8 @@ final class SuiteInstallationTest extends TestCase
                     self::assertSame(isset($seen[$item['id']])?'reuse':'create',$item['action'],$key.' '.json_encode($item));
                     $seen[$item['id']] = true;
                 }
-                if ($key==='S12') {
-                    $r = array_column($plan['connections'],null,'id');
-                    self::assertSame('adapter_version_unavailable',$r['C156']['reason']);
-                }
+                // There is one reviewed release of each app, so no connection waits for another version.
+                self::assertNotContains('adapter_version_unavailable',array_column($plan['connections'],'reason'),$key);
                 $job = $this->begin($plan);
                 $t2 = hrtime(true);
                 $iid = $this->finish($job);

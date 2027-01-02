@@ -49,6 +49,8 @@ final class GateArrivalTest extends TestCase
             VALUES('B','DOCK-BOOKING-1','Y','K','2025-10-06',540,600,'09:00','10:00','t','t','arrived',3,'08:45','outbound_dispatch','Secret')");
         $this->seed($a,"INSERT INTO gate_events(id,booking_id,event_type,event_time,created_at,notes)
             VALUES('G','B','arrived','08:45','t','Secret')");
+        // A new freight business has no routes yet.
+        $this->seed($b,"INSERT INTO routes(id,route_code,origin_depot,destination_depot) VALUES('rte-mel-syd','MEL-SYD','Melbourne (Laverton)','Sydney (Chullora)')");
         foreach (['D'=>'2025-10-06','N'=>'2025-10-07','X'=>'2025-10-06'] as $id=>$day) {
             $this->seed($b,"INSERT INTO departures(id,departure_code,route_id,origin_depot,destination_depot,departure_date,pallet_positions,
                 max_weight_kg,created_at,updated_at) VALUES(?,?,'rte-mel-syd','Melbourne (Laverton)','Sydney (Chullora)',?,10,3000,'t','t')",[$id,$id,$day]);

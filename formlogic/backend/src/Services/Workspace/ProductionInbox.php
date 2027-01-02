@@ -21,10 +21,10 @@ final class ProductionInbox extends ReviewedReader
     ];
 
     public const PACKS=[
-        'FL-071'=>['fl-071-bakery-wholesale-orders','settings','bakery_name','389579dd31a66887cf833ef290744637f8cb5922fddb8ae1c149aa3977ba226c'],
-        'FL-247'=>['fl-247-customer-warranty-returns','settings','business_name','de4ca616f27f7d326b487f35828578cf5944c7ef0b0cac9b5a11039f4b0e4d1c'],
-        'FL-093'=>['fl-093-metal-fabrication-quoting','settings','shop_name','97d7051ccef7d1936dc3665a13497ae606161951dab20301687e025aaf8363b0'],
-        'FL-099'=>['fl-099-wholesale-price-lists-portal','app_settings','warehouse_name','63a6b6ea7183f75c9f989b4190fccf5e7ddba0ce744ebef330bf5556904974a0'],
+        'FL-071'=>['fl-071-bakery-wholesale-orders','settings','bakery_name',ReviewedApps::HASH['FL-071']],
+        'FL-247'=>['fl-247-customer-warranty-returns','settings','business_name',ReviewedApps::HASH['FL-247']],
+        'FL-093'=>['fl-093-metal-fabrication-quoting','settings','shop_name',ReviewedApps::HASH['FL-093']],
+        'FL-099'=>['fl-099-wholesale-price-lists-portal','app_settings','warehouse_name',ReviewedApps::HASH['FL-099']],
     ];
 
     private static function source(string $id): string

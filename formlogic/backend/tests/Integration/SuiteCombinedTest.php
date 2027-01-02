@@ -6,7 +6,7 @@ namespace FormLogic\Tests\Integration;
 use FormLogic\Services\{AppUserService, FileStorageService, PlanService, SoftnPackCatalog};
 use FormLogic\Services\Suites\{SuiteCatalogue, SuiteImporter, SuitePackage, SuiteReport, SuiteRoutes, SuiteStore};
 use FormLogic\Services\Workspace\WorkspaceService;
-use FormLogic\Tests\Suites\CombinedSuiteBuild;
+use FormLogic\Tests\Suites\SuitePackFixture;
 use PHPUnit\Framework\TestCase;
 
 /** The production installer and report running in an isolated trial checkout. */
@@ -21,12 +21,12 @@ final class SuiteCombinedTest extends TestCase
     protected function setUp(): void
     {
         $this->previous = $_ENV;
-        if (getenv('FORMLOGIC_SUITE_COMBINED') !== '1' || !getenv('FORMLOGIC_PUBLIC_PROJECTS')) {
-            self::markTestSkipped('Requires scripts/suites/stage-candidates.py --verify');
+        if (!getenv('WORKSPACE_TEST_ROOT')) {
+            self::markTestSkipped('Use scripts/test-workspace.py with the reviewed catalogue.');
         }
         $this->prepare();
         $this->plans = new PlanService($this->mysql, new FileStorageService(['storagePath'=>"$this->tmp/uploads"]), []);
-        $this->importer = CombinedSuiteBuild::importer($this->mysql, $this->pack, $this->plans, $this->native, true);
+        $this->importer = SuitePackFixture::importer($this->mysql, $this->pack, $this->plans, $this->native);
         self::assertSame(SuiteImporter::class, get_class($this->importer));
         $_ENV['PUBLISHED_SOFTN_PACKS_DIR'] = getenv('WORKSPACE_TEST_PACKS');
         $_ENV['PUBLISHED_SOFTN_PACKS_REVISION'] = $_ENV['LOCAL_SOFTN_PACKS_DIR'] = '';
@@ -42,7 +42,7 @@ final class SuiteCombinedTest extends TestCase
         $_ENV = $this->previous;
     }
 
-    public function testInstalledReportChecksCandidatePackagesAndGrantsIndependently(): void
+    public function testInstalledReportChecksPackagesAndGrantsIndependently(): void
     {
         $store = new SuiteStore($this->mysql, $this->plans);
         $store->release(true);
@@ -59,25 +59,33 @@ final class SuiteCombinedTest extends TestCase
             self::assertSame($route['evidence'] === 'eligible', $route['available'], $id.' '.($route['reason'] ?? ''));
         }
         self::assertSame(45, $status['counts']['available']);
+        // The trial needs the private Food Orders build. The published package is never enough.
         $_ENV['SUITES_X002_TRIAL'] = '1';
         $trial = $report->status();
-        self::assertTrue($trial['routes']['X002']['available']);
-        self::assertSame(46, $trial['counts']['available']);
+        self::assertFalse($trial['routes']['X002']['available']);
+        self::assertSame(45, $trial['counts']['available']);
         self::assertSame(0, $trial['counts']['active']);
         self::assertSame(0, $trial['counts']['reviewed']);
-        foreach (['C001'=>['1.0.0','1.1.2'],'C004'=>['1.0.0','1.1.0'],'C246'=>['1.0.2','1.1.0'],
-                  'C415'=>['1.1.0','1.0.2'],'X002'=>['1.2.1','1.0.0']] as $id=>$versions) {
-            self::assertFalse(SuiteRoutes::capability($id, ...$versions)['ready'], $id);
+        $apps = SuiteCatalogue::release()['apps'];
+        $pins = SuitePackage::pins();
+        foreach (['C001','C004','C246','C415'] as $id) {
+            $route = SuiteCatalogue::route($id);
+            [$from,$to] = [$pins[$apps[$route['source']]['slug']]['version'],$pins[$apps[$route['destination']]['slug']]['version']];
+            self::assertTrue(SuiteRoutes::capability($id, $from, $to)['ready'], $id);
+            self::assertFalse(SuiteRoutes::capability($id, '1.0.0', $to)['ready'], $id);
+            self::assertFalse(SuiteRoutes::capability($id, $from, '1.0.0')['ready'], $id);
         }
     }
 
     public function testPublicEquipmentRecordsStayInPlaceAndRequireAnExplicitNewCopy(): void
     {
+        if (!getenv('FORMLOGIC_PRIOR_PROJECTS')) self::markTestSkipped('Set FORMLOGIC_PRIOR_PROJECTS to the packages of the previous release.');
         $slug = SuiteCatalogue::release()['apps']['FL-001']['slug'];
-        $_ENV['PUBLISHED_SOFTN_PACKS_DIR'] = getenv('FORMLOGIC_PUBLIC_PROJECTS');
+        $current = SuitePackage::pins()[$slug]['version'];
+        $_ENV['PUBLISHED_SOFTN_PACKS_DIR'] = getenv('FORMLOGIC_PRIOR_PROJECTS');
         $catalogue = new SoftnPackCatalog();
         $pack = $catalogue->openInstall($slug, 'softn_only', null, ['name'=>'Original inventory']);
-        self::assertSame('1.1.0', $pack['packMeta']['version']);
+        self::assertNotSame($current, $pack['packMeta']['version']);
         $result = $this->pack->importPack($pack, $this->user, approvedConnectorGrants: []);
         $old = $result['apps'][0]['id'];
         $this->api($old, '/api/setup', ['depot_name'=>'West','currency'=>'AUD']);
@@ -97,7 +105,7 @@ final class SuiteCombinedTest extends TestCase
         $token = bin2hex(random_bytes(32));
         $install = fn() => $this->importer->install($this->user, $business, 'West', $plan, $token);
         $new = $install();
-        self::assertSame('1.1.1', $new['version']);
+        self::assertSame($current, $new['version']);
         self::assertSame($new, $install());
         self::assertNotSame($old, $new['appId']);
         self::assertSame($assets, $this->api($old, '/api/bootstrap')['assets']);

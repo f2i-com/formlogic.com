@@ -1,5 +1,7 @@
 # S12 critical fault closure trial
 
+**Record of an experiment of December 2026.** It builds on the packages of that time (`site-14`) and does not run against the present release, which has FL-111 in a newer version. Port the decision to the present FL-111 before continuing with it.
+
 The reviewed FL-111 1.0.1 package accepts ordinary action resolution and does not establish independent supervisor authority. A role display name or a guest-supplied actor cannot prove that authority. The separate FL-111 1.0.2 schema 3 trial exercises the hosted decision against the real guest. It is excluded from all active suite catalogues. No site-14 installation or operational count should use this result.
 
 ## Reproduce

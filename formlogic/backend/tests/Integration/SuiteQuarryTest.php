@@ -5,7 +5,7 @@ namespace FormLogic\Tests\Integration;
 use FormLogic\Services\{AppUserService, FileStorageService, PlanService};
 use FormLogic\Services\Suites\{SuiteHome, SuiteJobs, SuitePlanner, SuiteRoutes, SuiteStore, SuiteWorker};
 use FormLogic\Services\Workspace\{MiningContract, WorkspaceService};
-use FormLogic\Tests\Suites\CombinedSuiteBuild;
+use FormLogic\Tests\Suites\SuitePackFixture;
 use PDO;
 use PHPUnit\Framework\TestCase;
 
@@ -17,8 +17,8 @@ final class SuiteQuarryTest extends TestCase
     protected function setUp(): void
     {
         $this->before=$_ENV;
-        if (!getenv('FORMLOGIC_SUITE_PILOT') || !getenv('WORKSPACE_TEST_ROOT')) {
-            self::markTestSkipped('Requires the isolated pilot pack set.');
+        if (!getenv('WORKSPACE_TEST_ROOT')) {
+            self::markTestSkipped('Use scripts/test-workspace.py with the reviewed catalogue.');
         }
         $this->prepare();
         $_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='0';
@@ -40,7 +40,7 @@ final class SuiteQuarryTest extends TestCase
         $routes=new SuiteRoutes($this->mysql,$host,$this->native);
         $plans=new PlanService($this->mysql,new FileStorageService(['storagePath'=>"$this->tmp/uploads"]),[]);
         $store=new SuiteStore($this->mysql,$plans);
-        $importer=CombinedSuiteBuild::importer($this->mysql,$this->pack,$plans,$this->native,true);
+        $importer=SuitePackFixture::importer($this->mysql,$this->pack,$plans,$this->native,true);
         $planner=new SuitePlanner($store,$importer);
         $jobs=new SuiteJobs($store,$planner);
         $worker=new SuiteWorker($store,$importer,$routes);

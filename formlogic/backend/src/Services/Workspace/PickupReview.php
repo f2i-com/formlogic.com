@@ -12,14 +12,14 @@ final class PickupReview
 {
     public const PACKS = [
         'FL-FoodOrders'=>[
-            'family'=>'FL-FoodOrders','slug'=>'food-orders','manifest'=>'food-orders','version'=>'1.2.2','schema'=>2,
+            'family'=>'FL-FoodOrders','slug'=>'food-orders','manifest'=>'food-orders','version'=>ReviewedApps::PICKUP['version'],'schema'=>ReviewedApps::PICKUP['schema'],
             'settings'=>'pickup_setup','site'=>'site',
-            'hash'=>'556770f863e69eb8d34ab3f261e5c5b53cba79aff36d044a84e35c4e0eb4c43c',
+            'hash'=>ReviewedApps::PICKUP['hash'],
         ],
         'FL-244'=>[
-            'family'=>'FL-244','slug'=>'fl-244-order-pickup-queue','manifest'=>null,'version'=>'1.0.0','schema'=>2,
+            'family'=>'FL-244','slug'=>'fl-244-order-pickup-queue','manifest'=>null,'version'=>ReviewedApps::VERSION['FL-244'],'schema'=>ReviewedApps::SCHEMA['FL-244'],
             'settings'=>'settings','site'=>'store_location',
-            'hash'=>'5c6f95f7736381f2a5b629b272a7ed8702f3453fd33a0bef600de402456306d7',
+            'hash'=>ReviewedApps::HASH['FL-244'],
         ],
     ];
 

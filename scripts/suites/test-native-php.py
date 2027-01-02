@@ -1,7 +1,6 @@
 """Repeat selected workspace tests on a scratch backend with the reviewed private PHP runtime."""
 import argparse
 import hashlib
-import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -15,10 +14,8 @@ API = ROOT / 'formlogic/backend'
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--projects', required=True, type=Path)
-    source = cli.add_mutually_exclusive_group(required=True)
-    source.add_argument('--php-engine', type=Path, help='Previously audited private runtime from guest.json')
-    source.add_argument('--zipp-source', type=Path, help='Build the reviewed patch from a local ZIPP repository')
-    cli.add_argument('--out', type=Path, help='New .git/workspace build directory for --zipp-source')
+    cli.add_argument('--zipp-source', required=True, type=Path, help='Build the reviewed patch from a local ZIPP repository')
+    cli.add_argument('--out', required=True, type=Path, help='New .git/workspace build directory')
     cli.add_argument('tests', nargs='+', type=Path)
     args = sys.argv[1:]
     split = args.index('--') if '--' in args else len(args)
@@ -35,14 +32,8 @@ def main():
         if path.parent != API / 'tests/Integration' or path.name not in ('SuiteLookupTest.php', 'SuiteSiteDiaryTest.php'):
             cli.error('Supply backend-relative paths to the lookup or diary trial tests')
         tests.append(path.relative_to(API))
-    if bool(options.zipp_source) != bool(options.out):
-        cli.error('--out is required only with --zipp-source')
-    if options.zipp_source:
-        from private_php import build
-        engine, checks = build(options.zipp_source, options.out)
-    else:
-        engine = options.php_engine
-        checks = json.loads((ROOT / 'docs/suites/guest.json').read_bytes())['sha256']
+    from private_php import build
+    engine, checks = build(options.zipp_source, options.out)
     payloads = {}
     for name, file, digest in [('zipp_wasm.js', 'zipp-php.glue.js', 'privatePhpGlue'),
                                ('zipp_wasm_bg.wasm', 'zipp-php.wasm', 'privatePhpWasm')]:

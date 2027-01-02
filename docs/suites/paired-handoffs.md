@@ -30,11 +30,9 @@ A reviewed proposal leaves a durable receipt in the receiving app. It does not p
 Use the reviewed [SoftN catalogue stage](../demo-workflows/README.md), the local project PHP and Composer dependencies, MySQL, Node and Python. Use a new output directory under `.git/workspace` for every run. Do not install the generated host, expose test credentials or publish the candidate catalogue.
 
 ```powershell
-$catalogue = '.git/workspace/live7/catalogue'
 php scripts/suites/handoffs/check.php
-php scripts/suites/handoffs/upgrade.php --catalogue $catalogue
 $run = Join-Path .git/workspace ('handoff-' + [guid]::NewGuid())
-python -B scripts/suites/handoffs/matrix.py --catalogue $catalogue --out $run --record
+python -B scripts/suites/handoffs/matrix.py --out $run --record
 python -B scripts/suites/handoffs/matrix.py --check
 python -B scripts/suites/progress.py --check --resume C442
 ```
@@ -43,7 +41,7 @@ Use `--only C168` instead of `--record` for one pair. Only the complete matrix c
 
 ```powershell
 $run = Join-Path .git/workspace ('handoff-web-' + [guid]::NewGuid())
-python -B scripts/suites/handoff-browser.py --catalogue $catalogue --out $run --route C168
+python -B scripts/suites/handoff-browser.py --out $run --route C168
 ```
 
 For the complete browser pass the harness creates a single test reviewer with separate memberships in every pair. The owner operations run through the installed guest handlers and the FormLogic controller. Chromium follows a private link, signs in, records each review or opens the lookup, and checks the result after a reload. The evidence writer checks the twenty successful case markers and both screenshot sizes for each route.
@@ -51,13 +49,13 @@ For the complete browser pass the harness creates a single test reviewer with se
 ```powershell
 $run = Join-Path .git/workspace ('handoff-all-' + [guid]::NewGuid())
 $log = "$run.log"
-python -B scripts/suites/handoff-browser.py --catalogue $catalogue --out $run --route all *> $log
+python -B scripts/suites/handoff-browser.py --out $run --route all *> $log
 if ($LASTEXITCODE -ne 0) { throw "Browser check failed. See $log" }
 python -B scripts/suites/handoff_evidence.py --record $run --log $log
 python -B scripts/suites/handoff_evidence.py --check
 ```
 
-The disposable host needs `SUITES_HANDOFF_REVIEW`, an independent random `SUITES_HANDOFF_KEY` of at least 32 bytes, a workspace epoch and the per-route gates in the ledger. The tests supply them. All credentials are local and temporary. The [migration check](../../scripts/suites/handoffs/upgrade.php) tests the original archived migration library, populated v2 databases and reopening v3.
+The disposable host needs `SUITES_HANDOFF_REVIEW`, an independent random `SUITES_HANDOFF_KEY` of at least 32 bytes, a workspace epoch and the per-route gates in the ledger. The tests supply them. All credentials are local and temporary. The step from the apps without the hand-over records is part of the [release upgrades](release-upgrades.md).
 
 ## Results on 21 December 2026
 

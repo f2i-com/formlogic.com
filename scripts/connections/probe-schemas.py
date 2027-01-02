@@ -25,7 +25,6 @@ ROOT = Path(__file__).resolve().parents[2]
 QUALIFICATION = ROOT / 'docs/workspace/qualification'
 OUTPUT = ROOT / 'docs/connections/schemas'
 GUEST = Path(__file__).with_suffix('.php')
-PILOTS = ('FL-111', 'FL-112', 'FL-113', 'FL-115', 'FL-116', 'FL-117')
 NUMBERED = tuple(f'FL-{n:03d}' for n in range(1, 251))
 DISABLED = ('exec,system,shell_exec,passthru,popen,proc_open,pcntl_exec,dl,mail,'
             'fsockopen,pfsockopen,stream_socket_client,stream_socket_server,socket_create,'
@@ -184,7 +183,7 @@ def binding_check(install, meta, tables):
     require(sorted(bound) == sorted(meta['tables']), 'reporting table count mismatch')
 
 
-def inspect(code, projects, pins, profiles, briefs, pilot=False, stage=None, output=OUTPUT):
+def inspect(code, projects, pins, profiles, briefs, stage=None, output=OUTPUT):
     row = dict(status='blocked', reason=None, version=None, slug=None, archive_sha256=None,
                backend_sha256=None, source_sha256=None, schema_version=None,
                tables={}, operations=[], evidence=None)
@@ -197,18 +196,11 @@ def inspect(code, projects, pins, profiles, briefs, pilot=False, stage=None, out
         meta = load(pack / 'pack.json')
         slug = meta['slug']
         row.update(slug=slug, version=meta['version'])
-        if pilot:
-            # The prior pilot report pins the compiled digest. Compare every
-            # executable byte to that archive before running the source copy.
-            expected = dict(sha256=meta['softnArchiveSha256'], version=meta['version'])
-        else:
-            expected = pins['source'].get(slug)
-        files, manifest, sha = verified_archive(pack, code, meta, expected)
+        files, manifest, sha = verified_archive(pack, code, meta, pins['source'].get(slug))
         row['archive_sha256'] = sha
         install = load(pack / 'install.json')
         install_sha = digest((pack / 'install.json').read_bytes())
-        if not pilot:
-            require(install_sha == pins['source'][slug]['installSha256'], 'install digest drift')
+        require(install_sha == pins['source'][slug]['installSha256'], 'install digest drift')
         row['backend_sha256'] = fingerprint(files)
         require(slug in profiles and code in briefs, 'missing profile or original brief')
         design = pins['design'][code]
@@ -227,16 +219,6 @@ def inspect(code, projects, pins, profiles, briefs, pilot=False, stage=None, out
                     compiled_manifest['databases'] == manifest['databases'], 'staged backend drift')
             require(load(copy / 'install.json') == install, 'staged reporting definition drift')
             row['staged_archive_sha256'] = archive_hash
-        if pilot:
-            # A private rebuild must retain the same manifest database contract.
-            pilot_pack = projects.parent / 'staged' / code / 'pack'
-            pilot_meta = load(pilot_pack / 'pack.json')
-            compiled, cm, archive_hash = verified_archive(pilot_pack, code, pilot_meta, pins['pilot'].get(slug))
-            require(fingerprint(compiled) == row['backend_sha256'] == pins['reviewed'][slug] and
-                    cm['databases'] == manifest['databases'], 'pilot backend drift')
-            require(load(pilot_pack / 'install.json') == install, 'pilot reporting definition drift')
-            row['archive_sha256'] = archive_hash
-            files = compiled
         db = manifest['databases'][0]
         row['schema_version'] = db['schemaVersion']
         with tempfile.TemporaryDirectory(prefix='fl-probe-') as temp:
@@ -249,7 +231,7 @@ def inspect(code, projects, pins, profiles, briefs, pilot=False, stage=None, out
         brief = briefs[code]
         row['missing_brief_tables'] = sorted(set(design['brief_tables']) - set(tables))
         row['status'] = 'verified'
-        rel = ('pilot/' if pilot else '') + code + '.json'
+        rel = code + '.json'
         row['evidence'] = 'docs/connections/schemas/' + rel
         detail = {k: v for k, v in row.items() if k not in ('tables', 'operations', 'evidence')}
         sql = [db['seedSql']] + [m['file'] for m in db['migrations']]
@@ -288,11 +270,10 @@ def main():
     parser.add_argument('--briefs', type=Path, required=True, help='original briefs/catalogue.json')
     parser.add_argument('--design', type=Path, default=ROOT / 'docs/connections/design/connections.json')
     parser.add_argument('--staged', type=Path, help='optional matching read-only published tree copy')
-    parser.add_argument('--pilot', type=Path, help='also check the six private 1.0.1 rebuilds')
     parser.add_argument('--out', type=Path, default=OUTPUT)
     parser.add_argument('--workers', type=int, default=3, choices=range(1, 9))
     args = parser.parse_args()
-    for location in [args.projects, args.staged, args.pilot]:
+    for location in [args.projects, args.staged]:
         if location and args.out.resolve().is_relative_to(location.resolve()):
             parser.error('Output must be outside project and staging trees')
     if not shutil.which('php'):
@@ -305,31 +286,23 @@ def main():
         parser.error('The numbered design inventory changed')
     if args.staged:
         pins['staged'] = trusted_revisions('staged')
-    if args.pilot:
-        pins['pilot'] = trusted_revisions('pilot')
-        pins['reviewed'] = load(ROOT / 'formlogic/backend/resources/workspace/reviewed-backends.json')
     inputs = digest(args.briefs.read_bytes()), digest(profile_path.read_bytes()), digest(args.design.read_bytes())
     passed = True
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for pilot in ([True, False] if args.pilot else [False]):
-            roster = PILOTS if pilot else PILOTS + tuple(c for c in NUMBERED if c not in PILOTS)
-            projects = args.pilot / 'projects' if pilot else args.projects
-            stage = None if pilot else args.staged
-            out = args.out / ('pilot.json' if pilot else 'index.json')
-            rows = {}
+        out, rows = args.out / 'index.json', {}
 
-            def run(code):
-                return inspect(code, projects, pins, profiles, briefs, pilot, stage, args.out)
+        def run(code):
+            return inspect(code, args.projects, pins, profiles, briefs, args.staged, args.out)
 
-            for code, row in zip(roster, pool.map(run, roster)):
-                rows[code] = row
-                if row['status'] != 'verified':
-                    print(code, row['status'], row['reason'], flush=True)
-                    passed = False
-                if len(rows) % 10 == 0 or len(rows) == len(roster):
-                    snapshot = report(rows, roster, *inputs)
-                    save(out, snapshot)
-                    print(out.name, len(rows), snapshot['summary'], flush=True)
+        for code, row in zip(NUMBERED, pool.map(run, NUMBERED)):
+            rows[code] = row
+            if row['status'] != 'verified':
+                print(code, row['status'], row['reason'], flush=True)
+                passed = False
+            if len(rows) % 10 == 0 or len(rows) == len(NUMBERED):
+                snapshot = report(rows, NUMBERED, *inputs)
+                save(out, snapshot)
+                print(out.name, len(rows), snapshot['summary'], flush=True)
     return 0 if passed else 1
 
 

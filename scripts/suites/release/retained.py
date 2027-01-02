@@ -1,4 +1,4 @@
-"""Recheck prior workflows touched by the five new owner-release source packages."""
+"""Recheck the other workflows of the five apps that issue owner releases."""
 import argparse
 import os
 from pathlib import Path
@@ -14,7 +14,7 @@ def run(host,out):
     require(WORKSPACE in out.parents and host not in out.parents and not out.exists(),'Fresh independent evidence file required')
     catalogue=host/'catalogue'
     env=dict(os.environ,FORMLOGIC_TEST_CATALOGUE=str(catalogue),FORMLOGIC_SPECIALIST_PROJECTS='1',FORMLOGIC_TEST_INBOX='1',
-             SUITES_OWNER_SETUP='1',FORMLOGIC_SUITE_COMBINED='1',SUITES_REVIEW_INBOX='0',SUITES_EXTRA_LOOKUPS='0')
+             SUITES_OWNER_SETUP='1',SUITES_REVIEW_INBOX='0',SUITES_EXTRA_LOOKUPS='0')
     files=['SuiteScheduleReviewTest','SuiteMediaReviewTest','SuiteReleaseReviewTest','MaterialsEvidenceTest']
     subprocess.run([sys.executable,'-B','scripts/test-workspace.py','--projects',catalogue,
                     *['tests/Integration/'+name+'.php' for name in files],'--','--filter='+'|'.join(sorted(EARLIER)),

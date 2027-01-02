@@ -16,27 +16,6 @@ use PDO;
  */
 final class FactoryReader
 {
-    private const BACKENDS = [
-        'FL-001'=>'c268d51878738c055c5424ce2dbf63178350022313fad25644ba95839123943d',
-        'FL-033'=>'6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a',
-        'FL-040'=>'99a088c86e71e49b9703e03601c24f7e80f4efaafe930f118e02a508c2a3eb19',
-        'FL-091'=>'7a3dcb6203120a874ace40371021e2bb7c1363bf7fb924ea0675bfe165b5486a',
-        'FL-092'=>'b60b61688cde2c18349b6d403b1a19f73bb19e21440c98f8f0efa6c538d16012',
-        'FL-093'=>'97d7051ccef7d1936dc3665a13497ae606161951dab20301687e025aaf8363b0',
-        'FL-094'=>'47ac7d23a5191b5973e3df1e19ea604211c71706a12d566886f6c047981289dc',
-        'FL-095'=>'83ddc87c0ef8bb7e1769e463c79f73b7e491c06874a9f25ee8269b8cf47678c3',
-        'FL-096'=>'b4866e47cf46cdd4d9a9743f594d70f3fddc5929d841ae414e4b736170525968',
-        'FL-097'=>'c7c2afaa3e75d50924abd1dc8c6593b2e53dea3510c29b61fad24749a591b000',
-        'FL-098'=>'2797525eb672ec6293325fbb294588470ab7d9a6d8bc036e0a5b3b94f7a79004',
-        'FL-099'=>'63a6b6ea7183f75c9f989b4190fccf5e7ddba0ce744ebef330bf5556904974a0',
-        'FL-100'=>'3b2c475b0adc51c1380b41646b2a266ac78bb8992df297764633204948e442cc',
-        'FL-120'=>'9aa34897f147292a08fb1906a9a9f8c6d2a1c773347b9eb29c7923261668d1c9',
-        'FL-239'=>'186764a388726ba06e535d85bf19984495a0c5a7ca79ff6a1fbb9514a5f60c3d',
-        'FL-242'=>'0789ff925e72aa674b314475edc78bb99d1f0e16a9eb1a50b8360e7e36695446',
-        'FL-249'=>'a726616352e80df930dc989f8a1644458dbbe599ac9a4cc4a1ee865940ab5744',
-        'FL-250'=>'ae4689adbfe65c26f4145797c413d61381c369bad0fe9bdcc6726954631e0d05',
-    ];
-
     private const PAIRS = [
         'C003'=>['FL-001','FL-250'],
         'C133'=>['FL-091','FL-094'], 'C134'=>['FL-092','FL-091'], 'C135'=>['FL-093','FL-091'],
@@ -151,13 +130,10 @@ final class FactoryReader
         $files = $this->native->project($app)['files'] ?? [];
         $backend = array_filter($files, static fn($path) => str_starts_with($path, 'backend/'), ARRAY_FILTER_USE_KEY);
         ksort($backend);
-        // The reviewed 1.0.1 label pack has the identical backend and schema.
-        $version=$code === 'FL-001' ? '1.1.0' : '1.0.0';
-        if ($code==='FL-096' && $c['route']==='C138' && ($c['suite_comparison']??false)===true) $version='1.0.1';
-        PolicyFailure::check(($manifest['version'] ?? null) === $version
-            && ($manifest['databases'][0]['schemaVersion'] ?? null) === ($code === 'FL-001' ? 3 : 2)
+        PolicyFailure::check(($manifest['version'] ?? null) === ReviewedApps::VERSION[$code]
+            && ($manifest['databases'][0]['schemaVersion'] ?? null) === ReviewedApps::SCHEMA[$code]
             && ($manifest['backend']['entry'] ?? null) === 'backend/index.php'
-            && self::BACKENDS[$code] === hash('sha256', json_encode($backend, JSON_THROW_ON_ERROR)),
+            && ReviewedApps::HASH[$code] === hash('sha256', json_encode($backend, JSON_THROW_ON_ERROR)),
             'unreviewed_backend', 409);
     }
 

@@ -24,19 +24,19 @@ final class SupplyInbox extends ReviewedReader
     ];
 
     private const PACKS=[
-        'FL-011'=>['fl-011-pool-service-rounds','settings','business_name','e183dcfd6613e6983b4c65138b1f73ed2840f6fde5855b9fd6551156fdbb702a'],
-        'FL-020'=>['fl-020-fence-installation-quotes','settings','business_name','b6ae5bc9fee7cd84f5759ed3037f3072b92928596cef8e63da532d9c1c3570ac'],
-        'FL-027'=>['fl-027-roofing-quotes','business_settings','business_name','77b09b35276a027a5b431a897bacb588ab54076d1c300c5801a7198ccff3ab03'],
-        'FL-044'=>['fl-044-panel-beating-estimates-parts','settings','workshop_name','d277a877e0100f7f23f6653d3cde1f57c033b68152c83b2870ec5547675d72e0'],
-        'FL-046'=>['fl-046-caravan-service-accessories','business_settings','business_name','d07c5307e4e6ba1923dbbe0efd5aaec1c9c7394638aaceacf4b2b4ed21607f73'],
-        'FL-079'=>['fl-079-food-truck-pitch-prep','settings','business_name','d37a9f9a7c76a9d64a7e98a6c2c56b3eadffd28850754cd6b584664086de3358'],
-        'FL-085'=>['fl-085-bicycle-custom-builds','settings','shop_name','56662628ca635b76f413336b38fd04483839c8ffabd186d07733232b3bb33302'],
-        'FL-087'=>['fl-087-bookshop-special-orders','app_settings','shop_name','dadd4e1f36a56a5dcfb4cd29018ec639c006b41d8372bbdf4471755e8f7ec543'],
-        'FL-120'=>['fl-120-industrial-shutdown-kitting','settings','site_name','9aa34897f147292a08fb1906a9a9f8c6d2a1c773347b9eb29c7923261668d1c9'],
-        'FL-139'=>['fl-139-aquarium-maintenance-tanks','settings','business_name','7a907161a4a994358cd7afca04bd9ad828ec74aee009a9958c1172a8672babbf'],
-        'FL-160'=>['fl-160-made-to-measure-suits','app_settings','atelier_name','158321ddc28a9aac12d6f258d8f2afbca1e96323e0ba536624d39fe1fd5e5be9'],
-        'FL-243'=>['fl-243-business-asset-register','settings','default_site_name','435278cb3f0da4b92fd3c0017317abc67e77ab5d4817c79d34e7cd9e4675fd8e'],
-        'FL-249'=>['fl-249-supplier-reorder-comparison','settings','business_name','a726616352e80df930dc989f8a1644458dbbe599ac9a4cc4a1ee865940ab5744'],
+        'FL-011'=>['fl-011-pool-service-rounds','settings','business_name',ReviewedApps::HASH['FL-011']],
+        'FL-020'=>['fl-020-fence-installation-quotes','settings','business_name',ReviewedApps::HASH['FL-020']],
+        'FL-027'=>['fl-027-roofing-quotes','business_settings','business_name',ReviewedApps::HASH['FL-027']],
+        'FL-044'=>['fl-044-panel-beating-estimates-parts','settings','workshop_name',ReviewedApps::HASH['FL-044']],
+        'FL-046'=>['fl-046-caravan-service-accessories','business_settings','business_name',ReviewedApps::HASH['FL-046']],
+        'FL-079'=>['fl-079-food-truck-pitch-prep','settings','business_name',ReviewedApps::HASH['FL-079']],
+        'FL-085'=>['fl-085-bicycle-custom-builds','settings','shop_name',ReviewedApps::HASH['FL-085']],
+        'FL-087'=>['fl-087-bookshop-special-orders','app_settings','shop_name',ReviewedApps::HASH['FL-087']],
+        'FL-120'=>['fl-120-industrial-shutdown-kitting','settings','site_name',ReviewedApps::HASH['FL-120']],
+        'FL-139'=>['fl-139-aquarium-maintenance-tanks','settings','business_name',ReviewedApps::HASH['FL-139']],
+        'FL-160'=>['fl-160-made-to-measure-suits','app_settings','atelier_name',ReviewedApps::HASH['FL-160']],
+        'FL-243'=>['fl-243-business-asset-register','settings','default_site_name',ReviewedApps::HASH['FL-243']],
+        'FL-249'=>['fl-249-supplier-reorder-comparison','settings','business_name',ReviewedApps::HASH['FL-249']],
     ];
 
     public static function consent(string $id): string
@@ -50,10 +50,10 @@ final class SupplyInbox extends ReviewedReader
         $out=['FL-098'=>FactoryLookup::PACKS['FL-098'],'FL-073'=>FactoryLookup::PACKS['FL-073']];
         $out+=['FL-091'=>FactoryLookup::PACKS['FL-091'],'FL-097'=>HireInbox::MACHINE,
             'FL-239'=>['family'=>'pool','manifest'=>null,'slug'=>AuthorityLookup::PACKS['pool'][0],
-                'hash'=>AuthorityLookup::PACKS['pool'][3],'settings'=>'settings','site'=>'default_depot','schema'=>2,'version'=>'1.0.0']];
+                'hash'=>AuthorityLookup::PACKS['pool'][3],'settings'=>'settings','site'=>'default_depot','schema'=>ReviewedApps::SCHEMA['FL-239'],'version'=>ReviewedApps::VERSION['FL-239']]];
         foreach (self::PACKS+TraceInbox::PACKS+ProductionInbox::PACKS as $code=>[$slug,$settings,$site,$hash]) {
             $family=match($code) { 'FL-243'=>'register','FL-046'=>'workshop','FL-247'=>'returns',default=>$code };
-            $out[$code]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'schema'=>2,'version'=>'1.0.0'];
+            $out[$code]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'schema'=>ReviewedApps::SCHEMA[$code],'version'=>ReviewedApps::VERSION[$code]];
         }
         return $out;
     }

@@ -122,6 +122,7 @@ $work = static function () use ($app, $db, $fixture, $appId, $owner): array {
         ]);
     }
     check($db->scalar('SELECT business_name FROM settings WHERE id=1') === 'Site A', 'Wrong test site.');
+    $van = api($app, 201, 'vans', ['van_code' => 'C075-VAN-01', 'van_name' => 'Test van', 'service_zone' => 'Bayside & South-East'])['van'];
     $part = api($app, 201, 'parts', ['part_sku' => 'C075-PANE-01', 'part_name' => 'Test front pane', 'qty_on_hand' => 2])['part'];
     $vehicle = api($app, 201, 'vehicles', [
         'rego' => 'QA-075', 'state_code' => 'VIC', 'make' => 'Test', 'model' => 'Test Ute',
@@ -132,7 +133,7 @@ $work = static function () use ($app, $db, $fixture, $appId, $owner): array {
         'scheduled_date' => gmdate('Y-m-d', time() + 86400), 'scheduled_window' => '08:00-11:00', 'billing_type' => 'private',
     ])['job'];
     $load = api($app, 201, 'jobs/' . $job['id'] . '/reserve', [
-        'part_id' => $part['id'], 'van_id' => $boot['vans'][0]['id'], 'qty_reserved' => 2,
+        'part_id' => $part['id'], 'van_id' => $van['id'], 'qty_reserved' => 2,
     ])['van_load'];
     $path = 'van-loads/' . $load['id'] . '/route';
     $before = stock($db);

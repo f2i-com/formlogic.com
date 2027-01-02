@@ -312,7 +312,6 @@ async function checkDecision(page, button, consume, screenshot, errors) {
     'C208 owner confirmed service, private lookup and window for under five minutes',
     'Live receiving view showed start and duration against the local service code. No commands or voucher details'] : ['S22-M02 guest APIs approved one release and import', 'C435 signed-off column and scenario, local decision and explicit expiry',
     'Separate read-only approval and live receiving reference', 'No raw rows, private rule text or command approval'];
-  if (process.env.PRIVATE_TEST_ENGINE === '1') verified.push('Private PHP runtime in disposable host only');
   if (screenshots) writeFileSync(join(screenshots, mode + '-browser.json'), JSON.stringify({ verified, errors }, null, 2));
   console.log('PASS', verified.join(', '));
 }
@@ -355,32 +354,10 @@ async function damagedPair(guest) {
   await hire('bookings/' + booking.id + '/returns', { lines: [{ booking_line_id: booking.lines[0].id,
     qty_returned: 1, return_condition: 'damaged', placed_in_maintenance: true, inspector_notes: 'Private issue' }] });
   await plant('setup', { plant_name: 'West', version: 1 });
-  if (process.env.PRIVATE_TEST_ENGINE === '1') {
-    await plant('machines', { asset_code:'CNC-01', name:'Other machine', serial_number:'unrelated', meter_unit:'hrs', initial_meter_value:'0.0' });
-    const { machine } = await plant('machines', { asset_code:'CNC-02', name:'Matched unit', serial_number:serial, meter_unit:'hrs', initial_meter_value:'0.0' });
-    assert.equal(machine.serial_number, serial);
-    return { source: {}, target: machine.id, snapshot: () => Promise.all([hire('bookings/' + booking.id), plant('orders')]) };
-  }
-  // FL-097 machine creation currently throws in this local guest engine. Seed
-  // only the two destination choices in our disposable host. The signed pack,
-  // suite policy, inspection and acknowledgement paths stay unchanged.
-  const fixture = String.raw`
-    if (PHP_SAPI !== 'cli' || !preg_match('/^fl_test_[a-f0-9]{16}$/D', getenv('DB_DATABASE'))
-      || getenv('DB_HOST') !== '127.0.0.1' || basename(dirname(getcwd())) !== getenv('DB_DATABASE')) exit(1);
-    define('FORMLOGIC_SUITE_WORKER',true);
-    $container = require 'public/index.php';
-    $container->get(FormLogic\Services\NativeAppService::class)->withDatabase($argv[1], static function(PDO $db) use ($argv) {
-      if ($db->query('SELECT plant_name FROM settings')->fetchColumn() !== 'West'
-        || $db->query('SELECT COUNT(*) FROM machines')->fetchColumn() != 0) exit(2);
-      $insert=$db->prepare("INSERT INTO machines (id,asset_code,name,serial_number,created_at,updated_at)
-        VALUES (?,?,?,?,datetime('now'),datetime('now'))");
-      $insert->execute(['m1','CNC-01','Other machine','unrelated']);
-      $insert->execute(['m2','CNC-02','Matched unit',$argv[2]]);
-    },true);
-  `;
-  execFileSync('php', ['-d', 'memory_limit=512M', '-r', fixture, guest.installedId('FL-097'), serial],
-    { cwd: backend, windowsHide: true, timeout: 60000 });
-  return { source: {}, target: 'm2', snapshot: () => Promise.all([hire('bookings/' + booking.id), plant('orders')]) };
+  await plant('machines', { asset_code:'CNC-01', name:'Other machine', serial_number:'unrelated', meter_unit:'hrs', initial_meter_value:'0.0' });
+  const { machine } = await plant('machines', { asset_code:'CNC-02', name:'Matched unit', serial_number:serial, meter_unit:'hrs', initial_meter_value:'0.0' });
+  assert.equal(machine.serial_number, serial);
+  return { source: {}, target: machine.id, snapshot: () => Promise.all([hire('bookings/' + booking.id), plant('orders')]) };
 }
 
 async function courierPair(guest, issued) {
@@ -440,7 +417,7 @@ async function supplyPair(guest) {
   const frozen = await tailor('commissions/' + order.id + '/freeze-cutting-sheet', { version:order.version });
   assert.equal(frozen.item.status,'cutting_frozen');
   await reorder('setup', { business_name:'West', currency:'AUD', default_unit:'each' });
-  if (process.env.PRIVATE_TEST_ENGINE === '1') await reorder('items', { item_code:'F01', name:'Other unit', base_unit:'each', reorder_point_qty:5, default_reorder_qty:4 });
+  await reorder('items', { item_code:'F01', name:'Other unit', base_unit:'each', reorder_point_qty:5, default_reorder_qty:4 });
   const { item } = await reorder('items', { item_code:'F02', name:'Fabric', base_unit:'m', reorder_point_qty:5, default_reorder_qty:4 });
   return { source:{ reference:order.id }, target:item.id, snapshot:()=>Promise.all([
     tailor('commissions/' + order.id), tailor('fabrics'), reorder('items'), reorder('baskets'),
@@ -606,9 +583,7 @@ const inboxCases = {
     scope: 'Explicit four-metre cut, matched metre item and approved shortage review', unchanged: 'cutting sheet, fabric, items and baskets' },
   repair: { preset: 'equipment-hire', suite: 'Hire depot', count: 5, id: 'C002', create: damagedPair,
     source: 'Damaged return', target: 'Matching local machine', consent: /damaged serialised unit/,
-    setup: process.env.PRIVATE_TEST_ENGINE === '1'
-      ? 'Hire API recorded one damaged unit. Private engine created both machines via guest API'
-      : 'Hire API recorded one damaged unit. Two local machines seeded as fixtures',
+    setup: 'Hire API recorded one damaged unit. Both machines created via guest API',
     scope: 'Confirmed damaged unit, machine and open period', unchanged: 'returned booking and work orders' },
   duty: { preset: 'sport?presets=S18-M08', suite: 'Fishing', count: 3, id: 'C230', create: dutyPair,
     source: 'Club event', target: 'Proposed duty and times', consent: /selected duty and shift times/,
@@ -791,7 +766,6 @@ async function checkInbox(page, button, consume, screenshot, errors) {
   await expect(page.locator('.su-title')).toContainText('Apps installed');
   assert.deepEqual(errors, []);
   steps.push('Explicit enable, sender proposal, receiver acknowledgement, unchanged ' + current.unchanged);
-  if (process.env.PRIVATE_TEST_ENGINE === '1') steps.push('Private PHP runtime in disposable host only');
   if (screenshots) writeFileSync(join(screenshots, mode + '-browser.json'), JSON.stringify({ steps, errors }, null, 2));
   console.log('PASS', steps.join(', '));
 }
@@ -858,7 +832,8 @@ async function run() {
     await page.locator('input[type=password]').fill(password);
     await page.locator('form button[type=submit]').click();
     await page.waitForURL(origin + '/suites/mining?presets=S12-M01');
-    await expect(page.locator('.su-title h1')).toHaveText('Quarry and claims');
+    // Signed in, the workspace header holds the h1.
+    await expect(page.locator('.su-title h2')).toHaveText('Quarry and claims');
     await expect(page.getByLabel('Business name')).toHaveValue('');
     await button('Reset to Mine operations').click();
     verified.push('Sign-in return retained only the validated S12-M01 preset');

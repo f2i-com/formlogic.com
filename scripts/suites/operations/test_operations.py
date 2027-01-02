@@ -68,7 +68,8 @@ class GuardTest(unittest.TestCase):
 
     def test_refuse_downgrade(self):
         wrong=copy.deepcopy(self.data)
-        wrong['pins']=read(DOC/'release-37.json')['publicPins']
+        wrong['pins']=read(DOC/'site-14.json')['packagePins']
+        self.assertNotEqual(wrong['pins'],self.data['pins'])
         with self.assertRaises(ValueError):
             evidence(wrong,read(DOC/'operational-installations.json')['inputs'],
                      read(DOC/'inbox.json')['routes'],read(DOC/'release-37.json')['routes'])

@@ -16,7 +16,7 @@ FL-164 must have a reviewed workplace observation on the work date, the same cat
 
 Supply the FL-169 `certificates.id` and certificate number as `verificationRef`. The supplement additionally requires the actual `issuedAt` in UTC with seconds, the integer `utcOffsetMinutes` at issuance (−720 through +840) and explicit boolean `confirmIssueInstant`. The supplied instant must have occurred and its local day must match `issued_date`. An issue day alone is insufficient.
 
-Require an active participant, completed course and completed registration with a current, issued, threshold-based certificate. Recalculate attendance from completed sessions and marks using the native makeup cap and integer basis points. Reconcile registration and certificate snapshots and reject withdrawn registrations, exceptions, revocation, incomplete sessions or a changed threshold. The registration is the single-use claim.
+Require an active participant, completed course and an enrolled or completed, certified registration with a current, issued, threshold-based certificate. Recalculate attendance from completed sessions and marks using the native makeup cap and integer basis points. Reconcile registration and certificate snapshots and reject withdrawn registrations, exceptions, revocation, incomplete sessions or a changed threshold. The registration is the single-use claim.
 
 FL-164 must have a reviewed certificate upload dated on the issue day with the same certificate number on the evidence and assessment. A skill that requires practical assessment cannot use this route.
 

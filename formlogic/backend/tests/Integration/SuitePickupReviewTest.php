@@ -4,8 +4,8 @@ namespace FormLogic\Tests\Integration;
 
 use FormLogic\Services\{AppUserService, FileStorageService, PlanService};
 use FormLogic\Services\Suites\{SuiteHome, SuiteJobs, SuitePlanner, SuiteRoutes, SuiteStore, SuiteWorker};
-use FormLogic\Services\Workspace\{MiningContract, PickupReview, WorkspaceService};
-use FormLogic\Tests\Suites\CombinedSuiteBuild;
+use FormLogic\Services\Workspace\{MiningContract, PickupReview, ReviewedApps, WorkspaceService};
+use FormLogic\Tests\Suites\SuitePackFixture;
 use PDO;
 use PHPUnit\Framework\TestCase;
 
@@ -47,7 +47,7 @@ final class SuitePickupReviewTest extends TestCase
         $routes=new SuiteRoutes($this->mysql,$host,$this->native);
         $plans=new PlanService($this->mysql,new FileStorageService(['storagePath'=>"$this->tmp/uploads"]),[]);
         $store=new SuiteStore($this->mysql,$plans);
-        $importer=CombinedSuiteBuild::importer($this->mysql,$this->pack,$plans,$this->native,true);
+        $importer=SuitePackFixture::importer($this->mysql,$this->pack,$plans,$this->native,true);
         $planner=new SuitePlanner($store,$importer);
         $jobs=new SuiteJobs($store,$planner);
         $worker=new SuiteWorker($store,$importer,$routes);
@@ -149,6 +149,6 @@ final class SuitePickupReviewTest extends TestCase
         $this->denied('stale_record',fn()=>$run($desk,'inspect',$ctx));
         $_ENV['SUITES_X002_TRIAL']='0';
         self::assertArrayNotHasKey('X002',MiningContract::recipes());
-        self::assertFalse(SuiteRoutes::capability('X002','1.2.2','1.0.0')['ready']);
+        self::assertFalse(SuiteRoutes::capability('X002',ReviewedApps::PICKUP['version'],ReviewedApps::VERSION['FL-244'])['ready']);
     }
 }

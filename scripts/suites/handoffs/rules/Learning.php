@@ -61,7 +61,7 @@ final class Learning extends Rule
                 c.version,c.total_sessions_snapshot,c.attended_sessions_snapshot,c.attendance_bps_snapshot,c.threshold_pct_snapshot,
                 p.version participant_version,r.version registration_version,k.version course_version,k.start_date,k.end_date
             FROM certificates c JOIN registrations r ON r.id=c.registration_id AND r.course_id=c.course_id
-                AND r.participant_id=c.participant_id AND r.status='completed' AND r.review_status='certified'
+                AND r.participant_id=c.participant_id AND r.status IN ('enrolled','completed') AND r.review_status='certified'
                 AND coalesce(r.withdrawn_at,'')=''
             JOIN courses k ON k.id=c.course_id AND k.status='completed' AND k.title=c.course_title_snapshot
             JOIN participants p ON p.id=c.participant_id AND p.status='active'

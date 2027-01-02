@@ -16,11 +16,10 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--host',type=Path,required=True)
     cli.add_argument('--logs',type=Path,required=True)
-    cli.add_argument('--projects',type=Path,required=True,help='Source pack fixtures produced by reviews.py')
     cli.add_argument('--jobs',type=int,choices=range(1,7),default=4)
     a=cli.parse_args()
-    host,logs,projects=a.host.resolve(),a.logs.resolve(),a.projects.resolve()
-    require(WORK in logs.parents and host not in logs.parents and WORK in projects.parents,'Use scratch fixtures')
+    host,logs=a.host.resolve(),a.logs.resolve()
+    require(WORK in logs.parents and host not in logs.parents,'Use scratch fixtures')
     logs.mkdir(parents=True)
     api=host/'formlogic/backend'
     reference=host/'catalogue'
@@ -30,7 +29,7 @@ def main():
     ledger={r['id']:r for r in read(DOC.parent/'connections/ledger.json')['connections']}
     ids=sorted(set(ledger)-set(read(DOC/'inbox.json')['routes'])-set(read(DOC/'release-37.json')['routes']))
     require(len(ids)==33,'Pair count changed')
-    contract={k:[f for files in suites([ledger[k]]).values() for f in files] for k in ids}
+    contract={k:suites([ledger[k]]) for k in ids}
     classes=sorted({file for group in contract.values() for file in group if not file.endswith('/MiningWorkspaceTest.php')})
     require(contract['C001']==['tests/Integration/MiningWorkspaceTest.php'],'Update mining fixture')
     files=[api/f for f in classes]+[api/contract['C001'][0], ROOT/'formlogic/backend/tests/Integration/SuiteRoutesTest.php',
@@ -39,27 +38,18 @@ def main():
         return dict(release=sources(host), tests={f.name:digest(f) for f in files},
                     engine=digest_binary(api/'resources/softn-native/wasm/container/zipp-php.wasm'))
     initial=stamps()
-    for k in ids:
-        for end in ('source','destination'):
-            code=ledger[k][end]
-            # The published FL-195 UI patch and FL-001 upgrade are tested in the actual suite below.
-            directory=reference if code in ('FL-195','FL-001') else projects
-            def archive(where):
-                p=where/code/'pack'
-                pack=read(p/'pack.json')
-                require(digest_binary(p/pack['softnArchive'])==pack['softnArchiveSha256'],'Archive changed '+code)
-                return pack['version'], pack['softnArchiveSha256']
-            require(archive(directory)==archive(reference),'Unqualified counterpart '+code)
+    for code in sorted({ledger[k][end] for k in ids for end in ('source','destination')}):
+        pack=read(reference/code/'pack/pack.json')
+        require(digest_binary(reference/code/'pack'/pack['softnArchive'])==pack['softnArchiveSha256'],'Archive changed '+code)
     batches={f'projects{i}':classes[i::a.jobs] for i in range(a.jobs)}
     batches.update(register=contract['C001'],suite=[str(files[-4])],business=[str(HERE/'OperationsTest.php')])
     def run(key):
         env=dict(os.environ,FORMLOGIC_SPECIALIST_PROJECTS='1',FORMLOGIC_TEST_CATALOGUE=str(reference),
-                 FORMLOGIC_REFERENCE_PROJECTS=str(reference),FORMLOGIC_SUITE_REBUILD=str(reference),FORMLOGIC_SUITE_COMBINED='1')
-        root=projects if key.startswith('projects') else reference
+                 FORMLOGIC_REFERENCE_PROJECTS=str(reference))
         xml=logs/(key+'.xml')
-        command=[sys.executable,'-B','scripts/test-workspace.py','--projects',root,*batches[key],'--',
+        command=[sys.executable,'-B','scripts/test-workspace.py','--projects',reference,*batches[key],'--',
                  '--fail-on-skipped','--fail-on-warning','--fail-on-empty-test-suite','--log-junit',xml]
-        # The other mining fixture methods exercise superseded stock contracts.
+        # The other methods of this class run with the connection ledger (scripts/connections/recheck.py).
         if key=='register':
             command.append('--filter=testRegisterReferencesAtReceivingInstallations')
         with (logs/(key+'.log')).open('wb') as out:

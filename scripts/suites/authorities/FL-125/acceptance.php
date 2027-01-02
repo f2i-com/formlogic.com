@@ -35,7 +35,7 @@ if ($fixture) {
         'Fixture database is outside WORKSPACE_TEST_ROOT.');
     $probe=new PDO('sqlite:'.$path);
     $probe->exec('PRAGMA query_only=ON');
-    verify((int)$probe->query('PRAGMA user_version')->fetchColumn()===3,'Use an installed FL-125 v3 test database.');
+    verify((int)$probe->query('PRAGMA user_version')->fetchColumn()===4,'Use an installed FL-125 v4 test database.');
     foreach (['sites','trips','samples','containers','receipts','transfers','suite_plot_receipts'] as $table) {
         verify((int)$probe->query("SELECT COUNT(*) FROM $table")->fetchColumn()===0,'Only a fresh test guest may receive the fixture.');
     }
@@ -61,7 +61,7 @@ $actor=static function(string $appId,string $user,string $role='owner',bool $dem
 $actor($appId,$owner);
 $app=AppFactory::create($path);
 $db=Db::shared();
-verify($db->userVersion()===3,'Required v3 schema was not installed.');
+verify($db->userVersion()===4,'Required v4 schema was not installed.');
 if (!$fixture) verify($db->scalar('SELECT org_name FROM settings WHERE id=1')==='Existing organisation','Migration lost organisation settings.');
 
 $call=static function(string $method,string $uri,?array $body=null,int $status=200,?string $key=null) use ($app): array {

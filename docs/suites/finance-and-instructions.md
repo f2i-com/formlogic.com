@@ -60,8 +60,8 @@ Use the disposable workspace runner from the repository root. Prepare the locall
 ```powershell
 $env:FORMLOGIC_TEST_INBOX = '1'
 $env:FORMLOGIC_SPECIALIST_PROJECTS = '1'
-$env:FORMLOGIC_TEST_CATALOGUE = (Resolve-Path .git/workspace/live7/catalogue).Path
-python -B scripts/test-workspace.py --projects .git/workspace/live7/catalogue tests/Integration/SuiteFinanceReviewTest.php -- --fail-on-warning --fail-on-skipped
+$env:FORMLOGIC_TEST_CATALOGUE = (Resolve-Path catalogue/apps).Path
+python -B scripts/test-workspace.py --projects catalogue/apps tests/Integration/SuiteFinanceReviewTest.php -- --fail-on-warning --fail-on-skipped
 python -B scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/SuiteSupplementalReviewTest.php -- --fail-on-warning --fail-on-skipped
 ```
 

@@ -9,8 +9,8 @@ use PDO;
 final class HireInbox
 {
     public const MACHINE = ['family'=>'FL-097','slug'=>'fl-097-machine-maintenance-spares',
-        'manifest'=>'fl-097-machine-maintenance-spares','schema'=>2,'version'=>'1.0.0',
-        'settings'=>'settings','site'=>'plant_name','hash'=>'c7c2afaa3e75d50924abd1dc8c6593b2e53dea3510c29b61fad24749a591b000'];
+        'manifest'=>'fl-097-machine-maintenance-spares','schema'=>ReviewedApps::SCHEMA['FL-097'],'version'=>ReviewedApps::VERSION['FL-097'],
+        'settings'=>'settings','site'=>'plant_name','hash'=>ReviewedApps::HASH['FL-097']];
     public const CONSENT = ['C002'=>'checkPeriodConfirmed','C303'=>'confirmedHandoff'];
 
     public static function supports(string $id): bool

@@ -1,10 +1,12 @@
 # Local suite trials
 
+> **Since January 2027 there is one reviewed release of each app, in `catalogue/apps` and `formlogic/backend/resources/softn-packs`.** The combined catalogue below joined eight trial packages with the public ones of December 2026. Those changes are part of the reviewed release now, and the builder is gone (`stage-candidates.py`, in the history up to 0.1.63). The section stays as the record of that trial. The X001 diary and the repeated-write trial below it can still be run. [Moving the pins](MOVING-PINS.md)
+
 Use a disposable development machine and the reviewed application sources. These tests neither dial a phone nor contact an external service. All guest records are synthetic. Never publish a generated checkout.
 
 ## Combined catalogue
 
-[The builder](../../scripts/suites/stage-candidates.py) requires the full [reviewed public stage](../../scripts/demo-workflows/README.md), development dependencies and a new output directory below `.git/workspace`. It verifies the current 281 public packages before copying any application. It checks all 281 again after inserting the eight trial releases. The expected digest for the combined file is fixed in the script. A different release, archive, manifest, schema, application source, install document or price stops verification.
+The builder required the full [reviewed public stage](../../scripts/demo-workflows/README.md), development dependencies and a new output directory below `.git/workspace`. It verifies the current 281 public packages before copying any application. It checks all 281 again after inserting the eight trial releases. The expected digest for the combined file is fixed in the script. A different release, archive, manifest, schema, application source, install document or price stops verification.
 
 | Package | Public version | Trial version | Purpose |
 | --- | --- | --- | --- |
@@ -15,21 +17,9 @@ Use a disposable development machine and the reviewed application sources. These
 
 The [private checkout](../../scripts/suites/candidate-guard.php) accepts test or development mode on a disposable loopback host. Web requests require the PHP development server and a local, non-forwarded origin. Database settings must identify an isolated test name and non-default port. The script checks that the worker, report and HTTP entry points reject production mode. It never copies developer dotenv files, uploads, guest storage or credentials. The only changed release data are the pin file and matching digest in this isolated copy. A public installation continues to use its own reviewed packages. Existing customer installations are never converted by this builder.
 
-Run the following in PowerShell from the repository root. The commands use the same project and compiler layout as [the mining](../workspace/mining.md), [rebuild](../connections/installed.md), [hire](../connections/hire.md) and [pickup](route-verification.md) instructions. Use a separate fresh directory for each run. Check each command succeeded before continuing.
+The commands of that build are in the history of this file.
 
-```powershell
-$apps = 'E:/turnkey_apps/apps'
-$public = (Resolve-Path .git/workspace/live7/catalogue).Path
-$build = Join-Path .git/workspace ('suite-review-' + [guid]::NewGuid())
-$env:MYSQL_HOME = 'C:/wamp64/bin/mysql/mysql8.4.7'
-python -B scripts/stage-mining.py --projects $apps --out "$build/pilot"
-python -B scripts/connections/stage-rebuild.py --projects $apps --staged "$build/pilot/staged" --out "$build/rebuild"
-python -B scripts/connections/stage-hire.py --projects $apps --staged $public --out "$build/hire"
-python -B scripts/suites/stage-pickup.py --projects $apps --out "$build/pickup"
-python -B scripts/suites/stage-candidates.py --projects $public --pilot "$build/pilot/staged" --rebuild "$build/rebuild/staged" --hire "$build/hire/staged" --pickup "$build/pickup/staged" --out "$build/host" --verify
-```
-
-The stage uses `host/catalogue` and `host/formlogic/backend` together. The browser harness must use the same backend for both HTTP and the CLI worker. Rebuild from the current tree after service changes. The file `host/candidate-build.json` records the two package inventory digests and changed versions. It confirms the build only. The optional `--verify` step uses the [isolated database launcher](../../scripts/test-workspace.py) and fails if a selected test is skipped. The [combined setup](../../formlogic/backend/tests/Suites/CombinedSuiteBuild.php) instantiates the production `SuiteImporter` and `SoftnPackCatalog` directly with no override of package pins.
+The stage uses `host/catalogue` and `host/formlogic/backend` together. The browser harness must use the same backend for both HTTP and the CLI worker. Rebuild from the current tree after service changes. The file `host/candidate-build.json` records the two package inventory digests and changed versions. It confirms the build only. The optional `--verify` step uses the [isolated database launcher](../../scripts/test-workspace.py) and fails if a selected test is skipped. The combined setup instantiated the production `SuiteImporter` and `SoftnPackCatalog` directly with no override of package pins.
 
 ### Local results on 21 December 2026
 
@@ -51,9 +41,9 @@ The following exercises one property with the shipped runtime. The test checks d
 ```powershell
 $env:FORMLOGIC_SPECIALIST_PROJECTS = '1'
 $env:FORMLOGIC_DIARY_TRIAL = '1'
-$env:FORMLOGIC_DIARY_SOURCES = 'E:/turnkey_apps/apps'
+$env:FORMLOGIC_DIARY_SOURCES = (Resolve-Path .git/workspace/projects).Path
 $env:FORMLOGIC_DIARY_MULTI_PROPERTY = '0'
-$public = (Resolve-Path .git/workspace/live7/catalogue).Path
+$public = (Resolve-Path catalogue/apps).Path
 python -B scripts/test-workspace.py --projects $public tests/Integration/SuiteSiteDiaryTest.php -- --fail-on-skipped --fail-on-warning --display-warnings
 ```
 
@@ -61,7 +51,7 @@ python -B scripts/test-workspace.py --projects $public tests/Integration/SuiteSi
 
 The released ZIPP PHP guest can generate the same record identifier in separate requests. FL-028 reported a duplicate property code on a distinct second property. FL-096 failed during a second approval and FL-178 during creation of a second team. The [source patch](../../scripts/suites/zipp-php-random.patch) uses the standard `getrandom` Web Crypto backend for PHP `random_bytes` in WebAssembly. An unavailable provider fails the operation. No guest package, identifier or existing row is rewritten.
 
-[The offline builder](../../scripts/suites/private_php.py) reads ZIPP v0.0.50 at `b23bfba9d31c5bf7e9259a56fd26bde795ad6e9c` with Git archive. It verifies the patch and every changed source file. It builds the locked PHP feature in a fresh directory under `.git/workspace`, checks the host import allowlist and memory ceiling, then records local byte hashes in `trial.json`. Rust embeds build paths, so a different directory can produce a different binary digest. [The test launcher](../../scripts/suites/test-native-php.py) accepts the freshly built files in that invocation or the specific previously audited pair recorded in [guest.json](guest.json). It replaces files only in a temporary backend copy and runs the two named test files against a fresh loopback database. It never installs the runtime in FormLogic.
+[The offline builder](../../scripts/suites/private_php.py) reads ZIPP v0.0.50 at `b23bfba9d31c5bf7e9259a56fd26bde795ad6e9c` with Git archive. It verifies the patch and every changed source file. It builds the locked PHP feature in a fresh directory under `.git/workspace`, checks the host import allowlist and memory ceiling, then records local byte hashes in `trial.json`. Rust embeds build paths, so a different directory can produce a different binary digest. [The test launcher](../../scripts/suites/test-native-php.py) accepts the freshly built files in that invocation. It replaces files only in a temporary backend copy and runs the two named test files against a fresh loopback database. It never installs the runtime in FormLogic.
 
 Continue from the PowerShell setup above. The local build used Windows x64, Python 3.11.6 with tar extraction filters, Git, Node 24.19.0 with Web Crypto, Rust and Cargo 1.92.0, the `wasm32-unknown-unknown` target, cached locked crates and wasm-bindgen CLI 0.2.126. It needs no network access.
 
@@ -71,8 +61,6 @@ $env:FORMLOGIC_TEST_REPEAT_WRITES = '1'
 $build = Join-Path .git/workspace ('php-trial-' + [guid]::NewGuid())
 python -B scripts/suites/test-native-php.py --zipp-source E:/repos/zipp.org --out $build --projects $public tests/Integration/SuiteSiteDiaryTest.php tests/Integration/SuiteLookupTest.php -- --filter="testOnlyExplicitDiary|testCurrentLabel|testScheduledFixture" --fail-on-skipped --fail-on-warning --display-warnings
 ```
-
-To repeat with the exact earlier reviewed pair, substitute `--php-engine .git/workspace/zipp-id/crates/zipp-wasm/run-php` for `--zipp-source E:/repos/zipp.org --out $build`. This path is local to the original test machine. A fresh checkout should use the source build.
 
 ### Local results on 21 December 2026
 

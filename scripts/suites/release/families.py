@@ -1,9 +1,8 @@
-"""Preserve and test six earlier routes on the exact candidate guest backends.
+"""Test six earlier routes of three apps that also take part in the handoffs.
 
-Run host() from scripts/suites/release/build.py after compatible(), never on a deployed host.
-For the installed tests, use --host .git/workspace/rc37 --out .git/workspace/families.xml.
-Only the manifest version, schema and reviewed backend pin change. The family names,
-site settings, consent rules, field selection and record-level checks stay intact.
+Solar cleaning, stable boarding and interior procurement gained handoff tables. Their older lookups keep the named
+family, site setting, consent rules and field selection they had before, so run those again on the release host:
+--host .git/workspace/rc37 --out .git/workspace/families.xml.
 """
 import argparse
 import os
@@ -15,41 +14,8 @@ import xml.etree.ElementTree as ET
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from authorities.stage import BACKEND, SCHEMAS, change, check, normal, read
+from authorities.stage import BACKEND, check, normal, read
 from release.browser import guarded, WORKSPACE
-
-# Older named adapters have precedence over generic FL-nnn readers. Confirm both
-# the incoming catalogue entry and the candidate before changing a single family.
-FAMILIES = {
-    "FL-019": ("cleaning", "fl-019-solar-panel-cleaning",
-               "196f6c628acae87b99d63426b62ebecf29eae90b9fa39522bfbb908a4ba58015"),
-    "FL-136": ("boarding", "fl-136-equestrian-stable-boarding",
-               "43a34059e0599694301920276fc72022cdced2dce4c5d6307a2e424e59ea8fcd"),
-    "FL-228": ("furniture", "fl-228-interior-furniture-procurement",
-               "cacbccc18a29b80088697996bb3074de06ab9062c007ae2ae3a6d8abdc744a73"),
-}
-
-
-def host(api: Path, schemas: dict) -> None:
-    check((api / "config/suite-candidate-guard.php").is_file() and not (api / ".env").exists(),
-          "Expected a guarded isolated host for named families")
-    workspace = api / "src/Services/Workspace"
-    family_table = workspace / "AuthorityLookup.php"
-    upgrades = (workspace / "RequestCatalogue.php").read_text(encoding="utf8")
-    edits = []
-    for code, (family, slug, digest) in FAMILIES.items():
-        old = read(SCHEMAS / (code + ".json"))
-        new = schemas[code]
-        check(old["manifest_id"] == new["manifest_id"] == old["slug"] == new["slug"] == slug
-              and (old["version"], old["schema_version"]) == ("1.0.0", 2)
-              and (new["version"], new["schema_version"], new["backend_sha256"]) == ("1.0.2", 3, digest)
-              and f"'{code}'=>['1.0.2',3,'{digest}']" in upgrades, "Review named family " + code)
-        before = f"'{family}'=>['{slug}','1.0.0',2,'{old['backend_sha256']}'"
-        after = f"'{family}'=>['{slug}','1.0.2',3,'{digest}'"
-        edits.append((before, after))
-    change(family_table, edits)
-    subprocess.run(["php", "-l", family_table], check=True, stdout=subprocess.DEVNULL)
-
 
 CASES = {
     "C035": ("AuthorityLookupTest", 'testLookupLifecycle with data set "C035"'),
@@ -70,9 +36,6 @@ def run(candidate: Path, out: Path, catalogue: Path) -> None:
         guarded(catalogue.parent)
         check(read(candidate / "candidate-build.json") == read(catalogue.parent / "candidate-build.json"),
               "The copied host must match the catalogue build")
-    named = (api / "src/Services/Workspace/AuthorityLookup.php").read_text(encoding="utf8")
-    for family, slug, digest in FAMILIES.values():
-        check(f"'{family}'=>['{slug}','1.0.2',3,'{digest}'" in named, "Rebuild host before testing " + family)
     files = sorted({f"tests/Integration/{name}.php" for name, _ in CASES.values()})
     for file in [*files, "tests/Integration/SpecialistFixture.php", "tests/Integration/RequestWizardChecks.php",
                  "tests/Suites/SuiteConsentFixture.php"]:

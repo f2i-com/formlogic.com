@@ -9,16 +9,16 @@ use PDO;
 final class PrivateSupportInbox
 {
     private const PACKS=[
-        'FL-211'=>['fl-211-it-support-retainers','provider_name','28d76414c13998cbb978133b254b72b0b93a69441da77b5ed245f253ce6ad61f'],
-        'FL-214'=>['fl-214-software-licence-seats','org_name','cd9f8e804f76973126ce6040db8365b9c33079291e4ab67784e2134ff1511a02'],
-        'FL-215'=>['fl-215-computer-deployment-handover','organisation_name','1e0da0f2e20c4f33a91cee02f76af6332591735b81d48da60017032ebb4836cb'],
-        'FL-220'=>['fl-220-shared-inbox-response-review','team_name','58b58d111bbc0fc7ccf5d5e0629cd7ef4243bb128c88af64b642e7adcb7c2bc4'],
-        'FL-221'=>['fl-221-bookkeeping-client-docs','practice_name','05b47642071af41496fcbef13561960c4b99c160589dd4a0caeb2470651663c8'],
-        'FL-223'=>['fl-223-translation-bilingual-delivery','agency_name','b1c8afc199d8bd151cc4d6b9ca9f7fc47743e1c586df7e8ea62182517960f141'],
-        'FL-224'=>['fl-224-consulting-scope-milestones','practice_name','44414df9d80b78314fb370f2312c0b936c45984fd85b485eb7f5b9c19de30bc0'],
-        'FL-225'=>['fl-225-insurance-claim-evidence','practice_name','a0e333dbc18254fd2daa484d81e11720333ffa647934aefaf0a4ec2ba75e6bca'],
-        'FL-235'=>['fl-235-new-starter-desk-access','organisation_name','17512f63f5a5aa8625e21d8bfc3ff63078e0292af2d7547496019b6235ebbee2'],
-        'FL-241'=>['fl-241-client-document-portal','business_name','16f077e83ef9c8f23ea9ef232befbc00feea2050fb51cb26ccf8ac2d90a44735'],
+        'FL-211'=>['fl-211-it-support-retainers','provider_name',ReviewedApps::HASH['FL-211']],
+        'FL-214'=>['fl-214-software-licence-seats','org_name',ReviewedApps::HASH['FL-214']],
+        'FL-215'=>['fl-215-computer-deployment-handover','organisation_name',ReviewedApps::HASH['FL-215']],
+        'FL-220'=>['fl-220-shared-inbox-response-review','team_name',ReviewedApps::HASH['FL-220']],
+        'FL-221'=>['fl-221-bookkeeping-client-docs','practice_name',ReviewedApps::HASH['FL-221']],
+        'FL-223'=>['fl-223-translation-bilingual-delivery','agency_name',ReviewedApps::HASH['FL-223']],
+        'FL-224'=>['fl-224-consulting-scope-milestones','practice_name',ReviewedApps::HASH['FL-224']],
+        'FL-225'=>['fl-225-insurance-claim-evidence','practice_name',ReviewedApps::HASH['FL-225']],
+        'FL-235'=>['fl-235-new-starter-desk-access','organisation_name',ReviewedApps::HASH['FL-235']],
+        'FL-241'=>['fl-241-client-document-portal','business_name',ReviewedApps::HASH['FL-241']],
     ];
 
     public const PLANS=[
@@ -50,7 +50,7 @@ final class PrivateSupportInbox
     {
         $out=[];
         foreach (self::PACKS as $family=>[$slug,$site,$hash]) {
-            $out[$family]=compact('family','slug','site','hash')+['settings'=>'settings','manifest'=>$slug,'schema'=>2,'version'=>'1.0.0'];
+            $out[$family]=compact('family','slug','site','hash')+['settings'=>'settings','manifest'=>$slug,'schema'=>ReviewedApps::SCHEMA[$family],'version'=>ReviewedApps::VERSION[$family]];
         }
         $out['FL-211']['family']='support';
         return $out;

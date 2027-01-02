@@ -5,8 +5,8 @@ namespace FormLogic\Tests\Integration;
 
 use FormLogic\LocalTrials\SiteDiaryTrial;
 use FormLogic\Services\{AppUserService,FileStorageService,PlanService,SoftnPackCatalog};
-use FormLogic\Services\Suites\{SuiteFailure,SuiteHome,SuiteImporter,SuiteJobs,SuitePlanner,SuiteRoutes,SuiteStore,SuiteWorker};
-use FormLogic\Services\Workspace\WorkspaceService;
+use FormLogic\Services\Suites\{SuiteFailure,SuiteHome,SuiteImporter,SuiteJobs,SuitePackage,SuitePlanner,SuiteRoutes,SuiteStore,SuiteWorker};
+use FormLogic\Services\Workspace\{ReviewedApps,WorkspaceService};
 use PHPUnit\Framework\TestCase;
 
 final class SuiteSiteDiaryTest extends TestCase
@@ -61,7 +61,7 @@ final class SuiteSiteDiaryTest extends TestCase
         $active=$home->show($owner,$suite);
         $business=$active['businessId'];
         $handover=$active['bindings']['FL-028'];
-        self::assertFalse(SuiteRoutes::capability('X001','1.0.0','1.0.0')['ready']);
+        self::assertFalse(SuiteRoutes::capability('X001',SuitePackage::pins()['sitepulse-site-diary-softn']['version'],ReviewedApps::VERSION['FL-028'])['ready']);
 
         // SitePulse is a separate purchase decision. Never add it to public S03.
         $slug='sitepulse-site-diary-softn';

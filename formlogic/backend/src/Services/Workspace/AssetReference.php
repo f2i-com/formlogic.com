@@ -8,8 +8,8 @@ use PDO;
 final class AssetReference
 {
     public const PACKS = [
-        'register'=>['fl-243-business-asset-register','1.0.0',2,'435278cb3f0da4b92fd3c0017317abc67e77ab5d4817c79d34e7cd9e4675fd8e'],
-        'hire'=>['fl-001-equipment-hire','1.1.0',3,'c268d51878738c055c5424ce2dbf63178350022313fad25644ba95839123943d'],
+        'register'=>['fl-243-business-asset-register',ReviewedApps::VERSION['FL-243'],ReviewedApps::SCHEMA['FL-243'],ReviewedApps::HASH['FL-243']],
+        'hire'=>['fl-001-equipment-hire',ReviewedApps::VERSION['FL-001'],ReviewedApps::SCHEMA['FL-001'],ReviewedApps::HASH['FL-001']],
     ];
     // Local keys are evidence of an explicit crosswalk. They never enter the payload.
     private const TARGETS = [

@@ -43,35 +43,35 @@ final class AssetInbox extends ReviewedReader
         'C116'=>['quantity','unit'],'C152'=>['bale_count','weight_qty','unit'],
     ];
     private const PACKS=[
-        'FL-003'=>['fl-003-camera-lens-rental','settings','house_name','698c37b76062e7d11a80022717fb44b20c6f96c90150ce271e871900a9b8c473'],
-        'FL-010'=>['fl-010-musical-instrument-rental','settings','shop_name','b5d681c099fce77583c7cf46cd67ae8c944e6fc088927d4efe82d8ca214f9889'],
-        'FL-016'=>['fl-016-air-conditioning-service','settings','company_name','c0e84ebf3f40efed84c818e0a58c9b2c2514b6a1e680196eec03ccc918da9568'],
-        'FL-035'=>['fl-035-freight-consolidation','settings','origin_depot_name','cb0acc00a64fffb03d029dd111b8837433b140a0961833e315883d352a6e0186'],
-        'FL-042'=>['fl-042-tyre-storage-changeovers','settings','business_name','f4fb17404acd583df5c6ab09f55a18cd075232bfacfcaa8e99919e49a2e66f9b'],
-        'FL-060'=>['fl-060-property-styling-staging','settings','studio_name','7daee7d7739674103060e6676e57ca7dcb78f2502c53cf0c476d8f9a30994247'],
-        'FL-072'=>['fl-072-custom-cake-orders','settings','bakery_name','d53ee4cd2cec730c5dc40cf891a075a2510531e9fd9f89d54ed563c290d5482d'],
-        'FL-075'=>['fl-075-butcher-cut-sheets','app_settings','shop_name','7ec84a1e99c3142115afb4f8842380c4bee5fbd18b5ee51a92de33bc95fb86d1'],
-        'FL-077'=>['fl-077-csa-box-orders','settings','farm_name','6d645e5b9699ff14b301400b3f4876ef9b7c99511810dee1a3f3445fe5c49142'],
-        'FL-081'=>['fl-081-clothing-alterations-orders','settings','studio_name','65f105716a8e36a3595bf0de2c49b9f9b44535dfe6538f55a5d5b3c8ca14113a'],
-        'FL-082'=>['fl-082-laundry-dry-cleaning','app_settings','shop_name','6c5669d74cca8db45201e05fb87c2a87c9a723b3ea4066b2bbe31648f303ac37'],
-        'FL-087'=>['fl-087-bookshop-special-orders','app_settings','shop_name','dadd4e1f36a56a5dcfb4cd29018ec639c006b41d8372bbdf4471755e8f7ec543'],
-        'FL-088'=>['fl-088-picture-framing-workshop','settings','workshop_name','2f18b26ae438261e0fdabef5b0d893e9dfe6065cf143560f72d60c6e8403ef2b'],
-        'FL-091'=>['fl-091-factory-work-orders-routing','app_settings','site_name','7a3dcb6203120a874ace40371021e2bb7c1363bf7fb924ea0675bfe165b5486a'],
-        'FL-097'=>['fl-097-machine-maintenance-spares','settings','plant_name','c7c2afaa3e75d50924abd1dc8c6593b2e53dea3510c29b61fad24749a591b000'],
-        'FL-110'=>['fl-110-shearing-shed-bales','settings','shed_name','4e9a07e6f68748b68b448ad9042c814591001179ec52445e071c41a48fe3bfae'],
-        'FL-114'=>['fl-114-drill-core-sample-register','settings','project_name','b5cf519a5e144f963c7a41f2da79014326ac553f778949d0c32adac906bb4a33'],
-        'FL-116'=>['fl-116-haul-road-maintenance','settings','site_name','11495d652bdbcd9f49ebfbbbb632b30c312acf6c9da7b72cd79c9b194a2d5878'],
-        'FL-120'=>['fl-120-industrial-shutdown-kitting','settings','site_name','9aa34897f147292a08fb1906a9a9f8c6d2a1c773347b9eb29c7923261668d1c9'],
-        'FL-130'=>['fl-130-appliance-reuse-donation','app_settings','workshop_name','5370e47380ce50a1b2d0a73942c4d15342d756af4e9e7e03ccc363c2f672f237'],
-        'FL-170'=>['fl-170-school-resource-kits','settings','school_name','83fdbf3107398850049a8ee8017a86cb3bd017f175bdef75a6729eaaaab8d2de'],
-        'FL-180'=>['fl-180-sports-equipment-issue','settings','club_name','02beec096c8e7f1354aff9f950d5f4ddab940143a3b7a6139e450a98fdd577e7'],
-        'FL-183'=>['fl-183-food-pantry-parcels','settings','pantry_name','5bd18c88a22d22bf130d3dfd37f804308d9c8d8bb885e61aea6e5c25ec413dd8'],
-        'FL-187'=>['fl-187-charity-donation-sorting','app_settings','charity_name','2a80876219f4d7e3e17bb837537ea055e2ab1b6c33889fcb298528639e6be846'],
-        'FL-215'=>['fl-215-computer-deployment-handover','settings','organisation_name','1e0da0f2e20c4f33a91cee02f76af6332591735b81d48da60017032ebb4836cb'],
-        'FL-219'=>['fl-219-meeting-room-av-checks','settings','building_site','05e174a927d84d87453d1b13236c00ffe77f2af251b45fda0c43ac5f54a84708'],
-        'FL-236'=>['fl-236-employee-departure-returns','settings','company_name','c04d447ae4977ca0241559f9d508c83828929b96b6c27e9eb621321c4cb62779'],
-        'FL-243'=>['fl-243-business-asset-register','settings','default_site_name','435278cb3f0da4b92fd3c0017317abc67e77ab5d4817c79d34e7cd9e4675fd8e'],
-        'FL-247'=>['fl-247-customer-warranty-returns','settings','business_name','de4ca616f27f7d326b487f35828578cf5944c7ef0b0cac9b5a11039f4b0e4d1c'],
+        'FL-003'=>['fl-003-camera-lens-rental','settings','house_name',ReviewedApps::HASH['FL-003']],
+        'FL-010'=>['fl-010-musical-instrument-rental','settings','shop_name',ReviewedApps::HASH['FL-010']],
+        'FL-016'=>['fl-016-air-conditioning-service','settings','company_name',ReviewedApps::HASH['FL-016']],
+        'FL-035'=>['fl-035-freight-consolidation','settings','origin_depot_name',ReviewedApps::HASH['FL-035']],
+        'FL-042'=>['fl-042-tyre-storage-changeovers','settings','business_name',ReviewedApps::HASH['FL-042']],
+        'FL-060'=>['fl-060-property-styling-staging','settings','studio_name',ReviewedApps::HASH['FL-060']],
+        'FL-072'=>['fl-072-custom-cake-orders','settings','bakery_name',ReviewedApps::HASH['FL-072']],
+        'FL-075'=>['fl-075-butcher-cut-sheets','app_settings','shop_name',ReviewedApps::HASH['FL-075']],
+        'FL-077'=>['fl-077-csa-box-orders','settings','farm_name',ReviewedApps::HASH['FL-077']],
+        'FL-081'=>['fl-081-clothing-alterations-orders','settings','studio_name',ReviewedApps::HASH['FL-081']],
+        'FL-082'=>['fl-082-laundry-dry-cleaning','app_settings','shop_name',ReviewedApps::HASH['FL-082']],
+        'FL-087'=>['fl-087-bookshop-special-orders','app_settings','shop_name',ReviewedApps::HASH['FL-087']],
+        'FL-088'=>['fl-088-picture-framing-workshop','settings','workshop_name',ReviewedApps::HASH['FL-088']],
+        'FL-091'=>['fl-091-factory-work-orders-routing','app_settings','site_name',ReviewedApps::HASH['FL-091']],
+        'FL-097'=>['fl-097-machine-maintenance-spares','settings','plant_name',ReviewedApps::HASH['FL-097']],
+        'FL-110'=>['fl-110-shearing-shed-bales','settings','shed_name',ReviewedApps::HASH['FL-110']],
+        'FL-114'=>['fl-114-drill-core-sample-register','settings','project_name',ReviewedApps::HASH['FL-114']],
+        'FL-116'=>['fl-116-haul-road-maintenance','settings','site_name',ReviewedApps::HASH['FL-116']],
+        'FL-120'=>['fl-120-industrial-shutdown-kitting','settings','site_name',ReviewedApps::HASH['FL-120']],
+        'FL-130'=>['fl-130-appliance-reuse-donation','app_settings','workshop_name',ReviewedApps::HASH['FL-130']],
+        'FL-170'=>['fl-170-school-resource-kits','settings','school_name',ReviewedApps::HASH['FL-170']],
+        'FL-180'=>['fl-180-sports-equipment-issue','settings','club_name',ReviewedApps::HASH['FL-180']],
+        'FL-183'=>['fl-183-food-pantry-parcels','settings','pantry_name',ReviewedApps::HASH['FL-183']],
+        'FL-187'=>['fl-187-charity-donation-sorting','app_settings','charity_name',ReviewedApps::HASH['FL-187']],
+        'FL-215'=>['fl-215-computer-deployment-handover','settings','organisation_name',ReviewedApps::HASH['FL-215']],
+        'FL-219'=>['fl-219-meeting-room-av-checks','settings','building_site',ReviewedApps::HASH['FL-219']],
+        'FL-236'=>['fl-236-employee-departure-returns','settings','company_name',ReviewedApps::HASH['FL-236']],
+        'FL-243'=>['fl-243-business-asset-register','settings','default_site_name',ReviewedApps::HASH['FL-243']],
+        'FL-247'=>['fl-247-customer-warranty-returns','settings','business_name',ReviewedApps::HASH['FL-247']],
     ];
 
     public function __construct(NativeAppService $native,private Closure $owner)
@@ -90,7 +90,7 @@ final class AssetInbox extends ReviewedReader
             };
             $av=$code==='FL-219';
             $out[$code]=compact('family','slug','settings','site','hash')+['manifest'=>$av?null:$slug,
-                'version'=>$av?'1.1.0':'1.0.0','schema'=>$av?3:2];
+                'version'=>ReviewedApps::VERSION[$code],'schema'=>ReviewedApps::SCHEMA[$code]];
         }
         return $cache=$out;
     }

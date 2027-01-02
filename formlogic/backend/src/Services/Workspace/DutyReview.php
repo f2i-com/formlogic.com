@@ -9,10 +9,10 @@ use PDO;
 final class DutyReview extends ReviewedReader
 {
     private const PACKS=[
-        'FL-173'=>['fl-173-golf-competition-tee-sheets','settings','club_name','05f86baf16cc1eedaeb871fc7d54304a9360edb0a696a7601b0c3aef7ab1a174'],
-        'FL-176'=>['fl-176-community-race-timing','settings','organiser_name','9313399877d45e58c8545b9e9999497ac3edc2a7b88f322f92a8f58e910a38be'],
-        'FL-179'=>['fl-179-fishing-club-catch-log','app_settings','club_name','6a0d0eb90fb834d80465cd88788cfe9306c2d668fab1a5da23708ebce7b488c1'],
-        'FL-185'=>['fl-185-committee-meetings-minutes','settings','org_name','a14822bfc4469305f67967fe507f11efb3310c6b3744e3e59214dc0127dd3c83'],
+        'FL-173'=>['fl-173-golf-competition-tee-sheets','settings','club_name',ReviewedApps::HASH['FL-173']],
+        'FL-176'=>['fl-176-community-race-timing','settings','organiser_name',ReviewedApps::HASH['FL-176']],
+        'FL-179'=>['fl-179-fishing-club-catch-log','app_settings','club_name',ReviewedApps::HASH['FL-179']],
+        'FL-185'=>['fl-185-committee-meetings-minutes','settings','org_name',ReviewedApps::HASH['FL-185']],
     ];
     public const PLANS=[
         'C224'=>['FL-173','Tee group',"SELECT g.id,g.group_code code,g.version,c.id event_ref,g.id checkpoint_ref,
@@ -45,7 +45,7 @@ final class DutyReview extends ReviewedReader
     {
         $out=[];
         foreach (self::PACKS as $family=>[$slug,$settings,$site,$hash]) {
-            $out[$family]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'schema'=>2,'version'=>'1.0.0'];
+            $out[$family]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'schema'=>ReviewedApps::SCHEMA[$family],'version'=>ReviewedApps::VERSION[$family]];
         }
         return $out;
     }

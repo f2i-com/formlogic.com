@@ -57,7 +57,7 @@ Recheck `suite_active_authorities` against the trusted source `app_id`, evidence
 Use a fresh directory and SQLite with JSON support.
 
 ```powershell
-python -B scripts/suites/authorities/stage.py --catalogue .git/workspace/live7/catalogue --out .git/workspace/verify125 --guest-only --only 125
+python -B scripts/suites/authorities/stage.py --out .git/workspace/verify125 --guest-only --only 125
 ```
 
 This runs the owner API against an in-memory guest upgraded from v2. It exercises a two-sample receipt, malformed manifests, changed revisions, role and app checks, date rollover, expiry, withdrawal, replay and a native receipt void.

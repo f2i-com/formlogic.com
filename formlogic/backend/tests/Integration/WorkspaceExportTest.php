@@ -45,9 +45,9 @@ final class WorkspaceExportTest extends TestCase
         $src=$root.sprintf('/FL-%03d/pack',$number);
         $meta=json_decode(file_get_contents("$src/pack.json"),true,32,JSON_THROW_ON_ERROR);
         $slug=$meta['slug'];
-        $inventory=json_decode(file_get_contents(dirname(__DIR__,4).'/docs/connections/schemas/pilot.json'),true,64,JSON_THROW_ON_ERROR);
+        $inventory=json_decode(file_get_contents(dirname(__DIR__,4).'/docs/connections/schemas/index.json'),true,64,JSON_THROW_ON_ERROR);
         $expected=$inventory['apps']["FL-$number"];
-        if ($meta['version']!==$expected['version']) self::markTestSkipped('Requires privately staged mining pilot projects.');
+        self::assertSame($expected['version'],$meta['version']);
         self::assertSame($expected['slug'],$slug);
         self::assertSame($expected['archive_sha256'],hash_file('sha256',"$src/".$meta['softnArchive']));
         $dest="$this->tmp/packs-$number/$slug";

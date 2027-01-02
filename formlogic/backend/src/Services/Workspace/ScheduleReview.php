@@ -26,15 +26,15 @@ final class ScheduleReview extends ReviewedReader
         'C060'=>['carrier_ref','pallet_count'],'C083'=>['role_ref'],'C196'=>['pickup_zone_ref','vehicle_type'],
     ];
     private const PACKS=[
-        'FL-003'=>['fl-003-camera-lens-rental','settings','house_name','698c37b76062e7d11a80022717fb44b20c6f96c90150ce271e871900a9b8c473'],
-        'FL-004'=>['fl-004-costume-hire','settings','studio_name','31be24fcbed07a509e0ae343b97f381a0061b1fc7cf87168def3f586e898c4a5'],
-        'FL-006'=>['fl-006-portable-toilet-hire','settings','business_name','5e87f1868e070269921471a858bbe134551c22608661a8436fb6bbf55d1902f1'],
-        'FL-017'=>['fl-017-locksmith-key-register','settings','company_name','2685e224600af2e23d857a76c96442b9efcb6354cd45ddc63d352b89551f573c'],
-        'FL-024'=>['fl-024-concrete-pour-bookings','settings','company_name','02306fa809ba1c1349b15dcd6c376cc1978e1e0c85029f88c7d3c083c146c2f5'],
-        'FL-051'=>['fl-051-self-storage-unit-management','settings','facility_name','4ee65d18840e1bd26a140c4888f42ef174d521a7ec14edd160e1830814b7b813'],
-        'FL-054'=>['fl-054-physical-key-register','settings','office_name','9e28a0cd513dcf4c436d8dd89b08d97ffcdc5c7267c8618e32a111c10339c19c'],
-        'FL-145'=>['fl-145-home-support-visits','app_settings','organisation_name','0af80c3a1c3b74dcbcc9f8d8495160ddcbf5b9168ae2ac1931146a7af97a3031'],
-        'FL-202'=>['fl-202-photography-selections','settings','studio_name','d5f942607e0f718d2d08c1bc48253da6eb8c9686c05a8bff9559aa99f6ee0af7'],
+        'FL-003'=>['fl-003-camera-lens-rental','settings','house_name',ReviewedApps::HASH['FL-003']],
+        'FL-004'=>['fl-004-costume-hire','settings','studio_name',ReviewedApps::HASH['FL-004']],
+        'FL-006'=>['fl-006-portable-toilet-hire','settings','business_name',ReviewedApps::HASH['FL-006']],
+        'FL-017'=>['fl-017-locksmith-key-register','settings','company_name',ReviewedApps::HASH['FL-017']],
+        'FL-024'=>['fl-024-concrete-pour-bookings','settings','company_name',ReviewedApps::HASH['FL-024']],
+        'FL-051'=>['fl-051-self-storage-unit-management','settings','facility_name',ReviewedApps::HASH['FL-051']],
+        'FL-054'=>['fl-054-physical-key-register','settings','office_name',ReviewedApps::HASH['FL-054']],
+        'FL-145'=>['fl-145-home-support-visits','app_settings','organisation_name',ReviewedApps::HASH['FL-145']],
+        'FL-202'=>['fl-202-photography-selections','settings','studio_name',ReviewedApps::HASH['FL-202']],
     ];
 
     public static function packs(): array
@@ -42,7 +42,7 @@ final class ScheduleReview extends ReviewedReader
         $out=[];
         foreach (self::PACKS as $code=>[$slug,$settings,$site,$hash]) {
             $family=$code;
-            $out[$code]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'version'=>'1.0.0','schema'=>2];
+            $out[$code]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'version'=>ReviewedApps::VERSION[$code],'schema'=>ReviewedApps::SCHEMA[$code]];
         }
         return $out;
     }

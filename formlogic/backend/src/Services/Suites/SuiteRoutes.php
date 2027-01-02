@@ -85,24 +85,11 @@ final class SuiteRoutes
         if ($trial) $d = PickupReview::trial($d);
         $flags = MiningContract::flags();
         $versions = ['source'=>$sourceVersion,'destination'=>$destinationVersion];
-        // These exact pairs retain the reviewed schema and backend, or a separately
-        // pinned compatible read path. There is no version range or reverse alias.
-        $additional = match ($id) {
-            'C001' => ['source'=>'1.0.0','destination'=>'1.1.1'],
-            'C419' => ['source'=>'1.0.1','destination'=>'1.0.0'],
-            'C246' => ['source'=>'1.0.1','destination'=>'1.1.0'],
-            'C415' => ['source'=>'1.1.0','destination'=>'1.0.1'],
-            'C086'=>['source'=>'1.0.1','destination'=>'1.0.0'],
-            'C027','C051','C177','C332','C334' => ['source'=>'1.0.0','destination'=>'1.0.1'],
-            'C154' => ['source'=>'1.0.0','destination'=>'1.0.2'],
-            'C371' => ['source'=>'1.0.2','destination'=>'1.0.1'],
-            default => null,
-        };
         $cause = match (true) {
             $id[0] === 'X' && !$trial => 'extension_unqualified',
             !$d['recipe'] => 'adapter_unavailable',
             !$d['eligible'] && !$limited => 'adapter_review_required',
-            $d['versions'] !== $versions && $additional !== $versions => 'adapter_version_unavailable',
+            $d['versions'] !== $versions => 'adapter_version_unavailable',
             !SuiteFlags::delivery() => 'suite_delivery_paused',
             !$flags['read'] => 'connections_disabled',
             !$flags['write'] && $d['workflow'] !== 'lookup' => 'writes_disabled',
@@ -123,7 +110,7 @@ final class SuiteRoutes
             }
         }
         return ['state'=>$cause ? 'blocked' : 'draft', 'reason'=>$cause, 'enabled'=>false, 'ready'=>!$cause,
-            'adapterRevision'=>$d['descriptorRevision'], 'recipe'=>$d['recipe'], 'requiredVersions'=>$additional===$versions ? $versions : $d['versions'],
+            'adapterRevision'=>$d['descriptorRevision'], 'recipe'=>$d['recipe'], 'requiredVersions'=>$d['versions'],
             'workflow'=>$d['workflow'],'reviewOnly'=>$review,'partial'=>$review || $limited || $trial,
             'requires'=>$id==='C041' ? 'projectOnly' : $d['consent'], 'supportedFields'=>$d['recipe'] ? $d['supported'] : []];
     }

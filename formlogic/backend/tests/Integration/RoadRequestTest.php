@@ -45,9 +45,9 @@ final class RoadRequestTest extends TestCase
         $src=$root.sprintf('/FL-%03d/pack',$number);
         $meta=json_decode(file_get_contents("$src/pack.json"),true,32,JSON_THROW_ON_ERROR);
         $slug=$meta['slug'];
-        $inventory=json_decode(file_get_contents(dirname(__DIR__,4).'/docs/connections/schemas/pilot.json'),true,64,JSON_THROW_ON_ERROR);
+        $inventory=json_decode(file_get_contents(dirname(__DIR__,4).'/docs/connections/schemas/index.json'),true,64,JSON_THROW_ON_ERROR);
         $expected=$inventory['apps']["FL-$number"];
-        if ($meta['version']!==$expected['version']) self::markTestSkipped('Requires privately staged mining pilot projects.');
+        self::assertSame($expected['version'],$meta['version']);
         self::assertSame($expected['slug'],$slug);
         self::assertSame($expected['archive_sha256'],hash_file('sha256',"$src/".$meta['softnArchive']));
         $dest="$this->tmp/packs-$number/$slug";
@@ -96,11 +96,17 @@ final class RoadRequestTest extends TestCase
         return $args;
     }
 
+    private string $section='';
+
     private function pairRoad(): array
     {
         $shift=$this->installPilot(111);
         $road=$this->installPilot(116);
         $this->api($road,'/api/setup',['version'=>1,'site_name'=>'Site A','currency'=>'AUD']);
+        // A mine keeps no roads until somebody enters them.
+        $roadId=$this->api($road,'/api/roads',['road_code'=>'HR-NORTH','road_name'=>'North haul road','length_metres'=>4800])['road']['id'];
+        $this->section=$this->api($road,'/api/sections',['road_id'=>$roadId,'section_code'=>'SEC-N1','section_name'=>'North exit ramp',
+            'chainage_start_m'=>0,'chainage_end_m'=>1600,'target_grade_pct_tenths'=>100,'review_category'=>'corrugations'])['section']['id'];
         $this->api($shift,'/api/setup',['version'=>1,'site_name'=>'Site A','site_code'=>'ACT-1',
             'initial_areas'=>[['area_code'=>'PIT-N','name'=>'North pit','zone_type'=>'pit']]]);
         $area=$this->native->withDatabase($shift,fn(PDO $db)=>$db->query("SELECT id FROM areas WHERE area_code='PIT-N'")->fetchColumn());
@@ -120,7 +126,7 @@ final class RoadRequestTest extends TestCase
         [$shift,$road,$business,$create,$entry]=$this->pairRoad();
         $first=$create();
         $delegate=$this->member([$shift,$road]);
-        $link=$this->link($shift,$road,$business,'road',$first['id'],'sec_n1',true,$delegate);
+        $link=$this->link($shift,$road,$business,'road',$first['id'],$this->section,true,$delegate);
         $run=fn($op,$data=[])=>$this->runHost($shift,$op,$link+$data);
         $proposal=['record'=>$first['id'],'version'=>$first['version']];
         $id=$run('propose',$proposal)['id'];
@@ -149,15 +155,15 @@ final class RoadRequestTest extends TestCase
         $requests=$this->api($road,'/api/bootstrap')['requests'];
         self::assertCount(1,$requests);
         $r=$requests[0];
-        self::assertSame([$receipt,'open',450,'high','sec_n1','corrugations'],
+        self::assertSame([$receipt,'open',450,'high',$this->section,'corrugations'],
             [$r['id'],$r['status'],$r['chainage_m'],$r['severity'],$r['section_id'],$r['review_category']]);
         self::assertStringContainsString($first['id'],$r['location_ref']);
         self::assertStringNotContainsString('Private',json_encode($r));
-        $back=$this->link($road,$shift,$business,'C160','sec_n1',$entry['id']);
+        $back=$this->link($road,$shift,$business,'C160',$this->section,$entry['id']);
         $observe=fn()=>$this->runHost($shift,'inspect',$back)['state']['references'];
         self::assertSame([],$observe());
         $this->denied('not_permitted',fn()=>$this->runHost($shift,'propose',$back));
-        $work=$this->api($road,'/api/work-orders',['primary_section_id'=>'sec_n1','planned_date'=>$r['reported_date'],
+        $work=$this->api($road,'/api/work-orders',['primary_section_id'=>$this->section,'planned_date'=>$r['reported_date'],
             'grader_unit'=>'Unit 1','crew_name'=>'Crew A','task_summary'=>'Grade corrugations',
             'estimated_hours_tenths'=>10,'request_ids'=>[$receipt]])['work_order'];
         $this->api($road,'/api/inspections',['work_order_id'=>$work['id'],'request_id'=>$receipt,
@@ -182,7 +188,7 @@ final class RoadRequestTest extends TestCase
         $action=$create();
         $facts=['category'=>'spillage_rock','severity'=>'low','metres'=>90];
         $proposal=['record'=>$action['id'],'version'=>$action['version']];
-        $activate=fn($allow)=>$this->link($shift,$road,$business,'road',$action['id'],'sec_n1',$allow);
+        $activate=fn($allow)=>$this->link($shift,$road,$business,'road',$action['id'],$this->section,$allow);
         $request=function(array $link) use ($proposal,$facts,$shift) {
             $event=$this->runHost($shift,'propose',$link+$proposal);
             self::assertSame('review',$event['status']);

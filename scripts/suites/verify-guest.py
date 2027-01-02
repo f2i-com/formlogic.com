@@ -15,7 +15,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verify(row, slug, size, choice):
+def verify(row, slug, size, choice, redesigned):
     width, height, logo, primary, secondary = size
     if not (row.get('ok') and row['slug'] == slug and row['entry'] == 'dashboard'
             and row['stage'] == 'complete' and row['session'] == 201 and row['workflow']
@@ -27,7 +27,7 @@ def verify(row, slug, size, choice):
     clips = False
     for key in ('original', 'applied', 'final'):
         frame = row[key]
-        if frame['width'] != width or frame['overflow'] > 1 or frame['serif']:
+        if frame['width'] != width or frame['overflow'] > 1 or (frame['serif'] and not redesigned):
             raise ValueError('Guest layout check failed')
         clips |= bool(frame['clipped'])
     non_get = any(method != 'GET' and 200 <= status < 300 for method, _, status in row['actions'])
@@ -39,13 +39,14 @@ def main():
     cli.add_argument('--projects', required=True, type=Path, help='Reviewed public stage')
     cli.add_argument('--results', required=True, type=Path, help='Private results directory from demo-workflows/host.py')
     cli.add_argument('--dist', required=True, type=Path)
-    cli.add_argument('--php-engine', required=True, type=Path)
     cli.add_argument('--report', required=True, type=Path)
     args = cli.parse_args()
     subprocess.run(['php', '-d', 'xdebug.mode=off', 'scripts/suites/pin-packs.php',
                     '--projects=' + str(args.projects.resolve(strict=True))], cwd=ROOT, check=True)
     ids = json.loads((RESOURCES / 'suites/catalogue.v1.json').read_bytes())['apps']
-    palettes = json.loads((RESOURCES / 'catalogue-palettes.json').read_bytes())
+    # A redesigned app brings its own colours to choose from, and some a serif display face.
+    designs = json.loads((RESOURCES / 'catalogue-designs.json').read_bytes())
+    palettes = {**json.loads((RESOURCES / 'catalogue-palettes.json').read_bytes()), **designs}
     pins = (RESOURCES / 'suites/pack-pins.json').read_bytes().replace(b'\r\n', b'\n')
     slugs = {item['slug'] for item in ids.values()}
     if len(ids) != 281 or slugs != set(json.loads(pins)) or slugs != set(palettes):
@@ -58,7 +59,7 @@ def main():
             path = args.results / f'{slug}-{size[0]}.json'
             try:
                 data = path.read_bytes().replace(b'\r\n', b'\n')
-                non_get, clips = verify(json.loads(data), slug, size, palettes[slug]['choices'][i]['name'])
+                non_get, clips = verify(json.loads(data), slug, size, palettes[slug]['choices'][i]['name'], slug in designs)
             except (OSError, ValueError, TypeError, KeyError, IndexError):
                 failed.append(path.name)
                 continue
@@ -80,8 +81,8 @@ def main():
             'pins': hashlib.sha256(pins).hexdigest(),
             'results': results.hexdigest(),
             'uiIndex': digest(args.dist / 'index.html'),
-            'privatePhpWasm': digest(args.php_engine / 'zipp_wasm_bg.wasm'),
-            'privatePhpGlue': digest(args.php_engine / 'zipp_wasm.js'),
+            'phpWasm': digest(RESOURCES / 'softn-native/wasm/container/zipp-php.wasm'),
+            'phpGlue': digest(RESOURCES / 'softn-native/wasm/container/zipp-php.glue.js'),
         },
     }
     args.report.parent.mkdir(exist_ok=True, parents=True)

@@ -212,23 +212,30 @@ function Picker({app, business, recipe, instance, name, onChange, value, load}: 
   </div>;
 }
 
-// Keep in sync with WorkspaceService::matchesReceiver. The newer depot still
-// supports register lookups. Earlier depots cannot receive kit reservations.
+// Keep in sync with WorkspaceService::recipeFamily. These recipes still name the older family of an app.
+const olderFamily:Record<string,Record<string,string>>={
+  kitHire:{C002:'hire',C003:'hire',C248:'hire',C303:'hire',C304:'hire'},
+  shift:{C370:'FL-111'},weighbridge:{C163:'FL-112'},rebuild:{C164:'FL-113'},stockpile:{C166:'FL-115'},
+  road:{C167:'FL-116',C373:'FL-116'},standby:{C167:'FL-117'},
+};
+const recipeFamily=(key:string,type='')=>olderFamily[type]?.[key]??type;
+
+// Keep in sync with WorkspaceService::matchesReceiver. The kit-hire depot also supports register lookups.
 function acceptsReceiver(key:string, contract:Recipe, item:Installation) {
-  return item.type===contract.destination || (key==='C001' && contract.source==='register' &&
-    contract.destination==='hire' && item.type==='kitHire' && item.version==='1.1.1');
+  return recipeFamily(key,item.type)===contract.destination || (key==='C001' && contract.source==='register' &&
+    contract.destination==='hire' && item.type==='kitHire');
 }
 
 function SuitePlan({app,overview,choose}:{app:string;overview:Overview;choose:(recipe:string)=>void}) {
   const current=overview.instances.find(i=>i.id===app);
   return <details className={panel}>
-    <summary className="cursor-pointer font-medium">{Object.entries(overview.recipes).some(([key,r])=>(r.desk || needsInstalledSuite(key,r)) && [r.source,r.destination].includes(current?.type??''))?'Connections available here':'Set up the Mining Operations suite'}</summary>
+    <summary className="cursor-pointer font-medium">{Object.entries(overview.recipes).some(([key,r])=>(r.desk || needsInstalledSuite(key,r)) && [r.source,r.destination].includes(recipeFamily(key,current?.type)))?'Connections available here':'Set up the Mining Operations suite'}</summary>
     <p className={muted}>Start each link from its source. Check both site names and approve one mapping at a time. You can stop after any step.</p>
     <ol className="mt-3 space-y-3">
       {Object.entries(overview.recipes).map(([key,recipe])=>{
         const available=overview.instances.filter(i=>!i.unavailable && i.site===current?.site
           && (!i.business || !current?.business || i.business===current.business));
-        const sources=available.filter(i=>i.type===recipe.source);
+        const sources=available.filter(i=>recipeFamily(key,i.type)===recipe.source);
         const targets=available.filter(i=>acceptsReceiver(key,recipe,i));
         if (!sources.length || !targets.length || ![...sources,...targets].some(i=>i.id===app)) return null;
         const active=overview.links.filter(i=>i.recipe===key && ['read','commands'].includes(i.status)).length;
@@ -237,7 +244,7 @@ function SuitePlan({app,overview,choose}:{app:string;overview:Overview;choose:(r
           <p className={muted}>{recipe.effect}</p>
           <p className={muted}>{active} active here · {sources.length} source and {targets.length} receiving installations at this site</p>
           {needsInstalledSuite(key,recipe) ? <p>Review this connection from its installed business suite.</p>
-            : current?.type===recipe.source
+            : recipeFamily(key,current?.type)===recipe.source
               ? <button className={action} type="button" onClick={()=>choose(key)}>Set up {overview.recipes[key]?.title??labels[key]}</button>
               : sources.map(i=><Link className="block underline" key={i.id} to={softnWorkspacePath(i.id)}>Start from {i.name} · {i.installation}</Link>)}
         </li>;
@@ -318,7 +325,7 @@ export function Wizard({app,overview,onDone,binding}: {
   app:string; overview:Overview; onDone:()=>void; binding?:SuiteBinding;
 }) {
   const source=overview.instances.find(i=>i.id===app);
-  const recipes=Object.entries(overview.recipes).filter(([key,r])=>r.source===source?.type
+  const recipes=Object.entries(overview.recipes).filter(([key,r])=>source && r.source===recipeFamily(key,source.type)
     && (binding ? key===binding.recipe : !needsInstalledSuite(key,r))
     && overview.instances.some(i=>acceptsReceiver(key,r,i) && !i.unavailable && i.site===source.site
       && (!source.business || !i.business || i.business===source.business)));
@@ -511,11 +518,11 @@ export function Wizard({app,overview,onDone,binding}: {
           I reviewed both the outbound stock movement (C161) and reversal of its original approved movement (C162). Each operation needs its own approval.
         </label>}
         {stock && <Picker key={destination+'-hold'} business={business} recipe={recipe} app={app} instance={destination} name="Outbound holding pile" value={holding} onChange={setHolding}/>}
-        {recipe==='rebuild' && candidates.some(i=>i.id===destination && i.version==='1.0.2') && <label className="flex items-start gap-2 sm:col-span-2">
+        {recipe==='rebuild' && candidates.some(i=>i.id===destination) && <label className="flex items-start gap-2 sm:col-span-2">
           <input type="checkbox" className="mt-1" required={!!binding} checked={assessment} onChange={e=>setAssessment(e.target.checked)}/>
           <span>Allow the owner to select a removed component and an optional workshop fault code in Component Rebuilds. Each new internal assessment needs separate approval. {declinedAction}</span>
         </label>}
-        {recipe==='C157' && source.version==='1.0.2' && <label className="flex items-start gap-2 sm:col-span-2">
+        {recipe==='C157' && <label className="flex items-start gap-2 sm:col-span-2">
           <input type="checkbox" required className="mt-1" checked={completionEvidence} onChange={e=>setCompletionEvidence(e.target.checked)}/>
           <span>Include the time the workshop recorded completion in UTC. The linked shift action remains open for safety review.</span>
         </label>}

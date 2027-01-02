@@ -1,7 +1,6 @@
-"""Execute the stock inbox regression groups against an isolated combined release.
-Uses the actual reviewed catalogue, including the upgraded guest packages, at both endpoints.
-"""
+"""Execute the inbox regression groups on the release build, with its own catalogue at both endpoints."""
 import argparse
+import hashlib
 from concurrent.futures import ThreadPoolExecutor
 import importlib.util
 import json
@@ -20,7 +19,6 @@ def main():
     cli.add_argument('--jobs', type=int, choices=range(1, 9), default=3)
     cli.add_argument('--resume', action='store_true')
     cli.add_argument('--group')
-    cli.add_argument('--projects', type=Path, required=True)
     a = cli.parse_args()
     host, logs = a.host.resolve(), a.logs.resolve()
     require(WORK in host.parents and WORK in logs.parents and host not in logs.parents, 'Keep tests in scratch')
@@ -44,37 +42,27 @@ def main():
     if not registry_path.exists():
         shutil.copyfile(ROOT/tests.REGISTRY, registry_path)
     require(digest(registry_path) == digest(ROOT/tests.REGISTRY), 'Registry drift')
-    # SpecialistFixture first compares the pre-patch archive, then installs the actual
-    # catalogue patch for 052 and 195. Keep both checks and the original source intact.
     catalogue = host/'catalogue'
-    source = logs/'projects'
-    source.mkdir(exist_ok=True)
     for project in catalogue.glob('FL-*'):
-        name = project.name
-        folder = (a.projects/name if name in ('FL-052', 'FL-195', 'FL-096') else project)
-        target = source/name/'pack'
-        if not target.exists():
-            shutil.copytree(folder/'pack', target)
-        archive = read(target/'pack.json')['softnArchive']
-        import hashlib
-        sha = hashlib.sha256((target/archive).read_bytes()).hexdigest()
-        require(sha==read(host/'docs/connections/schemas'/(name+'.json'))['staged_archive_sha256'],
-                'Unreviewed source '+name)
+        info = read(project/'pack/pack.json')
+        sha = hashlib.sha256((project/'pack'/info['softnArchive']).read_bytes()).hexdigest()
+        require(sha==read(host/'docs/connections/schemas'/(project.name+'.json'))['staged_archive_sha256'],
+                'Unreviewed source '+project.name)
     names = tests.inputs
     tests.inputs = lambda: names() | {'release':sources(host), 'runner':digest(Path(__file__))}
     pins = tests.inputs()
-    args = SimpleNamespace(hire=catalogue, catalogue=catalogue, projects=source, logs=logs, resume=a.resume)
+    args = SimpleNamespace(catalogue=catalogue, logs=logs, resume=a.resume)
     if a.group:
         require(a.group in groups, 'Unknown group')
     pending, rows, errors = {}, [], []
     with ThreadPoolExecutor(max_workers=a.jobs) as pool:
-        for group,(ids,files,packs) in groups.items():
+        for group,(ids,files) in groups.items():
             if a.group and a.group != group:
                 continue
             n = min(a.jobs,len(ids)) if group in ('requests','supply','release','supplemental','sourcing','media',
                                                   'service','roster','finance','assets') else 1
             for i in range(n):
-                pending[pool.submit(tests.work,args,group,i,ids[i::n],files,packs,pins)] = f'{group}-{i}'
+                pending[pool.submit(tests.work,args,group,i,ids[i::n],files,pins)] = f'{group}-{i}'
         for run,name in pending.items():
             try:
                 rows.append(run.result())

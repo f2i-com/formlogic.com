@@ -22,7 +22,20 @@ const routes = {
   231: 'offers/demo-ofr-03/approve', 236: 'departures/demo-dep-1/clear',
   239: 'bookings/demo-bkg-02/check-out', 244: 'bags/demo-bag-01a/collect',
 };
+// The apps that come with FormLogic: a visit of six minutes, two appointments at once with one
+// stylist, two stays in one home and two events in one hall.
+const bundled = {
+  'plumbing-field-service-softn': ['/api/visits',422], 'salon-beauty-studio-softn': ['/api/appointments',409],
+  'stayready-short-stay-softn': ['/api/bookings',409], 'venueops-venue-hire-softn': ['/api/bookings',409],
+};
 module.exports = function negativeStep(slug, [method, url, code]) {
+  if (bundled[slug]) return method === 'POST' && url === bundled[slug][0] && code === bundled[slug][1];
+  // The shared list of fault codes belongs to the owner of an installed app. A sandbox visitor is not one.
+  if (slug.startsWith('fl-113-') && method === 'GET' && url === '/api/workspace/fault-codes') return code === 403;
+  // Once the sample is removed, this app asks once more for the sample order that was open.
+  if (slug.startsWith('fl-112-') && method === 'GET' && url === '/api/orders/demo_ord_2') return code === 404;
+  // Twice the test lets another kitchen screen change the order first.
+  if (slug === 'food-orders') return method === 'POST' && code === 409 && /^\/api\/orders\/\d+\/status$/.test(url);
   const id = Number(slug.slice(3,6));
   if (!routes[id] || method !== 'POST' || code !== ([26,61,92,97].includes(id) ? 422 : 409)) return false;
   return new RegExp('^/api/'+routes[id].replaceAll(':id','[a-zA-Z0-9_-]+')+'$').test(url);

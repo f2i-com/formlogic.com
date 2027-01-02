@@ -30,7 +30,7 @@ if (process.argv[3]) {
     const body = raw.bodyBase64 ? Buffer.from(raw.bodyBase64, 'base64').toString() : result.body
     if (blocked) {
       assert.equal(result.status, 500)
-      assert.match(body, /host randomness unavailable/)
+      assert.match(body, /randomness unavailable/)
     } else {
       assert.equal(result.status, 200)
       assert.match(body, /^[a-f0-9]{32}$/)

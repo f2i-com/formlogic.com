@@ -224,9 +224,10 @@ final class AuthorityLookupTest extends TestCase
             self::assertSame(2,$ref['error_count']);
             $this->seed($s,"UPDATE issues SET status='resolved' WHERE id IN ('first','second')");
             self::assertSame(0,$read($d)['references'][0]['error_count']);
-            $this->seed($d,"UPDATE runs SET build_seq_snapshot=2 WHERE id='run'");
+            // The app refuses to edit the run on its own. The build itself can move on.
+            $this->seed($d,"UPDATE builds SET build_seq=2");
             $this->denied('mapping_missing',fn()=>$read($d));
-            $this->seed($d,"UPDATE runs SET build_seq_snapshot=1 WHERE id='run'");
+            $this->seed($d,"UPDATE builds SET build_seq=1");
         }
         if ($recipe==='C187') {
             $this->seed($s,"UPDATE moves SET status='voided' WHERE id='m'");

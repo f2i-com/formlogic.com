@@ -81,36 +81,36 @@ final class FinanceInbox extends ReviewedReader
 
     // Existing registrations take precedence. Never replace an app's established identity.
     private const PACKS=[
-        'FL-112'=>['fl-112-quarry-weighbridge-dockets','settings','quarry_site','1385d95102dc0ddd855ba984137d165e236249163ef2469d090f4b3633988992'],
-        'FL-115'=>['fl-115-ore-stockpile-reconciliation','app_settings','site_name','b3fa0dac3456358e932cf9f18d09dd399c29d0f53fb47205a2ea506b43e0c392'],
-        'FL-127'=>['fl-127-solar-installation-enquiries','settings','company_name','293dcb5b2ca9fbce4e08d451b1a0696394d4ecf94b0996ddf5d72717c9cfc886'],
-        'FL-119'=>['fl-119-contract-mining-claims','settings','site_name','cae108370434990a6a2f1ab0c8b0e265cd138e16bb94d9b30b5b8c149eb9bca3'],
-        'FL-234'=>['fl-234-timesheet-project-allocation','settings','organisation_name','efefd01e883522f4b36964de87356aace7947ffd93fba8731cfe6620dbcb92f0'],
-        'FL-007'=>['fl-007-scaffolding-hire','settings','business_name','d57208deeb9024471131ae07bc5a4f11773fb3ee70ae3fb894b18f76274e76a5'],
-        'FL-009'=>['fl-009-portable-building-hire','settings','company_name','c4b568f75eba0e36de88110564d91075577a21bf8c91746c7979a08e072767dc'],
-        'FL-010'=>['fl-010-musical-instrument-rental','settings','shop_name','b5d681c099fce77583c7cf46cd67ae8c944e6fc088927d4efe82d8ca214f9889'],
-        'FL-015'=>['fl-015-window-cleaning-quotes','settings','business_name','11ab09078b75ad8514de0cb1f0ec0077423a99a03a8545007f1002257f3bd5a5'],
-        'FL-023'=>['fl-023-subcontractor-tenders','settings','company_name','3858b5ebc6d1dc1c50bc47234b1ee8fe48cb41460ecf5453b97f1cb68e0e7e9f'],
-        'FL-024'=>['fl-024-concrete-pour-bookings','settings','company_name','02306fa809ba1c1349b15dcd6c376cc1978e1e0c85029f88c7d3c083c146c2f5'],
-        'FL-030'=>['fl-030-progress-claims-retention','settings','company_name','f0e9b9984e76eff762ca12f1c8cf081e030da28417ef74a422ba61d7441c439a'],
-        'FL-032'=>['fl-032-skip-bin-hire','settings','company_name','3d42aa7f57498eabd6979bced303f30976110968477a65514f84b43fc3f70b9d'],
-        'FL-041'=>['fl-041-car-detailing-bookings','settings','business_name','7a390c94e5c9e91cfa3fa997724b8fde7c48fb57b758a83ad81c6d3c17be5158'],
-        'FL-043'=>['fl-043-vehicle-sales-enquiries','settings','dealership_name','22c4b6c2f9e6d97d748c1175e90d7434e0143d90837378c7ed332caaff2a4417'],
-        'FL-058'=>['fl-058-holiday-home-owner-statements','app_settings','agency_name','4305474bfab279b46c444dbcc2b86f7954c5cc7a0b9484dd71af0e8a2d158855'],
-        'FL-065'=>['fl-065-holiday-house-linen-exchange','settings','business_name','679d2100a903871fc14d3b8a74a3545d3b9c9f443ed2d9df3a88a2c655b0007e'],
-        'FL-084'=>['fl-084-consignment-store-payouts','settings','store_name','8a576d72b47c6bbaf611eb2cb0c7316ba5495869b9849aa8832c1d5f2b0bf6c6'],
-        'FL-089'=>['fl-089-bridal-boutique-fittings','settings','boutique_name','550275257dfe8313d078be62c7b8aab8f3adfcff409b992b821bbdcf7e2dd5f7'],
-        'FL-090'=>['fl-090-local-shop-layby','settings','store_name','c0437bb2ab48fdeea8051c79c1877acf14a7c611b212ee1e8d74c496c0d68626'],
-        'FL-103'=>['fl-103-livestock-agistment-billing','settings','property_name','1fd685c1bafa16365cd48971ec7c4295e574e775cf3ac903018f71e92ead1e57'],
-        'FL-154'=>['fl-154-tattoo-enquiries-deposits','app_settings','studio_name','4e3d38fe7d934e2fb8fe29f8d3bf2cfad08dcda3b773f355a3c65b9ad612a67c'],
-        'FL-157'=>['fl-157-spa-packages-vouchers','settings','spa_name','f2ce8948a3502eedfd961d443920eb72aa002e84c009789c57b0874555d74872'],
-        'FL-184'=>['fl-184-community-grant-review','app_settings','organisation_name','42b98ab82ab16d04ef69bcc43e71b7b6468acbc7c230ca6e53a1286b610c1121'],
-        'FL-211'=>['fl-211-it-support-retainers','settings','provider_name','28d76414c13998cbb978133b254b72b0b93a69441da77b5ed245f253ce6ad61f'],
-        'FL-212'=>['fl-212-domain-hosting-renewals','app_settings','agency_name','0fe1c093a36b44e7c67bec1d3c45f03ca7237ed327e170ef6c1e3001c7cee526'],
-        'FL-214'=>['fl-214-software-licence-seats','settings','org_name','cd9f8e804f76973126ce6040db8365b9c33079291e4ab67784e2134ff1511a02'],
-        'FL-224'=>['fl-224-consulting-scope-milestones','settings','practice_name','44414df9d80b78314fb370f2312c0b936c45984fd85b485eb7f5b9c19de30bc0'],
-        'FL-225'=>['fl-225-insurance-claim-evidence','settings','practice_name','a0e333dbc18254fd2daa484d81e11720333ffa647934aefaf0a4ec2ba75e6bca'],
-        'FL-250'=>['fl-250-job-profitability-review','settings','business_name','ae4689adbfe65c26f4145797c413d61381c369bad0fe9bdcc6726954631e0d05'],
+        'FL-112'=>['fl-112-quarry-weighbridge-dockets','settings','quarry_site',ReviewedApps::HASH['FL-112']],
+        'FL-115'=>['fl-115-ore-stockpile-reconciliation','app_settings','site_name',ReviewedApps::HASH['FL-115']],
+        'FL-127'=>['fl-127-solar-installation-enquiries','settings','company_name',ReviewedApps::HASH['FL-127']],
+        'FL-119'=>['fl-119-contract-mining-claims','settings','site_name',ReviewedApps::HASH['FL-119']],
+        'FL-234'=>['fl-234-timesheet-project-allocation','settings','organisation_name',ReviewedApps::HASH['FL-234']],
+        'FL-007'=>['fl-007-scaffolding-hire','settings','business_name',ReviewedApps::HASH['FL-007']],
+        'FL-009'=>['fl-009-portable-building-hire','settings','company_name',ReviewedApps::HASH['FL-009']],
+        'FL-010'=>['fl-010-musical-instrument-rental','settings','shop_name',ReviewedApps::HASH['FL-010']],
+        'FL-015'=>['fl-015-window-cleaning-quotes','settings','business_name',ReviewedApps::HASH['FL-015']],
+        'FL-023'=>['fl-023-subcontractor-tenders','settings','company_name',ReviewedApps::HASH['FL-023']],
+        'FL-024'=>['fl-024-concrete-pour-bookings','settings','company_name',ReviewedApps::HASH['FL-024']],
+        'FL-030'=>['fl-030-progress-claims-retention','settings','company_name',ReviewedApps::HASH['FL-030']],
+        'FL-032'=>['fl-032-skip-bin-hire','settings','company_name',ReviewedApps::HASH['FL-032']],
+        'FL-041'=>['fl-041-car-detailing-bookings','settings','business_name',ReviewedApps::HASH['FL-041']],
+        'FL-043'=>['fl-043-vehicle-sales-enquiries','settings','dealership_name',ReviewedApps::HASH['FL-043']],
+        'FL-058'=>['fl-058-holiday-home-owner-statements','app_settings','agency_name',ReviewedApps::HASH['FL-058']],
+        'FL-065'=>['fl-065-holiday-house-linen-exchange','settings','business_name',ReviewedApps::HASH['FL-065']],
+        'FL-084'=>['fl-084-consignment-store-payouts','settings','store_name',ReviewedApps::HASH['FL-084']],
+        'FL-089'=>['fl-089-bridal-boutique-fittings','settings','boutique_name',ReviewedApps::HASH['FL-089']],
+        'FL-090'=>['fl-090-local-shop-layby','settings','store_name',ReviewedApps::HASH['FL-090']],
+        'FL-103'=>['fl-103-livestock-agistment-billing','settings','property_name',ReviewedApps::HASH['FL-103']],
+        'FL-154'=>['fl-154-tattoo-enquiries-deposits','app_settings','studio_name',ReviewedApps::HASH['FL-154']],
+        'FL-157'=>['fl-157-spa-packages-vouchers','settings','spa_name',ReviewedApps::HASH['FL-157']],
+        'FL-184'=>['fl-184-community-grant-review','app_settings','organisation_name',ReviewedApps::HASH['FL-184']],
+        'FL-211'=>['fl-211-it-support-retainers','settings','provider_name',ReviewedApps::HASH['FL-211']],
+        'FL-212'=>['fl-212-domain-hosting-renewals','app_settings','agency_name',ReviewedApps::HASH['FL-212']],
+        'FL-214'=>['fl-214-software-licence-seats','settings','org_name',ReviewedApps::HASH['FL-214']],
+        'FL-224'=>['fl-224-consulting-scope-milestones','settings','practice_name',ReviewedApps::HASH['FL-224']],
+        'FL-225'=>['fl-225-insurance-claim-evidence','settings','practice_name',ReviewedApps::HASH['FL-225']],
+        'FL-250'=>['fl-250-job-profitability-review','settings','business_name',ReviewedApps::HASH['FL-250']],
     ];
 
     public static function packs(): array
@@ -118,7 +118,7 @@ final class FinanceInbox extends ReviewedReader
         $out=['FL-244'=>PickupReview::PACKS['FL-244']];
         foreach (self::PACKS as $code=>[$slug,$settings,$site,$hash]) {
             $family=match($code) {'FL-127'=>'solar','FL-211'=>'support','FL-212'=>'hosting',default=>$code};
-            $out[$code]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'version'=>'1.0.0','schema'=>2];
+            $out[$code]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'version'=>ReviewedApps::VERSION[$code],'schema'=>ReviewedApps::SCHEMA[$code]];
         }
         return $out;
     }

@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 use FormLogic\Tests\Suites\AuthorityFixtures;
 use App\Handoff\{Rule,Rows};
-use SoftnKit\Db;
 
 require_once __DIR__.'/../handoffs/Rule.php';
 require_once __DIR__.'/../handoffs/fixtures/Rows.php';
@@ -44,15 +43,23 @@ $tmp=realpath((string)getenv('WORKSPACE_TEST_ROOT'));
 expectUpgrade(PHP_SAPI==='cli' && $tmp && getcwd()===$tmp && getenv('APP_ENV')==='testing'
     && preg_match('/^fl-workspace-[a-z0-9_-]+$/D',basename($tmp))===1,'Temporary test directory required');
 $groups=json_decode(file_get_contents('cases.json'),true,32,JSON_THROW_ON_ERROR);
-require_once 'Db.php';
+/** The migration runner of one package. See runner() in upgrade.py. */
+function kit(string $name,string $file): object
+{
+    expectUpgrade(preg_match('/^Kit_[0-9a-f]{12}$/D',$name)===1,'Invalid runner');
+    require_once getcwd()."/$name.php";
+    $class="$name\\Db";
+    return new $class("sqlite:$file");
+}
+
 foreach ($groups as $id=>$apps) {
     $stores=$dbs=[];
     foreach ($apps as $code=>$versions) {
-        $db=new Db("sqlite:$tmp/$id-$code.sqlite");
-        $db->ensureMigrated("$tmp/$code",$versions['stock'],"$tmp/$code/schema.sql");
+        $db=kit($versions['old'],"$tmp/$id-$code.sqlite");
+        $db->ensureMigrated("$tmp/$code/old",$versions['before'],"$tmp/$code/old/schema.sql");
         $stores[$code]=$db;
         $dbs[]=$db->pdo();
-        checkDatabase($db->pdo(),$versions['stock']);
+        checkDatabase($db->pdo(),$versions['before']);
     }
     if (count($apps)===2) {
         $data=Rows::seed($id,...$dbs);
@@ -65,7 +72,7 @@ foreach ($groups as $id=>$apps) {
         };
         $prior=$resolve($dbs);
     } elseif (str_starts_with($id,'C')) {
-        AuthorityFixtures::seed($id,$dbs[0],'upgrade-owner','upgrade-guest',true);
+        AuthorityFixtures::seed($id,$dbs[0],'upgrade-owner','upgrade-guest',$versions['before']);
     } else {
         $table=$dbs[0]->query("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('settings','app_settings')")->fetchColumn();
         if ($table && !$dbs[0]->query("SELECT 1 FROM $table")->fetchColumn()) Rows::fill($dbs[0],[$table=>[]]);
@@ -75,22 +82,25 @@ foreach ($groups as $id=>$apps) {
         $db=$stores[$code];
         $pre=snapshot($db->pdo());
         $count=array_sum(array_column($pre,2));
-        expectUpgrade($count>0,"$code needs populated stock tables");
+        expectUpgrade($count>0,"$code needs populated tables");
         $old=$db->pdo()->query('SELECT * FROM app_migrations ORDER BY version')->fetchAll(PDO::FETCH_ASSOC);
-        $db->ensureMigrated("$tmp/$code",$v['next'],"$tmp/$code/schema.sql");
-        checkDatabase($db->pdo(),$v['next']);
+        unset($stores[$code],$db);
+        gc_collect_cycles();
+        $db=kit($v['new'],"$tmp/$id-$code.sqlite");
+        $db->ensureMigrated("$tmp/$code/new",$v['after'],"$tmp/$code/new/schema.sql");
+        checkDatabase($db->pdo(),$v['after']);
         expectUpgrade(snapshot($db->pdo(),$pre)===$pre,"$code prior rows or schema changed");
         $journal=$db->pdo()->query('SELECT * FROM app_migrations ORDER BY version')->fetchAll(PDO::FETCH_ASSOC);
         expectUpgrade(array_slice($journal,0,count($old))===$old,"$code journal mismatch");
         $post=snapshot($db->pdo());
-        unset($stores[$code],$db);
-        $db=new Db("sqlite:$tmp/$id-$code.sqlite");
-        $db->ensureMigrated("$tmp/$code",$v['next'],"$tmp/$code/schema.sql");
-        checkDatabase($db->pdo(),$v['next']);
+        unset($db);
+        $db=kit($v['new'],"$tmp/$id-$code.sqlite");
+        $db->ensureMigrated("$tmp/$code/new",$v['after'],"$tmp/$code/new/schema.sql");
+        checkDatabase($db->pdo(),$v['after']);
         expectUpgrade(snapshot($db->pdo())===$post,"$code changed on reopening");
         $dbs[]=$db->pdo();
         $stores[$code]=$db;
-        echo "$id $code ".$v['stock'].' to '.$v['next']." preserved $count\n";
+        echo "$id $code ".$v['before'].' to '.$v['after']." preserved $count\n";
     }
     if (count($apps)===2) expectUpgrade($resolve($dbs)===$prior,"$id changed facts");
 }

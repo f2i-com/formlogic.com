@@ -13,11 +13,12 @@ function readTrialJson(string $path): array
     return json_decode((string)file_get_contents($path),true,128,JSON_THROW_ON_ERROR);
 }
 
-function stockProject(string $path,string $code,string $slug,array $pin,string $directory): array
+/** @return array{0:array,1:array} The native project and the facts the pins hold about it. */
+function stockProject(string $path,string $code,string $slug,?array $pin,string $directory): array
 {
     $pack="$path/$code/pack";
     $info=readTrialJson("$pack/pack.json");
-    ensureTrial($info['slug']===$slug && $info['version']===$pin['version']
+    ensureTrial($info['slug']===$slug && ($pin===null || $info['version']===$pin['version'])
         && $info['softnArchive']===$slug.'.softn'
         && hash_file('sha256',"$pack/$slug.softn")===$info['softnArchiveSha256'],'archive mismatch');
     // Avoid scanning both entire inventories for each guest. The installer
@@ -28,8 +29,8 @@ function stockProject(string $path,string $code,string $slug,array $pin,string $
             && hash_file('sha256',"$pack/$name")===hash_file('sha256',"$directory/$slug/$name"),'source copy mismatch');
     }
     $reviewed=SuitePackage::inspect(new SoftnPackCatalog($directory),(new FolderPackCatalog())->load(),$slug);
-    ensureTrial($reviewed['pin']===$pin,'inspected package pin mismatch');
-    return $reviewed['pack']['apps'][0]['nativeProject'];
+    ensureTrial($pin===null || $reviewed['pin']===$pin,'inspected package pin mismatch');
+    return [$reviewed['pack']['apps'][0]['nativeProject'],$reviewed['pin']];
 }
 
 function guest(NativeAppService $native,string $app,int $generation,string $path='/api/bootstrap',?array $body=null): array
@@ -55,6 +56,12 @@ function seedTrial(NativeAppService $native,string $code,string $app): void
     } elseif ($code==='FL-125') {
         guest($native,$app,1,'/api/setup',['org_name'=>$name,'version'=>1,'load_demo'=>false]);
         guest($native,$app,1,'/api/sites',['site_code'=>'SITE-A','name'=>'Site A']);
+    } elseif ($code==='DogWalking') {
+        // The older releases of this app and the next one store no business name. A record of the app's own takes its place.
+        guest($native,$app,1,'/api/walks',['dog_name'=>'Biscuit','client_name'=>'Trial client','phone'=>'0400 000 000',
+            'suburb'=>'Newtown','walk_date'=>date('Y-m-d',strtotime('+7 days')),'start_time'=>'09:00','minutes'=>30,'notes'=>'Side gate']);
+    } elseif ($code==='FoodOrders') {
+        guest($native,$app,1,'/api/menu',['name'=>'Trial dish','price_cents'=>1250,'active'=>true]);
     } else {
         // The existing settings singleton is the only synthetic direct write.
         $table=in_array($code,['FL-091','FL-115','FL-145','FL-167'],true)?'app_settings':'settings';
@@ -66,8 +73,16 @@ function seedTrial(NativeAppService $native,string $code,string $app): void
             'FL-202','FL-208','FL-228'=>'studio_name','FL-229'=>'practice_name','FL-230'=>'programme_name',
             'FL-145','FL-167','FL-215','FL-233','FL-234','FL-235','FL-240'=>'organisation_name',
             'FL-019','FL-045','FL-242','FL-250'=>'business_name',
+            default=>null,
         };
         $native->withDatabase($app,static function(PDO $db) use ($table,$column,$name) {
+            if ($column===null) {
+                // The other 215 apps: the first name in the settings row, whatever the app calls it.
+                $table=$db->query("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('settings','app_settings','business_settings') ORDER BY name DESC")->fetchColumn();
+                $fields=$table?$db->query("PRAGMA table_info($table)")->fetchAll(PDO::FETCH_ASSOC):[];
+                $column=array_column(array_filter($fields,static fn($f)=>str_ends_with($f['name'],'_name')),'name')[0]??null;
+                ensureTrial(is_string($column),'no name in the settings');
+            }
             $q=$db->prepare("UPDATE $table SET $column=?");
             $q->execute([$name]);
             ensureTrial($q->rowCount()===1,'settings singleton not initialised');
@@ -126,14 +141,14 @@ function stateTrial(NativeAppService $native,string $app,?array $reference=null)
     },true);
 }
 
-if (PHP_SAPI!=='cli' || $argc!==4 || getenv('APP_ENV')!=='testing' || getenv('FORMLOGIC_REHEARSAL')!=='1') exit(1);
+if (PHP_SAPI!=='cli' || $argc!==6 || getenv('APP_ENV')!=='testing' || getenv('FORMLOGIC_REHEARSAL')!=='1') exit(1);
 $root=dirname(__DIR__,3);
 $work=realpath("$root/.git/workspace");
-$base=realpath("$work/live7/catalogue");
-$host=realpath("$work/rc37");
+$base=realpath($argv[4]);
+$host=realpath($argv[5]);
 $tmp=realpath($argv[1]);
 $code=$argv[2];
-ensureTrial($work && $base && $host && $tmp && preg_match('/^FL-[0-9]{3}$/D',$code)
+ensureTrial($work && $base && $host && $tmp && str_starts_with($host,$work.DIRECTORY_SEPARATOR) && preg_match('/^(FL-[0-9]{3}|DogWalking|FoodOrders)$/D',$code)
     && str_starts_with(basename($tmp),'fl-native-upgrade-') && realpath(sys_get_temp_dir())===dirname($tmp)
     && scandir($tmp)===['.','..'] && is_file("$host/formlogic/backend/config/suite-candidate-guard.php")
     && !is_file("$host/formlogic/backend/.env"),'temporary root required');
@@ -141,16 +156,15 @@ require "$root/formlogic/backend/vendor/autoload.php";
 ensureTrial(!NativeAppService::hasSandboxRootOverrides(),'sandbox override');
 $marker=readTrialJson("$host/candidate-build.json");
 $slug=readTrialJson("$base/$code/pack/pack.json")['slug'];
-$pin=$marker['changes'][$slug];
 $path="$host/formlogic/backend/resources/suites/pack-pins.json";
-ensureTrial($marker['public']===SuitePackage::DIGEST && hash('sha256',str_replace("\r\n","\n",file_get_contents($path)))===$argv[3]
-    && $marker['pins']===$argv[3] && readTrialJson($path)[$slug]===$pin && str_starts_with($slug,strtolower($code).'-'),
-    'candidate mismatch');
-$old=SuitePackage::pins()[$slug];
-$result=['code'=>$code,'slug'=>$slug,'original'=>$old['version'],'candidate'=>$pin['version'],'stage'=>'inventory'];
+ensureTrial($marker['pins']===$argv[3] && $argv[3]===SuitePackage::DIGEST && hash('sha256',file_get_contents($path))===$argv[3]
+    && readTrialJson("$host/catalogue/$code/pack/pack.json")['slug']===$slug,'candidate mismatch');
+$pin=readTrialJson($path)[$slug];
+$result=['code'=>$code,'slug'=>$slug,'original'=>null,'candidate'=>$pin['version'],'stage'=>'inventory'];
 try {
-    $a=stockProject($base,$code,$slug,$old,"$tmp/public");
-    $b=stockProject("$host/catalogue",$code,$slug,$pin,"$tmp/candidate");
+    [$a,$old]=stockProject($base,$code,$slug,null,"$tmp/older");
+    [$b]=stockProject("$host/catalogue",$code,$slug,$pin,"$tmp/candidate");
+    $result['original']=$old['version'];
     $native=new NativeAppService("$tmp/work");
     $app='trial-'.bin2hex(random_bytes(10));
     $result['stage']='install';
@@ -161,8 +175,9 @@ try {
     seedTrial($native,$code,$app);
     $before=stateTrial($native,$app);
     ensureTrial($before['schema']===$old['schema'],'unexpected starting schema');
-    if (in_array($code,['FL-117','FL-125'],true)) {
-        ensureTrial($before['records'][$code==='FL-117'?'assets':'sites']['count']===1,'missing API data');
+    $made=['FL-117'=>'assets','FL-125'=>'sites','DogWalking'=>'walks','FoodOrders'=>'menu_items'][$code]??null;
+    if ($made!==null) {
+        ensureTrial($before['records'][$made]['count']===1,'missing API data');
     }
     $result['oldSchema']=$before['schema'];
     $result['originalRows']=array_sum(array_column($before['records'],'count'));

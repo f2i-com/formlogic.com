@@ -20,11 +20,11 @@ C160 grants only a lookup. It reads recorded inspections against matching live r
 
 ## Local verification
 
-With two private pilot packs staged as described in [the staging guide](../workspace/mining.md), run the following from the repository root.
+Run the following from the repository root.
 
 ```powershell
 $env:FORMLOGIC_SPECIALIST_PROJECTS='1'
-python scripts/test-workspace.py --projects .git/workspace/mining3/staged tests/Integration/RoadRequestTest.php
+python scripts/test-workspace.py --projects catalogue/apps tests/Integration/RoadRequestTest.php
 Remove-Item Env:FORMLOGIC_SPECIALIST_PROJECTS
 ```
 

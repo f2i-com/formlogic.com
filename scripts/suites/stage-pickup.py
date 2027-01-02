@@ -8,7 +8,6 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 EVIDENCE = HERE.parents[1] / 'formlogic/backend/resources/workspace/suite-extensions.v1.json'
-VERSION = '1.2.2'
 
 
 def encode(value):
@@ -35,10 +34,14 @@ def fingerprint(contents):
     return digest(json.dumps(data, sort_keys=True, separators=(',', ':')).replace('/', '\\/').encode())
 
 
-def build(projects, out):
+def after(version):
+    """The candidate never shares the version number of the package it was built from."""
+    major, minor, patch = map(int, version.split('.'))
+    return f'{major}.{minor}.{patch + 1}'
+
+
+def candidate(projects):
     base = projects / 'FoodOrders/pack'
-    if projects.resolve() in [out.resolve(), *out.resolve().parents]:
-        raise ValueError('Select a separate test workspace')
     metadata = json.loads((base / 'pack.json').read_bytes())
     install = json.loads((base / 'install.json').read_bytes())
     source = base / 'food-orders.softn'
@@ -48,7 +51,7 @@ def build(projects, out):
         raise ValueError('Review the Food Orders candidate against the public archive again')
     contents = files(source)
     manifest = json.loads(contents['manifest.json'])
-    manifest['version'] = metadata['version'] = install['packMeta']['version'] = VERSION
+    manifest['version'] = metadata['version'] = install['packMeta']['version'] = after(metadata['version'])
     migration = 'backend/migrations/002_pickup.sql'
     manifest['databases'][0].update(schemaVersion=2, migrations=[{
         'version': 2, 'file': migration, 'description': 'Opt-in kitchen branch and real ready transitions'
@@ -68,7 +71,13 @@ def build(projects, out):
                 recordPickup($db, $id, $version + 1);
             }""")
     contents['backend/index.php'] = index.encode()
+    return metadata, install, contents
 
+
+def build(projects, out):
+    if projects.resolve() in [out.resolve(), *out.resolve().parents]:
+        raise ValueError('Select a separate test workspace')
+    metadata, install, contents = candidate(projects)
     packed = io.BytesIO()
     with zipfile.ZipFile(packed, 'w') as archive:
         for name, data in sorted(contents.items()):
@@ -76,15 +85,15 @@ def build(projects, out):
             entry.create_system = 3
             archive.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     metadata['softnArchiveSha256'] = digest(packed.getvalue())
-    target = out / 'staged/FoodOrders/pack'
+    target, archive = out / 'staged/FoodOrders/pack', metadata['softnArchive']
     if target.exists() and any(target.iterdir()) and not (
-            (target / source.name).is_file() and (target / source.name).read_bytes() == packed.getvalue()):
+            (target / archive).is_file() and (target / archive).read_bytes() == packed.getvalue()):
         raise ValueError('Choose an empty output directory')
     target.mkdir(parents=True, exist_ok=True)
-    for name, data in [('pack.json', encode(metadata)), ('install.json', encode(install)), (source.name, packed.getvalue())]:
+    for name, data in [('pack.json', encode(metadata)), ('install.json', encode(install)), (archive, packed.getvalue())]:
         (target / name).write_bytes(data)
         print(name, digest(data))
-    print('backend', fingerprint(contents))
+    print('version', metadata['version'], 'backend', fingerprint(contents))
     print('destination backend', fingerprint(files(next((projects / 'FL-244/pack').glob('*.softn')))))
 
 

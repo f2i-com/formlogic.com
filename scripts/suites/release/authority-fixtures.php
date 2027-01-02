@@ -25,32 +25,30 @@ final class AuthorityFixtures
         return $root;
     }
 
-    /** Normal CLI guest handlers establish the source prerequisites in an isolated v3 database. */
+    /** Normal CLI guest handlers establish the source prerequisites in an isolated database. */
     private static function prepare(string $root,string $id,string $owner,string $appId,string $file): array
     {
-        $stage=realpath((string)getenv('FORMLOGIC_AUTHORITY_STAGE'));
         $repo=dirname(__DIR__,3);
         $case=json_decode(file_get_contents("$repo/docs/suites/authority-trials.json"),true,64,JSON_THROW_ON_ERROR)['cases'][$id];
         $pack=$case['source'];
-        $dir="$stage/catalogue/$pack/pack";
+        $dir=realpath((string)getenv('FORMLOGIC_TEST_CATALOGUE'))."/$pack/pack";
         $archive=json_decode(file_get_contents("$dir/pack.json"),true,32,JSON_THROW_ON_ERROR)['softnArchive'];
-        self::check($stage && basename($archive)===$archive && hash_file('sha256',"$dir/$archive")===$case['sourceArchive'],
-            'Use the original pinned authority trial as FORMLOGIC_AUTHORITY_STAGE');
-        $guest="$stage/guests/$pack";
+        self::check(basename($archive)===$archive && hash_file('sha256',"$dir/$archive")===$case['sourceArchive'],
+            'The package is not the one of docs/suites/authority-trials.json. Repeat authorities/stage.py --record');
+        $guest="$root/guests/$pack";
         $zip=new ZipArchive();
         self::check($zip->open("$dir/$archive",ZipArchive::RDONLY)===true,'Missing guest archive');
         $m=json_decode($zip->getFromName('manifest.json'),true,32,JSON_THROW_ON_ERROR)['databases'][0];
         $db=new PDO('sqlite:'.$file);
         for ($i=0;$i<$zip->numFiles;++$i) {
             $name=$zip->getNameIndex($i);
-            if (str_starts_with($name,'backend/')) {
-                self::check(is_file("$guest/$name") && file_get_contents("$guest/$name")===$zip->getFromIndex($i),
-                    "Changed prerequisite $name");
-            }
+            if (!preg_match('~^(manifest\.json$|backend/.*[^/]$)~D',$name) || is_file("$guest/$name")) continue;
+            self::check(!str_contains($name,'..') && (is_dir(dirname("$guest/$name")) || mkdir(dirname("$guest/$name"),0700,true))
+                && file_put_contents("$guest/$name",$zip->getFromIndex($i))!==false,"Could not unpack $name");
         }
         $db->exec($zip->getFromName($m['seedSql']));
         foreach ($m['migrations'] as $step) $db->exec($zip->getFromName($step['file']));
-        $db->exec('PRAGMA user_version=3');
+        $db->exec('PRAGMA user_version='.(int)$m['schemaVersion']);
         $db=null;
         $zip->close();
 
@@ -67,7 +65,7 @@ final class AuthorityFixtures
         return json_decode($out,true,32,JSON_THROW_ON_ERROR);
     }
 
-    public static function seed(string $id,PDO $db,string $owner,string $appId,bool $stock=false): array
+    public static function seed(string $id,PDO $db,string $owner,string $appId,?int $older=null): array
     {
         $root=self::root($db);
         $file=$root.'/prereq-'.bin2hex(random_bytes(10)).'.sqlite';
@@ -90,9 +88,14 @@ final class AuthorityFixtures
                     $rows=$origin->query("SELECT * FROM $table")->fetchAll(PDO::FETCH_ASSOC);
                     if (!$rows) continue;
                     if ($db->query("SELECT 1 FROM $table LIMIT 1")->fetchColumn()) {
-                        // FL-045 ships an initial catalogue of panes and vans.
+                        // FL-045 ships a list of glass variants, and before 1.1.0 also sample panes and vans.
                         self::check($id==='C075' && in_array($table,['variants','vans','parts'],true),"Expected empty $table");
-                        $rows=array_filter($rows,static fn($row)=>$table==='parts' && $row['id']===$sample['part_id']);
+                        $own=match ($table) {
+                            'parts'=>$sample['part_id'],
+                            'vans'=>$origin->query('SELECT van_id FROM van_loads')->fetchColumn(),
+                            default=>null,
+                        };
+                        $rows=array_filter($rows,static fn($row)=>$row['id']===$own);
                         if (!$rows) continue;
                         $rows=array_values($rows);
                     }
@@ -121,7 +124,7 @@ final class AuthorityFixtures
                     $db->prepare('UPDATE galleries SET status=? WHERE id=?')->execute($gallery);
                 }
                 self::check(!$db->query('PRAGMA foreign_key_check')->fetch() &&
-                    ($stock ? (int)$db->query('PRAGMA user_version')->fetchColumn()===2 :
+                    ($older!==null && $older<3 ? (int)$db->query('PRAGMA user_version')->fetchColumn()===$older :
                         !$db->query('SELECT 1 FROM suite_active_authorities LIMIT 1')->fetchColumn()),'Invalid initial eligibility');
                 $db->commit();
             } finally {

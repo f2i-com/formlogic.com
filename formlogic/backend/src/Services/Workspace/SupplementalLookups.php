@@ -13,23 +13,23 @@ trait SupplementalLookups
         // FL-080 and FL-192 retain the exact site column from RequestCatalogue.
         // Enabling the lookup must not move an existing cup-return membership.
         'FL-178'=>['family'=>'FL-178','slug'=>'fl-178-bowling-league-standings','manifest'=>'fl-178-bowling-league-standings',
-            'version'=>'1.0.0','schema'=>2,'hash'=>'b87d653b60c5f5bf212e5a878558bcd180669b412ce1fc6a6cadbf839f223b9f','settings'=>'settings','site'=>'centre_name'],
+            'version'=>ReviewedApps::VERSION['FL-178'],'schema'=>ReviewedApps::SCHEMA['FL-178'],'hash'=>ReviewedApps::HASH['FL-178'],'settings'=>'settings','site'=>'centre_name'],
         'FL-171'=>['family'=>'FL-171','slug'=>'fl-171-sports-team-fixtures','manifest'=>'fl-171-sports-team-fixtures',
-            'version'=>'1.0.0','schema'=>2,'hash'=>'05a76da1f374fb692573cd414b0205d622ea298dcc426584a1923c40b62197e7','settings'=>'settings','site'=>'club_name'],
+            'version'=>ReviewedApps::VERSION['FL-171'],'schema'=>ReviewedApps::SCHEMA['FL-171'],'hash'=>ReviewedApps::HASH['FL-171'],'settings'=>'settings','site'=>'club_name'],
         'FL-096'=>['family'=>'FL-096','slug'=>'fl-096-packaging-label-version-control','manifest'=>'fl-096-packaging-label-version-control',
-            'version'=>'1.0.1','schema'=>2,'hash'=>'b4866e47cf46cdd4d9a9743f594d70f3fddc5929d841ae414e4b736170525968','settings'=>'settings','site'=>'company_name'],
+            'version'=>ReviewedApps::VERSION['FL-096'],'schema'=>ReviewedApps::SCHEMA['FL-096'],'hash'=>ReviewedApps::HASH['FL-096'],'settings'=>'settings','site'=>'company_name'],
         'FL-091'=>['family'=>'FL-091','slug'=>'fl-091-factory-work-orders-routing','manifest'=>'fl-091-factory-work-orders-routing',
-            'version'=>'1.0.0','schema'=>2,'hash'=>'7a3dcb6203120a874ace40371021e2bb7c1363bf7fb924ea0675bfe165b5486a','settings'=>'app_settings','site'=>'site_name'],
+            'version'=>ReviewedApps::VERSION['FL-091'],'schema'=>ReviewedApps::SCHEMA['FL-091'],'hash'=>ReviewedApps::HASH['FL-091'],'settings'=>'app_settings','site'=>'site_name'],
         'FL-098'=>['family'=>'FL-098','slug'=>'fl-098-warehouse-picking-replenishment','manifest'=>'fl-098-warehouse-picking-replenishment',
-            'version'=>'1.0.0','schema'=>2,'hash'=>'2797525eb672ec6293325fbb294588470ab7d9a6d8bc036e0a5b3b94f7a79004','settings'=>'settings','site'=>'location_name'],
+            'version'=>ReviewedApps::VERSION['FL-098'],'schema'=>ReviewedApps::SCHEMA['FL-098'],'hash'=>ReviewedApps::HASH['FL-098'],'settings'=>'settings','site'=>'location_name'],
         'FL-229'=>['family'=>'FL-229','slug'=>'fl-229-tender-response-coordination','manifest'=>'fl-229-tender-response-coordination',
-            'version'=>'1.0.0','schema'=>2,'hash'=>'9ea46fb9fbeba630ad536b32127330bfeb5a92435abb4947c0d24251afd82792','settings'=>'settings','site'=>'practice_name'],
+            'version'=>ReviewedApps::VERSION['FL-229'],'schema'=>ReviewedApps::SCHEMA['FL-229'],'hash'=>ReviewedApps::HASH['FL-229'],'settings'=>'settings','site'=>'practice_name'],
         'FL-073'=>['family'=>'FL-073','slug'=>'fl-073-coffee-roastery-batches','manifest'=>'fl-073-coffee-roastery-batches',
-            'version'=>'1.0.0','schema'=>2,'hash'=>'16a248583e6abf3a1d15b0ba305be8b6a9b1a82a17e79e3d0604e0ce610dee65','settings'=>'settings','site'=>'roastery_name'],
+            'version'=>ReviewedApps::VERSION['FL-073'],'schema'=>ReviewedApps::SCHEMA['FL-073'],'hash'=>ReviewedApps::HASH['FL-073'],'settings'=>'settings','site'=>'roastery_name'],
         'FL-101'=>['family'=>'FL-101','slug'=>'fl-101-plant-nursery-propagation','manifest'=>'fl-101-plant-nursery-propagation',
-            'version'=>'1.0.0','schema'=>2,'hash'=>'9f3d6c68c140f4804231af592b127e3c28294ebd3b414069630c16db88092cf4','settings'=>'settings','site'=>'nursery_name'],
+            'version'=>ReviewedApps::VERSION['FL-101'],'schema'=>ReviewedApps::SCHEMA['FL-101'],'hash'=>ReviewedApps::HASH['FL-101'],'settings'=>'settings','site'=>'nursery_name'],
         'FL-129'=>['family'=>'FL-129','slug'=>'fl-129-habitat-restoration-monitoring','manifest'=>'fl-129-habitat-restoration-monitoring',
-            'version'=>'1.0.0','schema'=>2,'hash'=>'a2ed600312c58b22f0ce1c490cc5926caaa352616e119c99261ce6de24bfe935','settings'=>'app_settings','site'=>'organisation_name'],
+            'version'=>ReviewedApps::VERSION['FL-129'],'schema'=>ReviewedApps::SCHEMA['FL-129'],'hash'=>ReviewedApps::HASH['FL-129'],'settings'=>'app_settings','site'=>'organisation_name'],
     ];
 
     private const EXTRA=DecisionLookups::ROUTES+[

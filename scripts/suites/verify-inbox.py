@@ -16,21 +16,21 @@ REGISTRY = 'scripts/suites/trials.php'
 GENERAL = """Checklist DispatchRoutes FieldServiceEvidence FinanceEvidence MaterialsEvidence MediaRoutes
              OperationsReader RequestEvidence ServiceProposal SessionEvidence Support SuiteDuty"""
 SPECIAL = 'AuthorityLookup RouteCards ServiceReminder RequestEvidence'
-INSTALLED = {'lookups': ('lookup', 'SuiteLookup SuiteDecisionLookup SuitePrivateLookup', 'catalogue'),
-             'finance': ('finance', 'SuiteFinanceReview', 'catalogue'),
-             'assets': ('assets', 'SuiteAssetReview', 'catalogue'),
-             'roster': ('roster', 'SuiteRosterReview SuiteShiftReview', 'catalogue'),
-             'service': ('service', 'SuiteServiceReview SuiteTransportReview SuiteScheduleReview', 'catalogue'),
-             'media': ('media', 'SuiteMediaReview', 'projects'),
-             'sourcing': ('sourcing', 'SuiteSourcingReview', 'catalogue'),
-             'supplemental': ('supplemental', 'SuiteSupplementalReview', 'projects'),
-             'release': ('release', 'SuiteReleaseReview', 'projects'),
-             'vacancies': ('vacancy', 'SuiteVacancy', 'catalogue'),
-             'support': ('support', 'SuitePrivateSupport', 'projects'),
-             'members': ('membership', 'SuiteMembership', 'projects'),
-             'handoffs': ('handoff', 'SuiteVisitorHandoff SuiteCollectionHandoff SuiteCourierHandoff', 'catalogue'),
-             'slots': ('slot', 'SuiteSlot', 'projects'),
-             'supply': ('supply', 'SuiteSupply SuiteTrace SuiteProduction', 'catalogue')}
+INSTALLED = {'lookups': ('lookup', 'SuiteLookup SuiteDecisionLookup SuitePrivateLookup'),
+             'finance': ('finance', 'SuiteFinanceReview'),
+             'assets': ('assets', 'SuiteAssetReview'),
+             'roster': ('roster', 'SuiteRosterReview SuiteShiftReview'),
+             'service': ('service', 'SuiteServiceReview SuiteTransportReview SuiteScheduleReview'),
+             'media': ('media', 'SuiteMediaReview'),
+             'sourcing': ('sourcing', 'SuiteSourcingReview'),
+             'supplemental': ('supplemental', 'SuiteSupplementalReview'),
+             'release': ('release', 'SuiteReleaseReview'),
+             'vacancies': ('vacancy', 'SuiteVacancy'),
+             'support': ('support', 'SuitePrivateSupport'),
+             'members': ('membership', 'SuiteMembership'),
+             'handoffs': ('handoff', 'SuiteVisitorHandoff SuiteCollectionHandoff SuiteCourierHandoff'),
+             'slots': ('slot', 'SuiteSlot'),
+             'supply': ('supply', 'SuiteSupply SuiteTrace SuiteProduction')}
 DOUBLE = {'finance', 'release', 'sourcing', 'media', 'roster', 'supply', 'slots', 'members', 'support'}
 CUSTOM = {'C117': 'testBakeryAdjusts', 'C120': 'testCupReturn', 'C089': 'testRoomReviewRequires',
           'C312': 'testOwnerServiceReview', 'C385': 'testOwnerServiceReview', 'C005': 'testHostHandoff'}
@@ -38,13 +38,13 @@ CUSTOM = {'C117': 'testBakeryAdjusts', 'C120': 'testCupReturn', 'C089': 'testRoo
 
 def cases(registry):
     trials = {k: v['trial'] for k, v in registry.items() if v['trial']}
-    additional = {name: (sorted(k for k, t in trials.items() if t['group'] == category), files, tree)
-                  for name, (category, files, tree) in INSTALLED.items()}
-    assigned = {k for keys, _, _ in additional.values() for k in keys}
+    additional = {name: (sorted(k for k, t in trials.items() if t['group'] == category), files)
+                  for name, (category, files) in INSTALLED.items()}
+    assigned = {k for keys, _ in additional.values() for k in keys}
     special = {'C041', 'C089', 'C312', 'C385', 'C177', 'C334'}
-    return {'requests': (sorted(set(trials) - special - assigned - {'C005'}), GENERAL, 'projects'),
-            'special': (sorted(special), SPECIAL, 'projects'),
-            'hire': (['C005'], 'HireConnections', 'hire'),
+    return {'requests': (sorted(set(trials) - special - assigned - {'C005'}), GENERAL),
+            'special': (sorted(special), SPECIAL),
+            'hire': (['C005'], 'HireConnections'),
             **additional}
 
 
@@ -61,7 +61,7 @@ def inputs():
     files.extend(p for p in (api / 'tests/Integration').glob('*.php') if not p.name.endswith('Test.php'))
     for name in ('SuiteFlags', 'SuitePlanner', 'SuiteHome', 'SuiteRoutes'):
         files.append(api / 'src/Services/Suites' / (name+'.php'))
-    tests = [GENERAL, SPECIAL, 'HireConnections TraceEvidence RosterEvidence FinanceEvidence SettlementEvidence SourcingRoutes', *(names for _, names, _ in INSTALLED.values())]
+    tests = [GENERAL, SPECIAL, 'HireConnections TraceEvidence RosterEvidence FinanceEvidence SettlementEvidence SourcingRoutes', *(names for _, names in INSTALLED.values())]
     for name in set(' '.join(tests).split()):
         files.append(api / 'tests/Integration' / (name+'Test.php'))
     for path in ('suites/pack-pins.json', 'workspace/suite-adapters.v1.json', 'workspace/request-pickers.v1.json',
@@ -70,13 +70,13 @@ def inputs():
     return {p.relative_to(BASE).as_posix(): digest(p) for p in sorted(set(files))}
 
 
-def work(args, group, index, ids, suites, packs, pins):
+def work(args, group, index, ids, suites, pins):
     env = {k: v for k, v in os.environ.items() if k not in
            ['WORKSPACE_TEST_BROWSER', 'FORMLOGIC_REFERENCE_PROJECTS', 'SUITE_ALL_STARTS']}
     env.update(FORMLOGIC_TEST_INBOX='1', FORMLOGIC_SPECIALIST_PROJECTS='1',
                FORMLOGIC_TEST_CATALOGUE=str(args.catalogue.resolve()))
     log = args.logs / f'{group}-{index}.log'
-    command = [sys.executable, '-B', 'scripts/test-workspace.py', '--projects', str(getattr(args, packs).resolve())]
+    command = [sys.executable, '-B', 'scripts/test-workspace.py', '--projects', env['FORMLOGIC_TEST_CATALOGUE']]
     command += [f'tests/Integration/{name}Test.php' for name in suites.split()]
     command += ['--', '--fail-on-skipped', '--fail-on-warning']
     if group not in INSTALLED or group in ('supply', 'release', 'supplemental', 'sourcing', 'media', 'service', 'roster', 'finance', 'assets'):
@@ -115,8 +115,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--jobs', type=int, default=3, choices=range(1, 9))
     p.add_argument('--logs', type=Path, default=BASE / '.git/workspace/suite-inbox')
-    for kind in ['projects', 'hire', 'catalogue']:
-        p.add_argument('--'+kind, type=Path)
+    p.add_argument('--catalogue', type=Path, default=BASE / 'catalogue/apps')
     p.add_argument('--resume', action='store_true', help='Recheck complete shards from the same local run')
     p.add_argument('--record', action='store_true', help='Save complete passing evidence')
     p.add_argument('--check', action='store_true', help='Check registered routes, file hashes and recorded evidence offline')
@@ -130,7 +129,7 @@ def main():
         require(not args.record and not args.group and report['inputs'] == pins and trials == report['routes'],
                 'Suite trials have changed. Run all isolated inbox checks again.')
         groups = cases(registry)
-        for group, (ids, _, _) in groups.items():
+        for group, (ids, _) in groups.items():
             records = [r for r in report['runs'] if r['group'] == group]
             require(sorted(k for row in records for k in row['routes']) == ids and
                     all(r['assertions'] > 0 and r['tests'] >= r['checks'] and
@@ -140,17 +139,16 @@ def main():
         print('Current recorded evidence for', len(trials), 'limited opt-in routes')
         return
     require(not (args.record and args.group), 'Record all routes in one verification run')
-    require(args.catalogue and args.catalogue.is_dir(), 'Supply --catalogue')
+    require(args.catalogue.is_dir(), 'Supply --catalogue')
     args.logs.mkdir(parents=True, exist_ok=True)
     runs = []
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        for group, (ids, files, packs) in cases(registry).items():
+        for group, (ids, files) in cases(registry).items():
             if args.group and group != args.group:
                 continue
-            require(getattr(args, packs) and getattr(args, packs).is_dir(), 'Supply --'+packs)
             count = min(args.jobs, len(ids)) if group in ('requests', 'supply', 'release', 'supplemental', 'sourcing', 'media', 'service', 'roster', 'finance', 'assets') else 1
             for i in range(count):
-                runs.append(pool.submit(work, args, group, i, ids[i::count], files, packs, pins))
+                runs.append(pool.submit(work, args, group, i, ids[i::count], files, pins))
         rows = [run.result() for run in runs]
     require(inputs() == pins and inventory() == registry, 'Inputs changed during verification')
     print(sum(r['checks'] for r in rows), 'checks and', sum(r['assertions'] for r in rows), 'assertions')

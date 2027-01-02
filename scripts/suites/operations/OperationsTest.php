@@ -34,10 +34,11 @@ final class OperationsTest extends TestCase
     {
         ['FL-035'=>$freight,'FL-036'=>$dock,'FL-037'=>$pallets]=$this->provision('S04');
         $boot=$this->api($freight,'/api/bootstrap');
-        $route=$boot['routes'][0]['id'];
         $day=gmdate('Y-m-d');
         $this->api($freight,'/api/setup',['business_name'=>'Studio','origin_depot_code'=>'MEL-LAV',
             'origin_depot_name'=>'Studio','currency'=>'AUD','weight_unit'=>'kg','version'=>$boot['settings']['version']]);
+        $route=$this->api($freight,'/api/routes',['route_code'=>'MEL-SYD','origin_depot'=>'Studio',
+            'destination_depot'=>'Destination'])['route']['id'];
         $departure=$this->api($freight,'/api/departures',['route_id'=>$route,'departure_code'=>'TRIAL-04',
             'departure_date'=>$day,'cutoff_time'=>'09:00','trailer_type'=>'Rigid','trailer_rego'=>'TEST-04',
             'pallet_positions'=>12,'max_weight_kg'=>14000,'temp_mode'=>'ambient'])['departure']['id'];
@@ -81,10 +82,11 @@ final class OperationsTest extends TestCase
         $seller=$this->api($sales,'/api/bootstrap');
         $this->api($sales,'/api/setup',['dealership_name'=>'Studio','dealer_licence_no'=>'TEST-05',
             'currency'=>'AUD','distance_unit'=>'km','version'=>$seller['settings']['version']]);
+        $staff=$this->api($sales,'/api/staff',['full_name'=>'Alex Seller'])['staff']['id'];
         $car=$this->api($sales,'/api/vehicles',['stock_number'=>'ST-05','make'=>'Local','model'=>'Sample',
             'build_year'=>2023,'rego'=>'ST-005','vin'=>$vin,'odometer_km'=>12500,'drive_away_price_cents'=>2100000])['vehicle']['id'];
         $buyer=$this->api($sales,'/api/buyers',['buyer_code'=>'BUY-05','full_name'=>'Test buyer'])['buyer']['id'];
-        $this->api($sales,"/api/vehicles/$car/sell",['buyer_id'=>$buyer,'staff_id'=>$seller['staff'][0]['id'],
+        $this->api($sales,"/api/vehicles/$car/sell",['buyer_id'=>$buyer,'staff_id'=>$staff,
             'sale_date'=>'2027-05-03','delivery_date'=>'2027-05-06','agreed_price_cents'=>2100000]);
         $this->api($detail,'/api/setup',['business_name'=>'Studio','currency'=>'AUD','open_minute'=>420,
             'close_minute'=>1080,'version'=>1]);
@@ -109,8 +111,8 @@ final class OperationsTest extends TestCase
         $issue=$this->api($defects,'/api/defects',['property_id'=>$p,'room_id'=>$room,'title'=>'Loose handrail',
             'severity'=>'safety_critical','trade_category'=>'Carpentry','pin_x'=>40,'pin_y'=>50])['defect'];
         $boot=$this->api($strata,'/api/bootstrap');
-        $building=$boot['buildings'][0]['id'];
         $this->api($strata,'/api/setup',['scheme_name'=>'Studio','strata_plan_no'=>'SP 60006','version'=>$boot['settings']['version']]);
+        $building=$this->api($strata,'/api/buildings',['name'=>'North Tower'])['building']['id'];
         $this->review('C051',$defects,$strata,['confirmedSupplemental'=>true,'confirmedPrivate'=>true,
             'instructionCode'=>'safety','instructionPriority'=>'urgent','evidenceRef'=>'SITE-006','target'=>$building]);
         self::assertSame(0,$this->scalar($strata,'SELECT count(*) FROM requests'));
@@ -139,8 +141,8 @@ final class OperationsTest extends TestCase
             'start_time'=>'09:00','quantity'=>2,'sell_price_cents'=>6000,'net_cost_cents'=>4500]);
         $selected=$this->api($agency,"/api/trips/$trip/select-version",['version_id'=>$v]);
         $confirmation=$selected['confirmations'][0]['id'];
-        $vessel=$this->api($boat,'/api/bootstrap')['vessels'][0]['id'];
         $this->api($boat,'/api/setup',['operator_name'=>'Studio','home_marina'=>'Bay','currency'=>'AUD','version'=>1]);
+        $vessel=$this->api($boat,'/api/vessels',['vessel_code'=>'MV-TEST','vessel_name'=>'Test launch','max_passengers'=>12])['vessel']['id'];
         $slot=$this->api($boat,'/api/sailings',['sailing_code'=>'SAIL-7','vessel_id'=>$vessel,
             'trip_title'=>'Island launch','sailing_date'=>'2027-07-07','departure_time'=>'09:00',
             'return_time'=>'11:00','booking_mode'=>'shared_seats','seat_capacity'=>4,'seat_price_cents'=>3000,

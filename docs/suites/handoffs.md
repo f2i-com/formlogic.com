@@ -62,7 +62,7 @@ Choose a planned run on the permitted date and confirm local contact, handling a
 
 ```powershell
 $env:FORMLOGIC_SPECIALIST_PROJECTS = '1'
-python -B scripts/test-workspace.py --projects .git/workspace/live7/catalogue tests/Integration/SuiteVisitorHandoffTest.php tests/Integration/SuiteCollectionHandoffTest.php tests/Integration/SuiteCourierHandoffTest.php -- --fail-on-skipped --fail-on-warning
+python -B scripts/test-workspace.py --projects catalogue/apps tests/Integration/SuiteVisitorHandoffTest.php tests/Integration/SuiteCollectionHandoffTest.php tests/Integration/SuiteCourierHandoffTest.php -- --fail-on-skipped --fail-on-warning
 ```
 
 The [common test](../../formlogic/backend/tests/Integration/SuiteHandoffFixture.php) runs the suite installer, guest bootstrap, host approval, explicit enablement, proposal and receiving acknowledgement with duplicate retries. The guest records are synthetic fixtures in isolated installed databases. Tests reject stale scope grants, missing decisions, changed evidence and inaccessible receiving records. They also check for the absence of native visits, orders and consignments. A separate local browser check covered C094 with guest API creation of the household, bay, parking reservation and host. The remaining tests do not verify every guest's data-entry UI.

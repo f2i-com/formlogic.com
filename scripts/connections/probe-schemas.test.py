@@ -20,42 +20,42 @@ class SchemaProbeTest(unittest.TestCase):
         baseline = root.parent / 'design/connections.json'
         design = load(baseline)['apps']
         self.assertEqual(set(design), set(probe['NUMBERED']))
-        for pilot in (False, True):
-            check = load(root / ('pilot.json' if pilot else 'index.json'))
-            expected = set(probe['PILOTS'] if pilot else probe['NUMBERED'])
-            self.assertEqual(set(check['apps']), expected)
-            self.assertEqual(check['summary']['verified'], len(expected))
-            self.assertEqual(check['design_sha256'], digest(baseline.read_bytes()))
-            pins = probe['trusted_revisions']('pilot' if pilot else 'source')
-            for code, row in check['apps'].items():
-                with self.subTest(code=code, pilot=pilot):
-                    item = design[code]
-                    pinned = pins[item['slug']]
-                    self.assertEqual(row['status'], 'verified')
-                    self.assertEqual(row['slug'], item['slug'])
-                    self.assertEqual(row['archive_sha256'], pinned.get('sha256', pinned.get('archive_sha256')))
-                    self.assertEqual(row['version'], pinned['version'])
-                    detail = load(probe['ROOT'] / row['evidence'])
-                    self.assertEqual(detail['original_rule'], item['original_rule'])
-                    self.assertEqual(detail['original_tables'], item['brief_tables'])
-                    self.assertEqual(row['missing_brief_tables'],
-                                     sorted(set(item['brief_tables']) - set(detail['tables'])))
-                    self.assertEqual(row['tables'], {t: list(v['columns']) for t, v in detail['tables'].items()})
-                    self.assertTrue(set(detail['metadata_tables']) <= set(row['tables']))
-                    self.assertIn('GET /api/health', row['operations'])
-                    self.assertEqual(row['operations'], list(detail['route_handlers']))
-                    for location, handler in detail['route_handlers'].values():
-                        self.assertRegex(location, r'^backend/[^:]+\.php:[1-9][0-9]*$')
-                        self.assertTrue(handler)
+        check = load(root / 'index.json')
+        self.assertEqual(set(check['apps']), set(probe['NUMBERED']))
+        self.assertEqual(check['summary']['verified'], len(probe['NUMBERED']))
+        self.assertEqual(check['design_sha256'], digest(baseline.read_bytes()))
+        pins = probe['trusted_revisions']('source')
+        for code, row in check['apps'].items():
+            with self.subTest(code=code):
+                item = design[code]
+                pinned = pins[item['slug']]
+                self.assertEqual(row['status'], 'verified')
+                self.assertEqual(row['slug'], item['slug'])
+                self.assertEqual(row['archive_sha256'], pinned.get('sha256', pinned.get('archive_sha256')))
+                self.assertEqual(row['version'], pinned['version'])
+                detail = load(probe['ROOT'] / row['evidence'])
+                self.assertEqual(detail['original_rule'], item['original_rule'])
+                self.assertEqual(detail['original_tables'], item['brief_tables'])
+                self.assertEqual(row['missing_brief_tables'],
+                                 sorted(set(item['brief_tables']) - set(detail['tables'])))
+                self.assertEqual(row['tables'], {t: list(v['columns']) for t, v in detail['tables'].items()})
+                self.assertTrue(set(detail['metadata_tables']) <= set(row['tables']))
+                self.assertIn('GET /api/health', row['operations'])
+                self.assertEqual(row['operations'], list(detail['route_handlers']))
+                for location, handler in detail['route_handlers'].values():
+                    self.assertRegex(location, r'^backend/[^:]+\.php:[1-9][0-9]*$')
+                    self.assertTrue(handler)
 
-    def test_pilot_keeps_its_own_version_and_matches_the_host(self):
-        hashes = load(probe['ROOT'] / 'formlogic/backend/resources/workspace/reviewed-backends.json')
+    def test_each_app_has_the_release_the_host_reviewed(self):
+        pins = load(probe['ROOT'] / 'formlogic/backend/resources/suites/pack-pins.json')
         source = load(root / 'index.json')['apps']
-        for code, pilot in load(root / 'pilot.json')['apps'].items():
-            self.assertEqual(pilot['backend_sha256'], hashes[pilot['slug']])
-            self.assertNotEqual(source[code]['version'], pilot['version'])
-            self.assertEqual(source[code]['tables'], pilot['tables'])
-            self.assertEqual(source[code]['operations'], pilot['operations'])
+        for code, row in source.items():
+            pin = pins[row['slug']]
+            self.assertEqual((row['version'], row['schema_version']), (pin['version'], pin['schema']), code)
+        hashes = load(probe['ROOT'] / 'formlogic/backend/resources/workspace/reviewed-backends.json')
+        actual = {row['slug']: row['backend_sha256'] for row in source.values()}
+        self.assertTrue(hashes)
+        self.assertEqual(hashes, {slug: actual[slug] for slug in hashes})
 
     def test_tampered_zip_or_name_rejected_before_boot(self):
         with tempfile.TemporaryDirectory() as tmp:

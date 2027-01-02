@@ -18,7 +18,6 @@ use PDO;
  */
 final class SuiteHandoff
 {
-    public const VERSION='1.0.2';
     private const SCOPES=[
         'C026'=>'time.site','C356'=>'time.production','C388'=>'time.care','C389'=>'time.interpreter','C402'=>'time.apprentice',
         'C088'=>'custody.key','C285'=>'custody.uniform','C434'=>'custody.accessory','C444'=>'custody.starter',
@@ -37,9 +36,18 @@ final class SuiteHandoff
         $this->users=new AppUserService($mysql);
     }
 
+    /** A handoff needs both exact pinned releases. They hold the guest code and its own receipts table. */
+    private static function versions(string $id): array
+    {
+        $release=SuiteCatalogue::release();
+        $pins=SuitePackage::pins();
+        return array_map(static fn(string $side): string=>$pins[$release['apps'][$release['routes'][$id][$side]]['slug']]['version'],
+            ['source','destination']);
+    }
+
     public static function capability(string $id,string $source,string $destination): ?array
     {
-        if (!isset(self::SCOPES[$id]) || $source!==self::VERSION || $destination!==self::VERSION
+        if (!isset(self::SCOPES[$id]) || self::versions($id)!==[$source,$destination]
             || Environment::get('SUITES_HANDOFF_REVIEW')!=='1' || !SuiteFlags::privateLookups()
             || !is_file(__DIR__.'/private/Guest.php')) return null;
         $d=SuiteCatalogue::route($id);
@@ -119,9 +127,9 @@ final class SuiteHandoff
                 JOIN app_users u ON u.app_id=a.id AND u.status='active' AND u.user_id=?
                 WHERE a.id=? AND a.owner_id=? AND a.status<>'archived' AND w.business_id=? AND w.site=?
                   AND i.id=? AND i.catalog_id IS NULL AND i.pack_version=?",
-                [$p['reviewer'],$app,$owner,$pair['business_id'],$pair['site'],$pair[$ik],self::VERSION]);
+                [$p['reviewer'],$app,$owner,$pair['business_id'],$pair['site'],$pair[$ik],$pin['version']]);
             $settings=json_decode($record['settings']?:'{}',true,64,JSON_THROW_ON_ERROR);
-            PolicyFailure::check($pin['version']===self::VERSION && $pin['schema']===3
+            PolicyFailure::check($pin['version']===$pair[$side==='source'?'av':'bv'] && $pin['schema']>=3
                 && preg_replace('/-(app-only|copy)-[0-9a-f]{6,14}$/D','',$record['pack_id'])===$slug
                 && json_decode($record['app_ids'],true,8,JSON_THROW_ON_ERROR)===[$app]
                 && empty($settings['sharedDatabaseAppId']) && empty($settings['sourceProtected'])
@@ -214,10 +222,11 @@ final class SuiteHandoff
         $q->execute([$id,$route,$owner,$pair['source_id'],$pair['destination_id'],time(),time()]);
         $release=$q->fetch(PDO::FETCH_ASSOC);
         PolicyFailure::check((bool)$release,'release_unavailable');
-        foreach ([$a,$b] as $db) {
+        foreach (['source'=>$a,'destination'=>$b] as $side=>$db) {
+            $schema=SuitePackage::pins()[SuiteCatalogue::release()['apps'][SuiteCatalogue::route($route)[$side]]['slug']]['schema'];
             $table=$db->query("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('settings','app_settings')")->fetchColumn();
             PolicyFailure::check(in_array($table,['settings','app_settings'],true)
-                && (int)$db->query('PRAGMA user_version')->fetchColumn()===3
+                && (int)$db->query('PRAGMA user_version')->fetchColumn()===$schema
                 && $db->query("SELECT setup_completed FROM $table")->fetchAll(PDO::FETCH_COLUMN)===[1],'setup_required');
         }
         $rule='App\\Handoff\\'.Rule::group($route);

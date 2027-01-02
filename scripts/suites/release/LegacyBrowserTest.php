@@ -132,9 +132,13 @@ final class LegacyBrowserTest extends TestCase
         $fit = $this->api($plant, '/api/fitments', ['component_id'=>$component,'machine_id'=>$machine,
             'position'=>'Steering pump','fitted_at'=>'2026-04-01','fitted_smu'=>110])['fitment']['id'];
         $this->api($road, '/api/setup', ['version'=>1,'site_name'=>'Site A','currency'=>'AUD']);
-        $request = $this->api($road, '/api/requests', ['section_id'=>'sec_n1','reported_date'=>'2026-04-10',
+        // A mine keeps no roads until somebody enters them.
+        $roadId = $this->api($road, '/api/roads', ['road_code'=>'HR-NORTH','road_name'=>'North haul road','length_metres'=>4800])['road']['id'];
+        $section = $this->api($road, '/api/sections', ['road_id'=>$roadId,'section_code'=>'SEC-N1','section_name'=>'North exit ramp',
+            'chainage_start_m'=>0,'chainage_end_m'=>1600,'target_grade_pct_tenths'=>100,'review_category'=>'corrugations'])['section']['id'];
+        $request = $this->api($road, '/api/requests', ['section_id'=>$section,'reported_date'=>'2026-04-10',
             'chainage_m'=>450,'location_ref'=>'North bend','review_category'=>'corrugations','severity'=>'high','hazard_summary'=>'Private hazard'])['request'];
-        $work = $this->api($road, '/api/work-orders', ['primary_section_id'=>'sec_n1','planned_date'=>'2026-04-11',
+        $work = $this->api($road, '/api/work-orders', ['primary_section_id'=>$section,'planned_date'=>'2026-04-11',
             'grader_unit'=>'Unit 1','crew_name'=>'Crew A','task_summary'=>'Grade corrugations',
             'estimated_hours_tenths'=>10,'request_ids'=>[$request['id']]])['work_order'];
         $this->api($road, '/api/inspections', ['work_order_id'=>$work['id'],'request_id'=>$request['id'],
@@ -144,8 +148,8 @@ final class LegacyBrowserTest extends TestCase
         $this->add($suite, 'C155', $ref, $asset);
         $this->add($suite, 'C158', $asset, $entry);
         $this->add($suite, 'C371', $machine, $asset);
-        $this->add($suite, 'C160', 'sec_n1', $entry);
-        $this->add($suite, 'C159', $action, 'sec_n1', compact('day'));
+        $this->add($suite, 'C160', $section, $entry);
+        $this->add($suite, 'C159', $action, $section, compact('day'));
         $this->add($suite, 'C156', $action, $machine, compact('fit','component'));
         // C157's source can only be obtained from C156's real delivery receipt.
         $this->add($suite, 'C157', '', $action);

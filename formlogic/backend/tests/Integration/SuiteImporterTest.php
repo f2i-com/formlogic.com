@@ -136,13 +136,12 @@ final class SuiteImporterTest extends TestCase
 
     public function testPrivateVariantsNeverSubstitutePublicListings(): void
     {
-        if (!getenv('FORMLOGIC_SUITE_REBUILD')) self::markTestSkipped('Supply the reviewed private test paths.');
+        if (!getenv('FORMLOGIC_PICKUP_PROJECTS')) self::markTestSkipped('Stage the private pickup trial first.');
         $testing = SuitePackFixture::importer($this->mysql, $this->packs, $this->plans, $this->native, true);
-        $slugs = ['FL-113'=>'fl-113-mining-component-rebuilds', 'FL-001'=>'fl-001-equipment-hire'];
+        $slugs = ['food-orders'=>'food-orders'];
         $plan = $testing->preflight($this->actor, $this->business, 'North', $slugs);
         self::assertSame([], $plan['blockers']);
-        self::assertSame('1.0.2', $plan['apps']['FL-113']['version']);
-        self::assertSame('1.1.1', $plan['apps']['FL-001']['version']);
+        self::assertNotSame(SuitePackage::pins()['food-orders']['version'], $plan['apps']['food-orders']['version']);
         foreach ($plan['apps'] as $app) {
             $token = bin2hex(random_bytes(32));
             $this->denied('import_plan_changed', fn()=> $this->importer->install($this->actor, $this->business, 'North', $app, $token));
@@ -152,7 +151,7 @@ final class SuiteImporterTest extends TestCase
             $this->denied('import_requires_reconciliation',
                 fn()=> $this->importer->install($this->actor, $this->business, 'North', $app, $token));
         }
-        self::assertSame(2, $this->countRows('apps'));
+        self::assertSame(1, $this->countRows('apps'));
     }
 
     public function testManualReuseRequiresExplicitChoiceAndPreservesOwnerChanges(): void
@@ -236,7 +235,7 @@ final class SuiteImporterTest extends TestCase
         $plan = $this->importer->preflight($this->actor, $this->business, 'North', $slugs);
         self::assertSame([], $plan['blockers']);
         self::assertCount(5, $plan['apps']);
-        self::assertSame('1.0.0', $plan['apps']['FL-113']['version']);
+        self::assertSame(SuitePackage::pins()[$slugs['FL-113']]['version'], $plan['apps']['FL-113']['version']);
         self::assertSame(0, $this->countRows('apps'));
         self::assertSame(0, $this->countRows('forms'));
         foreach ($plan['apps'] as $id=>$app) {

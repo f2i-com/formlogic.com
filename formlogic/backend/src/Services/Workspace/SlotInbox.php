@@ -9,11 +9,11 @@ use PDO;
 final class SlotInbox extends ReviewedReader
 {
     private const PACKS=[
-        'FL-005'=>['fl-005-trailer-hire','business_name','2cc55ba291b6a61a213cd14534b3bf86eed1b062d0b6bd44e1a89b713536b22c'],
-        'FL-031'=>['fl-031-removalist-quotes','business_name','b9756239588b44fef73df348ba43e445a10c8addd5218bb16c0bfe5f9757be3f'],
-        'FL-048'=>['fl-048-boat-yard-haul-out','business_name','f3e84dd4033f15b4118edc2e15cf7e7651d746cf24097ebbd68a39e8e4c47716'],
-        'FL-135'=>['fl-135-mobile-dog-wash-routes','business_name','d57df3a91cce98bfdeb8a7ccd483857eb28ad0f9da728497b14e912c608808aa'],
-        'FL-138'=>['fl-138-dog-training-progress','school_name','8343e37fe0f385c3c993129abe1a3774636a3182f5a0049bc402412810b1caca'],
+        'FL-005'=>['fl-005-trailer-hire','business_name',ReviewedApps::HASH['FL-005']],
+        'FL-031'=>['fl-031-removalist-quotes','business_name',ReviewedApps::HASH['FL-031']],
+        'FL-048'=>['fl-048-boat-yard-haul-out','business_name',ReviewedApps::HASH['FL-048']],
+        'FL-135'=>['fl-135-mobile-dog-wash-routes','business_name',ReviewedApps::HASH['FL-135']],
+        'FL-138'=>['fl-138-dog-training-progress','school_name',ReviewedApps::HASH['FL-138']],
     ];
     public const PLANS=[
         'C010'=>['FL-005','FL-239','Requested transfer','Tow vehicle'],
@@ -29,7 +29,7 @@ final class SlotInbox extends ReviewedReader
     {
         $out=[];
         foreach (self::PACKS as $family=>[$slug,$site,$hash]) {
-            $out[$family]=compact('family','slug','site','hash')+['settings'=>'settings','manifest'=>$slug,'schema'=>2,'version'=>'1.0.0'];
+            $out[$family]=compact('family','slug','site','hash')+['settings'=>'settings','manifest'=>$slug,'schema'=>ReviewedApps::SCHEMA[$family],'version'=>ReviewedApps::VERSION[$family]];
         }
         return $out;
     }

@@ -9,8 +9,8 @@ use PDO;
 final class HireHost
 {
     public const PACKS=[
-        'party'=>['fl-002-party-hire-packages','1.0.0',2,'186cb9169585480ae1f7d9c7ec5f21bb9d216d05ccd8928e6f7ccb3f08242f82'],
-        'kitHire'=>['fl-001-equipment-hire','1.1.1',3,'149fea0e995b45edbe4465170acf0608767f7f82b0d374d88aa97a47bd2e2924'],
+        'party'=>['fl-002-party-hire-packages',ReviewedApps::VERSION['FL-002'],ReviewedApps::SCHEMA['FL-002'],ReviewedApps::HASH['FL-002']],
+        'kitHire'=>['fl-001-equipment-hire',ReviewedApps::VERSION['FL-001'],ReviewedApps::SCHEMA['FL-001'],ReviewedApps::HASH['FL-001']],
     ];
 
     public static function supports(string $id): bool

@@ -7,6 +7,7 @@ import sys
 import zipfile
 from pathlib import Path
 
+from profile import profile
 from proof import PROOF, evidence
 from qualify import DOC, HERE, ROOT, WORK, digest, read, require, sources, stats
 
@@ -15,8 +16,9 @@ API = ROOT/'formlogic/backend'
 RES = API/'resources/suites'
 EVIDENCE = DOC/'operational-installations.json'
 REPLAY = DOC/'operational-imports.json'
-SITE = read(DOC/'site-14.json')
-PINS = SITE['packagePins']
+PINS = digest(RES/'pack-pins.json')
+# The guest engine that ships with this checkout. Evidence made with another one does not count.
+ENGINE = read(API/'resources/softn-native/provenance.json')['containerEngines']
 EXPECTED = Counter(core=25, extension=91, alternative=84)
 FIXTURES = PROOF + [DOC/'release-37.json', DOC/'progress.json', DOC/'inbox.json', DOC/'handoffs.json',
             DOC.parent/'connections/ledger.json', HERE/'scenarios.json', HERE/'blueprints.php',
@@ -83,7 +85,8 @@ def reviewed(host, previous, samples, cat):
     def encoded_hash(document):
         return sha256((json.dumps(document,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
     require(encoded_hash(data['compiler']['manifest']) == data['blueprints'] == samples['inputs']['resources/suites/blueprints.v1.json']
-            and encoded_hash(data['packages']) == data['compiler']['manifest']['pins'] == samples['inputs']['resources/suites/pack-pins.json'] == PINS,
+            and data['packages'] == read(RES/'pack-pins.json')
+            and data['compiler']['manifest']['pins'] == samples['inputs']['resources/suites/pack-pins.json'] == PINS,
             'Unqualified release. Re-run all starts and comparisons.')
     for key, actual in samples['inputs'].items():
         if key == 'test':
@@ -136,8 +139,8 @@ def generate(host=None):
             'Incomplete installer run')
     release = reviewed(host, previous, samples, cat)
     pins, capabilities = release['packages'], release['compiler']
-    require(len(release['models'])==250 and release['phpEngine']['zipp-php.wasm'] ==
-            '736dc83d641226fbeb329ba29e634a02e777d108fd491fd16a744f8fda4cc787', 'Review runtime or archive change')
+    require(len(release['models'])==250 and all(ENGINE[k]==v for k,v in release['phpEngine'].items()),
+            'The guest engine changed. Repeat the installed trials on it')
     for key, model in release['models'].items():
         pin = pins[cat['apps'][key]['slug']]
         require(pin['schema']==model['schema'] and pin['version']==model['version'] and model['tables']>0,
@@ -208,10 +211,14 @@ def generate(host=None):
             limit=p['limitation'], remaining='Prove advertised outcome, denial, replay, withdrawal and recovery in each selection.')
     require(len(optional) == 31, 'Proposal drift')
     matrix = dict(schema=2, pins=PINS, blueprints=release['blueprints'],
-                inputs={f.relative_to(ROOT).as_posix():digest(f) for f in FIXTURES},
-                scope='Combined release on disposable workspaces. Join usages by connectionId. Fields are ceilings, never grants. Tests include earlier evidence at other versions.',
+                inputs={},
+                scope='Suite release build on disposable workspaces. Join usages by connectionId. Fields are ceilings, never grants.',
                 selectionGates=['SUITES_DISCOVERY','SUITES_INSTALL'], pilot='SUITES_ROLLOUT', release=release,
                 suites=suites, selections=presets, connections=connections, usages=usages, optional=optional)
+    if host:
+        # The paused profile follows from the selections, flags and digests above. A check compares it and never writes it.
+        (DOC/'suites.env.example').write_bytes(profile(matrix,'production','S16',[]).encode())
+    matrix['inputs'] = {f.relative_to(ROOT).as_posix():digest(f) for f in FIXTURES}
     return evidence(matrix,samples["inputs"],limited,candidate["routes"])
 
 

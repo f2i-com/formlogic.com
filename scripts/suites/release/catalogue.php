@@ -23,10 +23,9 @@ foreach (['DISCOVERY','INSTALL','DELIVERY','OWNER_SETUP','EXTRA_LOOKUPS','PRIVAT
 foreach (['READ','WRITE','EVENTS'] as $key) $_ENV['WORKSPACE_'.$key]='1';
 $all=0;
 $blocked=[];
-$changes=json_decode(file_get_contents($root.'/candidate-build.json'),true,512,JSON_THROW_ON_ERROR)['changes'];
 $identity=[];
-$retained=0;
-$family=new ReflectionMethod(WorkspaceService::class,'releaseFamily');
+$wizards=0;
+$family=new ReflectionMethod(WorkspaceService::class,'recipeFamily');
 $receiver=new ReflectionMethod(WorkspaceService::class,'matchesReceiver');
 foreach ($release['routes'] as $id=>$route) {
     if (!preg_match('/^C\d{3}$/D',$id)) continue;
@@ -44,16 +43,13 @@ foreach ($release['routes'] as $id=>$route) {
     if (SuiteRoutes::capability($id,$a,$b)['ready']) throw new RuntimeException("Delivery switch $id");
     $_ENV['SUITES_DELIVERY']='1';
     // The version matrix alone cannot verify an installed app's named adapter.
-    // Exercise the same pair checks as the wizard for each affected older recipe.
+    // Exercise the same pair checks as the wizard for the installed app of each recipe.
     if ($cap['recipe']) {
         $recipe=$cap['recipe'];
         $contract=MiningContract::recipe($recipe);
-        $affected=false;
         foreach ($versions as $side=>$version) {
             $code=$route[$side];
             $slug=$release['apps'][$code]['slug'];
-            if (!isset($changes[$slug])) continue;
-            $affected=true;
             if (!isset($identity[$slug])) {
                 $zip=new ZipArchive();
                 if ($zip->open("$root/catalogue/$code/pack/$slug.softn")!==true) throw new RuntimeException($slug);
@@ -66,11 +62,12 @@ foreach ($release['routes'] as $id=>$route) {
                 : $receiver->invoke(null,$recipe,$contract,$instance);
             if (!$ok) throw new RuntimeException("Incompatible installed family $id $side $slug");
         }
-        if ($affected) $retained++;
+        $wizards++;
     }
     $all++;
 }
-if ($retained!==108) throw new RuntimeException("Unexpected number of affected wizard routes $retained");
-echo "$retained existing wizard recipes match changed guest manifests.\n";
+// The 20 handoffs have no workspace recipe. Every other route opens the wizard with its two apps.
+if ($wizards!==430) throw new RuntimeException("Unexpected number of wizard routes $wizards");
+echo "$wizards wizard recipes match the manifests of both their apps.\n";
 echo "$all exact route declarations, held for manual consent. ".json_encode($blocked)."\n";
 exit($all===450?0:1);

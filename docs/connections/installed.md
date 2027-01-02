@@ -22,21 +22,20 @@ Only use disposable apps on a test host with the [pilot gates](../workspace/mini
 - The [media guide](media.md) describes 12 additional request types. C254, C256, C261 and C428 require an approved time on the source due date. Print approvals do not provide a quantity and a recording request cannot infer its duration.
 - [Hall sessions and AV preparation](hall-sessions.md) cover C102, C223, C333 and C239, C246, C250. The destination owner supplies local details. The guest text guard rejects unsupported titles before writing. After an interrupted response restore the existing receipt before attempting any new work.
 - [Support tickets](tickets.md) cover C270, C271 and C300. [Equipment hire](hire.md) covers the private C004 reservation candidate. The [road request](road.md) requires the owner's chosen section, category, severity and chainage. See the [gate check](gate.md) for the complementary arrival lookup.
-- C156 creates one assessment for a verified removed core. Only active fault codes configured by the receiving owner can be selected. C157 requires the matching original action, assessment receipt and actual recorded UTC completion. It never closes a safety action. Use the private FL-113 1.0.2 candidate.
+- C156 creates one assessment for a verified removed core. Only active fault codes configured by the receiving owner can be selected. C157 requires the matching original action, assessment receipt and actual recorded UTC completion. It never closes a safety action.
 - C161 and C162 require the paired mining builds. An issued 18 tonne dispatch reduces 100 tonnes to 82. Its authorised reversal returns the balance to 100. Check the [reconciliation guide](reconciliation.md) for interrupted delivery, original receipts and held work.
 
 ## Repeat the checks
 
-Prepare the original test projects, the six mining builds and the private hire build using the [setup guide](README.md). Build the assessment candidate into a fresh private folder. No command here targets a running customer installation.
+> **Since January 2027 there is one reviewed release of each app, in `catalogue/apps` and `formlogic/backend/resources/softn-packs`.** The mining, hire and assessment builds are part of it. Prepare the checkout with the [setup guide](README.md). No command here targets a running customer installation.
 
 ```powershell
-python -B scripts/connections/stage-rebuild.py --projects E:/turnkey_apps/apps --staged .git/workspace/new-pilot/staged --out .git/workspace/private-rebuild
 python -B scripts/connections/ledger.py --check --resume
 python -B scripts/connections/ledger.test.py
 php scripts/connections/workspace-manifests.php --check
-python -B scripts/connections/recheck.py --all --run --projects .git/workspace/staged --pilot .git/workspace/new-pilot/staged --hire .git/workspace/private-hire/staged --rebuild .git/workspace/private-rebuild/staged
+python -B scripts/connections/recheck.py --all --run
 ```
 
-For C053, build the UI first. Set `FORMLOGIC_REQUEST_BROWSER=1` and `FORMLOGIC_REFERENCE_PROJECTS` to the absolute original test project directory. Run `python -B scripts/test-workspace.py --projects .git/workspace/new-pilot/staged --browser`. The fixture uses a temporary database and loopback server. Clear both variables after the run.
+For C053, build the UI first. Set `FORMLOGIC_REQUEST_BROWSER=1` and `FORMLOGIC_REFERENCE_PROJECTS` to the absolute original test project directory. Run `python -B scripts/test-workspace.py --projects catalogue/apps --browser`. The fixture uses a temporary database and loopback server. Clear both variables after the run.
 
-Keep the private variants out of public catalogues and customer installations. Deploying disabled host code does not confer consent or install a new guest version. The ordinary standalone archive operation must keep working before the connection tables exist. On a host with previous links, disabling reads must still suspend those links when an app is archived.
+Deploying disabled host code does not confer consent or install a new guest version. The ordinary standalone archive operation must keep working before the connection tables exist. On a host with previous links, disabling reads must still suspend those links when an app is archived.

@@ -36,43 +36,43 @@ final class ServiceInbox extends ReviewedReader
 
     private const OMIT=['C172'=>['due_at'],'C360'=>['parcel_count']]+TransportReview::OMIT+ScheduleReview::OMIT;
     private const PACKS=[
-        'FL-031'=>['fl-031-removalist-quotes','settings','business_name','b9756239588b44fef73df348ba43e445a10c8addd5218bb16c0bfe5f9757be3f'],
-        'FL-033'=>['fl-033-courier-dispatch-pod','settings','depot_name','6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a'],
-        'FL-038'=>['fl-038-mobile-storage-containers','business_settings','depot_name','234b3461b82b17352a6578c16f064fd0fc4f7258044aaba4c38b4841e0c74dfd'],
-        'FL-039'=>['fl-039-newspaper-delivery-rounds','settings','business_name','c5442a537fbe43bc1e832b299fb28314580d11fda1969a42f778062879c12465'],
-        'FL-050'=>['fl-050-motorcycle-group-ride','app_settings','club_name','dd88dc7ff741f4f824d64c46c3e649540235d10ec2640036ac3a8b1bca17816a'],
-        'FL-059'=>['fl-059-parking-permits-visitor-bookings','settings','building_name','125519c170669b3b337ab138d23ab2edaab7a3f4a7023a887d06b5089b8142b4'],
-        'FL-078'=>['fl-078-restaurant-set-menu-preorders','settings','venue_name','ab02b07a5a50f1c6f81a27a4490757c025040538aec286e044026ce58f07a066'],
-        'FL-081'=>['fl-081-clothing-alterations-orders','settings','studio_name','65f105716a8e36a3595bf0de2c49b9f9b44535dfe6538f55a5d5b3c8ca14113a'],
-        'FL-089'=>['fl-089-bridal-boutique-fittings','settings','boutique_name','550275257dfe8313d078be62c7b8aab8f3adfcff409b992b821bbdcf7e2dd5f7'],
-        'FL-098'=>['fl-098-warehouse-picking-replenishment','settings','location_name','2797525eb672ec6293325fbb294588470ab7d9a6d8bc036e0a5b3b94f7a79004'],
-        'FL-118'=>['fl-118-remote-work-camp-rooms','settings','camp_name','a4c1202450a5a0f1bc2e6a9444e3c26165b1121fa2bc5da1b1ff55e6d572c889'],
-        'FL-121'=>['fl-121-commercial-waste-exceptions','settings','company_name','e1c1a7800e95e36269389bd5841328eb25058235e4b1ab5570a5011273289630'],
-        'FL-131'=>['fl-131-pet-boarding-kennel','settings','facility_name','8f3768a7646de001b199a694d31e4b38ec7c8cd5671432e021988523dd0a0759'],
-        'FL-132'=>['fl-132-pet-grooming-styles','app_settings','salon_name','8f752eb6d3028f83f521d8a35f8b214edba52a588473472f492b8a5118152731'],
-        'FL-137'=>['fl-137-pet-transport-handover','app_settings','company_name','682fdec0786a6bcaaa43c1b63a0b4df252aaaba1bf02c7cb5d82f8b965972f9f'],
-        'FL-146'=>['fl-146-interpreter-health-bookings','settings','agency_name','315d532a866f406ef037141f4baf30e90ba783853540cadefbf04aa9fb2a3460'],
-        'FL-149'=>['fl-149-practice-room-bookings','app_settings','practice_name','9451584f09e087daeaafac39bbcda870d56c054da3c1ec550792b64c3ce651b5'],
-        'FL-150'=>['fl-150-medical-records-requests','app_settings','practice_name','46a637711bafdba0d7afa87fc9b60cbf71fea107cb598d1dfb3ba621a32512e0'],
-        'FL-161'=>['fl-161-dance-school-costumes','app_settings','school_name','c4956a9bc42f3ac2638dfb5a111ae2ec61ed17470d2b6aa9a976d9ea75c93468'],
-        'FL-165'=>['fl-165-school-excursion-bus','app_settings','school_name','64bd1dd3528cfc3acb62258e22cbd67cb559ecbfa2b482f157093b10a47caf68'],
-        'FL-176'=>['fl-176-community-race-timing','settings','organiser_name','9313399877d45e58c8545b9e9999497ac3edc2a7b88f322f92a8f58e910a38be'],
-        'FL-182'=>['fl-182-volunteer-shift-coordination','settings','primary_hub_name','6c3ae033edb9608d0b60ca3f5cf8e689456b92e4907d65e16a8d7571c94b4947'],
-        'FL-185'=>['fl-185-committee-meetings-minutes','settings','org_name','a14822bfc4469305f67967fe507f11efb3310c6b3744e3e59214dc0127dd3c83'],
-        'FL-188'=>['fl-188-community-hall-bookings','settings','hall_name','0c32be84c512d7d6e354b44bd438ed6cb22ebe46b0e844b5628816627d794c8c'],
-        'FL-190'=>['fl-190-community-radio-roster','settings','station_name','681b8e8bad830203c963db4792bf14d9b63a2a1e7731d17b7b4b6d5b554c7dd5'],
-        'FL-191'=>['fl-191-wedding-seating-guests','settings','venue_name','eade61808505ba489f414b692c423c5b07abaa99a22a6dd5fa88cc16d11c2d2f'],
-        'FL-220'=>['fl-220-shared-inbox-response-review','settings','team_name','58b58d111bbc0fc7ccf5d5e0629cd7ef4243bb128c88af64b642e7adcb7c2bc4'],
-        'FL-222'=>['fl-222-legal-intake-conflict-review','settings','firm_name','228e76c4bbe9710c2087382878d8c816d613a2bfd283799d34e815cd1fc274af'],
-        'FL-226'=>['fl-226-research-interview-management','settings','organisation_name','bd1a6257d7b43606f6014c01d78bf7512976437665ff5a61f277945e6582aed4'],
-        'FL-227'=>['fl-227-brokerage-enquiry-access','settings','brokerage_name','e56567a75d1405352b89eb25a9fc85e6b0d97960dc034e6a315f64396f59eb8b'],
-        'FL-231'=>['fl-231-staff-rostering-swaps','settings','org_name','602f0069b5a127a31c684b79e4d5d54dc6220c6d2cf9416892b8fa67a4bbf80b'],
-        'FL-237'=>['fl-237-workplace-visitor-signin','settings','site_name','e748647b2d6a5918a52dfb960d05dddb014b3135eea18101ab1b8ed96942d0e0'],
-        'FL-238'=>['fl-238-staff-suggestions-trials','settings','organisation_name','1c0120ec0d5ad761498aabd707485578d1739e7eb6804c59c87f2655d88d0e70'],
-        'FL-239'=>['fl-239-work-vehicle-pool','settings','default_depot','186764a388726ba06e535d85bf19984495a0c5a7ca79ff6a1fbb9514a5f60c3d'],
-        'FL-241'=>['fl-241-client-document-portal','settings','business_name','16f077e83ef9c8f23ea9ef232befbc00feea2050fb51cb26ccf8ac2d90a44735'],
-        'FL-245'=>['fl-245-appointment-cancellation-waitlist','settings','business_name','9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7'],
-        'FL-248'=>['fl-248-branch-opening-checklists','settings','organisation_name','149cc8b07e0de9beec9cee6108f20d368fdf0c2d32c5445e9ae3c0d29d502774'],
+        'FL-031'=>['fl-031-removalist-quotes','settings','business_name',ReviewedApps::HASH['FL-031']],
+        'FL-033'=>['fl-033-courier-dispatch-pod','settings','depot_name',ReviewedApps::HASH['FL-033']],
+        'FL-038'=>['fl-038-mobile-storage-containers','business_settings','depot_name',ReviewedApps::HASH['FL-038']],
+        'FL-039'=>['fl-039-newspaper-delivery-rounds','settings','business_name',ReviewedApps::HASH['FL-039']],
+        'FL-050'=>['fl-050-motorcycle-group-ride','app_settings','club_name',ReviewedApps::HASH['FL-050']],
+        'FL-059'=>['fl-059-parking-permits-visitor-bookings','settings','building_name',ReviewedApps::HASH['FL-059']],
+        'FL-078'=>['fl-078-restaurant-set-menu-preorders','settings','venue_name',ReviewedApps::HASH['FL-078']],
+        'FL-081'=>['fl-081-clothing-alterations-orders','settings','studio_name',ReviewedApps::HASH['FL-081']],
+        'FL-089'=>['fl-089-bridal-boutique-fittings','settings','boutique_name',ReviewedApps::HASH['FL-089']],
+        'FL-098'=>['fl-098-warehouse-picking-replenishment','settings','location_name',ReviewedApps::HASH['FL-098']],
+        'FL-118'=>['fl-118-remote-work-camp-rooms','settings','camp_name',ReviewedApps::HASH['FL-118']],
+        'FL-121'=>['fl-121-commercial-waste-exceptions','settings','company_name',ReviewedApps::HASH['FL-121']],
+        'FL-131'=>['fl-131-pet-boarding-kennel','settings','facility_name',ReviewedApps::HASH['FL-131']],
+        'FL-132'=>['fl-132-pet-grooming-styles','app_settings','salon_name',ReviewedApps::HASH['FL-132']],
+        'FL-137'=>['fl-137-pet-transport-handover','app_settings','company_name',ReviewedApps::HASH['FL-137']],
+        'FL-146'=>['fl-146-interpreter-health-bookings','settings','agency_name',ReviewedApps::HASH['FL-146']],
+        'FL-149'=>['fl-149-practice-room-bookings','app_settings','practice_name',ReviewedApps::HASH['FL-149']],
+        'FL-150'=>['fl-150-medical-records-requests','app_settings','practice_name',ReviewedApps::HASH['FL-150']],
+        'FL-161'=>['fl-161-dance-school-costumes','app_settings','school_name',ReviewedApps::HASH['FL-161']],
+        'FL-165'=>['fl-165-school-excursion-bus','app_settings','school_name',ReviewedApps::HASH['FL-165']],
+        'FL-176'=>['fl-176-community-race-timing','settings','organiser_name',ReviewedApps::HASH['FL-176']],
+        'FL-182'=>['fl-182-volunteer-shift-coordination','settings','primary_hub_name',ReviewedApps::HASH['FL-182']],
+        'FL-185'=>['fl-185-committee-meetings-minutes','settings','org_name',ReviewedApps::HASH['FL-185']],
+        'FL-188'=>['fl-188-community-hall-bookings','settings','hall_name',ReviewedApps::HASH['FL-188']],
+        'FL-190'=>['fl-190-community-radio-roster','settings','station_name',ReviewedApps::HASH['FL-190']],
+        'FL-191'=>['fl-191-wedding-seating-guests','settings','venue_name',ReviewedApps::HASH['FL-191']],
+        'FL-220'=>['fl-220-shared-inbox-response-review','settings','team_name',ReviewedApps::HASH['FL-220']],
+        'FL-222'=>['fl-222-legal-intake-conflict-review','settings','firm_name',ReviewedApps::HASH['FL-222']],
+        'FL-226'=>['fl-226-research-interview-management','settings','organisation_name',ReviewedApps::HASH['FL-226']],
+        'FL-227'=>['fl-227-brokerage-enquiry-access','settings','brokerage_name',ReviewedApps::HASH['FL-227']],
+        'FL-231'=>['fl-231-staff-rostering-swaps','settings','org_name',ReviewedApps::HASH['FL-231']],
+        'FL-237'=>['fl-237-workplace-visitor-signin','settings','site_name',ReviewedApps::HASH['FL-237']],
+        'FL-238'=>['fl-238-staff-suggestions-trials','settings','organisation_name',ReviewedApps::HASH['FL-238']],
+        'FL-239'=>['fl-239-work-vehicle-pool','settings','default_depot',ReviewedApps::HASH['FL-239']],
+        'FL-241'=>['fl-241-client-document-portal','settings','business_name',ReviewedApps::HASH['FL-241']],
+        'FL-245'=>['fl-245-appointment-cancellation-waitlist','settings','business_name',ReviewedApps::HASH['FL-245']],
+        'FL-248'=>['fl-248-branch-opening-checklists','settings','organisation_name',ReviewedApps::HASH['FL-248']],
     ];
 
     public function __construct(NativeAppService $native,private Closure $owner)
@@ -90,10 +90,9 @@ final class ServiceInbox extends ReviewedReader
             $family=match ($code) {
                 'FL-033'=>'courier','FL-188'=>'hall','FL-239'=>'pool','FL-248'=>'branchOps',default=>$code,
             };
-            $upgraded=in_array($code,['FL-149','FL-188'],true);
             $manifest=in_array($code,['FL-191','FL-231','FL-239'],true)?null:$slug;
             $out[$code]=compact('family','slug','settings','site','hash','manifest')+[
-                'version'=>$upgraded?'1.1.0':'1.0.0','schema'=>$upgraded?3:2];
+                'version'=>ReviewedApps::VERSION[$code],'schema'=>ReviewedApps::SCHEMA[$code]];
         }
         return $cache=$out+TransportReview::packs()+ScheduleReview::packs();
     }

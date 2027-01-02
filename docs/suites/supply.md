@@ -18,7 +18,7 @@ A decision records a receipt in FormLogic. Staff still perform any purchasing, s
 Run from the repository root with an unpacked copy of the pinned catalogue. Replace the path if the catalogue is elsewhere.
 
 ```powershell
-python -B scripts/suites/verify-inbox.py --group supply --catalogue .git/workspace/live7/catalogue
+python -B scripts/suites/verify-inbox.py --group supply
 ```
 
 The group covers acknowledgement and decline for each route, including retries, stale evidence and changed approvals. The tests install the actual packs and seed synthetic records in temporary databases. They verify the host review path once matching records exist. They do not verify every guest data-entry screen. The [progress report](progress.json) tracks the remaining dependencies separately.

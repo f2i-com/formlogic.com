@@ -18,7 +18,7 @@ Use PHP 8.4, Composer dependencies, Python, local MySQL and the reviewed stage f
 
 ```powershell
 $run = Join-Path .git/workspace ('authority-' + [guid]::NewGuid())
-python -B scripts/suites/authorities/stage.py --catalogue .git/workspace/live7/catalogue --out $run --record
+python -B scripts/suites/authorities/stage.py --out $run --record
 python -B scripts/suites/authorities/stage.py --check
 ```
 

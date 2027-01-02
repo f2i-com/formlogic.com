@@ -35,6 +35,8 @@ FL-117 combines the standby and financial review changes at 1.0.3, schema 3. FL-
 
 ## Staging checklist
 
+> **Since January 2027 there is one reviewed release of each app, in `catalogue/apps` and `formlogic/backend/resources/softn-packs`.** The 37 changed packages are part of it. There is no second catalogue to overlay: pins, packages and adapters come from one checkout. [Moving the pins](MOVING-PINS.md)
+
 1. Verify the offline archive checksum and every file in `manifest.json` before using it. This is a source delta against the commit above. Keep the existing 281-app inventory as a baseline. Its pin digest is `e24cf8874341676c1dc93b02d849ac977e973f4a1cda96c0d80c53ca19d01212`. Create a separate reviewed catalogue revision and overlay the 37 changed pack folders. The candidate pin digest is `36206798c08a661f4bc64b52864570b67ea5be55abc47bdaa86c3827e29e7794`.
 2. Overlay the included FormLogic source on a clean copy of the base. Install the locked dependencies and build the UI. The archive omits credentials, database content, generated assets, vendor files and test servers. The repository's public package pins remain unchanged. Never deploy the generated test checkout.
 3. Take a verified backup of the host configuration, host database, projects and guest databases. After the normal suite and workspace schema, apply the additive MySQL migrations `migrations/001_grants.sql` then `migrations/002_setup.sql`. Sources are `scripts/suites/handoffs/001_grants.sql` and `scripts/suites/release/002_setup.sql`. Confirm the reviewed release, exact package bytes and app registrations before enabling any flags.
@@ -48,24 +50,24 @@ The owner switches are `SUITES_OWNER_SETUP` and, for the 20 paired workflows, `S
 
 From the working tree containing the release scripts, start with `python -B scripts/suites/release/evidence.py --check` and `python -B scripts/suites/progress.py --check --resume C165`. Substitute any connection ID. The stock counts remain separate from the candidate. A removed or changed file invalidates the recorded inputs. Repeat the affected tests before recording new evidence.
 
-Use PHP with Composer dependencies, SQLite and a disposable MySQL instance, plus the repository's Node, SoftN and Playwright tooling. Use fresh scratch paths inside `.git/workspace`. The examples assume the original pinned 281-app catalogue in `live7/catalogue`, the previously built hire, rebuild and mining packages in `suite-combined-local/catalogue`, and the five source fixtures prepared by `scripts/suites/authorities/stage.py` in `authoritiesFinal13`. The native runner uses the exact `live7` and `rc37` directory names. Preserve previous evidence when repeating in another checkout. Stop on a failed command.
+Use PHP with Composer dependencies, SQLite and a disposable MySQL instance, plus the repository's Node, SoftN and Playwright tooling. Use fresh scratch paths inside `.git/workspace`. `$older` is a folder with the packages of an earlier release, to upgrade from. Preserve previous evidence when repeating in another checkout. Stop on a failed command.
 
 ```powershell
 $w = '.git/workspace'
 $r = 'scripts/suites/release'
-python -B "$r/build.py" --catalogue "$w/live7/catalogue" --legacy "$w/suite-combined-local/catalogue" --out "$w/rc37"
+python -B "$r/build.py" --out "$w/rc37"
 php "$r/catalogue.php" "$w/rc37"
 php "$r/selectors.php" "$w/rc37/catalogue"
-python -B "$r/upgrade.py" --catalogue "$w/live7/catalogue" --host "$w/rc37" --stage "$w/authoritiesFinal13" > "$w/guest-upgrades.log"
-python -B "$r/native-upgrade.py" --out "$w/native-upgrade-all" --jobs 2
+python -B "$r/upgrade.py" --from $older --host "$w/rc37" > "$w/guest-upgrades.log"
+python -B "$r/native-upgrade.py" --from $older --host "$w/rc37" --out "$w/native-upgrade" --jobs 2
 python -B "$r/legacy.py" --host "$w/rc37" --out "$w/legacy-report"
 python -B "$r/retained.py" --host "$w/rc37" --out "$w/retained.xml"
 python -B "$r/families.py" --host "$w/rc37" --out "$w/families.xml"
-python -B "$r/authority-wizard.py" --candidate "$w/rc37" --stage "$w/authoritiesFinal13"
-python -B "$r/qualify.py" --host "$w/rc37" --stage "$w/authoritiesFinal13" --out "$w/setup-report"
+python -B "$r/authority-wizard.py" --candidate "$w/rc37"
+python -B "$r/qualify.py" --host "$w/rc37" --out "$w/setup-report"
 npm --prefix formlogic/ui run build
-python -B "$r/browser.py" --host "$w/rc37" --stage "$w/authoritiesFinal13" --out "$w/setup-browser"
-python -B "$r/evidence.py" --host "$w/rc37" --legacy "$w/legacy-report" --setup "$w/setup-report" --browser "$w/setup-browser" --upgrades "$w/guest-upgrades.log" --retained "$w/retained.xml" --native "$w/native-upgrade-all" --families "$w/families.xml"
+python -B "$r/browser.py" --host "$w/rc37" --out "$w/setup-browser"
+python -B "$r/evidence.py" --host "$w/rc37" --legacy "$w/legacy-report" --setup "$w/setup-report" --browser "$w/setup-browser" --upgrades "$w/guest-upgrades.log" --retained "$w/retained.xml" --native "$w/native-upgrade" --families "$w/families.xml"
 python -B "$r/evidence.py" --check
 python -B scripts/suites/progress.py
 python -B scripts/suites/progress.py --check --resume

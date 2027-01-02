@@ -14,7 +14,7 @@ The generated ledger keeps stock compatibility separate from deployment. For a c
 
 ## Latest checkpoint
 
-All 450 C designs have at least one tested, limited workflow. Of these, 413 match the original stock packages and 37 use the upgrades in the site release. The [candidate ledger](release-37.json) records those 37 separately. The 12 earlier workflows use the suite wizard. Five require evidence from the source owner before review. Nineteen allow independent review with an in-app receipt. C442 is a read-only role requirement lookup. These local checks grant no live access and do not certify wider business operations.
+All 450 C designs have at least one tested, limited workflow. There is one reviewed release of each app, and [all 450 run on it](MOVING-PINS.md). 425 need nothing but this checkout. The other 25 need the owner forms, the hand-over service and the two migrations that the suite release build adds. The [release record](release-37.json) lists those 25 together with the 12 workflows of the earlier wizard, which are part of the checkout. Five require evidence from the source owner before review. Nineteen allow independent review with an in-app receipt. C442 is a read-only role requirement lookup. These local checks grant no live access and do not certify wider business operations.
 
 ## What the checks establish
 
@@ -22,7 +22,7 @@ All 450 C designs have at least one tested, limited workflow. Of these, 413 matc
 | --- | --- | --- |
 | 25 industries, 25 core starts, 91 extensions and 84 alternatives | All 200 selections installed through the planner, queue, importer and home on disposable MySQL and SQLite. Four shards passed 6,161 assertions, including the actual app IDs, directional endpoints, selection provenance and lack of automatic grants. All 19,900 distinct pairs have deterministic union checks. | A working home does not certify the business process across every app. |
 | 281 packages | All 250 numbered packs and 31 additional listings installed and replayed under the same operation token. All currently use first-party, zero-price, open SoftN v1 packages. | Future paid, protected or V2 dependencies need their own approval paths. Apps currently have no folder column. The installer supports the root only. |
-| 450 C designs and 479 preset uses | 45 approved subsets include 33 that match released versions and 12 tested on separate private builds. [Additional limited tests](inbox.md) cover 247 owner reviews, 112 [independent reviews](independent-reviews.md) and 21 lookups on matching versions. Five [private authority trials](authority-trials.md) upgrade one guest, and [20 paired trials](paired-handoffs.md) upgrade both. | All 37 upgraded workflows passed staging. The 25 authority cases still refuse the original stock versions. Each customer activation needs an explicit grant. No authority to post a financial or workforce transaction is implied. |
+| 450 C designs and 479 preset uses | 45 approved subsets, all on the released versions. [Additional limited tests](inbox.md) cover 247 owner reviews, 112 [independent reviews](independent-reviews.md) and 21 lookups on matching versions. Five [private authority trials](authority-trials.md) upgrade one guest, and [20 paired trials](paired-handoffs.md) upgrade both. | All 37 upgraded workflows passed staging. The 25 authority cases still refuse the original stock versions. Each customer activation needs an explicit grant. No authority to post a financial or workforce transaction is implied. |
 | 31 optional X designs | All 31 have inspected tables and synthetic review, denial and replay coverage. X001 exercises a private site diary review. X002 hands an owner-reviewed order to the pickup inbox. | 29 remain proposals only. X001 needs a supported SitePulse binding. X002 needs the Food Orders candidate. No X design is released. |
 | Rehearsal | Upgrade, rollback, and reapply passed against populated baselines `27888658` and `1607b9ea`. Existing customisations, permissions, responses and the new paused release survived. The v1 test also checked membership and retained import receipts. | Hosted and self-hosted settings were tested on disposable servers. Independent deployment on a separate host remains outstanding. |
 
@@ -84,13 +84,10 @@ Setup remaining means apps were installed but access or a capability is still mi
 
 ## Reproduce the backend tests
 
-Use the isolated public catalogue and three private test stages described in [imports.md](imports.md). Do not run the integration suite against an ordinary database. Use a fresh shell without the separate pickup overlay.
+Use the reviewed packages of the checkout. After new app versions follow [MOVING-PINS.md](MOVING-PINS.md). Do not run the integration suite against an ordinary database. Use a fresh shell without the separate pickup overlay.
 
 ```powershell
-$catalogue = (Resolve-Path .git/workspace/live7/catalogue).Path
-$env:FORMLOGIC_SUITE_PILOT = (Resolve-Path .git/workspace/mining3/staged).Path
-$env:FORMLOGIC_SUITE_REBUILD = (Resolve-Path .git/workspace/rebuild5/staged).Path
-$env:FORMLOGIC_SUITE_HIRE = (Resolve-Path .git/workspace/hire-candidate-2/staged).Path
+$catalogue = (Resolve-Path catalogue/apps).Path
 python -B scripts/test-workspace.py --projects $catalogue --suite-migration
 python -B scripts/test-workspace.py --projects $catalogue --migration
 Push-Location formlogic/backend

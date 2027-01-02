@@ -27,20 +27,20 @@ final class ReleaseInbox extends ReviewedReader
         'C368'=>['FL-109','FL-104','Measured irrigation event','Overlapping booked field','field_ref',[]],
     ];
     private const PACKS=[
-        'FL-013'=>['fl-013-electrical-contractor','settings','contractor_name','0d8197e1c91ea602a50c42f21da8db71fa7b00c216e3c476f5fc43b355c16217'],
-        'FL-023'=>['fl-023-subcontractor-tenders','settings','company_name','3858b5ebc6d1dc1c50bc47234b1ee8fe48cb41460ecf5453b97f1cb68e0e7e9f'],
-        'FL-043'=>['fl-043-vehicle-sales-enquiries','settings','dealership_name','22c4b6c2f9e6d97d748c1175e90d7434e0143d90837378c7ed332caaff2a4417'],
-        'FL-049'=>['fl-049-vehicle-auction-intake','settings','auction_house_name','81d583033dae499b0c57fde96719deaae19a3d906c73856c7d01f8d24616d0b6'],
-        'FL-104'=>['fl-104-farm-machinery-scheduling','settings','business_name','84741e4f675b2fc13027e12d902176acb37b6c428a9ee708524f7e93cf46e5cf'],
-        'FL-109'=>['fl-109-irrigation-water-usage','app_settings','property_name','19eb203eaac3d8819e729632fddbaa1dd94061ead9ac05273b52a9f5fd03aaa3'],
-        'FL-113'=>['fl-113-mining-component-rebuilds','settings','business_name','3a1447bc6b26ea2709ef6ea2769f2e1ae85c1250cd3c49a5417edeed67f8e06c'],
-        'FL-120'=>['fl-120-industrial-shutdown-kitting','settings','site_name','9aa34897f147292a08fb1906a9a9f8c6d2a1c773347b9eb29c7923261668d1c9'],
-        'FL-127'=>['fl-127-solar-installation-enquiries','settings','company_name','293dcb5b2ca9fbce4e08d451b1a0696394d4ecf94b0996ddf5d72717c9cfc886'],
-        'FL-128'=>['fl-128-commercial-utility-meters','settings','site_name','9fb395e5e74bc6676b1f6be9735273726372a299ed5bb1d9ffdc2b7a7b7ba882'],
-        'FL-142'=>['fl-142-mobility-equipment-loans','settings','service_name','06168a973e119d7a52bcc1b357f7c530859a314b41c8c4d7c3dbf6bbfc6f11db'],
-        'FL-148'=>['fl-148-community-equipment-delivery','settings','service_name','efbff18a6a356124e1ffdd7474fbc545498c22d96b3c4b15deed94968721bac6'],
-        'FL-164'=>['fl-164-workplace-competency-matrix','settings','organisation_name','589f305f14276c111760d42ac23fe1520837674a55e26ee535c615a6a52e870c'],
-        'FL-229'=>['fl-229-tender-response-coordination','settings','practice_name','9ea46fb9fbeba630ad536b32127330bfeb5a92435abb4947c0d24251afd82792'],
+        'FL-013'=>['fl-013-electrical-contractor','settings','contractor_name',ReviewedApps::HASH['FL-013']],
+        'FL-023'=>['fl-023-subcontractor-tenders','settings','company_name',ReviewedApps::HASH['FL-023']],
+        'FL-043'=>['fl-043-vehicle-sales-enquiries','settings','dealership_name',ReviewedApps::HASH['FL-043']],
+        'FL-049'=>['fl-049-vehicle-auction-intake','settings','auction_house_name',ReviewedApps::HASH['FL-049']],
+        'FL-104'=>['fl-104-farm-machinery-scheduling','settings','business_name',ReviewedApps::HASH['FL-104']],
+        'FL-109'=>['fl-109-irrigation-water-usage','app_settings','property_name',ReviewedApps::HASH['FL-109']],
+        'FL-113'=>['fl-113-mining-component-rebuilds','settings','site_name',ReviewedApps::HASH['FL-113']],
+        'FL-120'=>['fl-120-industrial-shutdown-kitting','settings','site_name',ReviewedApps::HASH['FL-120']],
+        'FL-127'=>['fl-127-solar-installation-enquiries','settings','company_name',ReviewedApps::HASH['FL-127']],
+        'FL-128'=>['fl-128-commercial-utility-meters','settings','site_name',ReviewedApps::HASH['FL-128']],
+        'FL-142'=>['fl-142-mobility-equipment-loans','settings','service_name',ReviewedApps::HASH['FL-142']],
+        'FL-148'=>['fl-148-community-equipment-delivery','settings','service_name',ReviewedApps::HASH['FL-148']],
+        'FL-164'=>['fl-164-workplace-competency-matrix','settings','organisation_name',ReviewedApps::HASH['FL-164']],
+        'FL-229'=>['fl-229-tender-response-coordination','settings','practice_name',ReviewedApps::HASH['FL-229']],
     ];
 
     public static function supports(string $id): bool
@@ -53,7 +53,7 @@ final class ReleaseInbox extends ReviewedReader
         $out=[];
         foreach (self::PACKS as $code=>[$slug,$settings,$site,$hash]) {
             $family=match ($code) {'FL-109'=>'irrigation','FL-127'=>'solar','FL-128'=>'utility',default=>$code};
-            $out[$code]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'version'=>'1.0.0','schema'=>2];
+            $out[$code]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'version'=>ReviewedApps::VERSION[$code],'schema'=>ReviewedApps::SCHEMA[$code]];
         }
         return $out+['FL-231'=>RosterInbox::packs()['FL-231']];
     }

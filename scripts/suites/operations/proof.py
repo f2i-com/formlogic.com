@@ -83,7 +83,8 @@ def evidence(matrix, inputs, limited, upgraded):
         proof=checks[u['connectionId']]
         u['ownerBrowser']=proof.get('selection')==u['selectionId']
     scenario=read(INDUSTRY)
-    schedule=read(SCHEDULE)['site14WithCandidateEngine']
+    schedule=read(SCHEDULE)
+    schedule=schedule['release']
     require(scenario['runtime']['pins']==schedule['pins']==pins and schedule['engine']==engine
             and scenario['runtime']['guestRuntime']==schedule['guestRuntime']==ui['runtime']['guest']['runtime'],
             'Mixed guest runtime')
@@ -114,7 +115,7 @@ def evidence(matrix, inputs, limited, upgraded):
         require(sorted(result['opened'])==sorted(matrix['selections'][sid]['apps'])
                 and sorted(result['connections'])==sorted(matrix['selections'][sid]['routes']),
                 'Dashboard routes or app list drifted')
-        suite['dashboard']='desktop and mobile on corrected engine. Selection restore covered on previous engine.'
+        suite['dashboard']='desktop and mobile, selection restore included.'
         suite['browserMs']=dict(zip(browser['timingColumnsMs'],result['timingMs']))
         suite['status']='partial business evidence'
         tested={route for test in by_suite[sid] for route in test['routes']}
@@ -132,7 +133,6 @@ def evidence(matrix, inputs, limited, upgraded):
         'C157':'Only a linked completion is reviewable. The shift owner still controls closure. Qualify supervisor authority separately.',
         'C168':'Only a verified standby and eligible unpaid claim can be reviewed. No payment follows from a decision.',
         'C215':'The roster role currently requires the literal certification flag 1. Check it before any staffing decision.',
-        'C220':'FL-169 1.0.2 leaves a certified registration enrolled. Qualify the 1.0.3 correction on a separate build before enabling this path.',
     }
     for code,issue in issues.items():
         matrix['connections'][code]['remaining']=issue+' '+matrix['connections'][code]['remaining']

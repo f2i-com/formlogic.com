@@ -42,11 +42,11 @@ Check the latest working tree before editing. Evidence hashes cover source revis
 
 ### Refresh private test evidence
 
-Use only authorised, disposable pack copies. Run the [source qualification](../workspace/installation.md) and [mining staging](../workspace/mining.md) procedures first. The commands below show local example paths. The original 250 staged packs and the six candidate mining builds are separate trees of `FL-nnn/pack/` directories. The staging and qualification steps require the existing pack toolchain. Preserve prior evidence on a branch or in a private copy before regenerating it.
+Use only authorised, disposable pack copies. Run the [source qualification](../workspace/installation.md) and [mining staging](../workspace/mining.md) procedures first. The commands below show local example paths. `.git/workspace/projects` holds the sources of the 250 numbered apps with their own tests, see [moving the pins](../suites/MOVING-PINS.md). Preserve prior evidence on a branch or in a private copy before regenerating it.
 
 ```powershell
-python -B scripts/connections/probe-schemas.py --projects E:/turnkey_apps/apps --briefs E:/turnkey_apps/FormLogic-250/briefs/catalogue.json --staged .git/workspace/staged --pilot .git/workspace/new-pilot/staged
-python -B scripts/connections/acceptance.py --projects E:/turnkey_apps/apps --resume
+python -B scripts/connections/probe-schemas.py --projects .git/workspace/projects --briefs E:/turnkey_apps/FormLogic-250/briefs/catalogue.json --staged catalogue/apps
+python -B scripts/connections/acceptance.py --projects .git/workspace/projects --resume
 ```
 
 The [schema probe](../../scripts/connections/probe-schemas.php) boots staged PHP against a temporary database. The [original-rule runner](../../scripts/connections/acceptance.py) retries changed or incomplete fixtures. Review the actual migration, setup and handler conditions under [schemas](schemas/) before writing an adapter.
@@ -62,11 +62,11 @@ php vendor/bin/phpunit tests/Unit/RouteInventoryTest.php tests/Unit/ReviewJourna
 Remove-Item Env:FORMLOGIC_ROUTE_EVIDENCE
 Pop-Location
 $env:FORMLOGIC_SPECIALIST_PROJECTS='1'
-python scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/AuthorityLookupTest.php tests/Integration/RouteCardsTest.php tests/Integration/FieldServiceEvidenceTest.php
+python scripts/test-workspace.py --projects catalogue/apps tests/Integration/AuthorityLookupTest.php tests/Integration/RouteCardsTest.php tests/Integration/FieldServiceEvidenceTest.php
 Remove-Item Env:FORMLOGIC_SPECIALIST_PROJECTS
 ```
 
-To repeat a specific review, run the following from the root. The first command lists the installed suites. The second runs them with disposable databases. The third lists the suites for every route and checks that each one can be traced to an installed test. Supply `--pilot` with the rebuilt mining tree for mining and road tests, `--hire` for the private hire tree and `--rebuild` for the private assessment candidate. The script selects suites by pinned test path and runs the complete family. This includes related denial cases.
+To repeat a specific review, run the following from the root. The first command lists the installed suites. The second runs them with disposable databases. The third lists the suites for every route and checks that each one can be traced to an installed test. The script selects suites by pinned test path and runs the complete family. This includes related denial cases.
 
 ```powershell
 python -B scripts/connections/recheck.py C197 C435

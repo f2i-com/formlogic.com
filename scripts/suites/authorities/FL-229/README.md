@@ -46,7 +46,7 @@ C281 may propose only the two scoped record references and `due_date` from `deli
 From the repository root, select a new disposable output path and a staged catalogue of the published packages.
 
 ```sh
-python -B scripts/suites/authorities/stage.py --catalogue .git/workspace/live7/catalogue --out .git/workspace/staged229-example --guest-only --only 229
+python -B scripts/suites/authorities/stage.py --out .git/workspace/staged229-example --guest-only --only 229
 ```
 
 The standard test migrates an in-memory v2 database, preserves a pre-existing row and creates an approved submission through normal guest handlers. It tests denials, signed references, installation and user isolation, retry, revocation, a fresh replacement and rollback-only stale-data probes. Snapshots verify that recording and revoking evidence leave the existing guest business tables unchanged.

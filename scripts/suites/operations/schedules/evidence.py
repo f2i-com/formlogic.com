@@ -1,4 +1,4 @@
-"""Summarise two completed private PHPUnit runs, keeping local paths and data out of the receipt."""
+"""Summarise one completed private PHPUnit run on the release build, without local paths or data."""
 import argparse
 import json
 import math
@@ -11,19 +11,17 @@ sys.path.insert(0, str(HERE.parents[1] / 'release'))
 from browser_runtime import sha, tree
 
 # Each list is the reviewed sequence of contracts asserted by this test case.
-BASE = {
+CASES = {
     'testS02FieldService': ['C030', 'C029', 'C283', 'C294', 'C286'],
     'testS13ApplianceRelease': ['C381', 'C139', 'C181', 'C238'],
     'testS14Boarding': ['C188', 'C182', 'C183', 'C297', 'C382'],
     'testS15SignedEquipmentVisit': ['C386', 'C193', 'C199'],
     'testS17SignedApprenticeEntry': ['C218', 'C402'],
+    'testS17Training': ['C401', 'C215', 'C220'],
     'testS18OneKitIssueForRevisedFixture': ['C232', 'C222', 'C231'],
     'testS24FutureAgencyVacancy': ['C447', 'C442'],
     'testS24Workforce': ['C292', 'C284', 'C283', 'C286'],
 }
-COURSE = {'testS17Training': ['C401', 'C215', 'C220']}
-PINS = ('36206798c08a661f4bc64b52864570b67ea5be55abc47bdaa86c3827e29e7794',
-        '3149ab46aec71c4ffb2f6104011c28aa394482702436cc7206d9e8d66b45285a')
 
 
 def check(value, reason):
@@ -31,11 +29,12 @@ def check(value, reason):
         raise ValueError(reason)
 
 
-def summary(host, report, cases, pins, inventory):
+def summary(host, report, cases, inventory):
     api = host / 'formlogic/backend'
     check((api / 'config/suite-candidate-guard.php').is_file() and not (api / '.env').exists(), 'Guarded hosts only')
     config = api / 'resources/suites'
-    check(sha(config / 'pack-pins.json') == pins, 'Unexpected application pins')
+    pins = sha(config / 'pack-pins.json')
+    check(pins == sha(HERE.parents[3] / 'formlogic/backend/resources/suites/pack-pins.json'), 'Unexpected application pins')
     catalogue = config / 'catalogue.v1.json'
     data = {s['id']: s for s in json.loads(catalogue.read_bytes())['suites'].values()}
     native = api / 'resources/softn-native'
@@ -75,22 +74,18 @@ def summary(host, report, cases, pins, inventory):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for arg in ('base', 'course', 'base-report', 'course-report'):
-        parser.add_argument('--' + arg, type=Path, required=True)
+    parser.add_argument('--host', type=Path, required=True)
+    parser.add_argument('--report', type=Path, required=True)
     args = parser.parse_args()
     inventory = {}
-    root = args.base.resolve(strict=True)
-    a = summary(root, args.base_report, BASE, PINS[0], inventory)
-    b = summary(args.course.resolve(strict=True), args.course_report, COURSE, PINS[1], inventory)
-    for key in ('engine', 'glue', 'guestRuntime', 'runner'):
-        check(a[key] == b[key], 'Different runtimes')
-    catalogue = root / 'formlogic/backend/resources/suites/catalogue.v1.json'
-    data = {s['id']: s for s in json.loads(catalogue.read_bytes())['suites'].values()}
+    host = args.host.resolve(strict=True)
+    release = summary(host, args.report, CASES, inventory)
+    data = {s['id']: s for s in json.loads((host / 'formlogic/backend/resources/suites/catalogue.v1.json').read_bytes())['suites'].values()}
     for suite, route_ids in inventory.items():
         check(sorted(data[suite]['core']['routes']) == sorted(route_ids), 'Reconcile core routes for ' + suite)
-    print(json.dumps(dict(scope='Disposable guest API scenarios only. The two catalogues require separate qualification.',
+    print(json.dumps(dict(scope='Disposable guest API scenarios on the release build only.',
                           sources={f.name: sha(f) for f in sorted(HERE.glob('*.php'))},
-                          site14WithCandidateEngine=a, separateCourseCandidate=b), indent=2))
+                          release=release), indent=2))
 
 
 if __name__ == '__main__':

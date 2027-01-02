@@ -68,8 +68,6 @@ def main():
                       help='Install Party packages, qualify courier review and verify acknowledgment without dispatch.')
     mode.add_argument('--public-only', action='store_true',
                         help='Compare all public cores to the catalogue on desktop and phone. Skip account creation and imports.')
-    parser.add_argument('--private-php', type=Path,
-                        help='Optional directory containing the exact private engine pair pinned by guest.json.')
     parser.add_argument('--dist', type=Path, default=UI / 'dist')
     parser.add_argument('--screenshots', type=Path, help='Output folder for application screenshots')
     args = parser.parse_args()
@@ -80,19 +78,19 @@ def main():
         parser.error('These options require --business-homes')
     if args.two_workers:
         ids = args.industries.split(',') if args.industries else []
-        if (not args.business_homes or args.private_php or len(ids) < 2 or len(set(ids)) != len(ids)
+        if (not args.business_homes or len(ids) < 2 or len(set(ids)) != len(ids)
                 or not all(item.startswith('S') and item[1:].isdigit() for item in ids)):
             parser.error('Use two workers with --business-homes, distinct --industries and the reviewed default engine')
     if args.combined:
         target = args.staged.parent
         candidate = target / 'formlogic/backend'
         receipt = json.loads((target / 'candidate-build.json').read_text(encoding='utf8'))
-        reviewed = json.loads((UI.parents[1] / 'docs/suites/site-14.json').read_text(encoding='utf8'))
+        reviewed = (UI.parent / 'backend/resources/suites/pack-pins.json').read_bytes().replace(b'\r\n', b'\n')
         pins = (candidate / 'resources/suites/pack-pins.json').read_bytes()
         if (args.staged.name != 'catalogue' or (candidate / '.env').exists()
                 or not (candidate / 'config/suite-candidate-guard.php').is_file()
                 or receipt['scope'] != 'Loopback release qualification only'
-                or receipt['pins'] != reviewed['packagePins'] or hashlib.sha256(pins).hexdigest() != receipt['pins']):
+                or receipt['pins'] != hashlib.sha256(reviewed).hexdigest() or hashlib.sha256(pins).hexdigest() != receipt['pins']):
             parser.error('Use a guarded loopback candidate with the reviewed combined pins')
         host.BACKEND = candidate
     # Run both the HTTP server and worker with the same throwaway configuration.
@@ -151,20 +149,6 @@ def run_tests(args, safe, tmp, config):
         backend = folder / 'backend'
         if not args.two_workers:
             host.prepare(backend, None)
-        if args.private_php:
-            # Only the newly copied backend receives test runtime files. No
-            # in-place replacements in this repo, pack sources or a live host.
-            expected = json.loads((UI.parents[1] / 'docs/suites/guest.json').read_text('utf8'))['sha256']
-            target = backend / 'resources/softn-native/wasm/container'
-            if not target.resolve().is_relative_to(tmp.resolve()) or not tmp.name.startswith('fl-suite-ui-'):
-                raise RuntimeError('Unexpected runtime location')
-            for name, dest, key in [('zipp_wasm_bg.wasm', 'zipp-php.wasm', 'privatePhpWasm'),
-                                    ('zipp_wasm.js', 'zipp-php.glue.js', 'privatePhpGlue')]:
-                artifact = args.private_php / name
-                if hashlib.sha256(artifact.read_bytes()).hexdigest() != expected[key]:
-                    raise RuntimeError('Unexpected private runtime build')
-                shutil.copyfile(artifact, target / dest)
-            config.update(PRIVATE_TEST_ENGINE='1')
         router = folder / 'ci/router.php'
         router.parent.mkdir()
         router.write_text((UI.parent / 'ci/router.php').read_text('utf8').replace(

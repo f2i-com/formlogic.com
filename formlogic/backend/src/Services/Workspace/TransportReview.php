@@ -32,21 +32,21 @@ final class TransportReview extends ReviewedReader
         'C068'=>['package_ref'],'C330'=>['vehicle_ref'],
     ];
     private const PACKS=[
-        'FL-007'=>['fl-007-scaffolding-hire','settings','business_name','d57208deeb9024471131ae07bc5a4f11773fb3ee70ae3fb894b18f76274e76a5'],
-        'FL-009'=>['fl-009-portable-building-hire','settings','company_name','c4b568f75eba0e36de88110564d91075577a21bf8c91746c7979a08e072767dc'],
-        'FL-032'=>['fl-032-skip-bin-hire','settings','company_name','3d42aa7f57498eabd6979bced303f30976110968477a65514f84b43fc3f70b9d'],
-        'FL-034'=>['fl-034-furniture-delivery-assembly','app_settings','business_name','fa71fb1821f4f86f564558cfe7b3098596ac9ab366035a67a2d114e825f1731c'],
-        'FL-035'=>['fl-035-freight-consolidation','settings','origin_depot_name','cb0acc00a64fffb03d029dd111b8837433b140a0961833e315883d352a6e0186'],
-        'FL-036'=>['fl-036-loading-dock-appointments','settings','warehouse_name','37c5875fb773cd51cb18daaa0caa93417870acafed82455d4bd7a53482f9f34a'],
-        'FL-041'=>['fl-041-car-detailing-bookings','settings','business_name','7a390c94e5c9e91cfa3fa997724b8fde7c48fb57b758a83ad81c6d3c17be5158'],
-        'FL-043'=>['fl-043-vehicle-sales-enquiries','settings','dealership_name','22c4b6c2f9e6d97d748c1175e90d7434e0143d90837378c7ed332caaff2a4417'],
-        'FL-049'=>['fl-049-vehicle-auction-intake','settings','auction_house_name','81d583033dae499b0c57fde96719deaae19a3d906c73856c7d01f8d24616d0b6'],
-        'FL-134'=>['fl-134-animal-rescue-foster','settings','business_name','61a7fdeeb597807ac35e1e7cbf572565c738d12b12b5598d5c341300e3625c44'],
-        'FL-140'=>['fl-140-livestock-show-judging','app_settings','show_name','32fd5f2bb99054e5b14002b81993bf8b71eb0dadf211d24bc4933f4cc5dc118b'],
-        'FL-142'=>['fl-142-mobility-equipment-loans','settings','service_name','06168a973e119d7a52bcc1b357f7c530859a314b41c8c4d7c3dbf6bbfc6f11db'],
-        'FL-144'=>['fl-144-community-transport-bookings','settings','service_name','88233dbcacb91f77ea45c1c027c78a27ebbceea6a57ee1953a61dc6d80cc371e'],
-        'FL-148'=>['fl-148-community-equipment-delivery','settings','service_name','efbff18a6a356124e1ffdd7474fbc545498c22d96b3c4b15deed94968721bac6'],
-        'FL-162'=>['fl-162-driving-lesson-packages','settings','school_name','bf46842d4e82ec3682634b349a2edd46af4f060c73d689fc51a4f6eee404f119'],
+        'FL-007'=>['fl-007-scaffolding-hire','settings','business_name',ReviewedApps::HASH['FL-007']],
+        'FL-009'=>['fl-009-portable-building-hire','settings','company_name',ReviewedApps::HASH['FL-009']],
+        'FL-032'=>['fl-032-skip-bin-hire','settings','company_name',ReviewedApps::HASH['FL-032']],
+        'FL-034'=>['fl-034-furniture-delivery-assembly','app_settings','business_name',ReviewedApps::HASH['FL-034']],
+        'FL-035'=>['fl-035-freight-consolidation','settings','origin_depot_name',ReviewedApps::HASH['FL-035']],
+        'FL-036'=>['fl-036-loading-dock-appointments','settings','warehouse_name',ReviewedApps::HASH['FL-036']],
+        'FL-041'=>['fl-041-car-detailing-bookings','settings','business_name',ReviewedApps::HASH['FL-041']],
+        'FL-043'=>['fl-043-vehicle-sales-enquiries','settings','dealership_name',ReviewedApps::HASH['FL-043']],
+        'FL-049'=>['fl-049-vehicle-auction-intake','settings','auction_house_name',ReviewedApps::HASH['FL-049']],
+        'FL-134'=>['fl-134-animal-rescue-foster','settings','business_name',ReviewedApps::HASH['FL-134']],
+        'FL-140'=>['fl-140-livestock-show-judging','app_settings','show_name',ReviewedApps::HASH['FL-140']],
+        'FL-142'=>['fl-142-mobility-equipment-loans','settings','service_name',ReviewedApps::HASH['FL-142']],
+        'FL-144'=>['fl-144-community-transport-bookings','settings','service_name',ReviewedApps::HASH['FL-144']],
+        'FL-148'=>['fl-148-community-equipment-delivery','settings','service_name',ReviewedApps::HASH['FL-148']],
+        'FL-162'=>['fl-162-driving-lesson-packages','settings','school_name',ReviewedApps::HASH['FL-162']],
     ];
 
     public static function packs(): array
@@ -54,7 +54,7 @@ final class TransportReview extends ReviewedReader
         $out=[];
         foreach (self::PACKS as $code=>[$slug,$settings,$site,$hash]) {
             $family=match ($code) {'FL-035'=>'freight','FL-036'=>'dock',default=>$code};
-            $out[$code]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'version'=>'1.0.0','schema'=>2];
+            $out[$code]=compact('family','slug','settings','site','hash')+['manifest'=>$slug,'version'=>ReviewedApps::VERSION[$code],'schema'=>ReviewedApps::SCHEMA[$code]];
         }
         return $out;
     }

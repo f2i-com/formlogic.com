@@ -12,12 +12,12 @@ use PDO;
 final class RouteCards
 {
     public const PACKS = CalendarLookup::PACKS + [
-        'dock'=>['fl-036-loading-dock-appointments','1.0.0',2,'37c5875fb773cd51cb18daaa0caa93417870acafed82455d4bd7a53482f9f34a','warehouse_name'],
-        'cowork'=>['fl-055-coworking-desks-credits','1.0.0',2,'fa26ec98d54427fc7c8fcda955497f95058d56c45c0d2236c715ab35bf5f9971','site_address'],
-        'av'=>['fl-219-meeting-room-av-checks','1.1.0',3,'05e174a927d84d87453d1b13236c00ffe77f2af251b45fda0c43ac5f54a84708','building_site'],
-        'courier'=>['fl-033-courier-dispatch-pod','1.0.0',2,'6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a','depot_name'],
-        'freight'=>['fl-035-freight-consolidation','1.0.0',2,'cb0acc00a64fffb03d029dd111b8837433b140a0961833e315883d352a6e0186','origin_depot_name'],
-        'calibration'=>['fl-100-factory-tooling-calibration','1.0.0',2,'3b2c475b0adc51c1380b41646b2a266ac78bb8992df297764633204948e442cc','facility_name'],
+        'dock'=>['fl-036-loading-dock-appointments',ReviewedApps::VERSION['FL-036'],ReviewedApps::SCHEMA['FL-036'],ReviewedApps::HASH['FL-036'],'warehouse_name'],
+        'cowork'=>['fl-055-coworking-desks-credits',ReviewedApps::VERSION['FL-055'],ReviewedApps::SCHEMA['FL-055'],ReviewedApps::HASH['FL-055'],'site_address'],
+        'av'=>['fl-219-meeting-room-av-checks',ReviewedApps::VERSION['FL-219'],ReviewedApps::SCHEMA['FL-219'],ReviewedApps::HASH['FL-219'],'building_site'],
+        'courier'=>['fl-033-courier-dispatch-pod',ReviewedApps::VERSION['FL-033'],ReviewedApps::SCHEMA['FL-033'],ReviewedApps::HASH['FL-033'],'depot_name'],
+        'freight'=>['fl-035-freight-consolidation',ReviewedApps::VERSION['FL-035'],ReviewedApps::SCHEMA['FL-035'],ReviewedApps::HASH['FL-035'],'origin_depot_name'],
+        'calibration'=>['fl-100-factory-tooling-calibration',ReviewedApps::VERSION['FL-100'],ReviewedApps::SCHEMA['FL-100'],ReviewedApps::HASH['FL-100'],'facility_name'],
     ];
 
     private const LINKS = [

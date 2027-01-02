@@ -1,4 +1,4 @@
-"""Record only observed release checks. Never promote candidate results to public availability."""
+"""Record only observed release checks. Never promote their results to public availability."""
 import argparse
 import hashlib
 import json
@@ -37,11 +37,11 @@ def inputs():
         paths.update(f for f in folder.rglob('*') if f.suffix in ('.py','.sql','.php','.tsx','.ts','.cjs','.css'))
     paths.update(UI/f for f in ('pages/apps/SuiteSetup.tsx','components/suites/ConnectionReview.tsx',
         'components/suites/SuiteWorkspace.tsx','components/apps/ownerDecisions.ts','components/apps/OwnerDecisionFields.tsx',
-        'components/apps/workspaceCandidate.ts','components/apps/workspaceRelease.generated.ts','lib/api.ts'))
+        'components/apps/workspaceCandidate.ts','components/apps/workspaceManifests.generated.ts','lib/api.ts'))
     paths.update(API/f for f in ['src/Controllers/SuiteSetupController.php','public/index.php','resources/suites/pack-pins.json',
-        'resources/suites/catalogue.v1.json','tests/fixtures/suites/candidates.json','src/Services/NativeAppVersions.php',
+        'resources/suites/catalogue.v1.json','src/Services/Workspace/ReviewedApps.php','src/Services/NativeAppVersions.php',
         'src/Services/SoftnAppTools.php','tests/Unit/NativeAppVersionsTest.php'])
-    paths.update(HERE.parent/f for f in ['candidate-guard.php','stage-candidates.py','authorities/AcceptedAuthority.php'])
+    paths.update(HERE.parent/f for f in ['candidate-guard.php','authorities/stage.py','authorities/AcceptedAuthority.php','handoffs/matrix.py'])
     paths.update(ROOT/'docs/suites'/f for f in ['handoffs.json','authority-trials.json','paired-browser.json'])
     return {f.relative_to(ROOT).as_posix():digest(f) for f in sorted(paths)}
 
@@ -57,14 +57,15 @@ def validate(data):
     inventory=read(API/'resources/suites/catalogue.v1.json')
     keys=set(read(ROOT/'docs/suites/handoffs.json')['cases'])|AUTHORITIES|LEGACY
     require(len(keys)==37 and set(data['routes'])==keys and len(data['apps'])==37,'Incomplete private release')
-    require(data['publicPins']==digest(API/'resources/suites/pack-pins.json') and not data['deployed'],'Public release changed')
+    require(data['pins']==digest(API/'resources/suites/pack-pins.json') and not data['deployed'],'The pinned packages changed')
     stock=read(API/'resources/suites/pack-pins.json')
     for key,row in data['routes'].items():
         d=inventory['routes'][key]
         for end in ('source','destination'):
             code=d[end]
-            version=data['apps'][code]['version'] if code in data['apps'] else stock[inventory['apps'][code]['slug']]['version']
+            version=stock[inventory['apps'][code]['slug']]['version']
             require(row[end]==code and row[end+'Version']==version,key+' pair mismatch')
+            require(code not in data['apps'] or data['apps'][code]['version']==version,code+' pin mismatch')
         require(row['assertions']>0 and not row['enabled'],key+' missing result')
         if key in LEGACY:
             require(len(row['checks'])>=2 and 'browser' not in row,key+' legacy tests')
@@ -82,7 +83,7 @@ def record(a):
     from package import inventory as bundle_files
     host=a.host.resolve()
     root=(ROOT/'.git/workspace').resolve()
-    for path in [host,a.legacy,a.setup,a.browser,a.upgrades,a.retained,a.native,a.families]:
+    for path in [host,a.legacy,a.setup,a.browser,a.upgrades,a.retained,*a.native,a.families]:
         require(root in path.resolve(strict=True).parents,'Expected isolated evidence')
     marker=read(host/'candidate-build.json')
     require(marker['pins']==REVIEWED_PINS==digest(host/'formlogic/backend/resources/suites/pack-pins.json'),'Unexpected candidate')
@@ -103,25 +104,30 @@ def record(a):
     require(len(browser)==25 and sorted(r['route'] for r in browser)==setup['routes'],'Partial browser evidence')
     web={r['route']:r for r in browser}
     guest=a.upgrades.read_text(encoding='utf8')
-    require('Verified upgrades 37 packages 51 populated stores' in guest,'No complete upgrade evidence')
+    older=re.findall(r'^Verified upgrades 37 packages 51 populated stores from (\S+) to \S+$',guest,re.M)
     upgrades=re.findall(r'^\S+ (FL-\d+) (\d+) to (\d+) preserved (\d+)$',guest,re.M)
-    require(len(upgrades)==51 and all(int(r[3])>0 for r in upgrades),'Incomplete populated matrix')
-    native=read(a.native/'results.json')
-    require(native['pins']==marker['pins'] and native['public']==marker['public'] and len(native['results'])==37,
+    require(older and len(upgrades)==51*len(older) and all(int(r[3])>0 for r in upgrades),'Incomplete populated matrix')
+    # Every older release a customer may still run has both trials: bare databases, and the installed app.
+    native=[read(folder/'results.json') for folder in a.native]
+    require(len(native)==len(older)==len({n['older'] for n in native}) and all(n['pins']==marker['pins'] for n in native),
             'Unexpected native rehearsal')
     apps={}
-    for slug,pin in sorted(marker['changes'].items()):
+    for slug,pin in sorted(marker['apps'].items()):
         code=slug[:6].upper()
         pack=host/'catalogue'/code/'pack'
         meta=read(pack/'pack.json')
         require(hashlib.sha256((pack/(slug+'.softn')).read_bytes()).hexdigest()==meta['softnArchiveSha256']
             and pin['version']==meta['version'] and any(r[0]==code and int(r[2])==pin['schema'] for r in upgrades),code)
-        trial=native['results'][code]
-        require(trial['slug']==slug and trial['candidate']==pin['version'] and trial['newSchema']==pin['schema']
-                and trial['stage']=='complete' and trial['snapshot']=='restored' and trial['history'].startswith('restored'),
-                'Missing upgrade and recovery proof for '+code)
+        recovery={}
+        for run in native:
+            trial=run['results'][code]
+            require(trial['slug']==slug and trial['candidate']==pin['version'] and trial['newSchema']==pin['schema']
+                    and trial['stage']=='complete' and trial['snapshot']=='restored' and trial['history'].startswith('restored'),
+                    'Missing upgrade and recovery proof for '+code)
+            require(trial['original'] not in recovery,'Repeated older release of '+code)
+            recovery[trial['original']]={k:trial[k] for k in ('oldSchema','newSchema','snapshot','history','verifiedMigrations')}
         apps[code]=dict(version=pin['version'],schema=pin['schema'],archive=meta['softnArchiveSha256'],project=pin['project'],
-                        recovery={k:trial[k] for k in ('oldSchema','newSchema','snapshot','history','verifiedMigrations')})
+                        recovery=recovery)
     inventory=read(API/'resources/suites/catalogue.v1.json')
     pins=read(host/'formlogic/backend/resources/suites/pack-pins.json')
     routes={}
@@ -147,11 +153,11 @@ def record(a):
                        else 'Owner release and independent review',checks=cases,assertions=current[cases[0]],
                        browser={k:web[key][k] for k in ('owner','recipient','history','viewports','revoked')},screenshots=screens)
         routes[key]=row
-    result=dict(schema=1,deployed=False,publicPins=marker['public'],pins=marker['pins'],inputs=inputs(),files=bundle_files(host),
+    result=dict(schema=2,deployed=False,pins=marker['pins'],inputs=inputs(),files=bundle_files(host),
                 scope='Isolated installation, owner consent and defined operations only. No live grants or automated posting.',
                 tests={label:dict(count=len(suite),assertions=sum(suite.values())) for label,suite in [
                     ('legacyAndRelated',prev),('ownerSetup',current),('otherAffected',earlier),('namedFamilies',families)]},
-                matchingDeclarations=450,affectedWizardRecipes=108,populatedStores=len(upgrades),apps=apps,routes=routes)
+                matchingDeclarations=450,wizardRecipes=430,populatedStores=len(upgrades),apps=apps,routes=routes)
     validate(result)
     OUTPUT.write_bytes((json.dumps(result,ensure_ascii=False,indent=2)+'\n').encode())
 
@@ -159,8 +165,9 @@ def record(a):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
-    for name in ['host','legacy','setup','browser','upgrades','retained','native','families']:
+    for name in ['host','legacy','setup','browser','upgrades','retained','families']:
         parser.add_argument('--'+name,type=Path)
+    parser.add_argument('--native',type=Path,action='append',help='One native-upgrade.py output for each older release')
     args=parser.parse_args()
     if not args.check:
         record(args)

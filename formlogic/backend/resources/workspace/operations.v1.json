@@ -1,92 +1,92 @@
 {
   "FL-008": {
     "slug": "fl-008-community-toy-library",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema_version": 2,
-    "backend_sha256": "708095915b2cbce24386d6c088e044f4e4d64d80a19320ef257a2547ff6bab7e"
+    "backend_sha256": "a6b8bc1fbb4623c70a6df0e216a3792f7b47edf225b12172b977c1392560abf1"
   },
   "FL-071": {
     "slug": "fl-071-bakery-wholesale-orders",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema_version": 2,
-    "backend_sha256": "389579dd31a66887cf833ef290744637f8cb5922fddb8ae1c149aa3977ba226c"
+    "backend_sha256": "3acb9a014db08a4f8925f428c1b54a1d95450c80e08176aae5504ff839bae8f3"
   },
   "FL-076": {
     "slug": "fl-076-market-stall-sales",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema_version": 2,
-    "backend_sha256": "715209fe4024bdf030e3c4ee2e10224345f4ac991eec4dc50d54bb93dc645727"
+    "backend_sha256": "6ceec4e638cc524969dbe66087951df2c48936d5742e9da66f7ee98b732d7a6f"
   },
   "FL-078": {
     "slug": "fl-078-restaurant-set-menu-preorders",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema_version": 2,
-    "backend_sha256": "ab02b07a5a50f1c6f81a27a4490757c025040538aec286e044026ce58f07a066"
+    "backend_sha256": "680b6d604285cb277a224ff8011386a0441df557280c0dddff699d1427d691ac"
   },
   "FL-080": {
     "slug": "fl-080-reusable-cup-deposit",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema_version": 2,
-    "backend_sha256": "9e06d60259d682153a81855c31ef43b1958063547c40e33c5de584b32c32dd55"
+    "backend_sha256": "ccc5bb284dbccda1f7ad0aaf94c16402a7298b66390ff864a048dab66bedcd90"
   },
   "FL-094": {
     "slug": "fl-094-product-batch-traceability",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema_version": 2,
-    "backend_sha256": "47ac7d23a5191b5973e3df1e19ea604211c71706a12d566886f6c047981289dc"
+    "backend_sha256": "b570ce8cc884a7311444a12ef0ac176f80b002ce2d8d5b9f38a698b5401f3f63"
   },
   "FL-171": {
     "slug": "fl-171-sports-team-fixtures",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema_version": 2,
-    "backend_sha256": "05a76da1f374fb692573cd414b0205d622ea298dcc426584a1923c40b62197e7"
+    "backend_sha256": "48ad351940d861ef166963f27be8d80d8222f905ed0f30f56e3980b9b87f6f50"
   },
   "FL-172": {
     "slug": "fl-172-tennis-social-rotation",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema_version": 2,
-    "backend_sha256": "ff6aabe30852fce92039b2b8b6e8a3a349429aa1628d20c95dde14e4c0c0e00e"
+    "backend_sha256": "fa8c268afd30d35f73151b898e7bd6452ee9a950067f66eed3690bcfae9bc6b9"
   },
   "FL-179": {
     "slug": "fl-179-fishing-club-catch-log",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema_version": 2,
-    "backend_sha256": "6a0d0eb90fb834d80465cd88788cfe9306c2d668fab1a5da23708ebce7b488c1"
+    "backend_sha256": "bd201a3d15915891dae21e195e38eeed3ffb09b0c1a08465b3085504150433c0"
   },
   "FL-181": {
     "slug": "fl-181-club-membership-renewals",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema_version": 2,
-    "backend_sha256": "22b8401996d77ac0d60766c7c88eb57c9bb11b7b678df7f6fbfaf6aa2c80e84e"
+    "backend_sha256": "d2e3d1fa9968fa803f24357963a4739cad760fa71026e6502f3093c7e47a68ea"
   },
   "FL-186": {
     "slug": "fl-186-community-garden-plots",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema_version": 2,
-    "backend_sha256": "5e5c9a2fc75501baad7536df77ac0b8a4ef5f33c3255e7dd969a69349d90978b"
+    "backend_sha256": "64fab053ad74cf148d47faebecef92441ca6c75001a103c269b79da511733dc5"
   },
   "FL-211": {
     "slug": "fl-211-it-support-retainers",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema_version": 2,
-    "backend_sha256": "28d76414c13998cbb978133b254b72b0b93a69441da77b5ed245f253ce6ad61f"
+    "backend_sha256": "8752990d816aa5fd662d43b2ca8bb2748309e1656b05ac89d95e79b687a14b57"
   },
   "FL-247": {
     "slug": "fl-247-customer-warranty-returns",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema_version": 2,
-    "backend_sha256": "de4ca616f27f7d326b487f35828578cf5944c7ef0b0cac9b5a11039f4b0e4d1c"
+    "backend_sha256": "f326b0d77afed8e857d0b9fa0fd4546472412d2efdd9ce7dc666d61fb6b1b319"
   },
   "FL-248": {
     "slug": "fl-248-branch-opening-checklists",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema_version": 2,
-    "backend_sha256": "149cc8b07e0de9beec9cee6108f20d368fdf0c2d32c5445e9ae3c0d29d502774"
+    "backend_sha256": "538dbf495dd6032760f152db0757ad05c6e4387d18e6e4b9a9fcd6e41a7024c6"
   },
   "FL-249": {
     "slug": "fl-249-supplier-reorder-comparison",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema_version": 2,
-    "backend_sha256": "a726616352e80df930dc989f8a1644458dbbe599ac9a4cc4a1ee865940ab5744"
+    "backend_sha256": "6b5635c999d174f9897bf839d83cc013bb022fbe7d1b063c4550f1e0031c4462"
   }
 }

@@ -6,7 +6,7 @@ These checks exercise FormLogic's production UI build against the guarded combin
 
 ## Repeat the checks
 
-Use the [combined release inputs](release-37.md). Set the paths below to a new guarded host and a production UI build. The release guard refuses an ordinary backend, developer dotenv, non-loopback endpoint or customer database. The private stage contains the original, checksum-pinned guest fixtures. The owner fixture requires the stage for the five evidence forms.
+Use the [combined release inputs](release-37.md). Set the paths below to a new guarded host and a production UI build. The release guard refuses an ordinary backend, developer dotenv, non-loopback endpoint or customer database.
 
 ~~~powershell
 $r = 'scripts/suites/release'
@@ -17,7 +17,7 @@ $owners = "$w/ops22/browser-owners-combined"
 $legacy = "$w/ops22/browser-legacy-combined"
 python -B "$r/browser-evidence.test.py"
 if ($LASTEXITCODE) { throw 'Browser evidence guards failed' }
-python -B "$r/browser_native.py" --host $hostPath --dist $dist --stage "$w/authoritiesFinal13" --out $owners
+python -B "$r/browser_native.py" --host $hostPath --dist $dist --out $owners
 if ($LASTEXITCODE) { throw 'Owner browser checks failed' }
 python -B "$r/browser_native.py" --host $hostPath --dist $dist --legacy all --out $legacy
 if ($LASTEXITCODE) { throw 'Installed wizard checks failed' }

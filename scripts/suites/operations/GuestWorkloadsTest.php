@@ -5,6 +5,7 @@ namespace FormLogic\Tests\Integration;
 use FormLogic\Services\SoftnPackCatalog;
 use FormLogic\Services\Suites\SuitePackage;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PDO;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__.'/../scenarios/InstalledScenarioFixture.php';
@@ -43,6 +44,11 @@ final class GuestWorkloadsTest extends TestCase
             }
             $app=$apps[$code];
             self::assertNotEmpty($app);
+            // Records some of the apps' own tests work with. A real install starts without them, so add them by hand.
+            $records="$base/$code/tests/starting-records.sql";
+            if (is_file($records)) {
+                $this->native->withDatabase($app,static fn(PDO $db)=>$db->exec(file_get_contents($records)),true);
+            }
             $stock=json_decode(file_get_contents(dirname(__DIR__,3).'/docs/connections/schemas/'.$code.'.json'),true,32,JSON_THROW_ON_ERROR);
             $schema=SuitePackage::pins()[$pack['slug']]['schema'];
             $record=$this->workload($path,$app,(int)$schema,(int)$stock['schema_version']);

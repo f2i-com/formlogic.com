@@ -20,11 +20,11 @@ Both **Download CSV** and **Print report** request a fresh release from the host
 
 ## Reproduce locally
 
-Run from the repository root with the reviewed 1.0.1 pilot staged privately. The integration fixture verifies the installed pack inputs against [the pilot inventory](schemas/pilot.json), then uses isolated installations and a disposable database. It seeds 105 synthetic events at the same timestamp and checks ordering, scope, changed rows, grant withdrawal, pause, both formats, redaction and audit. This test does not post stock movements.
+Run from the repository root with the reviewed packages. The integration fixture uses isolated installations and a disposable database. It seeds 105 synthetic events at the same timestamp and checks ordering, scope, changed rows, grant withdrawal, pause, both formats, redaction and audit. This test does not post stock movements.
 
 ```powershell
 $env:FORMLOGIC_SPECIALIST_PROJECTS = '1'
-python scripts/test-workspace.py --projects .git/workspace/mining3/staged tests/Integration/WorkspaceExportTest.php
+python scripts/test-workspace.py --projects catalogue/apps tests/Integration/WorkspaceExportTest.php
 Push-Location formlogic/ui
 node node_modules/vitest/vitest.mjs run src/components/apps/WorkspaceConnections.test.tsx
 Pop-Location

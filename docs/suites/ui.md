@@ -107,7 +107,7 @@ Add one of the following switches to test a mapping from installation to the rec
 | `--repair-only` | C002, damaged return and a maintenance machine |
 | `--duty-only` | C230, fishing event and proposed volunteer duty |
 
-Guest HTTP endpoints create the records, with one documented exception. The distributed PHP runtime returns a fatal error on the FL-097 machine creation endpoint. The default repair test therefore seeds two destination machines through a guarded fixture in the temporary database. To test both machine creations through the guest API, repeat the command with `--repair-only --private-php /path/to/run-php`. The latter option checks both artifacts against the hashes in [the guest report](guest.json) and copies them only into the disposable backend. Use a separate output directory for each run. The volunteer test also needs `--private-php /path/to/run-php` for successful shift creation on this build. Omit it to reproduce the failure with the distributed engine.
+Guest HTTP endpoints create the records. Use a separate output directory for each run.
 
 The default harness creates a loopback-only database, account and HTTP server. It blocks external browser requests, reloads progress before each CLI worker run and checks retained app counts. A successful run writes `suite-browser.json` and screenshots when the output option is supplied. The temporary host is removed on exit.
 

@@ -61,7 +61,7 @@ module.exports = async function checkLifecycle({
   await expect(page.getByText(/Installation stopped/)).toBeVisible();
   assert.equal((await api(jobPath)).state, 'cancelled');
   await link('Open suite home').click();
-  await expect(page.locator('.su-title h1')).toHaveText(suite.name);
+  await expect(page.locator('.su-title h2')).toHaveText(suite.name);
   const current = await api(new URL(page.url()).pathname);
   check(current, 'active');
   assert.equal(current.revision, revision);
@@ -81,10 +81,10 @@ module.exports = async function checkLifecycle({
   assert(!edited.connections.some(r => [r.source, r.destination].includes(app.id)));
 
   await link('Previous changes').click();
-  await expect(page.locator('.su-title h1')).toHaveText('Installation history');
+  await expect(page.locator('.su-title h2')).toHaveText('Installation history');
   await page.reload();
   await page.locator('.su-item').filter({ hasText: 'Install · Revision 1' }).getByRole('link', { name: 'Preview restore' }).click();
-  await expect(page.locator('.su-title h1')).toHaveText('Restore an earlier selection');
+  await expect(page.locator('.su-title h2')).toHaveText('Restore an earlier selection');
   await screenshot(suite.id + '-restore');
   await change('Restore selection', 'active', /Restore this earlier selection/);
   await link('Pause suite').click();

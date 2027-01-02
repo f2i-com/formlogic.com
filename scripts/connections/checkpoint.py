@@ -46,8 +46,12 @@ MINING={
 }
 
 
+def versions(route):
+    """The releases the route was tested with. There is one reviewed release of each app."""
+    return {side:route[side+'_evidence']['version'] for side in ('source','destination')}
+
+
 def mining(ledger):
-    pilot=read(BASE/'schemas/pilot.json')['apps']
     group={}
     for rid,(op,predicate,paths,destination) in MINING.items():
         row=ledger[rid]
@@ -57,13 +61,12 @@ def mining(ledger):
             files.extend([BACKEND+'OperationalLookup.php',BACKEND+'AssetReference.php'])
         else:
             files.extend([BACKEND+'Delivery.php',BACKEND+'ShiftAssessment.php'])
-        pair={k:pilot.get(row[k],row[k+'_evidence'])['version'] for k in ['source','destination']}
         transformations={k:('Local crosswalk revision and receiving installation' if v.startswith('local ') else
             'Opaque reference scoped to this installation pair and link revision' if live and k.endswith('_ref') else
             'UTC offset with original UTC zone' if k.endswith('_at') else 'Exact validated value') for k,v in paths.items()}
         group[rid]=dict(stage='eligible' if live else 'pack-tested',
             approval='Reviewed local lookup subset only. Pair consent still required.' if live else None,
-            owner='Business owner and site supervisor',installed_pair=pair,read=op,predicate=predicate,
+            owner='Business owner and site supervisor',installed_pair=versions(row),read=op,predicate=predicate,
             paths=paths,transforms=transformations,command=destination,
             grants=['read','lookup'] if live else ['read','propose','owner_review'],
             tests=[METHOD if live else SHIFT],evidence=files,
@@ -92,8 +95,8 @@ def pin(name,records,ledger):
                 'Requires local release review. Owner opt-in per exact mapping only.', 'Owner opt-in per exact mapping only.')
             row['limitations']=''
         row.setdefault('owner', 'Authorised business owner and destination reviewer')
-        if row['stage']!='schema-verified' or name in ('dispatch','field','roster','finance','session','request'):
-            row.setdefault('installed_pair',{side:row.get('version',current[side+'_evidence']['version']) for side in ('source','destination')})
+        if row['stage']!='schema-verified' or row.get('installed_pair') or name in ('dispatch','field','roster','finance','session','request'):
+            row['installed_pair']=versions(current)
         if not row.get('command'): row['command']=row.get('destination')
         row['fingerprint']=current['fingerprint']
         files=list(row['evidence'])+[BACKEND+k+'.php' for k in ['RouteCatalogue','RoutePolicy','FieldContract']]
