@@ -206,6 +206,8 @@ final class MarketplaceSandboxAndPluginsTest extends TestCase
         self::assertSame(1, $session['frameSignal']);
         self::assertStringContainsString('fl-demo:failed', $html['body']);
         self::assertStringContainsString('<meta name="formlogic-preview" content="sandbox">', $html['body']);
+        // The preview is opened with ?day=…&zone=…. Only a base address with the same query keeps href="#/…" on the page.
+        self::assertMatchesRegularExpression('~<base href="[^"]+/">.*document\.querySelector\("base"\)\.href\+=location\.search;~s', $html['body']);
         self::assertStringContainsString('"softn:api"', $html['body']);
         self::assertStringContainsString('["if-match","idempotency-key","x-local-day"]', $html['body']);
         self::assertStringContainsString('query:api.query,headers:headers,body:body', $html['body']);

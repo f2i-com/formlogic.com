@@ -1441,6 +1441,9 @@ JS;
             $inject = self::FRAME_SIGNAL . '<meta name="formlogic-preview" content="sandbox"><base href="' . $baseHref . '">'
                 . '<script type="importmap">{"imports":{"softn:api":"' . $baseHref . '__fl_softn_api.mjs"}}</script>'
                 . '<script>(function(){'
+                // The page is opened with the visitor's day and zone. Without them here too, a link such as
+                // href="#/orders" would name another address, and the browser would load the app again.
+                . 'document.querySelector("base").href+=location.search;'
                 . 'var REQ=' . $reqUrlJson . ';var TOK=' . $tokenJson . ';var origFetch=window.fetch.bind(window);'
                 . 'function extractApi(u){try{var p=new URL(String(u),location.href);if(p.pathname.indexOf("/api/")===0&&p.pathname.indexOf("/api/packs/catalog/")!==0)return {path:p.pathname,query:p.search||""};}catch(e){}return null;}'
                 // FormLogic answers a refusal with {"error":true,"message":"…"}; apps show `error` as the sentence, as
