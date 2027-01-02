@@ -71,11 +71,10 @@ final class SoftnInstallContractTest extends TestCase
             file_put_contents($tmp, (string)$res->getBody());
             self::assertSame(hash_file('sha256', $meta['_archivePath']), hash_file('sha256', $tmp));
             $project = NativeAppService::extractProjectFromArchive($tmp);
-            // Downloads preserve the reviewed archive. Only new installs get the catalogue's screen styles.
-            $expected = $project;
-            $expected['files'] = CataloguePresentation::decorate(self::SLUG, $project['files']);
-            self::assertStringContainsString('data-fl-app="' . self::SLUG . '"', $expected['files']['index.html']);
-            self::assertSame($expected, $catalog->buildInstallablePack(self::SLUG, 'softn_only')['apps'][0]['nativeProject']);
+            // This app brings its own design, so it is installed exactly as published: no catalogue styles on top.
+            self::assertArrayHasKey(self::SLUG, CataloguePresentation::designs());
+            self::assertStringNotContainsString('data-fl-app=', $project['files']['index.html']);
+            self::assertSame($project, $catalog->buildInstallablePack(self::SLUG, 'softn_only')['apps'][0]['nativeProject']);
             NativeAppService::validateProject($project);
             self::assertArrayHasKey('manifest.json', $project['files']);
         } finally { unlink($tmp); }
