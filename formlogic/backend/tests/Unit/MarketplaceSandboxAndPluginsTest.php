@@ -210,6 +210,9 @@ final class MarketplaceSandboxAndPluginsTest extends TestCase
         self::assertStringContainsString('["if-match","idempotency-key","x-local-day"]', $html['body']);
         self::assertStringContainsString('query:api.query,headers:headers,body:body', $html['body']);
         self::assertStringContainsString('__fl_softn_api.mjs', $html['body']);
+        // FormLogic's own refusals reach the app as a sentence, on both ways an app asks.
+        self::assertStringContainsString('Object.assign({},d,{error:d.message})', $html['body']);
+        self::assertSame(2, substr_count($html['body'], '.then(said)'));
 
         // Virtual softn:api bridge module works
         $shim = $this->sandbox->renderFrame($catalog, $session['token'], '__fl_softn_api.mjs', 'http://localhost:5173');

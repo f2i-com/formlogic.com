@@ -1443,10 +1443,14 @@ JS;
                 . '<script>(function(){'
                 . 'var REQ=' . $reqUrlJson . ';var TOK=' . $tokenJson . ';var origFetch=window.fetch.bind(window);'
                 . 'function extractApi(u){try{var p=new URL(String(u),location.href);if(p.pathname.indexOf("/api/")===0&&p.pathname.indexOf("/api/packs/catalog/")!==0)return {path:p.pathname,query:p.search||""};}catch(e){}return null;}'
+                // FormLogic answers a refusal with {"error":true,"message":"…"}; apps show `error` as the sentence, as
+                // they get it once installed. Without this a visitor read the word "true".
+                . 'function said(r){return r.ok?r:r.clone().json().then(function(d){return d&&d.error===true&&typeof d.message==="string"?'
+                . 'new Response(JSON.stringify(Object.assign({},d,{error:d.message})),{status:r.status,statusText:r.statusText,headers:r.headers}):r;},function(){return r;});}'
                 . 'window.fetch=function(input,init){'
                 . 'var url=typeof input==="string"?input:(input&&input.url?input.url:"");'
                 . 'var api=extractApi(url);'
-                . 'if(!api)return origFetch(input,init);'
+                . 'if(!api)return url===REQ?origFetch(input,init).then(said):origFetch(input,init);'
                 . 'var opts=init||{};var method=String(opts.method||(input&&input.method)||"GET").toUpperCase();'
                 // Keep stale-edit and duplicate-submit protection on the app request.
                 // Never forward browser cookies or credentials to the demo container.
@@ -1454,7 +1458,7 @@ JS;
                 // The day it is for the visitor goes with every request, as an installed app's page sends it.
                 . 'for(var name of ["if-match","idempotency-key","x-local-day"]){if(src.has(name))headers[name]=src.get(name);}'
                 . 'var body=opts.body!==undefined?opts.body:null;'
-                . 'return origFetch(REQ,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({token:TOK,method:method,path:api.path,query:api.query,headers:headers,body:body})});'
+                . 'return origFetch(REQ,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({token:TOK,method:method,path:api.path,query:api.query,headers:headers,body:body})}).then(said);'
                 . '};'
                 . '})();</script>';
 
